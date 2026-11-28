@@ -64,6 +64,121 @@ public sealed class WorldGenerationConfigurationTests
     }
 
     [Fact]
+    public void AdaptiveCompanySettingsUseCanonicalDefaultsAndRejectInvalidRanges()
+    {
+        var defaults = WorldGenerationConfiguration.Default;
+        var omitted = Change(root => root["npc"] = new JObject());
+        Assert.Equal(defaults.ToJson(), omitted.ToJson());
+        Assert.Equal(new[] { 8, 24, 60 }, new[] { defaults.Npc.ShortObservationDays, defaults.Npc.MediumObservationDays,
+            defaults.Npc.LongObservationDays });
+        foreach (var pair in new[] { ("shortObservationDays", 25), ("mediumObservationDays", 60), ("reservationDays", 0),
+            ("candidateLimit", 129), ("planningStaggerDays", 61), ("establishedCompanyPercent", 100), ("initialSiteStockBatches", 13) })
+            Assert.Throws<WorldGenerationException>(() => Change(root => root["npc"]![pair.Item1] = pair.Item2));
+        Assert.Throws<WorldGenerationException>(() => Change(root => root["npc"]!["riskTolerance"]!["min"] = 90));
+        Assert.Throws<WorldGenerationException>(() => Change(root => root["npc"]!["profitWeight"] = 100.0));
+        Assert.Throws<WorldGenerationException>(() => Change(root =>
+        {
+            var npc = root["npc"]!;
+            npc["maximumCount"] = 128; npc["maximumShips"] = 1; npc["maximumIndustries"] = 8;
+        }));
+        var customized = Change(root => root["npc"]!["riskTolerance"] = new JObject { ["min"] = 10, ["max"] = 10 });
+        Assert.NotEqual(defaults.Fingerprint, customized.Fingerprint);
+    }
+
+    [Fact]
+    public void EstablishedEndowmentsUseEligibleSitesPhysicalStockAndOneFiniteCashAccount()
+    {
+        var config = Change(root =>
+        {
+            var npc = root["npc"]!;
+            npc["minimumCount"] = 3; npc["maximumCount"] = 3;
+            npc["establishedCompanyPercent"] = 100; npc["investorCompanyPercent"] = 0;
+            npc["merchantWeight"] = 40; npc["industrialWeight"] = 40; npc["diversifiedWeight"] = 40;
+            npc["establishedSiteLimit"] = 2;
+            npc["startingCash"] = new JObject { ["min"] = 1000, ["max"] = 1000 };
+            npc["riskTolerance"] = new JObject { ["min"] = 12, ["max"] = 12 };
+        });
+        var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson());
+        var identity = new RunIdentity(null, RunScenario.MerchantCharter, seed: 42, generationConfiguration: config);
+        var world = ExpandingEconomyScenario.Create(content, identity);
+        var snapshot = world.Snapshot();
+        var replay = ExpandingEconomyScenario.Create(content, identity, reverseConfiguration: true);
+        Assert.Equal(WorldSaveCodec.Fingerprint(snapshot), WorldSaveCodec.Fingerprint(replay.Snapshot()));
+        var companies = snapshot.Companies.Values.Where(company => company.Npc != null).ToArray();
+        Assert.Equal(3, companies.Length);
+        Assert.Equal(3, companies.Select(company => company.Npc!.Profile).Distinct().Count());
+        Assert.All(companies, company =>
+        {
+            Assert.Equal(12, company.Npc!.Personality.RiskTolerance);
+            Assert.Equal(EconomicUnits.Coins(550), company.Cash);
+            Assert.Equal(company.Cash, snapshot.Accounting.Companies[company.Id].InitialCash);
+            Assert.Equal(0, snapshot.Accounting.Companies[company.Id].ConstructionExpenditure);
+            Assert.Equal(0, snapshot.Accounting.Companies[company.Id].HeldInventoryCost);
+            Assert.Equal(company.Npc.Profile == NpcCompanyProfile.Industrial ? 1 : 2,
+                snapshot.Ships.Values.Count(ship => ship.OwnerId == company.Id));
+            Assert.Equal(company.Npc.Profile == NpcCompanyProfile.Merchant ? 0 : 2,
+                snapshot.PrivateFacilities.Values.Count(site => site.OwnerId == company.Id));
+        });
+        Assert.All(snapshot.PrivateFacilities.Values, site =>
+        {
+            Assert.True(site.IsStarterGrant);
+            Assert.True(site.IsOperational);
+            Assert.Contains(site.PortId, site.Blueprint.EligiblePortIds);
+        });
+        Assert.Contains(snapshot.CompanyStockpiles.Values, stock => stock.Inventory.Values.Any(quantity => quantity > 0));
+        foreach (var stock in snapshot.CompanyStockpiles.Values)
+            Assert.InRange(stock.Inventory.Values.Sum(), 0, stock.Capacity);
+        var save = WorldSaveCodec.Save(world);
+        Assert.Equal(save, WorldSaveCodec.Save(WorldSaveCodec.Load(content, save)));
+    }
+
+    [Fact]
+    public void InvestorsKeepTheirEndowmentLiquidAndDoNotReceiveStarterSites()
+    {
+        var config = Change(root =>
+        {
+            var npc = root["npc"]!;
+            npc["establishedCompanyPercent"] = 0; npc["investorCompanyPercent"] = 100;
+            npc["startingCash"] = new JObject { ["min"] = 1000, ["max"] = 1000 };
+        });
+        var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson());
+        var world = ExpandingEconomyScenario.Create(content,
+            new RunIdentity(null, RunScenario.MerchantCharter, seed: 42, generationConfiguration: config)).Snapshot();
+        Assert.Empty(world.PrivateFacilities);
+        Assert.All(world.Companies.Values.Where(company => company.Npc != null), company =>
+        {
+            Assert.Equal(EconomicUnits.Coins(1500), company.Cash);
+            Assert.Single(world.Ships.Values, ship => ship.OwnerId == company.Id);
+        });
+    }
+
+    [Fact]
+    public void SparseWorldWithNoStartingCommercialConnectionCanStillHostCompanies()
+    {
+        var config = Change(root =>
+        {
+            root["townCount"] = new JObject { ["min"] = 2, ["max"] = 2 };
+            root["geography"]!["extraLaneCount"] = 0;
+            root["requireSupplyChains"] = false;
+            var silver = root["industries"]!.Single(industry => (string)industry["industryId"]! == "silver_mine").DeepClone();
+            silver["publicTowns"] = new JObject { ["min"] = 1, ["max"] = 1 };
+            silver["privateTowns"] = new JObject { ["min"] = 1, ["max"] = 1 };
+            root["industries"] = new JArray(silver);
+            var npc = root["npc"]!;
+            npc["minimumCount"] = 1; npc["maximumCount"] = 1;
+            npc["establishedCompanyPercent"] = 0; npc["investorCompanyPercent"] = 0;
+        });
+        var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson());
+        var world = RunScenario.Create(content,
+            new RunIdentity(null, RunScenario.MerchantCharter, seed: 42, generationConfiguration: config));
+        var snapshot = world.Snapshot();
+        var npc = Assert.Single(snapshot.Companies.Values, company => company.Npc != null);
+        Assert.NotEqual(npc.Npc!.HomePortId, npc.Npc.DestinationPortId);
+        Assert.Equal(2, snapshot.Ports.Count);
+        Assert.Equal(snapshot.TotalCash, world.AdvanceDay().After.TotalCash);
+    }
+
+    [Fact]
     public void UnknownDuplicateNullAndCoercedFieldsAreRejected()
     {
         Assert.Throws<WorldGenerationException>(() => Change(root => root["surprise"] = true));

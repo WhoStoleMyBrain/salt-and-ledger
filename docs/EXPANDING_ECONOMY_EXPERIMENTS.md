@@ -1,6 +1,6 @@
 # Current economic experiments
 
-Current reports use generator4, circulation1, storage2, itinerary1, schema9 and compact report format4. They execute ordinary commands without repairing cash, stock, welfare or policy outcomes. Every commit audits physical flows, FIFO and both money boundaries. A Grand Commission victory certifies its four goals, not perpetual prosperity.
+Current reports use generator4, circulation1, storage2, itinerary1, schema10 and compact report format4. They execute ordinary commands without repairing cash, stock, welfare or policy outcomes. Every commit audits physical flows, FIFO and both money boundaries. A Grand Commission victory certifies its four goals, not perpetual prosperity.
 
 ## Reproduce
 
@@ -16,7 +16,7 @@ The [normal report](experiments/expanding-economy-results.json) contains 29 comp
 
 Policies cover idle, one-way imports, complementary trade, separated industry/overbuilding, finite external exports and controls, physical Silver/Mint and controls, circulation, and two/three-ship networks. Autonomous NPC companies also use the ordinary market and industrial route executors; prescribed player market/industrial policies remain research controls; player route editing uses cargo itineraries. All facilities now resolve actual recipe eligibility. Mills ship Flour to distinct Bakery towns; shipbuilding imports any needed real Planks to the generated shipyard before ordering. These are ordinary paid shipments, not added test inventory.
 
-The [reinvestment report](experiments/expanding-reinvestment-results.json) contains12 cases and4380 primary world-days. The [circulation report](experiments/economic-circulation-results.json) contains64 fiscal-arm worlds and16 controls, covering29200 primary world-days. Combined-treatment checkpoints restore exact schema9 saves and compare ordinary continuation. All studies preserve finite accounts, current fees, recipe quantities and actual warehouse price limits.
+The [reinvestment report](experiments/expanding-reinvestment-results.json) contains12 cases and4380 primary world-days. The [circulation report](experiments/economic-circulation-results.json) contains64 fiscal-arm worlds and16 controls, covering29200 primary world-days. Combined-treatment checkpoints restore exact schema10 saves and compare ordinary continuation. All studies preserve finite accounts, current fees, recipe quantities and actual warehouse price limits.
 
 ## Interpreting the results
 

@@ -1,6 +1,6 @@
 # Configurable procedural worlds
 
-Generator **4** is the single supported player-world generator. The default creates **8–12 towns**, all seven current goods and industries, a connected sparse network, finite stocks/accounts and ordinary physical NPC merchants. Grand Commission defaults to **720 days**; Sandbox remains unlimited. No additional days increase objective quantities, external entitlements or Mint lifetime issuance.
+Generator **4** is the single supported player-world generator. The default creates **8–12 towns**, all seven current goods and industries, a connected sparse network, finite stocks and accounts, and adaptive NPC companies. Grand Commission defaults to **720 days**. Sandbox remains unlimited. Additional days leave objective quantities, external entitlements and Mint lifetime issuance fixed.
 
 ## Configuration and reproducibility
 
@@ -24,9 +24,9 @@ Canonical recipes, building identities and goods remain in `data/content.json`. 
 | `marketCash` | 500–1600 coins | Finite market endowment per town |
 | `householdCashPerResident` | 20–42 coins | Finite initial household account, multiplied by initial population |
 | `startingInventories` | Per-good ranges | Whole goods, granted once; Silver starts at zero |
-| `npc.tradersPerTownPermille` | 500 | Merchants = ceiling(towns × density / 1000), bounded by explicit count settings |
-| `npc.minimumCount/maximumCount` | 2 / 24 | Merchant population limits |
-| `npc.startingCash/cargoCapacity/speed` | 800–1200 coins / 3–6 goods / 100 | Finite company endowments (no recurring grants) |
+| `npc.tradersPerTownPermille` | 500 | Companies = ceiling(towns × density / 1000), bounded by explicit count settings |
+| `npc.minimumCount/maximumCount` | 2 / 24 | Company population limits, both zero for a world without NPC companies |
+| `npc.startingCash/cargoCapacity/speed` | 800–1200 coins / 3–6 goods / 100 | Base cash draw, starter ship hold and speed |
 | `institutions.*PortIndex` | null | Optional zero-based ordinal town indices for start, Mint, Silver source and shipyard |
 | `fleetLimit` | 3 | Completed plus pending player ships; configurable 1–32 |
 | `deadlineDays` | 720 | Grand Commission horizon; existing finite contract windows are capped to it |
@@ -63,11 +63,28 @@ For current content the direct pairs are:
 
 The rule is computed from recipes, not these names. It does not prohibit indirect chain membership: Farm and Bakery can coexist if their other capabilities permit it. Public inventories and private stock can hold imported goods regardless of local production eligibility. Structural feasibility means a connected potential source exists; it promises neither sufficient throughput nor profitable prices, wages, liquidity or a winning plan.
 
-## Navigation, merchants and institutions
+## Navigation, company endowments and institutions
 
 `SeaNavigation` minimizes the sum of `ceiling(lane distance / ship speed)` over the connected graph. Ties use total distance then ordinal path. Departure stores original/final endpoints and the summed duration. Every whole day decrements that voyage once. Intermediate transit does not dock, trade, complete route orders or count as a Commission visit. Unity renders the same path segment durations.
 
-NPC policies resolve real public producers and industrial/household consumers; private-only configurations can use potential producer locations. They distribute routes across goods and short physical paths, with deterministic ties. Each has a separate finite company account and ordinary cargo, buying, selling and voyage rules. They can encounter shortages or lose money.
+Starting company preferences use actual or potential producer locations, industrial inputs, household demand and short physical paths. Merchant, Industrial and Diversified weights set the prevalence of those starting preferences. Seeded cohorts assign initial wealth across cash and assets. Established merchants receive additional hulls. Established industrial companies receive eligible operational factories with finite opening inputs. Established diversified companies can receive both. Investors receive a larger cash endowment with their baseline fleet. Each starting warehouse and its FIFO grant provenance belong to its company and actual town. Eligible sites respect production specialization, commissioned harbor restrictions and the enabled recipe set.
+
+| Company setting under `npc` | Default | Meaning |
+| --- | --- | --- |
+| `initialShips`, `maximumShips`, `maximumIndustries` | 1 / 3 / 2 | Starter baseline, concurrent fleet cap and industry cap. Caps include pending paid assets. |
+| `establishedCompanyPercent`, `investorCompanyPercent` | 45 / 15 | Seeded cohort shares, totaling at most 100%. Remaining companies start with the baseline fleet and cash draw. |
+| `establishedSiteLimit`, `establishedExtraShips` | 1 / 1 | Upper bounds on extra established assets, subject to the company profile, eligible locations and asset limits. |
+| `establishedCashPercent`, `investorCashPercent` | 55 / 150 | Cash multiplier applied to the base draw. |
+| `initialSiteStockBatches` | 2 | Maximum input batches granted to each starter site, bounded by real warehouse space. |
+| `shortObservationDays`, `mediumObservationDays`, `longObservationDays` | 8 / 24 / 60 | Increasing historical analysis horizons, up to 120 days. |
+| `businessIntervalDays`, `investmentIntervalDays`, `planningStaggerDays` | 6 / 16 / 5 | Business and strategy review cadence and maximum seeded initial offset. |
+| `commitmentDays`, `reservationDays`, `switchingImprovementPercent` | 16 / 2 / 20 | Commitment period, reservation duration and required estimated improvement when switching. |
+| `cashReserve`, `minimumProfitPerDay`, `maximumPaybackDays` | 80 / 1 / 180 | Base reserve in coins, minimum expected daily profit in coins and maximum investment payback. |
+| `profitWeight`, `returnWeight`, `reliabilityWeight`, `selectionBandPercent` | 100 / 40 / 30 / 25 | Ranking contributions and proximity to the top score for weighted selection. |
+| `riskTolerance`, `liquidityPreference`, `adaptability`, `exploration` | 20–80 / 20–80 / 20–80 / 15–55 | Inclusive ranges for independently seeded behavioral traits. |
+| `candidateLimit`, `diagnosticLimit` | 48 / 8 | Bounds on evaluated candidates and retained decisions. |
+
+Configured maximum company fleets and the player fleet must fit the 256-ship save bound. Configured company industries must leave at least one facility slot available to the player. Set both cohort percentages to zero to use only the baseline endowment. See [adaptive companies](NPC_COMPANIES.md) for how initial preferences and endowments affect later planning.
 
 The Mint, Silver source and shipyard use generated valid locations or explicit configured indices. Industrial starter grants use eligible Bakery towns; an incompatible explicit starting location fails clearly. All fleet limits count pending orders. Objectives resolve actual towns/counts and filter unavailable templates before the deterministic draft.
 
@@ -80,7 +97,7 @@ dotnet run --project samples/SaltAndLedger.Demo -c Release -- data/content.json 
 dotnet run --project samples/SaltAndLedger.Demo -c Release -- data/content.json --world-generation --config data/world-generation-examples/sparse-eight.json --seed 42 --days 365 --check report.json
 ```
 
-The headless report includes configuration/fingerprint, actual towns and lanes, public/private capability counts, transport dependencies, local conflicts, renewable sources, central/leaf towns, travel diameter, population/accounts, rejected candidate constraints and final state checksum. `--check` verifies reversed enumeration, exact save round trips and seven further days of identical continuation. Without `--seed`, it runs −42, 42, 99 and both int32 boundaries. `--days` defaults to 30 and is bounded to 0–10,000. Failures return a nonzero exit status with the failed constraints.
+The headless report includes the configuration and its fingerprint, towns and lanes, public and private capability counts, transport dependencies, renewable sources, travel diameter, population and accounts, starting NPC companies and productive assets, and the final state checksum. `--check` verifies reversed enumeration, exact save round trips and seven further days of identical continuation. Without `--seed`, it runs −42, 42, 99 and both int32 boundaries. `--days` defaults to 30 and is bounded to 0–10,000. Failures return a nonzero exit status with the failed constraints.
 
 Examples:
 
@@ -92,10 +109,8 @@ Unity stages the same default JSON with `prepare_unity.py`. An optional `world-g
 
 ## Identity and verification
 
-Run identity retains generator4, content3, valuation1, full configuration/fingerprint, seed, charter, pricing, Ascension, draft2, storage2, itinerary1 and economic rules1. Save schema9 rejects old saves safely and reconstructs the exact configured world before restoring mutable state. Retry starts its original configuration; Load resumes exact stocks, accounts, voyages and schedules.
+Run identity retains generator4, content3, valuation1, full configuration/fingerprint, seed, charter, pricing, Ascension, draft2, storage2, itinerary1, economic rules1 and companies2. The active save schema reconstructs the exact configured starting world before validating and restoring mutable state. Retry starts its original configuration. Load resumes exact stocks, accounts, voyages and schedules.
 
 See [Task3.1 verification](TASK-3.1-VERIFICATION.md) for actual results, test scope and the remaining Unity Editor/player checks. Bounded generation and simulation evidence do not establish long-run balance or universal profitability.
 
 Task3.2 uses these same configured capabilities, real market stocks, consumption and production schedules to generate [contracts and projects](CONTRACTS_PROJECTS.md). The optional `opportunities` object defaults identically when omitted; its complete canonical values participate in the configuration fingerprint. It cannot add disabled goods, unavailable recipes or structurally incompatible production.
-
-NPC settings also include `initialShips` (1–4, default1), `maximumShips` (up to8, default3), `maximumIndustries` (0–8, default2), `investmentIntervalDays` (1–365, default16), `cashReserve` (whole coins, default80) and strategy weights `merchantWeight`, `industrialWeight`, `diversifiedWeight` (0–100 each, default1). Initial ships cannot exceed the company limit; maximum company fleets plus the player fleet cannot exceed256. At least one strategy weight must be positive. Profiles cycle by weight while seeded commodity/site choices depend on actual generated capabilities. See [autonomous companies](NPC_COMPANIES.md).

@@ -255,6 +255,12 @@ namespace SaltAndLedger.UnityHost
             return AdvanceDay();
         }
 
+        internal void StepForDiagnostics()
+        {
+            NextDay();
+            Add(null, null, "Developer diagnostics · advanced one simulation day.");
+        }
+
         private RegionalResult AdvanceDay()
         {
             var result = world.AdvanceDay();

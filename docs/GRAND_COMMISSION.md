@@ -83,7 +83,7 @@ All Harbors targets the actual generated town count. Named destinations resolve 
 
 ## Saves and compatibility
 
-Current schema7 retains the exact draft, bounded history, all economic state and itinerary progress. Unsupported historical saves fail safely. See [save policy](SAVES.md).
+Current schema10 retains the exact draft, bounded history, all economic state and itinerary progress. Unsupported historical saves fail safely. See [save policy](SAVES.md).
 
 ## Verification
 

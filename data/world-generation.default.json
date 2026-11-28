@@ -171,7 +171,46 @@
     "cashReserve": 80,
     "merchantWeight": 1,
     "industrialWeight": 1,
-    "diversifiedWeight": 1
+    "diversifiedWeight": 1,
+    "shortObservationDays": 8,
+    "mediumObservationDays": 24,
+    "longObservationDays": 60,
+    "businessIntervalDays": 6,
+    "planningStaggerDays": 5,
+    "reservationDays": 2,
+    "commitmentDays": 16,
+    "candidateLimit": 48,
+    "diagnosticLimit": 8,
+    "minimumProfitPerDay": 1,
+    "maximumPaybackDays": 180,
+    "switchingImprovementPercent": 20,
+    "profitWeight": 100,
+    "returnWeight": 40,
+    "reliabilityWeight": 30,
+    "selectionBandPercent": 25,
+    "riskTolerance": {
+      "min": 20,
+      "max": 80
+    },
+    "liquidityPreference": {
+      "min": 20,
+      "max": 80
+    },
+    "adaptability": {
+      "min": 20,
+      "max": 80
+    },
+    "exploration": {
+      "min": 15,
+      "max": 55
+    },
+    "establishedCompanyPercent": 45,
+    "investorCompanyPercent": 15,
+    "establishedSiteLimit": 1,
+    "establishedExtraShips": 1,
+    "establishedCashPercent": 55,
+    "investorCashPercent": 150,
+    "initialSiteStockBatches": 2
   },
   "institutions": {
     "startingPortIndex": null,

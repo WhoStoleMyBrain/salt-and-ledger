@@ -44,7 +44,8 @@ namespace SaltAndLedger.Simulation
             (Commission == null ? "" : "/commission-v" + Commission.Version.ToString(CultureInfo.InvariantCulture) + "-" + Commission.Signature) +
             (CompanyStorageRules == CompanyStorageRules.Pooled ? "/storage-v2" : "") +
             (ItineraryVersion == 0 ? "" : "/itinerary-v" + ItineraryVersion.ToString(CultureInfo.InvariantCulture)) +
-            (EconomicRulesVersion == 0 ? "" : "/economy-v" + EconomicRulesVersion.ToString(CultureInfo.InvariantCulture));
+            (EconomicRulesVersion == 0 ? "" : "/economy-v" + EconomicRulesVersion.ToString(CultureInfo.InvariantCulture)) +
+            "/companies-v2";
 
         public RunIdentity(string? challengeId, string charterId, RunWorldMode worldMode = RunWorldMode.ExpandingEconomy,
             int? seed = 42, RunDifficulty difficulty = RunDifficulty.Normal, int? generatorVersion = null,

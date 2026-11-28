@@ -120,14 +120,18 @@ namespace SaltAndLedger.Simulation
             }
             var ships = data.Ships.Select(s => RestoreShip(content, initial, shipConfigurations[s.Id], s,
                 companies.Single(c => c.Id == shipConfigurations[s.Id].OwnerId).Cash, data.Day)).ToArray();
-            var stores = RestoreStores(content, data, ships, facilities, stockpiles);
+            var stores = RestoreStores(content, data, ships, facilities, stockpiles, initial.QuantityScale);
             var financial = data.Companies.Select(c => RestoreCompany(content, initial, c, stores)).ToArray();
             var accounting = new AccountingSnapshot(financial, stores, data.NextLotId);
             var challenge = RestoreChallenge(initial, data, ports);
             var commissionHistory = RestoreCommissionHistory(content, initial, data, ships, economy);
-            return new RegionalWorldSnapshot(data.Day, data.Revision, ports, ships, initial.Routes, companies,
+            var economicHistory = initial.EconomicHistory?.Restore(data.EconomicHistory, data.Day,
+                initial.RunIdentity!.GenerationConfiguration.Npc.LongObservationDays);
+            var restored = new RegionalWorldSnapshot(data.Day, data.Revision, ports, ships, initial.Routes, companies,
                 initial.IndustryBlueprints.Values, facilities, challenge, accounting, initial.Difficulty, initial.RunIdentity, economy,
-                commissionHistory, stockpiles, circulation, opportunities);
+                commissionHistory, stockpiles, circulation, opportunities, economicHistory);
+            ValidateCompanyBusinesses(restored, content);
+            return restored;
         }
 
         private static RegionalPortSnapshot RestorePort(ContentCatalog content, RegionalPortSnapshot initial, RegionalSavePort data,
@@ -396,7 +400,7 @@ namespace SaltAndLedger.Simulation
         }
 
         private static InventoryCostSnapshot[] RestoreStores(ContentCatalog content, RegionalSaveData data,
-            RegionalShipSnapshot[] ships, PrivateFacilitySnapshot[] facilities, CompanyStockpileSnapshot[] stockpiles)
+            RegionalShipSnapshot[] ships, PrivateFacilitySnapshot[] facilities, CompanyStockpileSnapshot[] stockpiles, int quantityScale)
         {
             var local = data.Identity.CompanyStorageRules == CompanyStorageRules.Pooled ?
                 stockpiles.Select(s => (Id: s.Id, Owner: s.OwnerId, Stock: s.Inventory)) :
@@ -405,6 +409,19 @@ namespace SaltAndLedger.Simulation
                 .Concat(local)
                 .ToDictionary(s => s.Id, StringComparer.Ordinal);
             SameIds(data.Stores.Select(s => s.Id), physical.Keys, "FIFO stores");
+            var facilityById = facilities.ToDictionary(f => f.Id, StringComparer.Ordinal);
+            var recipes = content.Recipes.ToDictionary(recipe => recipe.Id, recipe =>
+            {
+                var offset = 0L;
+                var ranges = new Dictionary<string, (long Start, long End)>(StringComparer.Ordinal);
+                foreach (var output in recipe.Outputs.OrderBy(o => o.GoodId, StringComparer.Ordinal))
+                {
+                    var end = checked(offset + (long)output.Quantity * quantityScale);
+                    ranges.Add(output.GoodId, (offset, end));
+                    offset = end;
+                }
+                return (Quantity: offset, Ranges: ranges);
+            }, StringComparer.Ordinal);
             var intervals = new Dictionary<long, List<(string Good, string Owner, InventoryCostLot Lot)>>();
             var stores = data.Stores.Select(s =>
             {
@@ -417,8 +434,19 @@ namespace SaltAndLedger.Simulation
                     var lots = g.Lots.Select(l =>
                     {
                         Require(l.Id < data.NextLotId, "FIFO lot sequence is invalid.");
-                        var lot = new InventoryCostLot(l.Id, l.Origin, l.Provenance, l.OriginalQuantity, l.OriginalCost, l.Start, l.Quantity);
+                        var lot = new InventoryCostLot(l.Id, l.Origin, l.Provenance, l.OriginalQuantity, l.OriginalCost, l.Start, l.Quantity,
+                            l.ProductionFacilityId);
                         Require(l.Origin != InventoryCostOrigin.StarterGrant || l.OriginalCost == 0, "Starter grants cannot invent paid basis.");
+                        if (l.Origin == InventoryCostOrigin.Manufactured)
+                        {
+                            Require(l.ProductionFacilityId != null && facilityById.TryGetValue(l.ProductionFacilityId, out var facility) &&
+                                facility.OwnerId == s.OwnerId && facility.Blueprint.RecipeId == l.Provenance,
+                                "Manufactured FIFO lot must identify an owned facility with its actual recipe.");
+                            var recipe = recipes[l.Provenance];
+                            Require(l.OriginalQuantity == recipe.Quantity && recipe.Ranges.TryGetValue(g.GoodId, out var range) &&
+                                l.Start >= range.Start && l.Start + l.Quantity <= range.End,
+                                "Manufactured FIFO slice differs from its canonical recipe output interval.");
+                        }
                         if (!intervals.TryGetValue(l.Id, out var list)) intervals.Add(l.Id, list = new List<(string, string, InventoryCostLot)>());
                         list.Add((g.GoodId, s.OwnerId, lot));
                         return lot;
@@ -437,8 +465,10 @@ namespace SaltAndLedger.Simulation
                 foreach (var slice in interval.OrderBy(i => i.Lot.Start))
                 {
                     var l = slice.Lot;
-                    Require(slice.Good == first.Good && slice.Owner == first.Owner && l.OriginalQuantity == first.Lot.OriginalQuantity &&
+                    Require((slice.Good == first.Good || l.Origin == InventoryCostOrigin.Manufactured) &&
+                        slice.Owner == first.Owner && l.OriginalQuantity == first.Lot.OriginalQuantity &&
                         l.OriginalCost == first.Lot.OriginalCost && l.Provenance == first.Lot.Provenance && l.Origin == first.Lot.Origin &&
+                        l.ProductionFacilityId == first.Lot.ProductionFacilityId &&
                         l.Start >= end, "FIFO slices overlap or disagree about original acquisition.");
                     end = checked(l.Start + l.Quantity);
                 }

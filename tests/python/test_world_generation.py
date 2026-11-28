@@ -39,6 +39,19 @@ class WorldGenerationValidationTests(unittest.TestCase):
             with self.subTest(fields=fields), self.assertRaises(ContentError):
                 validate_world_generation(config)
 
+    def test_adaptive_npc_settings_require_ordered_windows_and_bounded_endowments(self):
+        cases = [dict(shortObservationDays=25), dict(mediumObservationDays=60), dict(reservationDays=0),
+                 dict(candidateLimit=129), dict(planningStaggerDays=61), dict(establishedCompanyPercent=100),
+                 dict(initialSiteStockBatches=13), dict(riskTolerance={"min": 90, "max": 80}), dict(profitWeight=100.0),
+                 dict(maximumCount=128, maximumShips=1, maximumIndustries=8)]
+        for fields in cases:
+            config = copy.deepcopy(self.config)
+            config["npc"].update(fields)
+            with self.subTest(fields=fields), self.assertRaises(ContentError):
+                validate_world_generation(config)
+        self.config["npc"] = {}
+        validate_world_generation(self.config)
+
     def test_integer_tokens_and_case_sensitive_properties_match_csharp(self):
         cases = [lambda c: c.update(schemaVersion=1.0), lambda c: c.update(DeadlineDays=720),
                  lambda c: c["townCount"].update(min=8.0), lambda c: c["townCount"].update(Min=8),

@@ -220,7 +220,7 @@ namespace SaltAndLedger.UnityHost
                 var result = store.Export(Session.SaveText(), Session.Snapshot,
                     Session.Activity.Select(entry => "Day " + entry.Day + " · " + entry.Message));
                 var message = "Exact save: " + result.SavePath + "\nDiagnostic report: " + result.ReportPath;
-                foreach (var id in new[] { "savesExportButton", "resultsExportButton", "ledgerExportButton" })
+                foreach (var id in new[] { "savesExportButton", "resultsExportButton", "ledgerExportButton", "adaptiveExportButton" })
                     if (Root.Q<Label>(id + "Status") is Label label) label.text = message;
                 Debug.Log("Salt & Ledger diagnostic export\n" + message);
             }

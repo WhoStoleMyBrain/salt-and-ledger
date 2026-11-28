@@ -426,10 +426,8 @@ namespace SaltAndLedger.Simulation
             _ = checked(state.Revision + 1);
             work.BeginCityDay();
             work.PlanCompanies();
-            foreach (var ship in work.Ships.Values.OrderBy(s => s.Configuration.Priority)
-                .ThenBy(s => s.Configuration.Ship.Id, StringComparer.Ordinal))
-                if (ship.AutomationEnabled) work.RunAutomation(ship.Configuration.Ship.Id,
-                    ship.Itinerary == null ? MaximumDocksideActions : CargoItineraryPolicy.MaximumDailyOperations);
+            foreach (var shipId in work.DailyShipOrder())
+                work.RunDailyShip(shipId);
             work.Procure();
             work.ReviewMunicipalBudgets(nextDay);
             work.Produce(nextDay);
@@ -463,6 +461,8 @@ namespace SaltAndLedger.Simulation
                 var before = state;
                 var work = new WorkingWorld(content, before);
                 operation(work);
+                work.RecordIndustrialPerformance();
+                work.ObserveEconomy();
                 work.EvaluateChallenge();
                 var after = work.Changed ? work.View(checked(before.Revision + 1)) : before;
                 if (after.TotalCash != initialCombinedCash + (after.Economy?.MintedCurrency ?? 0))
@@ -706,7 +706,7 @@ namespace SaltAndLedger.Simulation
                 Companies.Values.Select(c => c.Snapshot()), before.IndustryBlueprints.Values,
                 PrivateFacilities.Values.Select(f => f.Snapshot(Day)), Challenge, Accounting.Snapshot(),
                 before.Difficulty, before.RunIdentity, Economy?.Snapshot(), Commission?.Snapshot(),
-                CompanyStockpiles.Values.Select(s => s.Snapshot()), Circulation, Opportunities);
+                CompanyStockpiles.Values.Select(s => s.Snapshot()), Circulation, Opportunities, CurrentEconomicHistory);
 
             internal void EvaluateChallenge()
             {
@@ -1181,7 +1181,7 @@ namespace SaltAndLedger.Simulation
             {
                 for (var action = 0; action < limit; action++)
                 {
-                    var decision = RegionalAutomation.Evaluate(View(), shipId);
+                    var decision = FitCommercialPurchase(RegionalAutomation.Evaluate(View(), shipId));
                     var tradeCount = Trades.Count;
                     var movementCount = Movements.Count;
                     var transferCount = Transfers.Count;

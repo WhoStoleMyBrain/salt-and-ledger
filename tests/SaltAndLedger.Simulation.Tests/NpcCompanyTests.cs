@@ -29,18 +29,33 @@ public sealed class NpcCompanyTests
     [InlineData(42)]
     [InlineData(-42)]
     [InlineData(99)]
-    public void OrdinaryAutonomyPaysForShipsFactoriesInputsAndDistributionAndResumesExactly(int seed)
+    public void GeneratedCompaniesTradeAndPreserveOwnedPortfoliosAcrossExactContinuation(int seed)
     {
         var world = World(seed); var initial = world.Snapshot();
         Assert.True(initial.Companies.Values.Where(c => c.Npc != null).Select(c => c.Npc!.Profile).Distinct().Count() >= 3);
         var replay = World(seed, reverse: true);
-        var transferred = false; var privateSales = false; var factoryInputs = false;
+        var paidSales = 0L;
+        var sawPortfolio = false;
         for (var day = 0; day < 100; day++)
         {
             var result = world.AdvanceDay(); replay.AdvanceDay();
-            transferred |= result.Transfers.Any(t => t.Outcome == TransferOutcome.Transferred);
-            privateSales |= result.WarehouseTrades.Any(t => t.Trade.Direction == TradeDirection.Sell && t.Trade.Outcome == TradeOutcome.Traded);
-            factoryInputs |= result.After.Accounting.Companies.Values.Any(c => c.ConsumedQuantities.Values.Any(q => q > 0));
+            paidSales += result.EconomicEvents.Where(e => e.Kind == EconomicEventKind.Sale && e.CompanyId != WorldIds.PlayerOwnerId)
+                .Sum(e => e.CashTotal);
+            foreach (var company in result.After.Companies.Values.Where(company => company.Npc != null))
+            {
+                var assigned = company.Npc!.Businesses.Select(business => business.AssetId).ToArray();
+                sawPortfolio |= assigned.Length > 0;
+                Assert.Equal(assigned.Length, assigned.Distinct(StringComparer.Ordinal).Count());
+                Assert.All(company.Npc.Businesses, business =>
+                {
+                    if (business.Kind == NpcBusinessKind.Industry)
+                        Assert.Equal(company.Id, result.After.PrivateFacilities[business.AssetId].OwnerId);
+                    else if (result.After.Ships.TryGetValue(business.AssetId, out var ship))
+                        Assert.Equal(company.Id, ship.OwnerId);
+                    else
+                        Assert.Contains(result.After.Economy!.ShipOrders, order => order.OwnerId == company.Id && order.ShipId == business.AssetId);
+                });
+            }
             Assert.Equal(WorldSaveCodec.Fingerprint(world.Snapshot()), WorldSaveCodec.Fingerprint(replay.Snapshot()));
             if (day == 0 || day == 1 || day == 4 || day == 32 || day == 79)
             {
@@ -50,9 +65,10 @@ public sealed class NpcCompanyTests
             }
         }
         var state = world.Snapshot();
-        Assert.Contains(state.Companies.Values, c => c.Npc != null && state.Ships.Values.Count(s => s.OwnerId == c.Id) > 1);
-        Assert.Contains(state.PrivateFacilities.Values, f => state.Companies[f.OwnerId].Npc != null && f.BatchesProduced > 0 && !f.IsStarterGrant);
-        Assert.True(transferred); Assert.True(privateSales); Assert.True(factoryInputs);
+        // The hull-parity test and construction witness exercise the payment paths.
+        // Arbitrary seeds may find trade or cash retention most attractive.
+        Assert.True(paidSales > 0);
+        Assert.True(sawPortfolio);
         Assert.Equal(initial.TotalCash, state.TotalCash);
         foreach (var c in state.Companies.Values.Where(c => c.Npc != null))
         {
@@ -68,7 +84,7 @@ public sealed class NpcCompanyTests
     [Fact]
     public void NoFundsMeansNoInvestmentAndZeroCompaniesRemainsSupported()
     {
-        var poor = World(config: Configure(j => { j["npc"]!["startingCash"] = new JObject { ["min"] = 0, ["max"] = 0 }; }));
+        var poor = World(config: Configure(j => { j["npc"]!["startingCash"] = new JObject { ["min"] = 0, ["max"] = 0 }; j["npc"]!["establishedCompanyPercent"] = 0; }));
         for (var day = 0; day < 80; day++) poor.AdvanceDay();
         Assert.Empty(poor.Snapshot().PrivateFacilities);
         Assert.Empty(poor.Snapshot().Economy!.ShipOrders);
@@ -112,14 +128,23 @@ public sealed class NpcCompanyTests
     [Fact]
     public void MultipleInitialShipsAndForeignAssetAndRoyalBoundaries()
     {
-        var config = Configure(j => j["npc"]!["initialShips"] = 2);
+        var config = Configure(j =>
+        {
+            j["npc"]!["initialShips"] = 2;
+            j["npc"]!["establishedCompanyPercent"] = 0;
+        });
         var world = World(config: config); var state = world.Snapshot();
         Assert.All(state.Companies.Values.Where(c => c.Npc != null), c => Assert.Equal(2, state.Ships.Values.Count(s => s.OwnerId == c.Id)));
-        world.AdvanceDay(); state = world.Snapshot();
-        var site = state.PrivateFacilities.Values.First();
-        Assert.Throws<InvalidOperationException>(() => world.ConfigureProduction(WorldIds.PlayerOwnerId, site.Id, true, 0, ProductionPriority.Normal));
-        Assert.Same(state, world.Snapshot());
-        Assert.Throws<InvalidOperationException>(() => world.CommissionMint(site.OwnerId)); Assert.Same(state, world.Snapshot());
+        var setup = World(config: Configure(j =>
+        {
+            j["npc"]!["establishedCompanyPercent"] = 100;
+            j["npc"]!["investorCompanyPercent"] = 0;
+        }));
+        state = setup.Snapshot();
+        var site = state.PrivateFacilities.Values.First(f => f.IsStarterGrant && f.OwnerId != WorldIds.PlayerOwnerId);
+        Assert.Throws<InvalidOperationException>(() => setup.ConfigureProduction(WorldIds.PlayerOwnerId, site.Id, true, 0, ProductionPriority.Normal));
+        Assert.Same(state, setup.Snapshot());
+        Assert.Throws<InvalidOperationException>(() => setup.CommissionMint(site.OwnerId)); Assert.Same(state, setup.Snapshot());
         var ship = state.Ships.Values.First(s => s.OwnerId == site.OwnerId);
         Assert.Throws<InvalidOperationException>(() => state.PreviewMintExchange(ship.Id));
     }
@@ -130,7 +155,8 @@ public sealed class NpcCompanyTests
     [InlineData("controller")]
     public void ResealedImpossibleCompanyStateIsRejected(string corruption)
     {
-        var world = World(); world.AdvanceDay();
+        var world = World();
+        for (var day = 0; day < 12; day++) world.AdvanceDay();
         var original = world.Snapshot();
         var saved = JObject.Parse(WorldSaveCodec.Save(world));
         var company = saved["Companies"]!.First(c => c["Npc"]!.Type != JTokenType.Null);
@@ -147,18 +173,70 @@ public sealed class NpcCompanyTests
         Assert.Same(original, world.Snapshot());
     }
 
+    [Theory]
+    [InlineData("duplicate_asset")]
+    [InlineData("foreign_asset")]
+    [InlineData("invalid_market")]
+    [InlineData("reservation_deadline")]
+    [InlineData("strategic_deadline")]
+    public void ResealedAdaptivePortfolioCannotChangeOwnershipMarketsOrCommitmentSchedules(string corruption)
+    {
+        var world = World();
+        CompanySnapshot? reviewed = null;
+        for (var day = 0; day < 30 && reviewed == null; day++)
+        {
+            world.AdvanceDay();
+            reviewed = world.Snapshot().Companies.Values.FirstOrDefault(company =>
+                company.Npc?.ReservationId != null && company.Npc.Businesses.Count > 0);
+        }
+        Assert.NotNull(reviewed);
+        var original = WorldSaveCodec.Save(world);
+        Assert.Equal(original, WorldSaveCodec.Save(WorldSaveCodec.Load(Content(), original)));
+        var saved = JObject.Parse(original);
+        var plan = saved["Companies"]!.Single(company => (string)company["Id"]! == reviewed.Id)["Npc"]!;
+        var businesses = (JArray)plan["Businesses"]!;
+        switch (corruption)
+        {
+            case "duplicate_asset": businesses.Add(businesses[0].DeepClone()); break;
+            case "foreign_asset": businesses[0]["AssetId"] = WorldIds.PlayerShipId; break;
+            case "invalid_market": businesses[0]["DestinationPortId"] = "unconnected_market"; break;
+            case "reservation_deadline": plan["ReservationUntilDay"] = world.Snapshot().Day + 3; break;
+            case "strategic_deadline": plan["NextStrategyDay"] = world.Snapshot().Day; break;
+        }
+        saved["StateFingerprint"] = "";
+        saved["StateFingerprint"] = WorldSaveCodec.Fingerprint(saved);
+        Assert.Throws<WorldSaveException>(() => WorldSaveCodec.Load(Content(), saved.ToString(Newtonsoft.Json.Formatting.None)));
+        Assert.Equal(original, WorldSaveCodec.Save(world));
+    }
+
     [Fact]
     public void LateLotSequenceOverflowRollsBackCompanyInvestmentsPoliciesAndCooldowns()
     {
-        var json = JObject.Parse(WorldSaveCodec.Save(World()));
+        var world = World();
+        int? checkpoint = null;
+        for (var day = 0; day < 100; day++)
+        {
+            var result = world.AdvanceDay();
+            var reviewed = result.After.Companies.Values.Any(company => company.Npc != null &&
+                company.Npc.NextReviewDay != result.Before.Companies[company.Id].Npc!.NextReviewDay);
+            if (reviewed && result.EconomicEvents.Any(e => e.Kind == EconomicEventKind.Purchase || e.Kind == EconomicEventKind.Production))
+            {
+                checkpoint = day;
+                break;
+            }
+        }
+        Assert.NotNull(checkpoint);
+        var replay = World();
+        while (replay.Snapshot().Day < checkpoint.Value) replay.AdvanceDay();
+        var json = JObject.Parse(WorldSaveCodec.Save(replay));
         json["NextLotId"] = long.MaxValue;
-        json["StateFingerprint"] = ""; json["StateFingerprint"] = WorldSaveCodec.Fingerprint(json);
-        var world = WorldSaveCodec.Load(Content(), json.ToString(Newtonsoft.Json.Formatting.None));
-        var before = world.Snapshot();
-        Assert.Throws<OverflowException>(() => world.AdvanceDay());
-        Assert.Same(before, world.Snapshot());
-        Assert.Empty(before.PrivateFacilities); Assert.Empty(before.Economy!.ShipOrders);
-        Assert.All(before.Companies.Values.Where(c => c.Npc != null), c => Assert.Equal(0, c.Npc!.NextReviewDay));
+        json["StateFingerprint"] = "";
+        json["StateFingerprint"] = WorldSaveCodec.Fingerprint(json);
+        var restored = WorldSaveCodec.Load(Content(), json.ToString(Newtonsoft.Json.Formatting.None));
+        var before = restored.Snapshot();
+        Assert.Throws<OverflowException>(() => restored.AdvanceDay());
+        Assert.Same(before, restored.Snapshot());
+        Assert.Equal(json.ToString(Newtonsoft.Json.Formatting.None), WorldSaveCodec.Save(restored));
     }
 
     [Fact]
@@ -174,7 +252,11 @@ public sealed class NpcCompanyTests
     [Fact]
     public void CommercialShipOrdersUseIdenticalPaymentsMaterialsDelayAndPendingFleetLimit()
     {
-        var world = World(config: Configure(j => j["npc"]!["maximumShips"] = 2));
+        var world = World(config: Configure(j =>
+        {
+            j["npc"]!["maximumShips"] = 2;
+            j["npc"]!["establishedCompanyPercent"] = 0;
+        }));
         var before = world.Snapshot(); var owner = before.Companies.Values.First(c => c.Npc != null).Id;
         var port = before.Economy!.Configuration.ShipwrightPortId;
         var npc = before.PreviewShipCommission(owner, port); var player = before.PreviewShipCommission(WorldIds.PlayerOwnerId, port);

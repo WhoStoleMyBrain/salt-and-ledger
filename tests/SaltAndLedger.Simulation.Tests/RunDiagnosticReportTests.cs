@@ -33,6 +33,24 @@ public sealed class RunDiagnosticReportTests
         Assert.Equal(before.Accounting.Stores.Count, report["FifoStores"]!.Count());
         Assert.Equal(rules == CompanyStorageRules.Pooled ? before.CompanyStockpiles.Count : 0, report["CompanyStockpiles"]!.Count());
         Assert.Equal(rules == CompanyStorageRules.Pooled ? 0 : before.PrivateFacilities.Count, report["LegacyFacilityStores"]!.Count());
+        var adaptive = report["AdaptiveEconomy"]!;
+        Assert.Equal(before.Ports.Values.Sum(port => port.Quotes.Count), adaptive["Markets"]!.Count());
+        Assert.All(adaptive["Markets"]!, market =>
+        {
+            Assert.NotNull(market["PotentialDemandPerDay"]);
+            Assert.NotNull(market["EffectiveDemandPerDay"]);
+            Assert.NotNull(market["ActualDemandPerDay"]);
+            Assert.NotNull(market["PendingSupplyPerDay"]);
+            Assert.Equal(1, (int)market["Short"]!["Days"]!);
+        });
+        Assert.Equal(before.Companies.Values.Count(company => company.Npc != null), adaptive["Companies"]!.Count());
+        Assert.All(adaptive["Companies"]!, company =>
+        {
+            Assert.NotNull(company["Personality"]);
+            Assert.NotNull(company["OperatingReserve"]);
+            Assert.NotNull(company["Businesses"]);
+            Assert.NotNull(company["Decisions"]);
+        });
         Assert.True((bool)report["RecentHistory"]!["IsPartial"]!);
         Assert.Equal("One actual host event", (string)report["RecentHistory"]!["Events"]![0]!);
         Assert.Equal(text, RunDiagnosticReport.Create(content, before, new[] { "One actual host event" }));

@@ -30,6 +30,7 @@ namespace SaltAndLedger.Simulation
         public RegionalSaveCompanyStockpile[]? CompanyStockpiles { get; set; }
         public RegionalSaveCirculation? Circulation { get; set; }
         public RegionalSaveOpportunities? Opportunities { get; set; }
+        public RegionalSaveEconomicHistory? EconomicHistory { get; set; }
     }
 
     [JsonObject(ItemRequired = Required.AllowNull)]
@@ -359,6 +360,7 @@ namespace SaltAndLedger.Simulation
         public long Id { get; set; }
         public InventoryCostOrigin Origin { get; set; }
         public string Provenance { get; set; } = "";
+        public string? ProductionFacilityId { get; set; }
         public long OriginalQuantity { get; set; }
         public long OriginalCost { get; set; }
         public long Start { get; set; }

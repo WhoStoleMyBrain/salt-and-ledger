@@ -99,6 +99,7 @@ namespace SaltAndLedger.Simulation
                         GoodId = g.GoodId, Lots = g.Lots.Select(l => new RegionalSaveLot
                         {
                             Id = l.LotId, Origin = l.Origin, Provenance = l.Provenance,
+                            ProductionFacilityId = l.ProductionFacilityId,
                             OriginalQuantity = l.OriginalQuantity, OriginalCost = l.OriginalCost,
                             Start = l.Start, Quantity = l.Quantity
                         }).ToArray()
@@ -107,6 +108,7 @@ namespace SaltAndLedger.Simulation
                 NextLotId = state.Accounting.NextLotId,
                 Economy = state.Economy == null ? null : CaptureEconomy(state.Economy),
                 Circulation = state.Circulation == null ? null : CaptureCirculation(state.Circulation),
+                EconomicHistory = state.EconomicHistory?.Capture(),
                 Opportunities = state.Opportunities == null ? null : CaptureOpportunities(state.Opportunities),
                 CommissionHistory = state.CommissionHistory == null ? null : new RegionalSaveCommissionHistory
                 {

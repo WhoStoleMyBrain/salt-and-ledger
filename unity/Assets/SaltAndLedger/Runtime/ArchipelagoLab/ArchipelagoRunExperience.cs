@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace SaltAndLedger.UnityHost
 {
-    public enum ArchipelagoScreen { Gameplay, MainMenu, Setup, Pause, Results, Encyclopedia, Settings, Ledger, CityEconomy, Development, Saves, CommissionMap, CommissionDraft, CommissionReview, Objectives, Completion, RoutePlanner, Inspector, Opportunities }
+    public enum ArchipelagoScreen { Gameplay, MainMenu, Setup, Pause, Results, Encyclopedia, Settings, Ledger, CityEconomy, Development, Saves, CommissionMap, CommissionDraft, CommissionReview, Objectives, Completion, RoutePlanner, Inspector, Opportunities, AdaptiveDiagnostics }
 
     public static class ArchipelagoApplicationExit
     {
@@ -47,6 +47,7 @@ namespace SaltAndLedger.UnityHost
             BuildDevelopment();
             BuildOpportunities();
             BuildRoutePlanner();
+            if (DeveloperDiagnosticsAvailable) BuildAdaptiveDiagnostics();
             Text(navigationRoot, "navigationStatus", "", "run-copy error");
             var confirmation = Panel(Root.Q("archipelagoLab"), "confirmationBackdrop", "run-confirmation hidden");
             var card = Panel(confirmation, "confirmationCard", "run-confirmation-card");
@@ -162,6 +163,8 @@ namespace SaltAndLedger.UnityHost
             Button(card, "pauseCompanyButton", "Company & royal services", () => OpenSecondary(ArchipelagoScreen.Development), "run-menu-button");
             Button(card, "pauseEncyclopediaButton", "Encyclopedia", () => OpenSecondary(ArchipelagoScreen.Encyclopedia), "run-menu-button");
             Button(card, "pauseLedgerButton", "Company ledger", () => OpenSecondary(ArchipelagoScreen.Ledger), "run-menu-button");
+            if (DeveloperDiagnosticsAvailable)
+                Button(card, "pauseAdaptiveDiagnosticsButton", "Economic diagnostics", () => OpenSecondary(ArchipelagoScreen.AdaptiveDiagnostics), "run-menu-button");
             Button(card, "pauseSettingsButton", "Settings", () => OpenSecondary(ArchipelagoScreen.Settings), "run-menu-button");
             Button(card, "restartRunButton", "Retry Same World", RequestRestart, "run-menu-button");
             Button(card, "changeSetupButton", "Change Setup", RequestChangeSetup, "run-menu-button");
@@ -283,6 +286,8 @@ namespace SaltAndLedger.UnityHost
             Button(actions, "resultsObjectivesButton", "Objectives", OpenObjectives);
             Button(actions, "resultsInspectButton", "Inspect frozen map", () => { ShowScreen(ArchipelagoScreen.Gameplay); Refresh(); });
             Button(actions, "resultsSaveButton", "Save result", OpenSaveSlots);
+            if (DeveloperDiagnosticsAvailable)
+                Button(actions, "resultsAdaptiveDiagnosticsButton", "Economic diagnostics", () => OpenSecondary(ArchipelagoScreen.AdaptiveDiagnostics));
             AddDiagnosticExport(screen, "resultsExportButton");
         }
 
@@ -382,6 +387,7 @@ namespace SaltAndLedger.UnityHost
             if (screen == ArchipelagoScreen.Development) RefreshDevelopment();
             if (screen == ArchipelagoScreen.Opportunities) RefreshOpportunities();
             if (screen == ArchipelagoScreen.Objectives) RefreshObjectives();
+            if (screen == ArchipelagoScreen.AdaptiveDiagnostics) RefreshAdaptiveDiagnostics();
         }
 
         public void HandleCancel()
@@ -398,7 +404,8 @@ namespace SaltAndLedger.UnityHost
             if (Screen == ArchipelagoScreen.RoutePlanner) { CloseRoutePlanner(); return; }
             if (Screen == ArchipelagoScreen.Inspector) { ShowScreen(secondaryParent); Refresh(); return; }
             if (Screen == ArchipelagoScreen.Settings || Screen == ArchipelagoScreen.Ledger ||
-                Screen == ArchipelagoScreen.Development || Screen == ArchipelagoScreen.Saves || Screen == ArchipelagoScreen.Opportunities)
+                Screen == ArchipelagoScreen.Development || Screen == ArchipelagoScreen.Saves || Screen == ArchipelagoScreen.Opportunities ||
+                Screen == ArchipelagoScreen.AdaptiveDiagnostics)
             { ShowScreen(secondaryParent); return; }
             if (Screen == ArchipelagoScreen.Setup) { ShowScreen(ArchipelagoScreen.MainMenu); return; }
             if (Screen == ArchipelagoScreen.Pause) { ResumeGame(); return; }
@@ -444,6 +451,7 @@ namespace SaltAndLedger.UnityHost
             Element<Button>("resultsObjectivesButton").EnableInClassList("hidden", !drafted);
             if (Screen == ArchipelagoScreen.Objectives) RefreshObjectives();
             if (Screen == ArchipelagoScreen.Ledger) RefreshLedger();
+            if (Screen == ArchipelagoScreen.AdaptiveDiagnostics) RefreshAdaptiveDiagnostics();
             RefreshItineraryAvailability();
             if (Screen == ArchipelagoScreen.RoutePlanner) RefreshRoutePlannerStatus();
         }

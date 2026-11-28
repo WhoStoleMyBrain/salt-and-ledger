@@ -61,6 +61,35 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
         [UnityTest]
+        public IEnumerator AdaptiveDiagnosticsArePassiveUntilAnExplicitStep()
+        {
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 42));
+            var snapshot = controller.Session.Snapshot;
+            controller.OpenPauseMenu();
+            var open = root.Q<Button>("pauseAdaptiveDiagnosticsButton");
+            if (!Application.isEditor && !Debug.isDebugBuild)
+            {
+                Assert.That(open, Is.Null);
+                yield break;
+            }
+            Assert.That(open, Is.Not.Null);
+            Click("pauseAdaptiveDiagnosticsButton");
+            Assert.That(controller.Screen, Is.EqualTo(ArchipelagoScreen.AdaptiveDiagnostics));
+            var view = root.Q<DropdownField>("adaptiveView");
+            view.index = 1;
+            Assert.That(root.Q("adaptiveDiagnosticsRows").childCount, Is.GreaterThan(0));
+            view.index = 2;
+            Assert.That(controller.Session.Snapshot, Is.SameAs(snapshot));
+            Click("adaptiveNextDayButton");
+            Assert.That(controller.Session.Snapshot.Day, Is.EqualTo(snapshot.Day + 1));
+            Assert.That(controller.Session.Activity[0].Message, Does.StartWith("Developer diagnostics"));
+            Assert.That(root.Q<Button>("adaptiveExportButton"), Is.Not.Null);
+            controller.HandleCancel();
+            Assert.That(controller.Screen, Is.EqualTo(ArchipelagoScreen.Pause));
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator V3SetupShowsVersionedRolesAndExactStartWithoutChangingThePreviewedWorld()
         {
             var before = controller.Session.Snapshot;

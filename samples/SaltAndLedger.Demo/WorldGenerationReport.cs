@@ -85,7 +85,12 @@ internal static class WorldGenerationReport
                 }),
                 generation.Geography.Routes,
                 Institutions = new { generation.StartPortId, generation.MintPortId, generation.SilverPortId, generation.ShipyardPortId },
-                NpcMerchants = initial.Ships.Values.Count(ship => !ship.Configuration.IsPlayer),
+                NpcCompanies = initial.Companies.Values.Count(company => company.Npc != null),
+                NpcStartingShips = initial.Ships.Values.Count(ship => !ship.IsPlayer),
+                NpcStartingFactories = initial.PrivateFacilities.Values.Count(site => initial.Companies[site.OwnerId].Npc != null),
+                NpcStartingCash = initial.Companies.Values.Where(company => company.Npc != null).Sum(company => company.Cash),
+                NpcStartingWarehouseStock = initial.CompanyStockpiles.Values.Where(stock => initial.Companies[stock.OwnerId].Npc != null)
+                    .Sum(stock => stock.Inventory.Values.Sum(quantity => (long)quantity)),
                 InitialAllAccountCash = initial.TotalCash.ToString(CultureInfo.InvariantCulture),
                 Checkpoint = new
                 {
@@ -99,7 +104,7 @@ internal static class WorldGenerationReport
         }
         var json = JsonConvert.SerializeObject(new
         {
-            ReportVersion = 1, GeneratorVersion = ExpandingEconomyGeneration.CurrentVersion,
+            ReportVersion = 2, GeneratorVersion = ExpandingEconomyGeneration.CurrentVersion,
             Configuration = JsonConvert.DeserializeObject(configuration.ToJson()), SimulatedDays = days,
             ConstraintFailures = Array.Empty<string>(), Worlds = rows
         }, Formatting.Indented) + "\n";
