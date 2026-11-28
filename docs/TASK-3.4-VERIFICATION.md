@@ -23,6 +23,15 @@ The tests also cover suspended production resuming after households absorb exces
 
 Run the repository verification commands in `AGENTS.md`, including the adaptive company witness. The `--adaptive-report` command can also inspect a generated world or a current local save without the Unity Editor.
 
+## Executed checks
+
+- .NET 10 locked restore and Release build completed with zero warnings and errors. The adaptive witness passed its committed report freshness check.
+- Manual and itinerary Grand Commission runs succeeded with exact save/load. The idle control reached the day-720 deadline.
+- The five-seed world-generation check covered reversed input enumeration and exact continuation. The ordinary expanding-economy report passed its freshness check over 29 comparisons and 5,220 primary world-days. The optional reinvestment report was regenerated with 12 comparisons and 4,380 primary world-days.
+- The circulation matrix regenerated across 80 worlds and 29,200 primary world-days. Its audits checked conservation, FIFO, reversed and culture-independent replay, and exact continuation for ordinary saves.
+- All 69 Python tests, canonical content validation, 60 generated reference checks and the strict MkDocs build passed.
+- Unity staging and staging freshness passed. The portable host exercised exact save, continuation and Retry for 8, 10 and 12 towns. It also compared developer stepping with the ordinary next-day command and parsed 67 Unity C# files.
+
 ## Performance
 
 The comparison ran identical seeds and town counts in Sandbox against the Task 3.3 merge commit `325b27c` and Task 3.4. Each row covers 720 daily commits after eight warm-up days. Process CPU time excludes diagnostic generation and save/load. The baseline and adaptive worlds use the starting assets and behavior of their respective revisions.

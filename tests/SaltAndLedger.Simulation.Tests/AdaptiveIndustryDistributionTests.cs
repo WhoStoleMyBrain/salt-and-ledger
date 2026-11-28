@@ -14,12 +14,19 @@ public sealed class AdaptiveIndustryDistributionTests
         RegionalWorldState? resumed = null;
         var physicalTransfers = 0;
         var delivered = 0;
+        var realizedOutputMargin = 0L;
         for (var day = 0; day < 34; day++)
         {
             var result = world.AdvanceDay();
             physicalTransfers += result.Transfers.Count(transfer => transfer.Outcome == TransferOutcome.Transferred);
             delivered += result.Trades.Count(trade => trade.OwnerId != WorldIds.PlayerOwnerId && trade.PortId == "market" &&
                 trade.Trade.Direction == TradeDirection.Sell && trade.Trade.Outcome == TradeOutcome.Traded);
+            var sales = result.Trades.Where(trade => trade.OwnerId != WorldIds.PlayerOwnerId).Select(trade => trade.Trade)
+                .Concat(result.WarehouseTrades.Where(trade => trade.OwnerId != WorldIds.PlayerOwnerId).Select(trade => trade.Trade))
+                .Where(trade => trade.Direction == TradeDirection.Sell && trade.Outcome == TradeOutcome.Traded && trade.GoodId == "bread");
+            var materialBasis = result.EconomicEvents.Where(entry => entry.Kind == EconomicEventKind.Sale &&
+                entry.CompanyId != WorldIds.PlayerOwnerId && entry.GoodId == "bread").Sum(entry => entry.AllocatedCost);
+            realizedOutputMargin += sales.Sum(sale => sale.NetProceeds) - materialBasis;
             if (resumed != null)
             {
                 resumed.AdvanceDay();
@@ -45,7 +52,8 @@ public sealed class AdaptiveIndustryDistributionTests
         Assert.Equal(site.Id, distribution.LinkedFacilityId);
         Assert.NotNull(resumed);
         Assert.True(delivered > 0 && physicalTransfers >= delivered && site.BatchesProduced > 0);
-        Assert.Equal(snapshot.Accounting.Companies[company.Id].OperatingSurplusAfterExpenses, factory.RealizedProfit);
+        // The company can also earn margins on independent trade before assigning its distributor.
+        Assert.Equal(realizedOutputMargin - site.WagesPaid, factory.RealizedProfit);
         Assert.Equal(0L, distribution.RealizedProfit);
     }
 }

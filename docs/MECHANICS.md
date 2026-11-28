@@ -106,7 +106,7 @@ sliceCost(s, q) = prefix(s + q) - prefix(s)
 
 `C` is nonnegative. Exact `BigInteger` intermediates evaluate the products/divisions; public costs and cumulative expenditure are checked `long` values. Lot and inventory quantities retain checked bounds. Transfer slices keep the original `Q`, `C`, start offset, ID, origin, and provenance. They are never re-averaged with a new denominator. Dividing, moving, and later selling a lot therefore releases exactly its original cost across the complete quantity.
 
-Purchases, grants, and manufacture have distinct origins. A starter grant has zero **paid** basis and explicit charter/initial provenance; it is not claimed to have zero market value. Manufactured goods identify their recipe. A production event also records consumed slices, so the actual input provenance can be audited in the committed journal. Only still-open lots remain in current accounting state.
+Purchases, grants, and manufacture have distinct origins. A starter grant has zero **paid** basis and explicit charter/initial provenance; it is not claimed to have zero market value. Manufactured lots retain their canonical recipe and originating facility through transfers and sales. A production event also records consumed slices, so the actual input provenance can be audited in the committed journal. Only still-open lots remain in current accounting state.
 
 ### Transformations and capital
 

@@ -82,7 +82,7 @@ Starting company preferences use actual or potential producer locations, industr
 | `cashReserve`, `minimumProfitPerDay`, `maximumPaybackDays` | 80 / 1 / 180 | Base reserve in coins, minimum expected daily profit in coins and maximum investment payback. |
 | `profitWeight`, `returnWeight`, `reliabilityWeight`, `selectionBandPercent` | 100 / 40 / 30 / 25 | Ranking contributions and proximity to the top score for weighted selection. |
 | `riskTolerance`, `liquidityPreference`, `adaptability`, `exploration` | 20–80 / 20–80 / 20–80 / 15–55 | Inclusive ranges for independently seeded behavioral traits. |
-| `candidateLimit`, `diagnosticLimit` | 48 / 8 | Bounds on evaluated candidates and retained decisions. |
+| `candidateLimit`, `diagnosticLimit` | 48 / 8 | Candidate evaluation bound per opportunity family and a separate retained-decision bound. |
 
 Configured maximum company fleets and the player fleet must fit the 256-ship save bound. Configured company industries must leave at least one facility slot available to the player. Set both cohort percentages to zero to use only the baseline endowment. See [adaptive companies](NPC_COMPANIES.md) for how initial preferences and endowments affect later planning.
 
