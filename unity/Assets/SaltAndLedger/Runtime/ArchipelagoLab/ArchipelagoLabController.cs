@@ -308,7 +308,8 @@ namespace SaltAndLedger.UnityHost
                 "\nReserve " + Money(policy.CashReserve) + (policy.AllowEmptyReturn ? " · empty return allowed" : " · loaded return only"));
             if (ship.Itinerary != null)
                 SetText("shipPolicyLabel", "Ordered itinerary · " + string.Join(" → ", ship.Itinerary.Stops.Select(stop => PortName(stop.PortId))) +
-                    " → loop\n" + ship.Itinerary.Stops.Sum(stop => stop.Commands.Count) + " actions · mixed cargo retained · open Route planner to inspect each action.");
+                    " → loop\n" + ship.Itinerary.Stops.Sum(stop => stop.Commands.Count) +
+                    (ship.IsPlayer ? " actions · open Route planner to inspect each action." : " scheduled cargo orders · company controlled."));
             else if (UsesItineraries && ship.IsPlayer) SetText("shipPolicyLabel", "No itinerary assigned. Open Fleet / Route planner to draft this ship's ordered work.");
             if (ship.IndustrialPolicy != null)
                 SetText("shipPolicyLabel", "Company logistics · " + PortName(ship.IndustrialPolicy.OriginPortId) + " → " +
@@ -330,7 +331,8 @@ namespace SaltAndLedger.UnityHost
                 "\nFleet: " + string.Join(", ", fleet.Select(s => s.Name + " (" +
                     (s.DockedPortId == null ? "sailing to " + PortName(s.DestinationPortId) : PortName(s.DockedPortId)) + ")" +
                     (s.Policy == null ? "" : " · " + PortName(s.Policy.OriginPortId) + " → " + PortName(s.Policy.DestinationPortId)) +
-                    (s.IndustrialPolicy == null ? "" : " · company logistics to " + PortName(s.IndustrialPolicy.DestinationPortId)))) +
+                    (s.IndustrialPolicy == null ? "" : " · company logistics to " + PortName(s.IndustrialPolicy.DestinationPortId)) +
+                    (s.Itinerary == null ? "" : " · " + string.Join(" → ", s.Itinerary.Stops.Select(stop => PortName(stop.PortId)))))) +
                 "\nIndustries: " + (sites.Any() ? string.Join(", ", sites.Select(f => Session.Content.GetBuilding(f.Blueprint.BuildingId).Name +
                     " at " + PortName(f.PortId) + " · " + (f.ConstructionStatus == FacilityConstructionStatus.UnderConstruction
                         ? "completes day " + f.ConstructionCompletionDay : f.Enabled ? "operating rate " + f.OperatingRate + "%" : "suspended") +

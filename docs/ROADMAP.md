@@ -26,6 +26,7 @@ The repository consolidation retires historical playable modes, fixed challenges
 | Milestone | Scope |
 | --- | --- |
 | 3.4 — Adaptive Competition & Economic Opportunity Intelligence | Company portfolios, shared economic observations, investment and withdrawal. |
+| 3.4a — Adaptive Logistics & Planning Improvements | Multi-port commerce, direct freight, upstream projects and incremental fleet allocation. |
 | 3.5 — Economic Expansion | Additional commodities and interconnected production chains. Explore wages based on labor demand, workforce availability, prosperity and living costs, richer household behavior, and a gradually larger share of privately owned industry. |
 | 3.6 — Piracy & Naval Warfare | Piracy, naval combat, escorts, protection and adaptive defensive responses. Town raids may affect public market stocks and privately owned warehouses. |
 | 3.7 — Religion & Divine Favor | Temples, believers, donations, favor and missionary activity. |

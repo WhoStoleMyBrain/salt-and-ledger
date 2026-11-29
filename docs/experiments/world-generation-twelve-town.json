@@ -1,5 +1,5 @@
 {
-  "ReportVersion": 1,
+  "ReportVersion": 2,
   "GeneratorVersion": 4,
   "Configuration": {
     "schemaVersion": 1,
@@ -166,7 +166,63 @@
         "min": 3,
         "max": 6
       },
-      "speed": 100
+      "speed": 100,
+      "initialShips": 1,
+      "maximumShips": 3,
+      "maximumIndustries": 2,
+      "investmentIntervalDays": 16,
+      "cashReserve": 80,
+      "merchantWeight": 1,
+      "industrialWeight": 1,
+      "diversifiedWeight": 1,
+      "shortObservationDays": 8,
+      "mediumObservationDays": 24,
+      "longObservationDays": 60,
+      "businessIntervalDays": 6,
+      "planningStaggerDays": 5,
+      "reservationDays": 2,
+      "commitmentDays": 16,
+      "candidateLimit": 48,
+      "diagnosticLimit": 8,
+      "minimumProfitPerDay": 1,
+      "maximumPaybackDays": 180,
+      "switchingImprovementPercent": 20,
+      "maximumItineraryStops": 4,
+      "routeSearchBudget": 36,
+      "routeAlternativesPerStop": 4,
+      "routeImprovementPercent": 12,
+      "fleetCommitmentDays": 24,
+      "fleetSwitchingCost": 12,
+      "freightReliabilityPercent": 75,
+      "integratedInvestmentMinimumProfit": 2,
+      "cargoRecoveryDays": 24,
+      "profitWeight": 100,
+      "returnWeight": 40,
+      "reliabilityWeight": 30,
+      "selectionBandPercent": 25,
+      "riskTolerance": {
+        "min": 20,
+        "max": 80
+      },
+      "liquidityPreference": {
+        "min": 20,
+        "max": 80
+      },
+      "adaptability": {
+        "min": 20,
+        "max": 80
+      },
+      "exploration": {
+        "min": 15,
+        "max": 55
+      },
+      "establishedCompanyPercent": 45,
+      "investorCompanyPercent": 15,
+      "establishedSiteLimit": 1,
+      "establishedExtraShips": 1,
+      "establishedCashPercent": 55,
+      "investorCashPercent": 150,
+      "initialSiteStockBatches": 2
     },
     "institutions": {
       "startingPortIndex": null,
@@ -176,7 +232,14 @@
     },
     "fleetLimit": 6,
     "deadlineDays": 1080,
-    "economicCandidateCount": 16
+    "economicCandidateCount": 16,
+    "opportunities": {
+      "activeContractLimit": 3,
+      "maximumAvailableContracts": 8,
+      "generationIntervalDays": 16,
+      "offerLifetimeDays": 24,
+      "historyLimit": 64
+    }
   },
   "SimulatedDays": 365,
   "ConstraintFailures": [],
@@ -184,7 +247,7 @@
     {
       "Seed": 99,
       "GeneratorVersion": 4,
-      "ConfigurationFingerprint": "28feb93975828893b5a6a96093dc19de7811db558c413817bf23f2b7722cb46c",
+      "ConfigurationFingerprint": "28db8547f8d045c32f0bc32536d64a75f94303ff1e01fc14a32449b5be3617d4",
       "Quality": {
         "TownCount": 12,
         "LaneCount": 19,
@@ -687,15 +750,19 @@
         "SilverPortId": "town_002",
         "ShipyardPortId": "town_007"
       },
-      "NpcMerchants": 9,
-      "InitialAllAccountCash": "374110000",
+      "NpcCompanies": 9,
+      "NpcStartingShips": 14,
+      "NpcStartingFactories": 2,
+      "NpcStartingCash": 28280000,
+      "NpcStartingWarehouseStock": 80000,
+      "InitialAllAccountCash": "366310000",
       "Checkpoint": {
         "Day": 365,
         "Revision": 365,
-        "AllAccountCash": "374110000",
-        "Population": 256,
+        "AllAccountCash": "366310000",
+        "Population": 319,
         "PlayerCash": 18000000,
-        "StateChecksum": "9b45a3c1ca596f85081a8aa3d1912c207f4f9aa0986c63bc906720a9c43437be"
+        "StateChecksum": "bd4e5d159e0050984466942f98943181af83fa15c0a5dd05d483203682dab53d"
       },
       "DeterministicContinuationChecked": true
     }

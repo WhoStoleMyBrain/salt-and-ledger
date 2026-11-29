@@ -153,7 +153,8 @@ namespace SaltAndLedger.Simulation
                     Kind = (int)c.Kind, GoodId = c.GoodId, MaximumQuantity = c.MaximumQuantity,
                     MinimumQuantity = c.MinimumQuantity, ShortagePolicy = (int)c.ShortagePolicy,
                     MarginalPriceLimit = c.MarginalPriceLimit, CashReserve = c.CashReserve,
-                    MaximumExpenditure = c.MaximumExpenditure, WarehouseReserve = c.WarehouseReserve, ContractId = c.ContractId
+                    MaximumExpenditure = c.MaximumExpenditure, WarehouseReserve = c.WarehouseReserve, ContractId = c.ContractId,
+                    ProtectCostBasis = c.ProtectCostBasis, ResalePortId = c.ResalePortId
                 }).ToArray()
             }).ToArray()
         };

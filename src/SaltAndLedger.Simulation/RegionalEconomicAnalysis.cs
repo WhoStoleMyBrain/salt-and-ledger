@@ -31,13 +31,16 @@ namespace SaltAndLedger.Simulation
         public decimal InstalledProductionPerDay { get; internal set; }
         public decimal SustainableSupplyPerDay { get; internal set; }
         public decimal SustainableMarketSupplyPerDay { get; internal set; }
+        public decimal StockConstrainedReplenishmentPerDay { get; internal set; }
         public decimal PendingSupplyPerDay { get; internal set; }
         public decimal PendingMarketSupplyPerDay { get; internal set; }
         public decimal ExpectedInboundPerDay { get; internal set; }
+        public decimal CommittedInboundPerDay { get; internal set; }
+        public decimal ExpectedDeliveriesPerDay => Math.Max(RecurringDeliveriesPerDay, Math.Max(ExpectedInboundPerDay, CommittedInboundPerDay));
         public decimal RecurringDeliveriesPerDay => Math.Min(Medium.DeliveredPerDay,
             Math.Max(Short.DeliveredPerDay, Long.DeliveredPerDay));
         public decimal ExpectedMarketSupplyPerDay => SustainableMarketSupplyPerDay + PendingMarketSupplyPerDay +
-            Math.Max(RecurringDeliveriesPerDay, ExpectedInboundPerDay);
+            ExpectedDeliveriesPerDay;
         public decimal ForecastShortagePerDay => Math.Max(0, MarketDemandPerDay - ExpectedMarketSupplyPerDay);
         public decimal ForecastSurplusPerDay => Math.Max(0, ExpectedMarketSupplyPerDay - MarketDemandPerDay);
 
@@ -65,9 +68,22 @@ namespace SaltAndLedger.Simulation
         private readonly int horizon;
         private readonly Dictionary<(string Port, string Good), RegionalCommodityEconomy> markets;
         private readonly Dictionary<(string Port, string Good), decimal> marketFeed;
+        private readonly Dictionary<string, decimal> remainingBudgets = new Dictionary<string, decimal>(StringComparer.Ordinal);
+        private readonly Dictionary<(string Store, string Good), decimal> privateStocks = new Dictionary<(string Store, string Good), decimal>();
+        private readonly Dictionary<string, FacilityAllocation> facilityAllocations = new Dictionary<string, FacilityAllocation>(StringComparer.Ordinal);
         private readonly Dictionary<(string Store, string Good), decimal> exportCapacity = new Dictionary<(string Store, string Good), decimal>();
 
+        private readonly Dictionary<(string Store, string Good), decimal> internalDeliveries = new Dictionary<(string Store, string Good), decimal>();
+        private readonly Dictionary<(string Port, string Good), decimal> freightPurchases = new Dictionary<(string Port, string Good), decimal>();
+        private readonly Dictionary<(string Store, string Good), decimal> localWarehouseUse = new Dictionary<(string Store, string Good), decimal>();
+        private readonly Dictionary<(string Store, string Good), decimal> warehouseExports = new Dictionary<(string Store, string Good), decimal>();
+
         public long Day => world.Day;
+        public decimal InternalDeliveries(string owner, string port, string good) =>
+            RecordedFlow(internalDeliveries, (CompanyStockpileSnapshot.StoreId(owner, port), good));
+
+        private static decimal RecordedFlow(Dictionary<(string, string), decimal> rates, (string, string) key) =>
+            rates.TryGetValue(key, out var rate) ? rate : 0;
         public IReadOnlyList<RegionalCommodityEconomy> Markets { get; }
         public RegionalCommodityEconomy this[string portId, string goodId] => markets[(portId, goodId)];
 
@@ -91,11 +107,12 @@ namespace SaltAndLedger.Simulation
             ObserveInstitutions(settings.MaximumShips);
             ObserveInboundCargo();
             ObserveExportCapacity();
+            ObservePlannedLogistics(content);
 
             var facilities = ReadFacilities(content);
             marketFeed = rows.ToDictionary(r => (r.PortId, r.GoodId), r => Math.Max(0,
-                r.Medium.PublicProductionPerDay + Math.Max(r.RecurringDeliveriesPerDay, r.ExpectedInboundPerDay) +
-                (decimal)r.MarketStock / horizon - r.MarketDemandPerDay));
+                r.Medium.PublicProductionPerDay + r.ExpectedDeliveriesPerDay +
+                (decimal)r.MarketStock / horizon - r.MarketDemandPerDay - RecordedFlow(freightPurchases, (r.PortId, r.GoodId))));
             ForecastIndustry(facilities);
         }
 
@@ -109,6 +126,52 @@ namespace SaltAndLedger.Simulation
                 batches = Math.Min(batches, marketFeed.TryGetValue((portId, input.GoodId), out var supply) ?
                     supply / (input.Quantity * (decimal)world.QuantityScale) : 0);
             return batches;
+        }
+
+        /// <summary>Feasible production using this site's allocation, without reclaiming inputs reserved by other sites.</summary>
+        public decimal EstimateExistingSupply(string facilityId, int rate)
+        {
+            if (rate < 0 || rate > 100) throw new ArgumentOutOfRangeException(nameof(rate));
+            var allocation = facilityAllocations[facilityId];
+            if (rate == allocation.Site.Rate) return allocation.Batches;
+            return EstimateFacilitySupply(allocation, rate, null);
+        }
+
+        internal decimal EstimateSupportedSupply(string facilityId, int rate, string good, decimal additionalInputPerDay) =>
+            EstimateFacilitySupply(facilityAllocations[facilityId], rate, (good, additionalInputPerDay));
+
+        private decimal EstimateFacilitySupply(FacilityAllocation allocation, int rate, (string Good, decimal Quantity)? delivery)
+        {
+            var site = allocation.Site;
+            var batches = Scheduled(site, rate);
+            if (delivery == null && rate < site.Rate) return Math.Min(batches, allocation.Batches);
+            batches = Math.Min(batches, allocation.Headroom);
+            var budget = remainingBudgets.TryGetValue(site.Employer, out var residual) ? residual : (decimal)site.Cash / horizon;
+            budget += allocation.Budget;
+            var inputs = new List<InputAllocation>(site.Recipe.Inputs.Count);
+            foreach (var input in site.Recipe.Inputs)
+            {
+                var good = input.GoodId;
+                var key = (site.Port, good);
+                if (!marketFeed.TryGetValue(key, out var feed)) return 0;
+                var quantity = checked(input.Quantity * world.QuantityScale);
+                allocation.Inputs.TryGetValue(good, out var own);
+                var held = 0m;
+                if (site.Store != null && !privateStocks.TryGetValue((site.Store.Id, good), out held))
+                    held = OpeningPrivateFlow(site, good);
+                // A facility's own output cannot be used as extra upstream capacity for itself.
+                var selfOutput = site.Recipe.Outputs.Where(o => o.GoodId == good).Sum(o => o.Quantity * (decimal)world.QuantityScale) * allocation.Batches;
+                if (site.Store == null || site.Store.Policy.Rules.Any(r => r.GoodId == good && r.SellEnabled))
+                    feed = Math.Max(0, feed - selfOutput);
+                else held = Math.Max(0, held - selfOutput);
+                held = Math.Max(0, held) + Math.Min(own.Held, allocation.Batches * quantity);
+                if (delivery.HasValue && delivery.Value.Good == good) held = Math.Max(0, held + delivery.Value.Quantity);
+                feed += Math.Max(0, allocation.Batches * quantity - own.Held);
+                batches = Math.Min(batches, (held + feed) / quantity);
+                inputs.Add(new InputAllocation(quantity, feed, held, InputPrice(key, quantity)));
+            }
+            var funded = AffordableBatches(batches, site.Wage, budget, inputs);
+            return delivery?.Quantity >= 0 || (delivery == null && rate > site.Rate) ? Math.Max(allocation.Batches, funded) : funded;
         }
 
         private void ObserveHouseholds(RegionalPortSnapshot port)
@@ -207,10 +270,10 @@ namespace SaltAndLedger.Simulation
                     if (stop != null)
                         foreach (var order in stop.Commands.Where(c => c.Kind == CargoItineraryCommandKind.SellToMarket)
                             .GroupBy(c => c.GoodId, StringComparer.Ordinal).Select(g => g.First()))
-                            Add(order.GoodId, order.MarginalPriceLimit, order.MaximumQuantity);
+                            Add(order.GoodId, order.MarginalPriceLimit, order.MaximumQuantity, order.ProtectCostBasis);
                 }
 
-                void Add(string good, long minimumPrice, int maximumQuantity = int.MaxValue)
+                void Add(string good, long minimumPrice, int maximumQuantity = int.MaxValue, bool protectBasis = false)
                 {
                     var row = this[destination, good];
                     var stock = ship.Cargo[good];
@@ -221,7 +284,13 @@ namespace SaltAndLedger.Simulation
                         remainingCash[destination], ship.Cash, 0, maximumQuantity, minimumPrice);
                     amount -= amount % world.QuantityScale;
                     if (amount == 0) return;
-                    remainingCash[destination] -= quote.Price(new TradeCommand(TradeDirection.Sell, good, amount), marketStock).TotalAmount;
+                    var gross = quote.Price(new TradeCommand(TradeDirection.Sell, good, amount), marketStock).TotalAmount;
+                    if (protectBasis)
+                    {
+                        var net = gross - (world.Circulation?.Configuration.FeesEnabled == true ? gross / CirculationConfiguration.FeeDenominator : 0);
+                        if (world.Accounting.Stores["ship:" + ship.Id].GetFifoCost(good, amount) > net) return;
+                    }
+                    remainingCash[destination] -= gross;
                     proposedStock[key] = marketStock + amount;
                     row.ExpectedInboundPerDay += (decimal)amount / horizon;
                 }
@@ -250,6 +319,80 @@ namespace SaltAndLedger.Simulation
             }
         }
 
+        private decimal OpeningPrivateFlow(FacilityForecast site, string good)
+        {
+            var key = (site.Store!.Id, good);
+            return (decimal)site.Stock[good] / horizon + RecordedFlow(internalDeliveries, key) - RecordedFlow(warehouseExports, key);
+        }
+
+        private void ObservePlannedLogistics(ContentCatalog content)
+        {
+            var outbound = new Dictionary<(string Port, string Good), decimal>();
+            var marketBudgets = world.Ports.Values.ToDictionary(port => port.Id, port => (decimal)port.MarketCash / horizon, StringComparer.Ordinal);
+            foreach (var company in world.Companies.Values.Where(c => c.Npc != null))
+            foreach (var business in company.Npc!.Businesses.Where(b => b.Status != NpcBusinessStatus.Draining))
+            {
+                var route = business.ReplacementRoute ?? business.Route;
+                if (route == null || business.Duration == NpcOpportunityDuration.Temporary) continue;
+                foreach (var leg in route.Legs)
+                {
+                    var source = this[leg.Origin, leg.GoodId];
+                    var target = this[leg.Destination, leg.GoodId];
+                    var planned = Math.Min(leg.Quantity / (decimal)route.CycleDays, leg.RepeatableUnitsPerDay);
+                    var rate = planned;
+                    if (leg.Source == NpcFreightEndpoint.Market)
+                    {
+                        var key = (leg.Origin, leg.GoodId);
+                        var available = source.Medium.PublicProductionPerDay + (decimal)source.MarketStock / horizon - source.MarketDemandPerDay;
+                        rate = Math.Min(rate, Math.Max(0, available - RecordedFlow(outbound, key)));
+                        if (source.Ask.HasValue && source.Ask.Value > 0)
+                            rate = Math.Min(rate, company.Cash / (source.Ask.Value * (decimal)horizon) + planned / 2);
+                        if (leg.Target == NpcFreightEndpoint.Warehouse) Record(freightPurchases, key, rate);
+                        Record(outbound, key, rate);
+                    }
+                    else
+                    {
+                        var storeId = CompanyStockpileSnapshot.StoreId(company.Id, leg.Origin);
+                        if (!world.CompanyStockpiles.TryGetValue(storeId, out var store)) continue;
+                        var availability = (decimal)Math.Max(0, store.Inventory[leg.GoodId] - leg.WarehouseReserve) / horizon;
+                        var facility = leg.SourceFacilityId == null ? null : world.PrivateFacilities[leg.SourceFacilityId];
+                        if (facility?.Enabled == true && company.Cash >= facility.Blueprint.WagePerBatch)
+                        {
+                            var recipe = content.GetRecipe(facility.Blueprint.RecipeId);
+                            var output = recipe.Outputs.First(o => o.GoodId == leg.GoodId);
+                            var projected = output.Quantity * (decimal)world.QuantityScale * facility.OperatingRate /
+                                (100m * facility.Blueprint.IntervalDays);
+                            // Equipment whose inputs have actually run out cannot promise its nominal output.
+                            if (recipe.Inputs.All(i => (long)store.Inventory[i.GoodId] + this[leg.Origin, i.GoodId].MarketStock >=
+                                i.Quantity * (long)world.QuantityScale))
+                                availability += projected;
+                        }
+                        var key = (storeId, leg.GoodId);
+                        rate = Math.Min(rate, Math.Max(0, availability - RecordedFlow(warehouseExports, key)));
+                        Record(warehouseExports, key, rate);
+                        Record(exportCapacity, key, rate);
+                    }
+                    if (leg.Target == NpcFreightEndpoint.Warehouse)
+                    {
+                        var destination = CompanyStockpileSnapshot.StoreId(company.Id, leg.Destination);
+                        Record(internalDeliveries, (destination, leg.GoodId), rate);
+                    }
+                    else if (target.MarketCash > 0 && target.Bid.GetValueOrDefault() > 0)
+                    {
+                        var bid = target.Bid!.Value;
+                        var affordable = Math.Min(rate, marketBudgets[leg.Destination] / bid);
+                        marketBudgets[leg.Destination] -= affordable * bid;
+                        target.CommittedInboundPerDay += affordable;
+                    }
+                }
+            }
+
+            static void Record(Dictionary<(string, string), decimal> rates, (string, string) key, decimal rate)
+            {
+                if (rate > 0) rates[key] = RecordedFlow(rates, key) + rate;
+            }
+        }
+
         private FacilityForecast[] ReadFacilities(ContentCatalog content)
         {
             var facilities = new List<FacilityForecast>();
@@ -258,7 +401,7 @@ namespace SaltAndLedger.Simulation
                 foreach (var site in port.Facilities)
                 {
                     var plan = site.Configuration;
-                    facilities.Add(new FacilityForecast(port.Id, "market:" + port.Id,
+                    facilities.Add(new FacilityForecast(null, port.Id, "market:" + port.Id,
                         content.GetRecipe(plan.Instance.RecipeId), plan.IntervalDays, plan.WagePerBatch,
                         site.NextDueDay, site.Enabled ? 100 : 0, 0, false, plan.OutputStockLimit, port.Inventory,
                         port.MarketCash, null));
@@ -268,7 +411,7 @@ namespace SaltAndLedger.Simulation
             {
                 var plan = site.Blueprint;
                 var store = world.GetFacilityStorage(site.Id);
-                facilities.Add(new FacilityForecast(site.PortId, "company:" + site.OwnerId,
+                facilities.Add(new FacilityForecast(site.Id, site.PortId, "company:" + site.OwnerId,
                     content.GetRecipe(plan.RecipeId), plan.IntervalDays, plan.WagePerBatch,
                     site.IsOperational ? site.NextProductionDay : site.FirstProductionDay,
                     site.Enabled ? site.OperatingRate : 0, site.ProductionCredit, !site.IsOperational,
@@ -280,8 +423,6 @@ namespace SaltAndLedger.Simulation
 
         private void ForecastIndustry(FacilityForecast[] facilities)
         {
-            var remainingBudgets = new Dictionary<string, decimal>(StringComparer.Ordinal);
-            var privateStocks = new Dictionary<(string Store, string Good), decimal>();
             var creditedPublic = new Dictionary<(string Port, string Good), decimal>();
 
             // Potential uses only schedules. Installed output includes presently disabled sites, while
@@ -295,6 +436,11 @@ namespace SaltAndLedger.Simulation
                     var rate = scheduled * input.Quantity * world.QuantityScale;
                     if (site.Pending) row.PendingDemandPerDay += rate;
                     else row.IndustrialDemandPerDay += rate;
+                    if (site.Store != null)
+                    {
+                        var key = (site.Store.Id, input.GoodId);
+                        localWarehouseUse[key] = RecordedFlow(localWarehouseUse, key) + rate;
+                    }
                 }
                 foreach (var output in site.Recipe.Outputs)
                     if (markets.TryGetValue((site.Port, output.GoodId), out var row))
@@ -304,11 +450,13 @@ namespace SaltAndLedger.Simulation
             foreach (var site in facilities)
             {
                 var scheduled = Scheduled(site);
+                var headroom = OutputHeadroom(site);
+                var perInput = new Dictionary<string, InputAllocation>(StringComparer.Ordinal);
+                var allocation = new FacilityAllocation(site, headroom, perInput);
+                if (site.Id != null) facilityAllocations.Add(site.Id, allocation);
                 if (scheduled == 0 || site.Recipe.Inputs.Any(i => !markets.ContainsKey((site.Port, i.GoodId)))) continue;
                 if (!remainingBudgets.TryGetValue(site.Employer, out var budget))
                     budget = (decimal)site.Cash / horizon;
-                var fullBatchCosts = (decimal)site.Wage;
-                var perInput = new Dictionary<string, (decimal Quantity, decimal Feed, decimal PrivateStock)>(StringComparer.Ordinal);
                 foreach (var input in site.Recipe.Inputs)
                 {
                     var good = input.GoodId;
@@ -319,20 +467,24 @@ namespace SaltAndLedger.Simulation
                     if (site.Store != null)
                     {
                         if (!privateStocks.TryGetValue((site.Store.Id, good), out held))
-                            held = (decimal)site.Stock[good] / horizon;
+                            held = OpeningPrivateFlow(site, good);
                     }
-                    var unheld = Math.Clamp(quantity - held / scheduled, 0, quantity);
-                    if (unheld > 0 && (site.Store != null || market.MarketStock < quantity))
-                        fullBatchCosts += unheld * InputPrice(key, quantity);
-                    perInput.Add(good, (quantity, marketFeed[key] + held, held));
+                    held = Math.Max(0, held);
+                    var price = site.Store == null && market.MarketStock >= quantity ? 0 : InputPrice(key, quantity);
+                    perInput.Add(good, new InputAllocation(quantity, marketFeed[key], held, price));
                 }
 
-                var funded = fullBatchCosts == 0 ? scheduled : Math.Min(scheduled, budget / fullBatchCosts);
-                funded = Math.Min(funded, OutputHeadroom(site));
+                var funded = AffordableBatches(Math.Min(scheduled, headroom), site.Wage, budget, perInput.Values);
+                // A paying public extractor with full stock can replenish after a real shipment.
+                // Keep this counterfactual out of installed market deliveries until a route draws stock.
+                var replenishment = site.Store == null && perInput.Count == 0 && headroom < scheduled
+                    ? Math.Max(0, AffordableBatches(scheduled, site.Wage, budget, perInput.Values) - funded) : 0;
                 var achievable = funded;
                 foreach (var input in perInput.Values)
-                    achievable = Math.Min(achievable, input.Feed / input.Quantity);
-                remainingBudgets[site.Employer] = Math.Max(0, budget - funded * fullBatchCosts);
+                    achievable = Math.Min(achievable, (input.Feed + input.Held) / input.Quantity);
+                allocation.Batches = achievable;
+                allocation.Budget = BatchCost(funded, site.Wage, perInput.Values);
+                remainingBudgets[site.Employer] = Math.Max(0, budget - allocation.Budget);
 
                 foreach (var item in perInput)
                 {
@@ -341,34 +493,46 @@ namespace SaltAndLedger.Simulation
                     var row = this[site.Port, good];
                     var usefulBatches = funded;
                     foreach (var other in perInput)
-                        if (other.Key != good) usefulBatches = Math.Min(usefulBatches, other.Value.Feed / other.Value.Quantity);
+                        if (other.Key != good) usefulBatches = Math.Min(usefulBatches, (other.Value.Feed + other.Value.Held) / other.Value.Quantity);
                     if (!site.Pending)
                     {
                         row.EffectiveIndustrialDemandPerDay += usefulBatches * input.Quantity;
                         row.EffectiveDemandPerDay += usefulBatches * input.Quantity;
-                        row.MarketDemandPerDay += Math.Max(0, usefulBatches * input.Quantity - input.PrivateStock);
+                        row.MarketDemandPerDay += Math.Max(0, usefulBatches * input.Quantity - input.Held);
                     }
                     var used = achievable * input.Quantity;
-                    marketFeed[(site.Port, good)] = Math.Max(0, marketFeed[(site.Port, good)] - Math.Max(0, used - input.PrivateStock));
-                    if (site.Store != null) privateStocks[(site.Store.Id, good)] = Math.Max(0, input.PrivateStock - used);
+                    marketFeed[(site.Port, good)] = Math.Max(0, marketFeed[(site.Port, good)] - Math.Max(0, used - input.Held));
+                    if (site.Store != null && input.Held > 0) privateStocks[(site.Store.Id, good)] = Math.Max(0, input.Held - used);
                 }
                 foreach (var output in site.Recipe.Outputs)
                 {
                     var key = (site.Port, output.GoodId);
                     if (!markets.TryGetValue(key, out var row)) continue;
                     var rate = achievable * output.Quantity * world.QuantityScale;
-                    var marketSale = site.Store == null || site.Store.Policy.Rules.Any(rule =>
-                        rule.GoodId == output.GoodId && rule.SellEnabled);
+                    var marketRate = rate;
+                    if (site.Store != null)
+                    {
+                        var storeKey = (site.Store.Id, output.GoodId);
+                        if (!privateStocks.TryGetValue(storeKey, out var held))
+                            held = OpeningPrivateFlow(site, output.GoodId);
+                        var sell = site.Store.Policy.Rules.Any(rule => rule.GoodId == output.GoodId && rule.SellEnabled);
+                        var retained = sell ? Math.Min(rate, Math.Max(0, RecordedFlow(localWarehouseUse, storeKey) - held)) : rate;
+                        marketRate = rate - retained;
+                        if (!site.Pending) privateStocks[storeKey] = held + retained;
+                    }
                     if (site.Pending)
                     {
                         row.PendingSupplyPerDay += rate;
-                        // An unconfigured paid site still represents committed capacity, with no promise its whole output reaches this market.
-                        row.PendingMarketSupplyPerDay += marketSale ? rate : rate / 2;
+                        var pledgedInternal = site.Store != null && RecordedFlow(warehouseExports, (site.Store.Id, output.GoodId)) > 0;
+                        // A paid, unconfigured site can put surplus on the market. Output
+                        // promised to its own supply chain is never counted twice.
+                        row.PendingMarketSupplyPerDay += marketRate > 0 || pledgedInternal ? marketRate : rate / 2;
                     }
                     else
                     {
                         row.SustainableSupplyPerDay += rate;
-                        if (marketSale) row.SustainableMarketSupplyPerDay += rate;
+                        row.SustainableMarketSupplyPerDay += marketRate;
+                        row.StockConstrainedReplenishmentPerDay += replenishment * output.Quantity * world.QuantityScale;
                         if (site.Store == null)
                         {
                             creditedPublic.TryGetValue(key, out var previouslyCredited);
@@ -377,23 +541,41 @@ namespace SaltAndLedger.Simulation
                                 Math.Max(0, previouslyCredited - row.Medium.PublicProductionPerDay);
                             creditedPublic[key] = total;
                         }
-                        else if (marketSale) marketFeed[key] += rate;
-                        // Internally produced stock can feed another site sharing this pool. The same forecast
-                        // units are credited either to that pool or to the public market, depending on sales policy.
-                        else
-                        {
-                            var storeKey = (site.Store.Id, output.GoodId);
-                            if (!privateStocks.TryGetValue(storeKey, out var held))
-                                held = (decimal)site.Stock[output.GoodId] / horizon;
-                            privateStocks[storeKey] = held + rate;
-                        }
+                        else marketFeed[key] += marketRate;
                     }
                 }
             }
         }
 
-        private decimal Scheduled(FacilityForecast site) => (decimal)FactoryProduction.Opportunities(
-            Math.Max(world.Day + 1, site.NextDue), checked(world.Day + horizon), site.Interval, site.Rate, site.Credit) / horizon;
+        private decimal Scheduled(FacilityForecast site, int? rate = null) => (decimal)FactoryProduction.Opportunities(
+            Math.Max(world.Day + 1, site.NextDue), checked(world.Day + horizon), site.Interval, rate ?? site.Rate, site.Credit) / horizon;
+
+        private static decimal BatchCost(decimal batches, long wage, IEnumerable<InputAllocation> inputs) =>
+            batches * wage + inputs.Sum(input => Math.Max(0, batches * input.Quantity - input.Held) * input.Price);
+
+        private static decimal AffordableBatches(decimal maximum, long wage, decimal budget, IEnumerable<InputAllocation> inputs)
+        {
+            if (BatchCost(maximum, wage, inputs) <= budget) return maximum;
+            // At the upper bound the active input set gives a linear cost. Solve it and repeat
+            // only if an input falls entirely within owned stock at that lower operating rate.
+            while (maximum > 0)
+            {
+                var marginal = (decimal)wage;
+                var stockCredit = 0m;
+                foreach (var input in inputs)
+                {
+                    if (input.Held >= maximum * input.Quantity) continue;
+                    marginal += input.Quantity * input.Price;
+                    stockCredit += input.Held * input.Price;
+                }
+                if (marginal == 0) return maximum;
+                var affordable = (budget + stockCredit) / marginal;
+                if (affordable >= maximum || !inputs.Any(i => i.Held < maximum * i.Quantity && i.Held > affordable * i.Quantity))
+                    return Math.Min(maximum, affordable);
+                maximum = affordable;
+            }
+            return 0;
+        }
 
         private decimal InputPrice((string Port, string Good) key, int quantity)
         {
@@ -417,7 +599,8 @@ namespace SaltAndLedger.Simulation
                 {
                     if (site.Store.Policy.Rules.Any(r => r.GoodId == output.GoodId && r.SellEnabled))
                         draw = Math.Max(0, row.MarketDemandPerDay - row.SustainableMarketSupplyPerDay);
-                    if (exportCapacity.TryGetValue((site.Store.Id, output.GoodId), out var exports)) draw += exports;
+                    draw += RecordedFlow(exportCapacity, (site.Store.Id, output.GoodId));
+                    draw += RecordedFlow(localWarehouseUse, (site.Store.Id, output.GoodId));
                 }
                 if (site.Pending) draw = Math.Max(draw, row.MarketDemandPerDay);
                 if (site.OutputLimit.HasValue)
@@ -438,6 +621,7 @@ namespace SaltAndLedger.Simulation
 
         private sealed class FacilityForecast
         {
+            internal string? Id { get; }
             internal string Port { get; }
             internal string Employer { get; }
             internal RecipeDefinition Recipe { get; }
@@ -452,14 +636,37 @@ namespace SaltAndLedger.Simulation
             internal long Cash { get; }
             internal CompanyStockpileSnapshot? Store { get; }
 
-            internal FacilityForecast(string port, string employer, RecipeDefinition recipe,
+            internal FacilityForecast(string? id, string port, string employer, RecipeDefinition recipe,
                 int interval, long wage, long nextDue, int rate, int credit, bool pending, int? outputLimit,
                 IReadOnlyDictionary<string, int> stock, long cash, CompanyStockpileSnapshot? store)
             {
-                Port = port; Employer = employer; Recipe = recipe; Interval = interval;
+                Id = id; Port = port; Employer = employer; Recipe = recipe; Interval = interval;
                 Wage = wage; NextDue = nextDue; Rate = rate; Credit = credit; Pending = pending;
                 OutputLimit = outputLimit; Stock = stock; Cash = cash; Store = store;
             }
+        }
+
+        private sealed class FacilityAllocation
+        {
+            internal FacilityForecast Site { get; }
+            internal decimal Headroom { get; }
+            internal IReadOnlyDictionary<string, InputAllocation> Inputs { get; }
+            internal decimal Batches { get; set; }
+            internal decimal Budget { get; set; }
+
+            internal FacilityAllocation(FacilityForecast site, decimal headroom, IReadOnlyDictionary<string, InputAllocation> inputs)
+            { Site = site; Headroom = headroom; Inputs = inputs; }
+        }
+
+        private readonly struct InputAllocation
+        {
+            internal decimal Quantity { get; }
+            internal decimal Feed { get; }
+            internal decimal Held { get; }
+            internal decimal Price { get; }
+
+            internal InputAllocation(decimal quantity, decimal feed, decimal held, decimal price)
+            { Quantity = quantity; Feed = feed; Held = held; Price = price; }
         }
     }
 }

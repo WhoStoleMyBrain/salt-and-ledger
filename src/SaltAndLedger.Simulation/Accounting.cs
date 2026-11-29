@@ -84,6 +84,21 @@ namespace SaltAndLedger.Simulation
         }
         public int GetQuantity(string goodId) => Goods.TryGetValue(goodId, out var good) ? good.Quantity : 0;
         public long GetCostBasis(string goodId) => Goods.TryGetValue(goodId, out var good) ? good.CostBasis : 0;
+
+        public long GetFifoCost(string goodId, int quantity)
+        {
+            if (quantity < 0 || quantity > GetQuantity(goodId)) throw new ArgumentOutOfRangeException(nameof(quantity));
+            if (quantity == 0) return 0;
+            var cost = 0L;
+            foreach (var lot in Goods[goodId].Lots)
+            {
+                var used = Math.Min(quantity, lot.Quantity);
+                cost = checked(cost + (used == lot.Quantity ? lot.CostBasis : lot.Slice(0, used).CostBasis));
+                quantity -= used;
+                if (quantity == 0) break;
+            }
+            return cost;
+        }
     }
 
     public sealed class CompanyFinancialSnapshot

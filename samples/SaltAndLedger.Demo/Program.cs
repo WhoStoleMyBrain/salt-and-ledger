@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using SaltAndLedger.Simulation;
 
-const string usage = "Usage: dotnet run --project samples/SaltAndLedger.Demo -- data/content.json [--world-generation [--config file.json] [--seed int32] [--days 0..10000] [--check] [output.json] | --adaptive-report [--save file.json | [--config file.json] [--seed int32]] [--days 0..10000] | --npc-companies [--check] [output.json] | --grand-commission [--check] | --economic-circulation [--check] [output.json] | --expanding-economy [--reinvestment] [--deep] [--check] [output.json]]";
+const string usage = "Usage: dotnet run --project samples/SaltAndLedger.Demo -- data/content.json [--world-generation [--config file.json] [--seed int32] [--days 0..10000] [--check] [output.json] | --adaptive-report [--save file.json | [--config file.json] [--seed int32]] [--days 0..10000] | --npc-companies [--check] [output.json] | --adaptive-logistics [--check] [output.json] | --grand-commission [--check] | --economic-circulation [--check] [output.json] | --expanding-economy [--reinvestment] [--deep] [--check] [output.json]]";
 if (args.Length == 0) { Console.Error.WriteLine(usage); return 1; }
 try
 {
@@ -22,6 +22,8 @@ try
     {
         case "--grand-commission" when options.Count == 0:
             return GrandCommissionWitness.Run(content);
+        case "--adaptive-logistics":
+            return AdaptiveLogisticsWitness.Run(content, options.SingleOrDefault(), check);
         case "--npc-companies":
             return AdaptiveCompanyWitness.Run(content, options.SingleOrDefault(), check);
         case "--economic-circulation":

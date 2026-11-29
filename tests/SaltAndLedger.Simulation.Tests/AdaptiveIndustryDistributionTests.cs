@@ -33,7 +33,7 @@ public sealed class AdaptiveIndustryDistributionTests
                 Assert.Equal(RunDiagnosticReport.StateFingerprint(result.After),
                     RunDiagnosticReport.StateFingerprint(resumed.Snapshot()));
             }
-            else if (result.After.Ships.Values.Any(ship => ship.IndustrialPolicy != null && ship.CargoUnits > 0))
+            else if (result.After.Ships.Values.Any(ship => ship.Itinerary?.Stops.Any(stop => stop.Commands.Any(order => order.Kind == CargoItineraryCommandKind.LoadFromCompanyTownStock)) == true && ship.CargoUnits > 0))
             {
                 resumed = AdaptiveCompanyWitness.RemoteProductionWorld(content);
                 resumed.RestoreSave(world.CaptureSave());

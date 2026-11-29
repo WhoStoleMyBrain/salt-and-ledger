@@ -27,7 +27,7 @@ public sealed class CirculationGenerationTests
         var current = Identity();
         Assert.DoesNotContain("EconomicRulesVersion", JsonConvert.SerializeObject(historical));
         Assert.DoesNotContain("/economy-v1/", historical.ComparisonGroup);
-        Assert.EndsWith("/economy-v1/companies-v2", current.ComparisonGroup);
+        Assert.EndsWith("/economy-v1/companies-v3", current.ComparisonGroup);
         Assert.NotEqual(historical, current);
         Assert.Equal(historical.GeneratorVersion, current.GeneratorVersion);
         Assert.Equal(historical.ContentVersion, current.ContentVersion);

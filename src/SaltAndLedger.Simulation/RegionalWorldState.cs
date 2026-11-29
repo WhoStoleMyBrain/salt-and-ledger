@@ -935,6 +935,7 @@ namespace SaltAndLedger.Simulation
             private void TradeWarehouses(TradeDirection direction)
             {
                 var buy = direction == TradeDirection.Buy;
+                var arrivals = buy ? IncomingWarehouseCargo() : null;
                 foreach (var store in CompanyStockpiles.Values.OrderBy(s => s.PortId, StringComparer.Ordinal)
                     .ThenBy(s => s.OwnerId, StringComparer.Ordinal))
                 {
@@ -944,7 +945,15 @@ namespace SaltAndLedger.Simulation
                         var port = Ports[store.PortId];
                         var company = Companies[store.OwnerId];
                         var quote = port.Quotes[rule.GoodId];
-                        var selection = WarehouseTradeRules.Preview(store.Policy, rule, rule.GoodId, direction,
+                        var procurement = rule;
+                        if (buy && company.Npc != null && arrivals!.TryGetValue((store.Id, rule.GoodId), out var arriving))
+                        {
+                            var today = RequiredForDueProduction(store.OwnerId, store.PortId, rule.GoodId);
+                            var target = (int)Math.Min(rule.BuyTarget, Math.Max(today, rule.BuyTarget - arriving));
+                            procurement = new WarehouseCommodityRule(rule.GoodId, rule.BuyEnabled, target, rule.MaximumBuyPrice,
+                                rule.SellEnabled, rule.SellReserve, rule.MinimumSellPrice);
+                        }
+                        var selection = WarehouseTradeRules.Preview(store.Policy, procurement, rule.GoodId, direction,
                             quote, port.Inventory.GetQuantity(rule.GoodId), store.Inventory.GetQuantity(rule.GoodId),
                             port.Cash, company.Cash, store.Capacity - store.StoredUnits,
                             command => PreviewLocalTrade(company.Id, port, TradeCalculator.Preview(quote, command,
@@ -1181,7 +1190,7 @@ namespace SaltAndLedger.Simulation
             {
                 for (var action = 0; action < limit; action++)
                 {
-                    var decision = FitCommercialPurchase(RegionalAutomation.Evaluate(View(), shipId));
+                    var decision = RegionalAutomation.Evaluate(View(), shipId);
                     var tradeCount = Trades.Count;
                     var movementCount = Movements.Count;
                     var transferCount = Transfers.Count;

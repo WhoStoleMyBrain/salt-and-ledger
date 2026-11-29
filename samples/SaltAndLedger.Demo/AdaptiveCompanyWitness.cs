@@ -122,7 +122,10 @@ internal static class AdaptiveCompanyWitness
         run.Advance(63);
         var recovered = run.State.PrivateFacilities[factory.Id];
         Require(recovered.Enabled && recovered.BatchesProduced > suspendedBatches,
-            "Production did not resume after paying households absorbed the stock surplus.");
+            "Production did not resume after paying households absorbed the stock surplus. Day " + run.State.Day +
+            ", market bread " + run.State.Ports[Market].Inventory["bread"] + ", flour " + run.State.Ports[Market].Inventory["flour"] +
+            ", portfolio " + string.Join(", ", run.State.Companies[factory.OwnerId].Npc!.Businesses.Select(b =>
+                b.Kind + " " + b.Status + " " + b.ExpectedProfitPerDay)));
     }
 
     private static object Competition(ContentCatalog content)
@@ -322,7 +325,7 @@ internal static class AdaptiveCompanyWitness
         if (npcs.Any(company => result.Before.Companies[company.Id].Npc!.NextReviewDay != company.Npc!.NextReviewDay)) yield return "Planning";
         if (state.Ships.Values.Any(ship => !ship.IsPlayer && ship.RemainingTravelDays > 0)) yield return "Voyage";
         if (npcs.Any(company => company.Npc!.Businesses.Any(business => business.Status == NpcBusinessStatus.Draining ||
-            business.Status == NpcBusinessStatus.Positioning))) yield return "Reassignment";
+            business.Status == NpcBusinessStatus.Positioning || business.ReplacementRoute != null))) yield return "Reassignment";
         if (state.PrivateFacilities.Values.Any(site => site.OwnerId != Player && !site.IsOperational)) yield return "Construction";
         if (result.PrivateProduction.Any(production => production.OwnerId != Player && production.Outcome == ScheduledProductionOutcome.Produced))
             yield return "Production";

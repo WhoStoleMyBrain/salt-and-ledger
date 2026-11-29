@@ -13,8 +13,9 @@ namespace SaltAndLedger.Simulation
             if (policy == null) throw new ArgumentNullException(nameof(policy));
             var ship = snapshot.Ships[shipId];
             if (snapshot.RunIdentity?.ItineraryVersion != policy.Version || !snapshot.UsesPooledCompanyStorage ||
-                snapshot.QuantityScale != EconomicUnits.QuantityScale || !ship.IsPlayer)
-                throw new InvalidOperationException("Cargo itineraries require a player ship in a new v3 pooled itinerary run.");
+                snapshot.QuantityScale != EconomicUnits.QuantityScale ||
+                (!ship.IsPlayer && snapshot.Companies[ship.OwnerId].Npc == null))
+                throw new InvalidOperationException("Cargo itineraries require a player or company-controlled ship in a pooled itinerary run.");
             for (var i = 0; i < policy.Stops.Count; i++)
             {
                 var stop = policy.Stops[i];
@@ -24,8 +25,13 @@ namespace SaltAndLedger.Simulation
                 {
                     _ = ship.Cargo[command.GoodId];
                     if (IsMarket(command.Kind)) _ = port.Quotes[command.GoodId];
+                    if (command.ResalePortId != null && (command.ResalePortId == stop.PortId ||
+                        !policy.Stops.Any(s => s.PortId == command.ResalePortId && s.Commands.Any(c =>
+                            c.Kind == CargoItineraryCommandKind.SellToMarket && c.GoodId == command.GoodId))))
+                        throw new ArgumentException("A paired purchase needs a matching sale order at another stop.", nameof(policy));
                     if (command.Kind == CargoItineraryCommandKind.DeliverContract)
                     {
+                        if (!ship.IsPlayer) throw new ArgumentException("Only player ships can accept contract orders.", nameof(policy));
                         var contract = snapshot.Opportunities?.Entries.SingleOrDefault(item => item.Id == command.ContractId);
                         if (contract != null && (contract.IsProject || contract.PortId != stop.PortId || contract.GoodId != command.GoodId))
                             throw new ArgumentException("A contract delivery must name its issuing town and required good.", nameof(policy));
@@ -43,7 +49,6 @@ namespace SaltAndLedger.Simulation
             if (policy == null || progress == null)
                 return Status(snapshot, shipId, 0, 0, CargoItineraryDecisionKind.Paused,
                     CargoItineraryBlockReason.Disabled, "No cargo itinerary is applied.");
-            ValidatePolicy(snapshot, shipId, policy);
             var stop = policy.Stops[progress.StopIndex];
             if (!ship.AutomationEnabled)
                 return Status(snapshot, shipId, progress.StopIndex, progress.ActionIndex, CargoItineraryDecisionKind.Paused,
@@ -69,13 +74,19 @@ namespace SaltAndLedger.Simulation
                     "This stop's orders are finished; sail to " + snapshot.Ports[policy.Stops[(progress.StopIndex + 1) % policy.Stops.Count].PortId].Name + ".",
                     progress.StopIndex, progress.ActionIndex,
                     departure: new SailCommand(policy.Stops[(progress.StopIndex + 1) % policy.Stops.Count].PortId));
-            return PreviewCommand(snapshot, shipId, policy, progress.StopIndex, progress.ActionIndex);
+            return PreviewValidatedCommand(snapshot, shipId, policy, progress.StopIndex, progress.ActionIndex);
         }
 
         public static CargoItineraryDecision PreviewCommand(RegionalWorldSnapshot snapshot, string shipId,
             CargoItineraryPolicy policy, int stopIndex, int actionIndex)
         {
             ValidatePolicy(snapshot, shipId, policy);
+            return PreviewValidatedCommand(snapshot, shipId, policy, stopIndex, actionIndex);
+        }
+
+        private static CargoItineraryDecision PreviewValidatedCommand(RegionalWorldSnapshot snapshot, string shipId,
+            CargoItineraryPolicy policy, int stopIndex, int actionIndex)
+        {
             if (stopIndex < 0 || stopIndex >= policy.Stops.Count || actionIndex < 0 || actionIndex >= policy.Stops[stopIndex].Commands.Count)
                 throw new ArgumentOutOfRangeException(nameof(actionIndex));
             var command = policy.Stops[stopIndex].Commands[actionIndex];
@@ -92,6 +103,13 @@ namespace SaltAndLedger.Simulation
                     command.ShortagePolicy == CargoItineraryShortagePolicy.Skip ? CargoItineraryDecisionKind.Skip : CargoItineraryDecisionKind.Wait,
                     reason, (command.ShortagePolicy == CargoItineraryShortagePolicy.Skip ? "Skip this visit: " : "Waiting at " + port.Name + ": ") + text,
                     stopIndex, actionIndex, command);
+            if (acquiring && !ship.IsPlayer && snapshot.Companies[ship.OwnerId].Npc!.Businesses.Any(b => b.AssetId == shipId &&
+                (b.Status == NpcBusinessStatus.Draining ||
+                 (b.ReplacementRoute != null && b.Route?.Identity != b.ReplacementRoute.Identity &&
+                  b.ReplacementRoute.Legs.All(l =>
+                      (l.SourceFacilityId == null || snapshot.PrivateFacilities[l.SourceFacilityId].IsOperational) &&
+                      (l.DestinationFacilityId == null || snapshot.PrivateFacilities[l.DestinationFacilityId].IsOperational))))))
+                return Block(CargoItineraryBlockReason.AssignmentTransition, "Complete deliveries with the remaining cargo before taking on a new assignment.");
             if (acquiring && free < minimum)
                 return Block(CargoItineraryBlockReason.CargoFull, "Hold has " + Quantity(free) + " free; free space for " + Quantity(minimum) + " " + command.GoodId + ".");
             var contract = command.Kind == CargoItineraryCommandKind.DeliverContract
@@ -124,7 +142,9 @@ namespace SaltAndLedger.Simulation
             {
                 if (!snapshot.CompanyStockpiles.TryGetValue(CompanyStockpileSnapshot.StoreId(ship.OwnerId, port.Id), out var store))
                     return Block(CargoItineraryBlockReason.MissingCompanyStock, "Build owned industry or complete a Trading Depot here to create company town stock.");
-                var source = loading ? Math.Max(0, store.Inventory[command.GoodId] - command.WarehouseReserve) : cargo;
+                var operatingReserve = !ship.IsPlayer && loading
+                    ? store.Policy.Rules.FirstOrDefault(r => r.GoodId == command.GoodId && r.BuyEnabled)?.BuyTarget ?? 0 : 0;
+                var source = loading ? Math.Max(0, store.Inventory[command.GoodId] - Math.Max(operatingReserve, command.WarehouseReserve)) : cargo;
                 var space = loading ? free : store.Capacity - store.StoredUnits;
                 var quantity = Whole(Math.Min(command.MaximumQuantity, Math.Min(source, space)));
                 if (quantity < minimum)
@@ -164,11 +184,87 @@ namespace SaltAndLedger.Simulation
                     return Block(CargoItineraryBlockReason.MarketFunds, "Market has " + Money(port.MarketCash) + " coins; can afford " + Quantity(selected) + " " + command.GoodId + " under this order. Retain cargo or skip.");
                 return Block(CargoItineraryBlockReason.AccountCapacity, "The receiving cash account has insufficient numeric headroom.");
             }
+            if (command.ResalePortId != null)
+            {
+                var destination = snapshot.Ports[command.ResalePortId];
+                var destinationStock = destination.Inventory[command.GoodId];
+                var feeDenominator = snapshot.Circulation?.Configuration.FeesEnabled == true ? CirculationConfiguration.FeeDenominator : 0;
+                var maximum = Math.Min(Math.Max(0, selected - cargo), Math.Max(0, int.MaxValue - destinationStock - cargo));
+                var payingCash = destination.MarketCash;
+                if (cargo > 0 && cargo <= int.MaxValue - destinationStock &&
+                    destination.Quotes[command.GoodId].FitsBudget(TradeDirection.Sell, destinationStock, cargo, payingCash))
+                    payingCash -= destination.Quotes[command.GoodId].Price(new TradeCommand(TradeDirection.Sell, command.GoodId, cargo), destinationStock).TotalAmount;
+                else if (cargo > 0) payingCash = 0;
+                selected = RegionalWorldState.LargestAvailableShipment(quote, destination.Quotes[command.GoodId], stock,
+                    destinationStock + Math.Min(cargo, int.MaxValue - destinationStock), snapshot.QuantityScale,
+                    maximum / snapshot.QuantityScale, budget, payingCash, feeDenominator) * snapshot.QuantityScale;
+                if (selected < minimum)
+                    return Block(CargoItineraryBlockReason.PriceLimit, "Current destination quotes and funding do not clear a profitable new purchase.");
+            }
+            if (command.ProtectCostBasis)
+            {
+                var costs = snapshot.Accounting.Stores["ship:" + shipId];
+                selected = LargestCoveredSale(snapshot, shipId, port.Id, command.GoodId, quote, stock, selected, minimum, costs);
+                if (selected == 0)
+                    return Block(CargoItineraryBlockReason.PriceLimit, "Net proceeds do not recover this cargo's FIFO acquisition cost.");
+            }
             var trade = new PortTradeCommand(port.Id, direction, command.GoodId, selected);
             var preview = snapshot.PreviewTrade(shipId, port.Id, trade.Trade);
             return new CargoItineraryDecision(snapshot, shipId, CargoItineraryDecisionKind.Execute, CargoItineraryBlockReason.None,
                 (buying ? "Buy " : "Sell ") + Quantity(selected) + " " + command.GoodId + " for exactly " + Money(preview.ExecutedAmount) + " coins at current quotes; then advance.",
                 stopIndex, actionIndex, command, trade: trade, preview: preview);
+        }
+
+        internal static int LargestCoveredSale(RegionalWorldSnapshot snapshot, string ship, string port, string good,
+            MarketQuote quote, int stock, int maximum, int minimum, InventoryCostSnapshot costs)
+        {
+            bool Covered(int quantity) => quantity > 0 && snapshot.PreviewTrade(ship, port,
+                new TradeCommand(TradeDirection.Sell, good, quantity)).NetProceeds >= costs.GetFifoCost(good, quantity);
+            if (Covered(maximum)) return maximum;
+
+            // FIFO lot boundaries change the acquisition cost slope. Within each lot, marginal
+            // bids decline. Look for a profitable prefix on either side of that lot's margin peak.
+            var best = 0;
+            var offset = 0L;
+            var step = EconomicUnits.QuantityScale;
+            var fee = snapshot.Circulation?.Configuration.FeesEnabled == true ? CirculationConfiguration.FeeDenominator : 0;
+            foreach (var lot in costs.Goods[good].Lots)
+            {
+                var lower = (int)Math.Max(minimum / step, (offset + step - 1) / step);
+                offset += lot.Quantity;
+                var upper = (int)Math.Min(maximum / step, offset / step);
+                if (lower > upper) { if (offset >= maximum) break; continue; }
+                if (Covered(upper * step)) best = upper * step;
+                else
+                {
+                    var peakLow = lower;
+                    var peakHigh = upper;
+                    while (peakLow < peakHigh)
+                    {
+                        var middle = (peakLow + peakHigh + 1) / 2;
+                        var bid = quote.Pricing?.PriceAtEdge(TradeDirection.Sell, stock + middle * step) ?? quote.Bid;
+                        var net = fee == 0 ? bid : bid * (fee - 1m) / fee;
+                        if (net * lot.OriginalQuantity >= lot.OriginalCost) peakLow = middle;
+                        else peakHigh = middle - 1;
+                    }
+                    for (var probe = Math.Min(upper, peakLow + 1); probe >= Math.Max(lower, peakLow - 1); probe--)
+                    {
+                        if (!Covered(probe * step)) continue;
+                        var lo = probe;
+                        var hi = upper;
+                        while (lo < hi)
+                        {
+                            var middle = (lo + hi + 1) / 2;
+                            if (Covered(middle * step)) lo = middle;
+                            else hi = middle - 1;
+                        }
+                        best = Math.Max(best, lo * step);
+                        break;
+                    }
+                }
+                if (offset >= maximum) break;
+            }
+            return best;
         }
 
         private static bool IsMarket(CargoItineraryCommandKind kind) => kind == CargoItineraryCommandKind.BuyFromMarket || kind == CargoItineraryCommandKind.SellToMarket;

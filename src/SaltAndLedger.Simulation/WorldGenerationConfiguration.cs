@@ -90,6 +90,15 @@ namespace SaltAndLedger.Simulation
         public int MinimumProfitPerDay { get; }
         public int MaximumPaybackDays { get; }
         public int SwitchingImprovementPercent { get; }
+        public int MaximumItineraryStops { get; }
+        public int RouteSearchBudget { get; }
+        public int RouteAlternativesPerStop { get; }
+        public int RouteImprovementPercent { get; }
+        public int FleetCommitmentDays { get; }
+        public int FleetSwitchingCost { get; }
+        public int FreightReliabilityPercent { get; }
+        public int IntegratedInvestmentMinimumProfit { get; }
+        public int CargoRecoveryDays { get; }
         public int ProfitWeight { get; }
         public int ReturnWeight { get; }
         public int ReliabilityWeight { get; }
@@ -117,7 +126,10 @@ namespace SaltAndLedger.Simulation
             int selectionBandPercent = 25, GenerationRange? riskTolerance = null, GenerationRange? liquidityPreference = null,
             GenerationRange? adaptability = null, GenerationRange? exploration = null, int establishedCompanyPercent = 45,
             int investorCompanyPercent = 15, int establishedSiteLimit = 1, int establishedExtraShips = 1,
-            int establishedCashPercent = 55, int investorCashPercent = 150, int initialSiteStockBatches = 2)
+            int establishedCashPercent = 55, int investorCashPercent = 150, int initialSiteStockBatches = 2,
+            int maximumItineraryStops = 4, int routeSearchBudget = 36, int routeAlternativesPerStop = 4,
+            int routeImprovementPercent = 12, int fleetCommitmentDays = 24, int fleetSwitchingCost = 12,
+            int freightReliabilityPercent = 75, int integratedInvestmentMinimumProfit = 2, int cargoRecoveryDays = 24)
         {
             TradersPerTownPermille = tradersPerTownPermille; MinimumCount = minimumCount; MaximumCount = maximumCount;
             StartingCash = startingCash ?? new GenerationRange(800, 1200);
@@ -140,6 +152,11 @@ namespace SaltAndLedger.Simulation
             EstablishedSiteLimit = establishedSiteLimit; EstablishedExtraShips = establishedExtraShips;
             EstablishedCashPercent = establishedCashPercent; InvestorCashPercent = investorCashPercent;
             InitialSiteStockBatches = initialSiteStockBatches;
+            MaximumItineraryStops = maximumItineraryStops; RouteSearchBudget = routeSearchBudget;
+            RouteAlternativesPerStop = routeAlternativesPerStop; RouteImprovementPercent = routeImprovementPercent;
+            FleetCommitmentDays = fleetCommitmentDays; FleetSwitchingCost = fleetSwitchingCost;
+            FreightReliabilityPercent = freightReliabilityPercent; IntegratedInvestmentMinimumProfit = integratedInvestmentMinimumProfit;
+            CargoRecoveryDays = cargoRecoveryDays;
         }
 
         internal void ValidateAdaptiveSettings()
@@ -156,6 +173,15 @@ namespace SaltAndLedger.Simulation
             Check(MinimumProfitPerDay, 0, 1000, "minimumProfitPerDay");
             Check(MaximumPaybackDays, 1, 3650, "maximumPaybackDays");
             Check(SwitchingImprovementPercent, 0, 500, "switchingImprovementPercent");
+            Check(MaximumItineraryStops, 2, CargoItineraryPolicy.MaximumStops, "maximumItineraryStops");
+            Check(RouteSearchBudget, 1, 256, "routeSearchBudget");
+            Check(RouteAlternativesPerStop, 1, 16, "routeAlternativesPerStop");
+            Check(RouteImprovementPercent, 0, 500, "routeImprovementPercent");
+            Check(FleetCommitmentDays, 1, 365, "fleetCommitmentDays");
+            Check(FleetSwitchingCost, 0, 10000, "fleetSwitchingCost");
+            Check(FreightReliabilityPercent, 1, 100, "freightReliabilityPercent");
+            Check(IntegratedInvestmentMinimumProfit, 0, 1000, "integratedInvestmentMinimumProfit");
+            Check(CargoRecoveryDays, 1, 365, "cargoRecoveryDays");
             Check(ProfitWeight, 1, 1000, "profitWeight");
             Check(ReturnWeight, 0, 1000, "returnWeight");
             Check(ReliabilityWeight, 0, 1000, "reliabilityWeight");
@@ -342,7 +368,9 @@ namespace SaltAndLedger.Simulation
                 "commitmentDays", "candidateLimit", "diagnosticLimit", "minimumProfitPerDay", "maximumPaybackDays", "switchingImprovementPercent",
                 "profitWeight", "returnWeight", "reliabilityWeight", "selectionBandPercent", "riskTolerance", "liquidityPreference", "adaptability", "exploration",
                 "establishedCompanyPercent", "investorCompanyPercent", "establishedSiteLimit", "establishedExtraShips", "establishedCashPercent",
-                "investorCashPercent", "initialSiteStockBatches");
+                "investorCashPercent", "initialSiteStockBatches", "maximumItineraryStops", "routeSearchBudget", "routeAlternativesPerStop",
+                "routeImprovementPercent", "fleetCommitmentDays", "fleetSwitchingCost", "freightReliabilityPercent",
+                "integratedInvestmentMinimumProfit", "cargoRecoveryDays");
             Keys((JObject)root["institutions"]!, "startingPortIndex", "mintPortIndex", "silverPortIndex", "shipyardPortIndex");
             foreach (var property in ((JObject)root["geography"]!).Properties())
                 if (property.Value.Type != JTokenType.Integer) throw new WorldGenerationException(property.Path + " must be an integer.");

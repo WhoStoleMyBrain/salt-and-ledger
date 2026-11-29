@@ -187,6 +187,15 @@
       "minimumProfitPerDay": 1,
       "maximumPaybackDays": 180,
       "switchingImprovementPercent": 20,
+      "maximumItineraryStops": 4,
+      "routeSearchBudget": 36,
+      "routeAlternativesPerStop": 4,
+      "routeImprovementPercent": 12,
+      "fleetCommitmentDays": 24,
+      "fleetSwitchingCost": 12,
+      "freightReliabilityPercent": 75,
+      "integratedInvestmentMinimumProfit": 2,
+      "cargoRecoveryDays": 24,
       "profitWeight": 100,
       "returnWeight": 40,
       "reliabilityWeight": 30,
@@ -238,7 +247,7 @@
     {
       "Seed": -42,
       "GeneratorVersion": 4,
-      "ConfigurationFingerprint": "d40990ad2cee6cca19ed4ebfc02a61c4fe19dada14155629ab3ee6729c5aafcd",
+      "ConfigurationFingerprint": "565301f7030e2cda5ef4b9f860da354078040f762b62cce5afb13129c8c2a9bb",
       "Quality": {
         "TownCount": 8,
         "LaneCount": 10,
@@ -613,14 +622,14 @@
         "AllAccountCash": "230060000",
         "Population": 298,
         "PlayerCash": 18000000,
-        "StateChecksum": "dc04c07c2cc604972ced9e9ff66dac799f2a6df4099c4f2c23b6c8e4989c6fd7"
+        "StateChecksum": "0e846f18ca865598b0187e49f698df384bcab48b9209adac7aaa65630c614dd3"
       },
       "DeterministicContinuationChecked": true
     },
     {
       "Seed": 42,
       "GeneratorVersion": 4,
-      "ConfigurationFingerprint": "d40990ad2cee6cca19ed4ebfc02a61c4fe19dada14155629ab3ee6729c5aafcd",
+      "ConfigurationFingerprint": "565301f7030e2cda5ef4b9f860da354078040f762b62cce5afb13129c8c2a9bb",
       "Quality": {
         "TownCount": 8,
         "LaneCount": 10,
@@ -990,14 +999,14 @@
         "AllAccountCash": "270100000",
         "Population": 377,
         "PlayerCash": 18000000,
-        "StateChecksum": "8a1da7c94b50d9fde8eac8436b6ff9a9fe2fa6e21281f2606e67165933df0bd6"
+        "StateChecksum": "b2582bf773fb1b3256c2327c231e58641113ec96ad97556195abd113c2892682"
       },
       "DeterministicContinuationChecked": true
     },
     {
       "Seed": 99,
       "GeneratorVersion": 4,
-      "ConfigurationFingerprint": "d40990ad2cee6cca19ed4ebfc02a61c4fe19dada14155629ab3ee6729c5aafcd",
+      "ConfigurationFingerprint": "565301f7030e2cda5ef4b9f860da354078040f762b62cce5afb13129c8c2a9bb",
       "Quality": {
         "TownCount": 8,
         "LaneCount": 10,
@@ -1370,16 +1379,16 @@
         "Day": 30,
         "Revision": 30,
         "AllAccountCash": "277690000",
-        "Population": 333,
+        "Population": 334,
         "PlayerCash": 18000000,
-        "StateChecksum": "c53161a51983e9ea3f583025ab36dc5d1a23d4540ea897a499cb5bfb5392451b"
+        "StateChecksum": "ce7f41cbaec81352c81c98bed353aba936553acb80aa21664531ee0ab28a6fd0"
       },
       "DeterministicContinuationChecked": true
     },
     {
       "Seed": -2147483648,
       "GeneratorVersion": 4,
-      "ConfigurationFingerprint": "d40990ad2cee6cca19ed4ebfc02a61c4fe19dada14155629ab3ee6729c5aafcd",
+      "ConfigurationFingerprint": "565301f7030e2cda5ef4b9f860da354078040f762b62cce5afb13129c8c2a9bb",
       "Quality": {
         "TownCount": 12,
         "LaneCount": 14,
@@ -1867,14 +1876,14 @@
         "AllAccountCash": "351790000",
         "Population": 473,
         "PlayerCash": 18000000,
-        "StateChecksum": "98092ce42430c82f0391a77299eceee06936f0c24067b6aa4cf8485702ed78ec"
+        "StateChecksum": "265921aba8194ad8c4c87a622e7ebce1e922a8776b145397f12b118011ecd88f"
       },
       "DeterministicContinuationChecked": true
     },
     {
       "Seed": 2147483647,
       "GeneratorVersion": 4,
-      "ConfigurationFingerprint": "d40990ad2cee6cca19ed4ebfc02a61c4fe19dada14155629ab3ee6729c5aafcd",
+      "ConfigurationFingerprint": "565301f7030e2cda5ef4b9f860da354078040f762b62cce5afb13129c8c2a9bb",
       "Quality": {
         "TownCount": 9,
         "LaneCount": 11,
@@ -2278,7 +2287,7 @@
         "AllAccountCash": "309830000",
         "Population": 417,
         "PlayerCash": 18000000,
-        "StateChecksum": "5af33585242450b52689ec1e79ce9bf3c720436e6c84d9ac9e1e8bfeb1674f4b"
+        "StateChecksum": "370aac35c54edb5e2d5c3c58d1429f96437cd937c74f5a3fb1f5c3038f61ad60"
       },
       "DeterministicContinuationChecked": true
     }

@@ -145,6 +145,45 @@ public sealed class RegionalEconomicAnalysisTests
         Assert.Throws<WorldSaveException>(() => WorldSaveCodec.Load(Content(), invalid.ToString(Newtonsoft.Json.Formatting.None)));
     }
 
+    [Fact]
+    public void ExactGrainFlowIsAllocatedToTheExistingMillBeforeNewCapacity()
+    {
+        var content = Content();
+        var farm = new ScheduledFacilityConfiguration(new BuildingInstance("farm", "farm", "harvest_grain"),
+            2, outputStockLimit: 80 * Unit);
+        RegionalPortConfiguration Port(string id, bool growing) => new(
+            new PortConfiguration(id, content.Goods.Select(g => new MarketQuote(g.Id, g.Id == "flour" ? 40 : 3,
+                g.Id == "flour" ? 41 : 4)), 4000 * Unit, growing ? new[] { farm.Instance } : Array.Empty<BuildingInstance>()),
+            id, 0, 0, growing ? new[] { farm } : Array.Empty<ScheduledFacilityConfiguration>(),
+            new[] { new ConsumptionConfiguration("food", "bread", Unit, 4, kind: ConsumptionKind.Essential) },
+            settlement: new SettlementConfiguration(30, 500 * Unit, quantityScale: Unit));
+        var mill = new IndustryBlueprint("mill_site", "mill", "mill_flour", 100 * Unit, 1, 32 * Unit,
+            new[] { "town" }, wagePerBatch: 2 * Unit);
+        var world = new RegionalWorldState(content, new[] { Port("town", true), Port("other", false) },
+            new[] { new SeaRoute("town", "other", 100) },
+            new[] { new RegionalShipConfiguration(new ShipConfiguration("ship", 6 * Unit, "town"), "owner", "Player", 0, 100, isPlayer: true) },
+            companies: new[] { new CompanyConfiguration("owner", 1000 * Unit) }, industryBlueprints: new[] { mill },
+            initialFacilities: new[] { new PrivateFacilityConfiguration("mill", "owner", "town", mill.Id) },
+            runIdentity: new RunIdentity(null, RunScenario.MerchantCharter, economicRulesVersion: 0,
+                generationConfiguration: DiagnosticGenerationSettings.AllowLocalSupplyChains),
+            economy: ExpandingEconomyConfiguration.CreateDefault("town", "other"));
+        world.ConfigureWarehouse("owner", "town", new WarehousePolicy(0, new[]
+        {
+            new WarehouseCommodityRule("grain", true, 4 * Unit, 0, false, 0, 0),
+            new WarehouseCommodityRule("flour", false, 0, 0, true, 0, 0)
+        }), world.Snapshot());
+
+        var before = Economy(world);
+        Assert.Equal(Unit, before["town", "flour"].SustainableSupplyPerDay);
+        Assert.Equal(2 * Unit, before["town", "grain"].EffectiveIndustrialDemandPerDay);
+        Assert.Equal(1, before.EstimateExistingSupply("mill", 100));
+        Assert.Equal(0.5m, before.EstimateExistingSupply("mill", 50));
+        Assert.Equal(0, before.EstimateNewSupply("town", content.GetRecipe("mill_flour"), 1, 100));
+        for (var day = 0; day < 24; day++) world.AdvanceDay();
+        Assert.True(world.Snapshot().PrivateFacilities["mill"].BatchesProduced > 0);
+        Assert.True(world.Snapshot().Accounting.Companies["owner"].OperatingSurplusAfterExpenses > 0);
+    }
+
     private static RegionalEconomicAnalysis Economy(RegionalWorldState world) =>
         RegionalEconomicAnalysis.Build(world.Snapshot(), Content());
 

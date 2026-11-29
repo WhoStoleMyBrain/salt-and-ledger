@@ -48,6 +48,8 @@ jobs:
         run: dotnet run --project samples/SaltAndLedger.Demo --configuration Release --no-build -- data/content.json --expanding-economy --check
       - name: Verify adaptive company witnesses
         run: dotnet run --project samples/SaltAndLedger.Demo --configuration Release --no-build -- data/content.json --npc-companies --check
+      - name: Verify autonomous adaptive logistics
+        run: dotnet run --project samples/SaltAndLedger.Demo --configuration Release --no-build -- data/content.json --adaptive-logistics --check
       - name: Prepare Unity integration assets
         run: python tools/prepare_unity.py
       - name: Check Unity integration asset freshness

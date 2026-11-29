@@ -3,9 +3,9 @@ using Newtonsoft.Json;
 
 namespace SaltAndLedger.Simulation
 {
-    public enum NpcBusinessKind { Trade, Industry, Distribution }
+    public enum NpcBusinessKind { Trade, Industry, Distribution, Freight }
     public enum NpcBusinessStatus { Active, Draining, Suspended, Positioning, Building }
-    public enum NpcOpportunityKind { NewRoute, ExpandRoute, RedistributeSurplus, SupplyInput, NewProduction, ExpandProduction, SupportProduction }
+    public enum NpcOpportunityKind { NewRoute, ExpandRoute, RedistributeSurplus, SupplyInput, NewProduction, ExpandProduction, SupportProduction, InternalFreight, ReassignShip, IndustrialDistribution }
     public enum NpcOpportunityDuration { Temporary, Recurring, Structural }
 
     [JsonObject(ItemRequired = Required.AllowNull)]
@@ -76,17 +76,19 @@ namespace SaltAndLedger.Simulation
         public long RealizedProfit { get; }
         public long LastReviewedProfit { get; }
         public long LastMeasurementDay { get; }
-        public int ShipmentQuantity { get; }
-        public long MinimumSalePrice { get; }
         public NpcOpportunityDuration Duration { get; }
         public string? LinkedFacilityId { get; }
+        public NpcRoutePlan? Route { get; }
+        public NpcRoutePlan? ReplacementRoute { get; }
+        public long? CargoBlockedSinceDay { get; }
 
         [JsonConstructor]
         public NpcBusinessState(string id, NpcBusinessKind kind, string assetId, string sourcePortId,
             string destinationPortId, string goodId, string? blueprintId, long startedDay, long expectedProfitPerDay,
             long observedProfitPerDay, NpcBusinessStatus status, long reviewDay, long realizedProfit = 0,
-            long lastReviewedProfit = 0, int shipmentQuantity = 0, long minimumSalePrice = 1,
-            NpcOpportunityDuration duration = NpcOpportunityDuration.Structural, string? linkedFacilityId = null, long? lastMeasurementDay = null)
+            long lastReviewedProfit = 0,
+            NpcOpportunityDuration duration = NpcOpportunityDuration.Structural, string? linkedFacilityId = null, long? lastMeasurementDay = null,
+            NpcRoutePlan? route = null, NpcRoutePlan? replacementRoute = null, long? cargoBlockedSinceDay = null)
         {
             Id = id;
             Kind = kind;
@@ -103,19 +105,24 @@ namespace SaltAndLedger.Simulation
             RealizedProfit = realizedProfit;
             LastReviewedProfit = lastReviewedProfit;
             LastMeasurementDay = lastMeasurementDay ?? startedDay;
-            ShipmentQuantity = shipmentQuantity;
-            MinimumSalePrice = minimumSalePrice;
             Duration = duration;
             LinkedFacilityId = linkedFacilityId;
+            Route = route;
+            ReplacementRoute = replacementRoute;
+            CargoBlockedSinceDay = cargoBlockedSinceDay;
         }
 
         internal NpcBusinessState With(long? expectedProfitPerDay = null, long? observedProfitPerDay = null,
             NpcBusinessStatus? status = null, long? reviewDay = null, long? realizedProfit = null,
-            long? lastReviewedProfit = null, string? destinationPortId = null, long? lastMeasurementDay = null) =>
+            long? lastReviewedProfit = null, string? destinationPortId = null, long? lastMeasurementDay = null,
+            NpcRoutePlan? replacementRoute = null, long? cargoBlockedSinceDay = null, bool clearCargoBlock = false,
+            bool clearReplacement = false) =>
             new NpcBusinessState(Id, Kind, AssetId, SourcePortId, destinationPortId ?? DestinationPortId, GoodId, BlueprintId,
                 StartedDay, expectedProfitPerDay ?? ExpectedProfitPerDay, observedProfitPerDay ?? ObservedProfitPerDay,
                 status ?? Status, reviewDay ?? ReviewDay, realizedProfit ?? RealizedProfit, lastReviewedProfit ?? LastReviewedProfit,
-                ShipmentQuantity, MinimumSalePrice, Duration, LinkedFacilityId, lastMeasurementDay ?? LastMeasurementDay);
+                Duration, LinkedFacilityId, lastMeasurementDay ?? LastMeasurementDay,
+                Route, clearReplacement ? null : replacementRoute ?? ReplacementRoute,
+                clearCargoBlock ? null : cargoBlockedSinceDay ?? CargoBlockedSinceDay);
     }
 
     [JsonObject(ItemRequired = Required.AllowNull)]
@@ -137,21 +144,32 @@ namespace SaltAndLedger.Simulation
         public long Score { get; }
         public string Reason { get; }
         public bool Selected { get; }
+        public NpcRoutePlan? Route { get; }
+        public string? ShipId { get; }
+        public long CurrentContributionPerDay { get; }
+        public long SwitchingCost { get; }
+        public long MinimumImprovementPerDay { get; }
+        public long? CommittedUntilDay { get; }
 
         [JsonConstructor]
         public NpcOpportunityEvaluation(string id, NpcOpportunityKind kind, string sourcePortId, string destinationPortId,
             string goodId, NpcOpportunityDuration duration, long profitPerDay, long investment, long paybackDays,
-            long profitScore, long returnScore, long reliabilityScore, long preferenceScore, long score, string reason, bool selected)
+            long profitScore, long returnScore, long reliabilityScore, long preferenceScore, long score, string reason, bool selected,
+            NpcRoutePlan? route = null, string? shipId = null, long currentContributionPerDay = 0, long switchingCost = 0,
+            long minimumImprovementPerDay = 0, long? committedUntilDay = null)
         {
             Id = id; Kind = kind; SourcePortId = sourcePortId; DestinationPortId = destinationPortId; GoodId = goodId;
             Duration = duration; ProfitPerDay = profitPerDay; Investment = investment; PaybackDays = paybackDays;
             ProfitScore = profitScore; ReturnScore = returnScore; ReliabilityScore = reliabilityScore;
             PreferenceScore = preferenceScore; Score = score; Reason = reason; Selected = selected;
+            Route = route; ShipId = shipId; CurrentContributionPerDay = currentContributionPerDay; SwitchingCost = switchingCost;
+            MinimumImprovementPerDay = minimumImprovementPerDay; CommittedUntilDay = committedUntilDay;
         }
 
         internal NpcOpportunityEvaluation WithResult(string reason, bool selected) =>
             new NpcOpportunityEvaluation(Id, Kind, SourcePortId, DestinationPortId, GoodId, Duration, ProfitPerDay,
-                Investment, PaybackDays, ProfitScore, ReturnScore, ReliabilityScore, PreferenceScore, Score, reason, selected);
+                Investment, PaybackDays, ProfitScore, ReturnScore, ReliabilityScore, PreferenceScore, Score, reason, selected,
+                Route, ShipId, CurrentContributionPerDay, SwitchingCost, MinimumImprovementPerDay, CommittedUntilDay);
     }
 
     internal sealed class NpcCandidate
@@ -169,22 +187,28 @@ namespace SaltAndLedger.Simulation
         internal string? BlueprintId { get; }
         internal string? Blocker { get; }
         internal int Quantity { get; }
-        internal long MinimumSalePrice { get; }
         internal int DistributionQuantity { get; }
         internal string? LinkedFacilityId { get; }
+        internal NpcRoutePlan? Route { get; }
+        internal long CurrentContribution { get; }
+        internal long SwitchingCost { get; }
+        internal long MinimumImprovement { get; }
+        internal long? CommittedUntil { get; }
         internal bool Industry => Kind == NpcOpportunityKind.NewProduction || Kind == NpcOpportunityKind.ExpandProduction ||
             Kind == NpcOpportunityKind.SupportProduction;
 
         internal NpcCandidate(string id, NpcOpportunityKind kind, string sourcePortId, string destinationPortId,
             string goodId, NpcOpportunityDuration duration, long profitPerDay, long investment, int reliability,
             string? assetId = null, string? blueprintId = null, string? blocker = null, int quantity = 0,
-            long minimumSalePrice = 1, int distributionQuantity = 0, string? linkedFacilityId = null)
+            int distributionQuantity = 0, string? linkedFacilityId = null, NpcRoutePlan? route = null,
+            long currentContribution = 0, long switchingCost = 0, long minimumImprovement = 0, long? committedUntil = null)
         {
             Id = id; Kind = kind; SourcePortId = sourcePortId; DestinationPortId = destinationPortId; GoodId = goodId;
             Duration = duration; ProfitPerDay = profitPerDay; Investment = investment; Reliability = reliability;
             AssetId = assetId; BlueprintId = blueprintId; Blocker = blocker; Quantity = quantity;
             DistributionQuantity = distributionQuantity; LinkedFacilityId = linkedFacilityId;
-            MinimumSalePrice = minimumSalePrice;
+            Route = route; CurrentContribution = currentContribution; SwitchingCost = switchingCost;
+            MinimumImprovement = minimumImprovement; CommittedUntil = committedUntil;
         }
     }
 }

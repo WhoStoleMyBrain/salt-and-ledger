@@ -103,14 +103,21 @@ namespace SaltAndLedger.UnityHost
                 var card = Panel(adaptiveRows, null, "run-card");
                 Text(card, null, business.Kind + " · " + Session.Content.GetGood(business.GoodId).Name +
                     " · " + business.Status, "run-heading");
-                var performance = business.Kind == NpcBusinessKind.Distribution
-                    ? "Profit attributed to linked facility " + business.LinkedFacilityId
-                    : "Expected " + CoinsPerDay(business.ExpectedProfitPerDay) + " · last recorded " +
-                        CoinsPerDay(business.ObservedProfitPerDay) + " · cumulative realized " + Money(business.RealizedProfit);
+                var performance = "Expected " + CoinsPerDay(business.ExpectedProfitPerDay) + " · observed " +
+                    CoinsPerDay(business.ObservedProfitPerDay) + " · cumulative realized " + Money(business.RealizedProfit) +
+                    (business.LinkedFacilityId == null ? "" : " · manufacturing sales recorded at " + business.LinkedFacilityId);
                 Text(card, null, business.AssetId + " · " + PortName(business.SourcePortId) +
                     (business.DestinationPortId == business.SourcePortId ? "" : " → " + PortName(business.DestinationPortId)) +
                     " · started day " + business.StartedDay + " · review day " + business.ReviewDay +
                     "\n" + performance, "run-copy");
+                if (business.Route != null) AddRouteForecast(card, business.Route);
+                if (business.ReplacementRoute != null)
+                {
+                    Text(card, null, "Change queued until the ship can transition safely", "run-heading");
+                    AddRouteForecast(card, business.ReplacementRoute);
+                }
+                if (business.CargoBlockedSinceDay.HasValue)
+                    Text(card, null, "Retained cargo since day " + business.CargoBlockedSinceDay.Value, "run-copy");
                 if (snapshot.Ships.TryGetValue(business.AssetId, out var ship))
                     Text(card, null, DecisionText(Session.DecisionFor(ship.Id)), "run-copy");
                 if (snapshot.PrivateFacilities.TryGetValue(business.AssetId, out var facility))
@@ -152,7 +159,8 @@ namespace SaltAndLedger.UnityHost
                     " · institutional " + GoodsPerDay(row.InstitutionalDemandPerDay) +
                     "\nObserved production " + GoodsPerDay(row.ActualProductionPerDay) + " · sustainable " + GoodsPerDay(row.SustainableSupplyPerDay) +
                     " · pending " + GoodsPerDay(row.PendingSupplyPerDay) +
-                    "\nForecast market supply " + GoodsPerDay(row.ExpectedMarketSupplyPerDay) + " · shortage " +
+                    "\nForecast market supply " + GoodsPerDay(row.ExpectedMarketSupplyPerDay) + " · committed arrivals " +
+                    GoodsPerDay(row.CommittedInboundPerDay) + " · shortage " +
                     GoodsPerDay(row.ForecastShortagePerDay) + " · surplus " + GoodsPerDay(row.ForecastSurplusPerDay), "run-copy");
                 foreach (var window in new[] { row.Short, row.Medium, row.Long })
                 {
@@ -202,6 +210,26 @@ namespace SaltAndLedger.UnityHost
                 "\nScore " + evaluation.Score + " · profit " +
                 evaluation.ProfitScore + " · return " + evaluation.ReturnScore + " · reliability " + evaluation.ReliabilityScore +
                 " · preference " + evaluation.PreferenceScore, "run-copy");
+            if (evaluation.CommittedUntilDay.HasValue)
+                Text(card, null, "Ship " + evaluation.ShipId + " · current contribution " + CoinsPerDay(evaluation.CurrentContributionPerDay) +
+                    " · switching cost " + Money(evaluation.SwitchingCost) + " · minimum improvement " +
+                    CoinsPerDay(evaluation.MinimumImprovementPerDay) + " · commitment through day " + evaluation.CommittedUntilDay.Value, "run-copy");
+            if (evaluation.Route != null) AddRouteForecast(card, evaluation.Route);
+        }
+
+        private void AddRouteForecast(VisualElement card, NpcRoutePlan route)
+        {
+            Text(card, null, string.Join(" → ", route.Stops.Select(PortName)) + " → " + PortName(route.Stops[0]) +
+                " · " + route.CycleDays + " days per cycle · positioning " + route.PositioningDays + " days" +
+                "\nPeak cargo " + Q(route.PeakCargo) + " · working capital " + Money(route.WorkingCapital) +
+                " · expected " + CoinsPerDay(route.ProfitPerDay) + "\nPer cycle direct margin " + Money(route.TradingMargin) +
+                " · industrial contribution " + Money(route.IndustrialContribution), "run-copy");
+            foreach (var leg in route.Legs)
+                Text(card, null, PortName(leg.Origin) + " (" + leg.Source + ") → " + PortName(leg.Destination) + " (" + leg.Target +
+                    ") · " + Q(leg.Quantity) + " " + Session.Content.GetGood(leg.GoodId).Name + " · buy " + Money(leg.PurchaseCost) +
+                    " · net sale " + Money(leg.NetSale) + " · industrial contribution " + Money(leg.IndustrialContribution) +
+                    (leg.SourceFacilityId == null ? "" : " · source " + leg.SourceFacilityId) +
+                    (leg.DestinationFacilityId == null ? "" : " · customer " + leg.DestinationFacilityId), "run-footnote");
         }
 
         private static string DiagnosticRate(decimal value, int scale) => (value / scale).ToString("0.####", CultureInfo.InvariantCulture);

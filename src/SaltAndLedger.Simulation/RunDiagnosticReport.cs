@@ -151,7 +151,7 @@ namespace SaltAndLedger.Simulation
             var analysis = RegionalEconomicAnalysis.Build(snapshot, content);
             return new
             {
-                Measurement = "Market stocks, prices and accounting are observed. Demand, supply and candidate profit forecasts are estimates in subunits per simulated day. Observed windows prorate partial four-day buckets. Review records describe their review day. PaybackDays equal to Int64.MaxValue means no payback estimate. Distribution margins are reported on the linked facility.",
+                Measurement = "Market stocks, prices and accounting are observed. Demand, supply and candidate profit forecasts are estimates in subunits per simulated day. Observed windows prorate partial four-day buckets. Review records describe their review day. PaybackDays equal to Int64.MaxValue means no payback estimate. Route trade and industrial contributions are forecasts per cycle. Internal transfers earn no direct margin. Executed manufactured sales contribute to the facility.",
                 Markets = analysis.Markets,
                 PendingFacilities = snapshot.PrivateFacilities.Values
                     .Where(f => f.ConstructionStatus == FacilityConstructionStatus.UnderConstruction)
@@ -168,9 +168,18 @@ namespace SaltAndLedger.Simulation
                         plan.Businesses, plan.Decisions, plan.LastInvestment,
                         Reservation = plan.ReservationId != null && plan.ReservationUntilDay > snapshot.Day
                             ? new { plan.ReservationId, plan.ReservationUntilDay } : null,
-                        Vessels = snapshot.Ships.Values.Where(s => s.OwnerId == c.Id).Select(s => s.Id),
+                        Vessels = snapshot.Ships.Values.Where(s => s.OwnerId == c.Id).Select(s => new
+                        {
+                            s.Id, s.DockedPortId, s.DestinationPortId, s.RemainingTravelDays, s.Cargo, s.Itinerary, s.ItineraryProgress,
+                            Status = RouteStatus(snapshot, s.Id)
+                        }),
                         Sites = snapshot.PrivateFacilities.Values.Where(f => f.OwnerId == c.Id).Select(f => f.Id),
-                        Warehouses = snapshot.CompanyStockpiles.Values.Where(w => w.OwnerId == c.Id).Select(w => w.Id)
+                        Warehouses = snapshot.CompanyStockpiles.Values.Where(w => w.OwnerId == c.Id).Select(w => new
+                        {
+                            w.Id, w.PortId, w.Inventory, w.Policy,
+                            InternalFreightPerDay = w.Inventory.Keys.Select(g => new { GoodId = g, Rate = analysis.InternalDeliveries(c.Id, w.PortId, g) })
+                                .Where(g => g.Rate > 0)
+                        })
                     };
                 })
             };

@@ -19,7 +19,6 @@ namespace SaltAndLedger.Simulation
                 internal int Rate { get; set; }
                 internal int Reliability { get; set; }
                 internal int ShipmentQuantity { get; set; }
-                internal long MinimumSalePrice { get; set; } = 1;
                 internal string? Blocker { get; set; }
             }
 
@@ -28,7 +27,7 @@ namespace SaltAndLedger.Simulation
             {
                 var ownSites = PrivateFacilities.Values.Where(f => f.OwnerId == company.Id).ToArray();
                 var fleet = world.Ships.Values.Where(ship => ship.OwnerId == company.Id && ship.CargoUnits == 0 &&
-                    !ship.AutomationEnabled && ship.Policy == null && ship.IndustrialPolicy == null &&
+                    !ship.AutomationEnabled && ship.Policy == null && ship.IndustrialPolicy == null && ship.Itinerary == null &&
                     !businesses.Any(business => business.AssetId == ship.Id)).ToArray();
                 var sites = before.IndustryBlueprints.Values
                     .SelectMany(blueprint => blueprint.EligiblePortIds.Select(port => (Blueprint: blueprint, PortId: port, Existing: (WorkingFacility?)null)))
@@ -106,7 +105,7 @@ namespace SaltAndLedger.Simulation
                         integrated ? NpcOpportunityKind.SupportProduction : expanding ? NpcOpportunityKind.ExpandProduction : NpcOpportunityKind.NewProduction,
                         site.PortId, site.Target, good, NpcOpportunityDuration.Structural, estimate.ProfitPerDay,
                         funds, estimate.Reliability, assetId: site.Distributor?.Id, blueprintId: site.Blueprint.Id,
-                        blocker: blocker, quantity: estimate.Rate, minimumSalePrice: estimate.MinimumSalePrice,
+                        blocker: blocker, quantity: estimate.Rate,
                         distributionQuantity: estimate.ShipmentQuantity, linkedFacilityId: site.Existing?.Id));
                 }
 
@@ -128,7 +127,7 @@ namespace SaltAndLedger.Simulation
                 if (industryDemand.TryGetValue(key, out var cached)) return cached;
                 var row = analysis[portId, goodId];
                 var competing = Math.Max(row.SustainableMarketSupplyPerDay, row.Medium.PublicProductionPerDay);
-                var deliveries = Math.Max(row.RecurringDeliveriesPerDay, row.ExpectedInboundPerDay);
+                var deliveries = row.ExpectedDeliveriesPerDay;
                 if (excludedSite != null && excludedSite.Enabled)
                 {
                     var own = content.GetRecipe(excludedSite.Blueprint.RecipeId).Outputs.First(o => o.GoodId == goodId);
@@ -151,11 +150,13 @@ namespace SaltAndLedger.Simulation
                     if (!site.Enabled || !before.Ships.TryGetValue(route.AssetId, out var hull)) continue;
                     var recipe = content.GetRecipe(site.Blueprint.RecipeId);
                     var output = recipe.Outputs.First(item => item.GoodId == goodId);
-                    var batches = analysis.EstimateNewSupply(site.PortId, recipe, site.Blueprint.IntervalDays, site.OperatingRate);
+                    var batches = before.PrivateFacilities.ContainsKey(site.Id)
+                        ? analysis.EstimateExistingSupply(site.Id, site.OperatingRate)
+                        : analysis.EstimateNewSupply(site.PortId, recipe, site.Blueprint.IntervalDays, site.OperatingRate);
                     var cycle = IndustryRouteDays(before, site.PortId, portId, hull);
                     if (cycle == long.MaxValue) continue;
                     committedDelivery += Math.Min(checked(output.Quantity * before.QuantityScale) * batches,
-                        route.ShipmentQuantity / (decimal)cycle);
+                        route.Route!.Legs[0].Quantity / (decimal)cycle);
                 }
                 deliveries = Math.Max(deliveries, committedDelivery);
                 var pending = row.PendingMarketSupplyPerDay;
@@ -191,7 +192,8 @@ namespace SaltAndLedger.Simulation
                 var recipe = content.GetRecipe(blueprint.RecipeId);
                 var port = Ports[portId];
                 var scale = before.QuantityScale;
-                var batches = analysis.EstimateNewSupply(portId, recipe, blueprint.IntervalDays, 100);
+                var batches = existing == null ? analysis.EstimateNewSupply(portId, recipe, blueprint.IntervalDays, 100)
+                    : analysis.EstimateExistingSupply(existing.Id, 100);
                 var estimate = new IndustryEstimate();
                 var available = Math.Max(0, company.Cash - reserve);
                 if (existing == null) available = Math.Max(0, available - blueprint.ConstructionCost);
@@ -208,11 +210,13 @@ namespace SaltAndLedger.Simulation
                     var owned = existing?.Inventory.GetQuantity(input.GoodId) ?? 0;
                     var market = port.Inventory.GetQuantity(input.GoodId);
                     var missing = Math.Max(0, required - owned);
-                    if (market < missing)
+                    var incoming = existing == null ? 0 : analysis.InternalDeliveries(company.Id, portId, input.GoodId);
+                    if (market < missing && incoming * settings.ShortObservationDays < missing - market)
                     {
-                        estimate.Blocker = "Insufficient local input inventory for a complete batch: " + input.GoodId;
+                        estimate.Blocker = "Insufficient input inventory or incoming freight for a complete batch: " + input.GoodId;
                         return estimate;
                     }
+                    missing = Math.Min(missing, market);
                     var quote = port.Quotes[input.GoodId];
                     var budget = available - blueprint.WagePerBatch - openingInputCost;
                     if (missing > 0 && !quote.FitsBudget(TradeDirection.Buy, market, missing, budget))
@@ -229,7 +233,23 @@ namespace SaltAndLedger.Simulation
                         estimate.Blocker = "Replacement input cost exceeds numeric bounds";
                         return estimate;
                     }
-                    inputCost += quote.Price(new TradeCommand(TradeDirection.Buy, input.GoodId, required), replacementStock).TotalAmount;
+                    var localReplacement = quote.Price(new TradeCommand(TradeDirection.Buy, input.GoodId, required), replacementStock).TotalAmount;
+                    var deliveredShare = Math.Min(1, incoming * blueprint.IntervalDays / required);
+                    var supplied = company.Npc?.Businesses.Where(b => b.Status != NpcBusinessStatus.Draining && b.Route != null)
+                        .SelectMany(b => b.Route!.Legs).FirstOrDefault(leg => leg.DestinationFacilityId == existing?.Id &&
+                            leg.Target == NpcFreightEndpoint.Warehouse && leg.GoodId == input.GoodId);
+                    var deliveredCost = (decimal)localReplacement;
+                    if (supplied != null && supplied.Source == NpcFreightEndpoint.Market)
+                        deliveredCost = supplied.PurchaseCost * (decimal)required / supplied.Quantity;
+                    else if (supplied?.SourceFacilityId != null)
+                    {
+                        var upstream = PrivateFacilities[supplied.SourceFacilityId];
+                        var produced = content.GetRecipe(upstream.Blueprint.RecipeId).Outputs.First(o => o.GoodId == input.GoodId);
+                        if (TrySourceCosts(world, upstream.PortId, upstream.Blueprint, out var sourceCost))
+                            deliveredCost = sourceCost * required / (produced.Quantity * (decimal)scale);
+                    }
+                    inputCost = IndustryInvestment(inputCost, (long)Math.Min(long.MaxValue,
+                        localReplacement * (1 - deliveredShare) + deliveredCost * deliveredShare));
                 }
                 estimate.WorkingCapital = checked(openingInputCost + blueprint.WagePerBatch);
                 if (batches <= 0)
@@ -282,12 +302,7 @@ namespace SaltAndLedger.Simulation
                     }
                     var revenue = quote.Price(new TradeCommand(TradeDirection.Sell, output.GoodId, shipment), market).TotalAmount;
                     var fee = before.Circulation?.Configuration.FeesEnabled == true ? revenue / CirculationConfiguration.FeeDenominator : 0;
-                    if (export)
-                    {
-                        exportBudget -= revenue;
-                        var replacementPrice = Math.Min(long.MaxValue, decimal.Ceiling(operatingCost / units));
-                        estimate.MinimumSalePrice = Math.Max(1, (long)Math.Min(replacementPrice, (decimal)(revenue - fee) / shipment));
-                    }
+                    if (export) exportBudget -= revenue;
                     else localBudget -= revenue;
                     gross += (revenue - fee) * (decimal)units / shipment;
                     batches = Math.Min(batches, demand / units);
@@ -319,7 +334,8 @@ namespace SaltAndLedger.Simulation
                     return false;
                 var blueprint = before.IndustryBlueprints[candidate.BlueprintId];
                 var settings = before.RunIdentity!.GenerationConfiguration.Npc;
-                if (candidate.AssetId != null && (candidate.DistributionQuantity < before.QuantityScale ||
+                var integratedRoute = candidate.Route;
+                if (candidate.AssetId != null && ((integratedRoute == null && candidate.DistributionQuantity < before.QuantityScale) ||
                     !Ships.TryGetValue(candidate.AssetId, out var hull) || hull.Configuration.OwnerId != company.Id ||
                     hull.CargoUnits != 0 || hull.AutomationEnabled || businesses.Any(b => b.AssetId == candidate.AssetId))) return false;
                 WorkingFacility facility;
@@ -331,7 +347,8 @@ namespace SaltAndLedger.Simulation
                     Construct(company.Id, candidate.SourcePortId, blueprint.Id, id);
                     if (!PrivateFacilities.TryGetValue(id, out var created)) return false;
                     facility = created;
-                    businesses.Add(IndustryBusiness(facility, candidate.GoodId, candidate.ProfitPerDay, reviewDay, candidate.DestinationPortId));
+                    businesses.Add(IndustryBusiness(facility, candidate.GoodId, integratedRoute == null ? candidate.ProfitPerDay : 0,
+                        reviewDay, integratedRoute == null ? candidate.DestinationPortId : facility.PortId));
                 }
                 else
                 {
@@ -348,10 +365,26 @@ namespace SaltAndLedger.Simulation
                 }
                 ConfigureCompanyProduction(facility, true, Math.Max(1, Math.Min(100, candidate.Quantity)));
                 if (candidate.AssetId != null)
-                    businesses.Add(new NpcBusinessState("distribution:" + facility.Id, NpcBusinessKind.Distribution, candidate.AssetId,
-                        candidate.SourcePortId, candidate.DestinationPortId, candidate.GoodId, null, Day, 0, 0,
-                        NpcBusinessStatus.Positioning, reviewDay, shipmentQuantity: candidate.DistributionQuantity,
-                        minimumSalePrice: candidate.MinimumSalePrice, linkedFacilityId: facility.Id));
+                {
+                    if (integratedRoute != null)
+                    {
+                        var proposed = integratedRoute.Legs[0];
+                        var leg = new NpcFreightLeg(proposed.Origin, proposed.Destination, proposed.GoodId, proposed.Quantity,
+                            proposed.Source, proposed.Target, facility.Id, proposed.DestinationFacilityId, proposed.WarehouseReserve,
+                            proposed.BuyCeiling, proposed.PurchaseCost, proposed.NetSale, proposed.IndustrialContribution,
+                            proposed.Reliability, proposed.RepeatableUnitsPerDay);
+                        var route = new NpcRoutePlan(new[] { leg }, integratedRoute.CycleDays, integratedRoute.PositioningDays,
+                            integratedRoute.PeakCargo, integratedRoute.WorkingCapital, 0, integratedRoute.IndustrialContribution,
+                            integratedRoute.ProfitPerDay, Math.Max(0, candidate.CurrentContribution));
+                        businesses.Add(NewShippingBusiness(candidate.AssetId, route, NpcOpportunityDuration.Structural, settings));
+                    }
+                    else
+                    {
+                        var distribution = DistributionPlan(before, candidate.AssetId, facility, candidate.DestinationPortId,
+                            candidate.GoodId, candidate.DistributionQuantity, candidate.ProfitPerDay);
+                        businesses.Add(NewShippingBusiness(candidate.AssetId, distribution, NpcOpportunityDuration.Structural, settings, facility.Id));
+                    }
+                }
                 ConfigureCompanyWarehouse(company.Id, facility.PortId, reserve, businesses);
                 industryDemand.Clear();
                 return true;
@@ -390,15 +423,18 @@ namespace SaltAndLedger.Simulation
                     var distributor = distribution == null || distribution.Status == NpcBusinessStatus.Draining
                         ? null : world.Ships[distribution.AssetId];
                     var destination = distributor == null ? facility.PortId : business.DestinationPortId;
+                    var supportingFreight = businesses.Where(b => b.Status != NpcBusinessStatus.Draining && b.Route != null)
+                        .SelectMany(b => b.Route!.Legs).Any(l => l.SourceFacilityId == facility.Id && l.Target == NpcFreightEndpoint.Warehouse);
                     var forecast = EstimateIndustry(company, world, analysis, settings, facility.PortId, facility.Blueprint, facility,
                         reserve, destination, distributor);
                     var duration = Math.Max(1, Day - business.LastMeasurementDay);
                     var actual = (business.RealizedProfit - business.LastReviewedProfit) / duration;
                     var minProfit = EconomicUnits.Coins(settings.MinimumProfitPerDay);
                     var resumeProfit = minProfit + (long)((decimal)minProfit * settings.SwitchingImprovementPercent / 100);
-                    if (facility.Enabled && actual <= 0 && forecast.ProfitPerDay <= 0)
+                    if (facility.Enabled && actual <= 0 && forecast.ProfitPerDay <= 0 && !supportingFreight)
                         ConfigureCompanyProduction(facility, false, facility.OperatingRate);
-                    else if (!facility.Enabled && distribution == null && forecast.ProfitPerDay >= resumeProfit && forecast.Rate > 0)
+                    else if (!facility.Enabled && distribution == null && forecast.Rate > 0 &&
+                        (forecast.ProfitPerDay >= resumeProfit || (forecast.ProfitPerDay > 0 && business.ExpectedProfitPerDay > 0)))
                         ConfigureCompanyProduction(facility, true, forecast.Rate);
                     else if (facility.Enabled && forecast.Rate > 0 && forecast.ProfitPerDay > 0 &&
                         (strategyReview || Math.Abs(forecast.Rate - facility.OperatingRate) >= settings.SwitchingImprovementPercent))
@@ -431,9 +467,10 @@ namespace SaltAndLedger.Simulation
                 var scale = before.QuantityScale;
                 var inputs = new SortedDictionary<string, long>(StringComparer.Ordinal);
                 var outputs = new SortedSet<string>(StringComparer.Ordinal);
-                var distributed = new HashSet<string>(businesses.Where(business => business.Kind == NpcBusinessKind.Distribution &&
-                    business.SourcePortId == portId && business.Status != NpcBusinessStatus.Draining &&
-                    PrivateFacilities[business.LinkedFacilityId!].Enabled).Select(business => business.GoodId), StringComparer.Ordinal);
+                var freightReserves = businesses.Where(b => b.Status != NpcBusinessStatus.Draining && b.Route != null)
+                    .SelectMany(b => b.Route!.Legs).Where(leg => leg.Origin == portId && leg.Source == NpcFreightEndpoint.Warehouse &&
+                        (leg.SourceFacilityId == null || PrivateFacilities[leg.SourceFacilityId].Enabled))
+                    .GroupBy(leg => leg.GoodId).ToDictionary(g => g.Key, g => g.Sum(l => (long)l.Quantity), StringComparer.Ordinal);
                 var payroll = 0L;
                 var largestOutputGrowth = 0L;
                 foreach (var site in sites)
@@ -465,7 +502,9 @@ namespace SaltAndLedger.Simulation
                         ? (int)(capacity * (decimal)(prefix + wanted) / desired) - (int)(capacity * (decimal)prefix / desired)
                         : (int)wanted;
                     prefix += wanted;
-                    rules.Add(new WarehouseCommodityRule(good, target > 0, target, 0, outputs.Contains(good) && !distributed.Contains(good), target, 0));
+                    freightReserves.TryGetValue(good, out var freight);
+                    var saleReserve = (int)Math.Min(capacity, target + freight);
+                    rules.Add(new WarehouseCommodityRule(good, target > 0, target, 0, outputs.Contains(good), saleReserve, 0));
                 }
                 var policy = new WarehousePolicy(IndustryInvestment(companyReserve, payroll), rules);
                 policy.Validate(store.Inventory.Snapshot(), store.Capacity);
@@ -491,45 +530,23 @@ namespace SaltAndLedger.Simulation
                 }
             }
 
-            private void ServiceIndustrialDistribution(WorkingCompany company, List<NpcBusinessState> businesses)
+            private NpcRoutePlan DistributionPlan(RegionalWorldSnapshot world, string shipId, WorkingFacility site, string destination,
+                string good, int quantity, long profitPerDay)
             {
-                for (var index = businesses.Count - 1; index >= 0; index--)
-                {
-                    var route = businesses[index];
-                    if (route.Kind != NpcBusinessKind.Distribution) continue;
-                    var ship = Ships[route.AssetId];
-                    var site = PrivateFacilities[route.LinkedFacilityId!];
-                    if (!site.Enabled || route.Status == NpcBusinessStatus.Draining)
-                    {
-                        ship.AutomationEnabled = false;
-                        businesses[index] = route.With(status: NpcBusinessStatus.Draining);
-                        if (ship.Dock == null) continue;
-                        ship.IndustrialPolicy = null;
-                        ship.IndustrialStage = IndustrialRouteStage.AcquireOutbound;
-                        if (ship.CargoUnits > 0)
-                        {
-                            DrainCompanyCargo(ship, route);
-                            continue;
-                        }
-                        businesses.RemoveAt(index);
-                        var factoryIndex = businesses.FindIndex(b => b.Kind == NpcBusinessKind.Industry && b.AssetId == site.Id);
-                        if (factoryIndex >= 0) businesses[factoryIndex] = businesses[factoryIndex].With(destinationPortId: site.PortId);
-                        continue;
-                    }
-                    if (route.Status == NpcBusinessStatus.Active || ship.Dock == null) continue;
-                    if (ship.Dock != route.SourcePortId)
-                    {
-                        Depart(route.AssetId, route.SourcePortId);
-                        continue;
-                    }
-                    ship.IndustrialPolicy = new IndustrialRoutePolicy(route.SourcePortId, route.DestinationPortId,
-                        new IndustrialRouteLeg(route.GoodId, route.ShipmentQuantity, before.QuantityScale,
-                            sourceKind: IndustrialEndpointKind.Warehouse, sourceFacilityId: site.Id, minimumSellPrice: route.MinimumSalePrice),
-                        cashReserve: company.Npc!.OperatingReserve(before.RunIdentity!.GenerationConfiguration.Npc));
-                    ship.IndustrialStage = IndustrialRouteStage.AcquireOutbound;
-                    ship.AutomationEnabled = true;
-                    businesses[index] = route.With(status: NpcBusinessStatus.Active);
-                }
+                var hull = world.Ships[shipId];
+                var cycle = checked((int)IndustryRouteDays(world, site.PortId, destination, hull));
+                var position = checked((int)IndustryPositioningDays(world, site.PortId, hull));
+                var contribution = (long)Math.Min(long.MaxValue, Math.Max(0, profitPerDay) * (decimal)cycle);
+                var port = world.Ports[destination];
+                var stock = port.Inventory[good];
+                var quote = port.Quotes[good];
+                var canSell = quantity <= int.MaxValue - stock && quote.FitsBudget(TradeDirection.Sell, stock, quantity, port.MarketCash);
+                var proceeds = canSell ? BulkPrice(port, good, TradeDirection.Sell, quantity) : 0;
+                var fee = world.Circulation?.Configuration.FeesEnabled == true ? proceeds / CirculationConfiguration.FeeDenominator : 0;
+                var leg = new NpcFreightLeg(site.PortId, destination, good, quantity, NpcFreightEndpoint.Warehouse,
+                    NpcFreightEndpoint.Market, site.Id, null, LocalInputReserve(site.OwnerId, site.PortId, good),
+                    0, 0, proceeds - fee, contribution, 80, quantity / cycle);
+                return new NpcRoutePlan(new[] { leg }, cycle, position, quantity, 0, 0, contribution, profitPerDay, 0);
             }
         }
     }

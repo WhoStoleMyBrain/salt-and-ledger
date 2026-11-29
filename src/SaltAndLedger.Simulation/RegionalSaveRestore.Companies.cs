@@ -53,10 +53,15 @@ namespace SaltAndLedger.Simulation
                 Defined(decision.Duration);
                 Require(!string.IsNullOrEmpty(decision.Id) && decision.Id.Length <= 240 &&
                     !string.IsNullOrEmpty(decision.Reason) && decision.Reason.Length <= 240 &&
-                    decision.Investment >= 0 && decision.PaybackDays >= 0 &&
+                    decision.Investment >= 0 && decision.PaybackDays >= 0 && decision.CurrentContributionPerDay >= 0 &&
+                    decision.SwitchingCost >= 0 && decision.MinimumImprovementPerDay >= 0 &&
+                    (!decision.CommittedUntilDay.HasValue || decision.CommittedUntilDay.Value >= 0) &&
                     decision.Score == checked(decision.ProfitScore + decision.ReturnScore + decision.ReliabilityScore + decision.PreferenceScore),
                     "Invalid NPC opportunity evaluation.");
                 ValidateEconomyReferences(initial, decision.SourcePortId, decision.DestinationPortId, decision.GoodId);
+                if (decision.Route != null)
+                    foreach (var leg in decision.Route.Legs)
+                        ValidateEconomyReferences(initial, leg.Origin, leg.Destination, leg.GoodId);
             }
             return plan;
         }
@@ -68,6 +73,9 @@ namespace SaltAndLedger.Simulation
             foreach (var company in world.Companies.Values.Where(company => company.Npc != null))
             {
                 var plan = company.Npc!;
+                Require(plan.Decisions.All(d => d.ShipId == null ||
+                    (world.Ships.TryGetValue(d.ShipId, out var owned) && owned.OwnerId == company.Id)),
+                    "NPC diagnostics refer to an unowned ship.");
                 var settings = world.RunIdentity!.GenerationConfiguration.Npc;
                 Require(plan.Businesses.Count(business => business.Kind != NpcBusinessKind.Industry) <= settings.MaximumShips &&
                     plan.Businesses.Count(business => business.Kind == NpcBusinessKind.Industry) <= settings.MaximumIndustries,
@@ -82,14 +90,18 @@ namespace SaltAndLedger.Simulation
                     Require(!string.IsNullOrEmpty(business.Id) && business.Id.Length <= 240 &&
                         business.StartedDay >= 0 && business.StartedDay <= world.Day && business.ReviewDay >= business.StartedDay &&
                         business.LastMeasurementDay >= business.StartedDay && business.LastMeasurementDay <= world.Day &&
-                        business.ReviewDay <= checked(world.Day + Math.Max(settings.CommitmentDays, settings.LongObservationDays) + settings.BusinessIntervalDays),
+                        business.ReviewDay <= checked(world.Day + Math.Max(Math.Max(settings.CommitmentDays, settings.LongObservationDays),
+                            business.Route?.CycleDays ?? 0) + settings.BusinessIntervalDays) &&
+                        (!business.CargoBlockedSinceDay.HasValue || (business.CargoBlockedSinceDay.Value >= business.StartedDay &&
+                            business.CargoBlockedSinceDay.Value <= world.Day)),
                         "Invalid NPC business history.");
                     ValidateEconomyReferences(world, business.SourcePortId, business.DestinationPortId, business.GoodId);
                     if (business.Kind == NpcBusinessKind.Industry)
                     {
                         Require(world.PrivateFacilities.TryGetValue(business.AssetId, out var facility) &&
                             facility.OwnerId == company.Id && facility.PortId == business.SourcePortId &&
-                            facility.Blueprint.Id == business.BlueprintId && business.ShipmentQuantity == 0 && business.LinkedFacilityId == null &&
+                            facility.Blueprint.Id == business.BlueprintId && business.LinkedFacilityId == null &&
+                            business.Route == null && business.ReplacementRoute == null && business.CargoBlockedSinceDay == null &&
                             content.GetRecipe(facility.Blueprint.RecipeId).Outputs.Any(output => output.GoodId == business.GoodId) &&
                             (business.SourcePortId == business.DestinationPortId || plan.Businesses.Any(route =>
                                 route.Kind == NpcBusinessKind.Distribution && route.LinkedFacilityId == business.AssetId &&
@@ -99,76 +111,88 @@ namespace SaltAndLedger.Simulation
                                 business.Status == NpcBusinessStatus.Suspended), "Invalid NPC facility assignment.");
                         continue;
                     }
-                    if (business.Kind == NpcBusinessKind.Distribution)
-                    {
-                        ValidateDistribution(world, company, settings, business);
-                        continue;
-                    }
-
-                    Require(business.SourcePortId != business.DestinationPortId && business.BlueprintId == null &&
-                        business.ShipmentQuantity >= world.QuantityScale && business.ShipmentQuantity % world.QuantityScale == 0 &&
-                        business.MinimumSalePrice > 0 && business.Status != NpcBusinessStatus.Suspended && business.LinkedFacilityId == null,
-                        "Invalid commercial assignment.");
-                    if (!world.Ships.TryGetValue(business.AssetId, out var ship))
-                    {
-                        Require(business.Status == NpcBusinessStatus.Building &&
-                            world.Economy!.ShipOrders.Any(order => order.ShipId == business.AssetId && order.OwnerId == company.Id) &&
-                            business.ShipmentQuantity <= world.Economy.Configuration.ShipCapacity,
-                            "NPC business assigned to a missing hull.");
-                        continue;
-                    }
-
-                    Require(ship.OwnerId == company.Id, "NPC business vessel has a different owner.");
-                    Require(business.ShipmentQuantity <= ship.CargoCapacity, "NPC business exceeds its ship's cargo capacity.");
-                    Require(ship.Cargo.All(row => row.Value == 0 || row.Key == business.GoodId),
-                        "NPC commercial vessel carries a commodity outside its route: " + ship.Id + " carries " +
-                        string.Join(", ", ship.Cargo.Where(row => row.Value > 0).Select(row => row.Key)) +
-                        " for planned cargo " + business.GoodId + ".");
-                    Require(ship.IndustrialPolicy == null && ship.Itinerary == null, "NPC commercial vessel has a conflicting policy.");
-                    if (business.Status == NpcBusinessStatus.Active || (business.Status == NpcBusinessStatus.Draining && ship.Policy != null))
-                    {
-                        var policy = ship.Policy;
-                        Require(policy != null && policy.OriginPortId == business.SourcePortId && policy.DestinationPortId == business.DestinationPortId &&
-                            policy.Outbound.GoodId == business.GoodId && policy.Outbound.MinShipmentQuantity == world.QuantityScale &&
-                            policy.Outbound.MaxPurchaseQuantity == business.ShipmentQuantity && policy.Outbound.MinSellPrice == business.MinimumSalePrice &&
-                            policy.Outbound.MaxBuyPrice == long.MaxValue && policy.ReturnLeg == null && policy.AllowEmptyReturn &&
-                            policy.CashReserve == plan.OperatingReserve(settings) &&
-                            ship.AutomationEnabled == (business.Status == NpcBusinessStatus.Active), "NPC vessel and business policy disagree.");
-                    }
-                    else Require(ship.Policy == null && !ship.AutomationEnabled, "Inactive business still controls a vessel.");
+                    ValidateShippingBusiness(world, content, company, settings, business);
                 }
                 Require(world.Ships.Values.Where(ship => ship.OwnerId == company.Id && ship.AutomationEnabled)
                     .All(ship => plan.Businesses.Any(business => business.Kind != NpcBusinessKind.Industry && business.AssetId == ship.Id &&
-                        business.Status == NpcBusinessStatus.Active)), "NPC ship is automated outside its portfolio.");
+                        (business.Status == NpcBusinessStatus.Active || business.Status == NpcBusinessStatus.Draining))),
+                    "NPC ship is automated outside its portfolio.");
+                Require(world.Ships.Values.Where(ship => ship.OwnerId == company.Id && ship.Itinerary != null)
+                    .All(ship => plan.Businesses.Any(b => b.AssetId == ship.Id && b.Route != null)),
+                    "NPC itinerary is outside its current assignment.");
             }
         }
 
-        private static void ValidateDistribution(RegionalWorldSnapshot world, CompanySnapshot company, NpcGenerationSettings settings,
-            NpcBusinessState business)
+        private static void ValidateShippingBusiness(RegionalWorldSnapshot world, ContentCatalog content, CompanySnapshot company,
+            NpcGenerationSettings settings, NpcBusinessState business)
         {
-            var siteId = business.LinkedFacilityId;
-            Require(siteId != null && company.Npc!.Businesses.Any(factory => factory.Kind == NpcBusinessKind.Industry &&
-                factory.AssetId == siteId && factory.SourcePortId == business.SourcePortId && factory.GoodId == business.GoodId &&
-                (business.Status == NpcBusinessStatus.Draining || factory.DestinationPortId == business.DestinationPortId)) &&
-                business.SourcePortId != business.DestinationPortId && business.Status != NpcBusinessStatus.Suspended &&
-                business.Status != NpcBusinessStatus.Building && business.BlueprintId == null && business.MinimumSalePrice > 0 &&
-                business.ShipmentQuantity >= world.QuantityScale && business.ShipmentQuantity % world.QuantityScale == 0,
-                "Invalid NPC distribution assignment.");
-            Require(world.Ships.TryGetValue(business.AssetId, out var ship) && ship.OwnerId == company.Id &&
-                ship.CargoCapacity >= business.ShipmentQuantity && ship.Itinerary == null && ship.Policy == null &&
-                ship.Cargo.All(row => row.Value == 0 || row.Key == business.GoodId), "Invalid factory distribution vessel.");
-            var policy = ship!.IndustrialPolicy;
-            if (business.Status == NpcBusinessStatus.Active || (business.Status == NpcBusinessStatus.Draining && policy != null))
+            var route = business.Route;
+            Require(route != null && business.BlueprintId == null && business.Status != NpcBusinessStatus.Suspended &&
+                business.SourcePortId == route.Legs[0].Origin && business.DestinationPortId == route.Legs[0].Destination &&
+                business.GoodId == route.Legs[0].GoodId &&
+                (business.ReplacementRoute == null || business.Status == NpcBusinessStatus.Active || business.Status == NpcBusinessStatus.Draining),
+                "Invalid NPC shipping assignment.");
+            var linked = business.LinkedFacilityId;
+            if (business.Kind == NpcBusinessKind.Distribution)
+                Require(linked != null && route!.Legs.Count == 1 && route.Legs[0].SourceFacilityId == linked &&
+                    route.Legs[0].Target == NpcFreightEndpoint.Market &&
+                    company.Npc!.Businesses.Any(b => b.Kind == NpcBusinessKind.Industry && b.AssetId == linked) &&
+                    world.PrivateFacilities[linked].PortId == business.SourcePortId, "Invalid industrial distribution assignment.");
+            else
+                Require(linked == null && (business.Kind == NpcBusinessKind.Freight) ==
+                    route!.Legs.Any(l => l.Target == NpcFreightEndpoint.Warehouse), "Invalid commercial or internal freight assignment.");
+
+            if (!world.Ships.TryGetValue(business.AssetId, out var ship))
             {
-                Require(policy != null && policy.OriginPortId == business.SourcePortId && policy.DestinationPortId == business.DestinationPortId &&
-                    policy.Outbound.SourceKind == IndustrialEndpointKind.Warehouse && policy.Outbound.SourceFacilityId == siteId &&
-                    policy.Outbound.DestinationKind == IndustrialEndpointKind.Market && policy.Outbound.GoodId == business.GoodId &&
-                    policy.Outbound.MinimumShipmentQuantity == world.QuantityScale && policy.Outbound.MaximumShipmentQuantity == business.ShipmentQuantity &&
-                    policy.Outbound.MinimumSellPrice == business.MinimumSalePrice && policy.ReturnLeg == null && policy.AllowEmptyReturn &&
-                    policy.CashReserve == company.Npc!.OperatingReserve(settings) &&
-                    ship.AutomationEnabled == (business.Status == NpcBusinessStatus.Active), "NPC industrial route and portfolio disagree.");
+                Require(business.Status == NpcBusinessStatus.Building && business.ReplacementRoute == null &&
+                    world.Economy!.ShipOrders.Any(order => order.ShipId == business.AssetId && order.OwnerId == company.Id),
+                    "NPC business assigned to a missing hull.");
+                ValidateRoute(route!, world, content, company.Id, settings, world.Economy!.Configuration.ShipCapacity,
+                    world.Economy.Configuration.ShipSpeed, business.Kind == NpcBusinessKind.Distribution);
+                return;
             }
-            else Require(policy == null && !ship.AutomationEnabled, "Inactive distribution still controls a vessel.");
+
+            Require(ship.OwnerId == company.Id && ship.Policy == null && ship.IndustrialPolicy == null &&
+                ship.Cargo.All(row => row.Value == 0 || route!.IncludesCargo(row.Key)), "Invalid NPC itinerary vessel ownership, cargo or policy.");
+            ValidateRoute(route!, world, content, company.Id, settings, ship.CargoCapacity, ship.Configuration.Speed,
+                business.Kind == NpcBusinessKind.Distribution);
+            if (business.ReplacementRoute != null)
+                ValidateRoute(business.ReplacementRoute, world, content, company.Id, settings, ship.CargoCapacity, ship.Configuration.Speed,
+                    business.Kind == NpcBusinessKind.Distribution && route!.Identity == business.ReplacementRoute.Identity);
+            if (business.Status == NpcBusinessStatus.Active || ship.Itinerary != null)
+                Require(ship.Itinerary != null && ship.AutomationEnabled &&
+                    (business.Status == NpcBusinessStatus.Active || business.Status == NpcBusinessStatus.Draining) &&
+                    route!.Policy(ship.Id, company.Npc!.OperatingReserve(settings)).EquivalentTo(ship.Itinerary),
+                    "NPC itinerary and assigned business disagree.");
+            else
+                Require(!ship.AutomationEnabled &&
+                    (business.Status == NpcBusinessStatus.Draining || ship.CargoUnits == 0), "Inactive shipping business has a policy or unallocated cargo.");
+        }
+
+        private static void ValidateRoute(NpcRoutePlan route, RegionalWorldSnapshot world, ContentCatalog content, string owner,
+            NpcGenerationSettings settings, int capacity, int speed, bool distribution)
+        {
+            Require(route.PeakCargo <= capacity && route.Stops.Count <= settings.MaximumItineraryStops,
+                "NPC itinerary exceeds vessel or planning bounds.");
+            long days = 0;
+            for (var i = 0; i < route.Stops.Count; i++)
+                days += world.GetPath(route.Stops[i], route.Stops[(i + 1) % route.Stops.Count], speed).DurationDays;
+            Require(route.CycleDays == days + (distribution ? 1 : 0), "NPC itinerary duration differs from physical sailings.");
+            foreach (var leg in route.Legs)
+            {
+                ValidateEconomyReferences(world, leg.Origin, leg.Destination, leg.GoodId);
+                if (leg.Source == NpcFreightEndpoint.Warehouse)
+                    Require(world.CompanyStockpiles.ContainsKey(CompanyStockpileSnapshot.StoreId(owner, leg.Origin)) &&
+                        (leg.SourceFacilityId == null || (world.PrivateFacilities.TryGetValue(leg.SourceFacilityId, out var source) &&
+                        source.OwnerId == owner && source.PortId == leg.Origin &&
+                        content.GetRecipe(source.Blueprint.RecipeId).Outputs.Any(o => o.GoodId == leg.GoodId))),
+                        "NPC freight cannot load from an unowned or incompatible warehouse.");
+                if (leg.Target == NpcFreightEndpoint.Warehouse)
+                    Require(world.PrivateFacilities.TryGetValue(leg.DestinationFacilityId!, out var target) &&
+                        target.OwnerId == owner && target.PortId == leg.Destination &&
+                        content.GetRecipe(target.Blueprint.RecipeId).Inputs.Any(i => i.GoodId == leg.GoodId),
+                        "NPC freight cannot deliver to an unowned or incompatible warehouse.");
+            }
         }
 
         private static void ValidateEconomyReferences(RegionalWorldSnapshot world, string source, string destination, string good)

@@ -233,6 +233,8 @@ namespace SaltAndLedger.Simulation
         public long MaximumExpenditure { get; set; }
         public int WarehouseReserve { get; set; }
         public string? ContractId { get; set; }
+        public bool ProtectCostBasis { get; set; }
+        public string? ResalePortId { get; set; }
     }
 
     [JsonObject(ItemRequired = Required.AllowNull)]

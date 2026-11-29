@@ -14,66 +14,6 @@ namespace SaltAndLedger.Simulation
             private static string CommercialOpportunityId(string source, string destination, string good) =>
                 "route:" + source + ":" + destination + ":" + good;
 
-            private IEnumerable<NpcCandidate> TradeCandidates(WorkingCompany company, NpcCompanyState plan,
-                IReadOnlyList<NpcBusinessState> businesses, RegionalWorldSnapshot world, RegionalEconomicAnalysis analysis,
-                NpcGenerationSettings settings, long reserve)
-            {
-                commercialProspects ??= DiscoverCommercialProspects(world, analysis, settings);
-                var assigned = new HashSet<string>(businesses.Select(b => b.AssetId), StringComparer.Ordinal);
-                var available = world.Ships.Values.Where(ship => ship.OwnerId == company.Id && ship.DockedPortId != null &&
-                    ship.CargoUnits == 0 && ship.Policy == null && ship.IndustrialPolicy == null && ship.Itinerary == null &&
-                    !assigned.Contains(ship.Id)).ToArray();
-
-                // Choosing a berth is cheap. Exact inventory-edge totals are limited to the configured shortlist.
-                var duration = TravelTimes(world, settings.Speed);
-                var yard = world.Economy!.Configuration.ShipwrightPortId;
-                var ranked = commercialProspects.OrderByDescending(prospect => prospect.Priority / (1m +
-                    (available.Length == 0 ? duration.Days(yard, prospect.Source) :
-                        available.Min(ship => TravelTimes(world, ship.Configuration.Speed).Days(ship.DockedPortId!, prospect.Source)))))
-                    .ThenBy(prospect => prospect.Source == plan.HomePortId ? 0 : 1)
-                    .ThenBy(prospect => prospect.Id, StringComparer.Ordinal).Take(settings.CandidateLimit);
-                var hull = available.Length == 0
-                    ? world.PreviewShipCommission(company.Id, world.Economy!.Configuration.ShipwrightPortId)
-                    : null;
-                var commitments = ReadCommercialCommitments(world);
-                reserve = TradeWorkingReserve(company, businesses, world, reserve);
-                foreach (var prospect in ranked)
-                {
-                    if (available.Length == 0)
-                    {
-                        var candidate = ForecastCommercialVoyage(company, world, analysis, settings, reserve,
-                            prospect.Source, prospect.Destination, prospect.Good, null, false, hull, commitments);
-                        yield return ClassifyRouteExpansion(businesses, candidate);
-                        continue;
-                    }
-
-                    NpcCandidate? best = null;
-                    foreach (var ship in available)
-                    {
-                        var candidate = ForecastCommercialVoyage(company, world, analysis, settings, reserve,
-                            prospect.Source, prospect.Destination, prospect.Good, ship, false, null, commitments);
-                        if (best == null || (best.Blocker != null && candidate.Blocker == null) ||
-                            ((best.Blocker == null) == (candidate.Blocker == null) &&
-                             candidate.ProfitPerDay > best.ProfitPerDay))
-                            best = candidate;
-                    }
-                    if (best != null) yield return ClassifyRouteExpansion(businesses, best);
-                }
-            }
-
-            private static NpcCandidate ClassifyRouteExpansion(IReadOnlyList<NpcBusinessState> businesses, NpcCandidate candidate)
-            {
-                if (candidate.Duration == NpcOpportunityDuration.Temporary ||
-                    !businesses.Any(b => b.Kind == NpcBusinessKind.Trade && b.Status != NpcBusinessStatus.Draining &&
-                        b.SourcePortId == candidate.SourcePortId && b.DestinationPortId == candidate.DestinationPortId &&
-                        b.GoodId == candidate.GoodId))
-                    return candidate;
-                return new NpcCandidate(candidate.Id, NpcOpportunityKind.ExpandRoute, candidate.SourcePortId,
-                    candidate.DestinationPortId, candidate.GoodId, candidate.Duration, candidate.ProfitPerDay,
-                    candidate.Investment, candidate.Reliability, candidate.AssetId, blocker: candidate.Blocker,
-                    quantity: candidate.Quantity, minimumSalePrice: candidate.MinimumSalePrice);
-            }
-
             private NpcCandidate ForecastTrade(WorkingCompany company, RegionalWorldSnapshot world,
                 RegionalEconomicAnalysis analysis, NpcGenerationSettings settings, long reserve,
                 string source, string destination, string good, RegionalShipSnapshot? ship, bool existingRoute = false) =>
@@ -84,7 +24,7 @@ namespace SaltAndLedger.Simulation
             private NpcCandidate ForecastCommercialVoyage(WorkingCompany company, RegionalWorldSnapshot world,
                 RegionalEconomicAnalysis analysis, NpcGenerationSettings settings, long reserve, string source,
                 string destination, string good, RegionalShipSnapshot? ship, bool existingRoute, DevelopmentAttempt? hull,
-                CommercialCommitments? commitments)
+                CommercialCommitments? commitments, int? fullCycleDays = null)
             {
                 var supply = analysis[source, good];
                 var demand = analysis[destination, good];
@@ -100,16 +40,18 @@ namespace SaltAndLedger.Simulation
                 var location = ship?.DockedPortId ?? ship?.DestinationPortId ?? config.ShipwrightPortId;
                 var times = TravelTimes(world, speed);
                 var pathDays = times.Days(source, destination);
-                var cycleDays = 2L * pathDays;
+                var cycleDays = fullCycleDays ?? 2L * pathDays;
                 var setupDays = existingRoute ? 0L : (long)times.Days(location, source) +
                     (ship?.RemainingTravelDays ?? config.ShipConstructionDays);
                 var invested = hull?.Payment ?? 0;
 
                 // A temporary stock discrepancy may support a voyage even without a repeatable flow.
                 // Recurring business requires a lasting supply and somewhere to sell it at each cycle.
-                var sourceRate = Math.Max(0m, Math.Max(supply.SustainableMarketSupplyPerDay, supply.Medium.PublicProductionPerDay)
+                var sourceRate = Math.Max(0m, Math.Max(supply.SustainableMarketSupplyPerDay + supply.StockConstrainedReplenishmentPerDay, supply.Medium.PublicProductionPerDay)
                     - supply.MarketDemandPerDay);
-                var destinationRate = demand.ForecastShortagePerDay;
+                var destinationRate = existingRoute
+                    ? Math.Max(demand.ForecastShortagePerDay, Math.Min(demand.MarketDemandPerDay, demand.ExpectedDeliveriesPerDay))
+                    : demand.ForecastShortagePerDay;
                 var mediumMargin = Spread(supply.Medium.AverageAsk, demand.Medium.AverageBid);
                 var recurring = IsRecurringCommercialFlow(supply, demand, settings, sourceRate, destinationRate);
                 var duration = recurring ? NpcOpportunityDuration.Recurring : NpcOpportunityDuration.Temporary;
@@ -123,7 +65,7 @@ namespace SaltAndLedger.Simulation
                 NpcCandidate Blocked(string reason) => new NpcCandidate(id, kind, source, destination, good,
                     duration, 0, invested, reliability, ship?.Id, blocker: reason);
 
-                if (pathDays == int.MaxValue || setupDays >= int.MaxValue) return Blocked("No usable sea connection");
+                if (pathDays == int.MaxValue || cycleDays >= int.MaxValue || setupDays >= int.MaxValue) return Blocked("No usable sea connection");
                 if (ship == null)
                 {
                     if (hull?.Outcome != DevelopmentOutcome.Started)
@@ -141,12 +83,14 @@ namespace SaltAndLedger.Simulation
                 // Existing sales and inbound cargo are already in the market forecast. An additional
                 // route can replenish only the remaining funded shortage at its planned arrival cadence.
                 var flow = Math.Min(sourceRate, destinationRate);
-                if (recurring && !existingRoute)
+                if (recurring)
                 {
-                    var creditedInbound = Math.Max(demand.RecurringDeliveriesPerDay, demand.ExpectedInboundPerDay);
+                    var creditedInbound = demand.ExpectedDeliveriesPerDay;
                     var additionalInbound = Math.Max(0, (commitments?.Inbound(destination, good) ?? 0) - creditedInbound);
                     flow = RemainingCommercialFlow(sourceRate, destinationRate,
                         commitments?.Outbound(source, good) ?? 0, additionalInbound);
+                    if (existingRoute)
+                        flow = Math.Min(sourceRate, Math.Max(destinationRate, Math.Max(demand.RecurringDeliveriesPerDay, demand.ExpectedInboundPerDay)));
                     if (flow == 0) return Blocked("Committed shipping covers the recurring flow");
                     maximum = Math.Min(maximum, (int)Math.Max(1m, Math.Min(maximum, decimal.Floor(flow * cycleDays / step))));
                 }
@@ -164,9 +108,6 @@ namespace SaltAndLedger.Simulation
                 var sale = sell.Price(new TradeCommand(TradeDirection.Sell, good, quantity), destinationStock);
                 var conservativeFee = feeDenominator == 0 ? 0 :
                     sale.TotalAmount / feeDenominator + (sale.TotalAmount % feeDenominator == 0 ? 0 : 1);
-                var grossBreakEven = feeDenominator == 0 ? (decimal)purchase.TotalAmount :
-                    decimal.Ceiling((decimal)purchase.TotalAmount * feeDenominator / (feeDenominator - 1));
-                var floor = Math.Max(1, (long)decimal.Ceiling(grossBreakEven / quantity));
                 var lotProfit = sale.TotalAmount - conservativeFee - purchase.TotalAmount;
 
                 // De-rate a good current quote whenever the medium average shows a weaker edge.
@@ -180,53 +121,40 @@ namespace SaltAndLedger.Simulation
                       (cycleDays + (decimal)setupDays / Math.Max(1, settings.MediumObservationDays / cycleDays))
                     : riskAdjustedProfit / (setupDays + pathDays);
 
+                var leg = new NpcFreightLeg(source, destination, good, quantity, NpcFreightEndpoint.Market,
+                    NpcFreightEndpoint.Market, null, null, 0, 0, purchase.TotalAmount, sale.TotalAmount - conservativeFee,
+                    0, reliability, recurring ? (int)Math.Min(int.MaxValue, flow) : 0);
+                var route = new NpcRoutePlan(new[] { leg }, checked((int)cycleDays), (int)setupDays, quantity,
+                    purchase.TotalAmount, lotProfit, 0, (long)expectedProfit, 0);
                 return new NpcCandidate(id, kind, source, destination, good, duration, (long)expectedProfit,
-                    checked(invested + purchase.TotalAmount), reliability, ship?.Id, quantity: quantity, minimumSalePrice: floor);
+                    checked(invested + purchase.TotalAmount), reliability, ship?.Id, quantity: quantity, route: route);
             }
 
             private static long TradeWorkingReserve(WorkingCompany company, IReadOnlyList<NpcBusinessState> businesses,
-                RegionalWorldSnapshot world, long reserve)
+                RegionalWorldSnapshot world, long reserve, string? excludedShip = null)
             {
-                var step = world.QuantityScale;
                 var balance = Math.Max(0, company.Cash - reserve);
                 var remaining = balance;
                 foreach (var business in businesses)
                 {
-                    if (remaining == 0 || business.Kind != NpcBusinessKind.Trade || business.Status == NpcBusinessStatus.Draining)
-                        continue;
-                    // Loaded routes already funded this trip. Protect only stock that can actually
-                    // be bought, at no more than the route's expected break-even price.
-                    if (world.Ships.TryGetValue(business.AssetId, out var ship) && ship.CargoUnits != 0)
-                        continue;
-                    var source = world.Ports[business.SourcePortId];
-                    var good = business.GoodId;
-                    var stock = source.Inventory[good];
-                    var quantity = Math.Min(stock, business.ShipmentQuantity);
-                    quantity -= quantity % step;
-                    if (quantity == 0) continue;
-                    var ask = source.Quotes[good].AtStock(stock).Ask;
-                    if (!ask.HasValue || ask.Value > business.MinimumSalePrice) continue;
-                    remaining -= (long)Math.Min(remaining, quantity * (decimal)business.MinimumSalePrice);
+                    if (remaining == 0 || business.AssetId == excludedShip || business.Route == null ||
+                        business.Status == NpcBusinessStatus.Draining) continue;
+                    if (world.Ships.TryGetValue(business.AssetId, out var ship) && ship.CargoUnits != 0) continue;
+                    remaining -= Math.Min(remaining, (business.ReplacementRoute ?? business.Route).WorkingCapital);
                 }
                 return checked(reserve + (balance - remaining));
             }
 
-            private CommercialCommitments ReadCommercialCommitments(RegionalWorldSnapshot world)
+            private static CommercialCommitments ReadCommercialCommitments(RegionalWorldSnapshot world, string? excludedShip = null)
             {
                 var result = new CommercialCommitments();
-                foreach (var business in Companies.Values.SelectMany(c => c.Npc?.Businesses ?? Array.Empty<NpcBusinessState>()))
+                foreach (var business in world.Companies.Values.SelectMany(c => c.Npc?.Businesses ?? Array.Empty<NpcBusinessState>()))
                 {
-                    // A paid hull, positioning vessel or profitable route already imposes a claim on
-                    // the sustainable flow forecast. At the customer, credit observed/inbound volumes
-                    // first so the route's expected capacity is not added a second time.
-                    if (business.Kind != NpcBusinessKind.Trade || business.Duration == NpcOpportunityDuration.Temporary ||
-                        business.ExpectedProfitPerDay <= 0 ||
-                        (business.Status != NpcBusinessStatus.Building && business.Status != NpcBusinessStatus.Positioning &&
-                         business.Status != NpcBusinessStatus.Active)) continue;
-                    var speed = world.Ships.TryGetValue(business.AssetId, out var ship) ? ship.Configuration.Speed :
-                        world.Economy!.Configuration.ShipSpeed;
-                    var days = TravelTimes(world, speed).Days(business.SourcePortId, business.DestinationPortId);
-                    if (days > 0 && days != int.MaxValue) result.Add(business, business.ShipmentQuantity / (2m * days));
+                    var route = business.ReplacementRoute ?? business.Route;
+                    if (route == null || business.AssetId == excludedShip || business.Duration == NpcOpportunityDuration.Temporary ||
+                        business.Status == NpcBusinessStatus.Draining) continue;
+                    foreach (var leg in route.Legs)
+                        if (leg.Commercial) result.Add(leg, Math.Min(leg.RepeatableUnitsPerDay, leg.Quantity / (decimal)route.CycleDays));
                 }
                 return result;
             }
@@ -317,11 +245,11 @@ namespace SaltAndLedger.Simulation
             internal decimal Outbound(string port, string good) => Read(outbound, port, good);
             internal decimal Inbound(string port, string good) => Read(inbound, port, good);
 
-            internal void Add(NpcBusinessState business, decimal quantityPerDay)
+            internal void Add(NpcFreightLeg leg, decimal quantityPerDay)
             {
-                var good = business.GoodId;
-                var source = business.SourcePortId;
-                var destination = business.DestinationPortId;
+                var good = leg.GoodId;
+                var source = leg.Origin;
+                var destination = leg.Destination;
                 outbound[(source, good)] = Outbound(source, good) + quantityPerDay;
                 inbound[(destination, good)] = Inbound(destination, good) + quantityPerDay;
             }
