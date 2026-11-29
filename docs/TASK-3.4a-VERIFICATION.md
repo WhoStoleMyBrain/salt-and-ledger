@@ -13,6 +13,8 @@ dotnet run --project tests/SaltAndLedger.UnityHost.Checks -c Release --no-build
 
 ## Behavioral coverage
 
+The earlier production review used the prospective input remainder after the existing site had consumed its allocation. In the exact-flow fixture that remainder is zero even when the existing Mill can run at full rate. The earlier shipping review could update the expected margin while leaving the initial sale floor on the executing route. The lower-price witness records the new paid sale below that original floor and the treatment of the older cargo.
+
 | Case | Evidence recorded |
 | --- | --- |
 | Exact Mill input flow | One feasible batch per day for the existing Mill and zero extra capacity at opening. After 24 days the Mill was still operating and had completed 22 batches. Enabling additional real Grain production raised the extra forecast to one batch per day. |
@@ -22,6 +24,12 @@ dotnet run --project tests/SaltAndLedger.UnityHost.Checks -c Release --no-build
 | Fleet allocation | The company reassigned an already profitable hull with an incumbent comparison baseline of 24.42 coins per day. The stronger alternative forecast 86.96 before transition and risk adjustments. A separate 27.38-coin alternative was rejected after accounting for those adjustments. |
 
 Focused regression tests additionally restore an exact operating world at the stored checkpoints and compare the next five commits with the uninterrupted run. They cover a loaded multi-stop voyage, mixed cargo, a pending reassignment, older FIFO cargo, paid construction and active internal freight. The original Task 3.4 A–H scenarios remain a separate regression gate. [Structured logistics results](experiments/adaptive-logistics-results.json) · [Task 3.4 A–H results](experiments/adaptive-companies-results.json)
+
+## Automated verification
+
+The locked .NET restore and Release build completed without warnings. Python passed 69 tests, canonical content validation passed, all 60 generated reference files were current, and MkDocs built in strict mode. Unity staging passed its freshness check. The portable host parsed 67 Unity C# files and exercised 8-, 10- and 12-town configurations, contract actions, real voyages, save and continuation, Retry and developer stepping. Grand Commission completed the controlled winning journeys and the idle control reached the normal deadline.
+
+The world-generation report verified five default seeds and three custom 365-day runs. The expanding-economy report checked 29 runs totaling 5,220 primary world-days with per-commit money, material and FIFO audits. The reinvestment report was regenerated over 12 comparisons and 4,380 primary world-days. The circulation report passed its freshness check across 64 version1 comparisons and 16 version0 controls totaling 29,200 primary world-days. It covered world and regional cash, company cash, physical goods, FIFO, replay under reordered or different-culture input, and exact save continuation.
 
 ## 720-day comparison
 
