@@ -11,7 +11,7 @@ namespace SaltAndLedger.Simulation
     {
         None, Disabled, WrongPort, Sailing, DailyLimit, SourceStock, CargoFull, WarehouseFull,
         WarehouseReserve, CompanyFunds, CashReserve, ExpenditureLimit, MarketFunds, PriceLimit,
-        MarketCapacity, AccountCapacity, MissingCompanyStock, ContractUnavailable
+        MarketCapacity, AccountCapacity, MissingCompanyStock, ContractUnavailable, AssignmentTransition
     }
 
     /// <summary>One bounded order per visit. Quantities are whole-cargo multiples in physical subunits.</summary>
@@ -27,12 +27,16 @@ namespace SaltAndLedger.Simulation
         public long MaximumExpenditure { get; }
         public int WarehouseReserve { get; }
         public string? ContractId { get; }
+        public bool ProtectCostBasis { get; }
+        public string? ResalePortId { get; }
+        public bool ShouldSerializeProtectCostBasis() => ProtectCostBasis;
+        public bool ShouldSerializeResalePortId() => ResalePortId != null;
 
         public CargoItineraryCommand(CargoItineraryCommandKind kind, string goodId, int maximumQuantity,
             int minimumQuantity = EconomicUnits.QuantityScale,
             CargoItineraryShortagePolicy shortagePolicy = CargoItineraryShortagePolicy.Skip,
             long marginalPriceLimit = 0, long cashReserve = 0, long maximumExpenditure = long.MaxValue,
-            int warehouseReserve = 0, string? contractId = null)
+            int warehouseReserve = 0, string? contractId = null, bool protectCostBasis = false, string? resalePortId = null)
         {
             if (!Enum.IsDefined(typeof(CargoItineraryCommandKind), kind)) throw new ArgumentOutOfRangeException(nameof(kind));
             if (!Enum.IsDefined(typeof(CargoItineraryShortagePolicy), shortagePolicy)) throw new ArgumentOutOfRangeException(nameof(shortagePolicy));
@@ -49,19 +53,24 @@ namespace SaltAndLedger.Simulation
             var market = kind == CargoItineraryCommandKind.BuyFromMarket || kind == CargoItineraryCommandKind.SellToMarket;
             if ((!market && marginalPriceLimit != 0) ||
                 (kind != CargoItineraryCommandKind.BuyFromMarket && (cashReserve != 0 || maximumExpenditure != long.MaxValue)) ||
-                (kind != CargoItineraryCommandKind.LoadFromCompanyTownStock && warehouseReserve != 0))
+                (kind != CargoItineraryCommandKind.LoadFromCompanyTownStock && warehouseReserve != 0) ||
+                (kind != CargoItineraryCommandKind.SellToMarket && protectCostBasis) ||
+                (kind != CargoItineraryCommandKind.BuyFromMarket && resalePortId != null))
                 throw new ArgumentException("Constraints must apply to this command's actual source and paying account.");
+            if (resalePortId != null) RuntimeIdentifier.Validate(resalePortId, nameof(resalePortId));
             Kind = kind; GoodId = goodId; MaximumQuantity = maximumQuantity; MinimumQuantity = minimumQuantity;
             ShortagePolicy = shortagePolicy; MarginalPriceLimit = marginalPriceLimit; CashReserve = cashReserve;
             MaximumExpenditure = maximumExpenditure; WarehouseReserve = warehouseReserve;
             ContractId = contractId;
+            ProtectCostBasis = protectCostBasis;
+            ResalePortId = resalePortId;
         }
 
         internal bool EquivalentTo(CargoItineraryCommand other) => Kind == other.Kind && GoodId == other.GoodId &&
             MaximumQuantity == other.MaximumQuantity && MinimumQuantity == other.MinimumQuantity &&
             ShortagePolicy == other.ShortagePolicy && MarginalPriceLimit == other.MarginalPriceLimit &&
             CashReserve == other.CashReserve && MaximumExpenditure == other.MaximumExpenditure && WarehouseReserve == other.WarehouseReserve &&
-            ContractId == other.ContractId;
+            ContractId == other.ContractId && ProtectCostBasis == other.ProtectCostBasis && ResalePortId == other.ResalePortId;
     }
 
     public sealed class CargoItineraryStop
@@ -83,6 +92,7 @@ namespace SaltAndLedger.Simulation
     {
         public const int CurrentVersion = 1;
         public const int MaximumDailyOperations = 8;
+        public const int MaximumStops = 4;
         public string Id { get; }
         public int Version { get; }
         public IReadOnlyList<CargoItineraryStop> Stops { get; }
@@ -91,8 +101,8 @@ namespace SaltAndLedger.Simulation
             RuntimeIdentifier.Validate(id, nameof(id));
             if (version != CurrentVersion) throw new ArgumentOutOfRangeException(nameof(version));
             if (stops == null) throw new ArgumentNullException(nameof(stops));
-            var values = stops.Take(5).ToArray();
-            if (values.Length < 2 || values.Length > 4 || values.Any(s => s == null))
+            var values = stops.Take(MaximumStops + 1).ToArray();
+            if (values.Length < 2 || values.Length > MaximumStops || values.Any(s => s == null))
                 throw new ArgumentException("An itinerary requires 2–4 stops.", nameof(stops));
             if (values.Select(s => s.PortId).Distinct(StringComparer.Ordinal).Count() != values.Length ||
                 values.Sum(s => s.Commands.Count) > 24)

@@ -46,7 +46,7 @@ Route V2 has Course, Orders, Review and Applied states. Plot two to four actual 
 - UI Toolkit buttons own pointer and keyboard picking. Decorative glyphs and child text ignore picking. Opening a management view records return focus, blocks the background map and time controls, and focuses Close. The navigation rail remains available for deliberate workspace changes. Closing restores valid originating focus without an economic operation; a missing source falls back to the active navigation entry.
 - Stable fleet/market rows update bound values. Economy cards refresh on committed snapshot or selected-town change, rather than rebuilding every frame. Internal detail scrolling is separate from the full-screen layout.
 
-The supported host uses current v3 households and pooled company warehouses. Only current schema6 saves load; obsolete formats fail without replacing the active session. Terminal worlds remain frozen while their Map, Journal and results can be inspected.
+The supported host uses current v3 households and pooled company warehouses. Saves require the current [save schema](SAVES.md). Terminal worlds remain frozen while their Map, Journal and results can be inspected.
 
 ## Exact facts and display precision
 

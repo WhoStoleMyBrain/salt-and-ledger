@@ -29,11 +29,12 @@ public sealed class ProceduralEconomyIntegrationTests
         var settings = generation.Configuration.Npc;
         var expectedCount = Math.Max(settings.MinimumCount, Math.Min(settings.MaximumCount,
             (generation.Ports.Count * settings.TradersPerTownPermille + 999) / 1000));
-        Assert.Equal(expectedCount, initial.Ships.Values.Count(ship => !ship.IsPlayer));
+        var npcShips = initial.Ships.Values.Where(ship => !ship.IsPlayer).ToArray();
+        Assert.InRange(npcShips.Length, expectedCount * settings.InitialShips, expectedCount * settings.MaximumShips);
         Assert.Equal(expectedCount + 1, initial.Companies.Count);
         Assert.Equal(generation.ShipyardPortId, initial.Economy!.Configuration.ShipwrightPortId);
         Assert.Equal(generation.Configuration.FleetLimit, initial.Economy.Configuration.MaximumPlayerShips);
-        foreach (var ship in initial.Ships.Values.Where(ship => !ship.IsPlayer))
+        foreach (var ship in npcShips)
         {
             var plan = initial.Companies[ship.OwnerId].Npc!;
             var source = generation.Ports.Single(port => port.Id == plan.HomePortId);
@@ -46,8 +47,10 @@ public sealed class ProceduralEconomyIntegrationTests
                 destination.Consumption.Any(need => need.GoodId == plan.GoodId) ||
                 (plan.BlueprintId != null && scoped.GetRecipe(generation.Blueprints.Single(b => b.Id == plan.BlueprintId).RecipeId).Inputs.Any(i =>
                     destination.Facilities.Any(f => scoped.GetRecipe(f.Instance.RecipeId).Outputs.Any(o => o.GoodId == i.GoodId)))));
-            Assert.InRange(initial.Companies[ship.OwnerId].Cash, EconomicUnits.Coins(settings.StartingCash.Minimum),
-                EconomicUnits.Coins(settings.StartingCash.Maximum));
+            Assert.InRange(initial.Companies[ship.OwnerId].Cash,
+                EconomicUnits.Coins(settings.StartingCash.Minimum * settings.EstablishedCashPercent / 100),
+                EconomicUnits.Coins(settings.StartingCash.Maximum * settings.InvestorCashPercent / 100));
+            Assert.Equal(initial.Companies[ship.OwnerId].Cash, initial.Accounting.Companies[ship.OwnerId].InitialCash);
             Assert.Equal(0, ship.CargoUnits);
             Assert.True(SeaNavigation.FindPath(generation.Geography.Routes, plan.HomePortId,
                 plan.DestinationPortId, ship.Configuration.Speed).DurationDays > 0);

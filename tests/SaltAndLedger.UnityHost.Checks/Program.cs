@@ -97,6 +97,11 @@ try
             Check(session.SaveText() == loaded.SaveText(), "Host voyage continuation diverged");
         }
         Check(session.Player.DockedPortId == destination, "Host did not arrive at selected town");
+        session.StepForDiagnostics();
+        loaded.NextDay();
+        Check(session.SaveText() == loaded.SaveText() &&
+            session.Activity[0].Message == "Developer diagnostics · advanced one simulation day.",
+            "Developer step must use the ordinary daily commit and identify the explicit intervention in host history");
         var beforeInvalid = session.SaveText();
         File.WriteAllText(path, "{ broken }");
         try { LocalWorldGenerationConfiguration.Load(path, WorldGenerationConfiguration.Default); throw new Exception("Invalid config accepted"); }

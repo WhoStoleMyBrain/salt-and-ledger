@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 namespace SaltAndLedger.Simulation
@@ -24,7 +25,8 @@ namespace SaltAndLedger.Simulation
             var scopedContent = content.ForExpandingEconomy();
             var ships = new List<RegionalShipConfiguration>();
             var companies = new List<CompanyConfiguration>();
-            AddCompanies(generation, scopedContent, ships, companies);
+            var initialFacilities = new List<PrivateFacilityConfiguration>(charter.Facilities);
+            AddCompanies(generation, scopedContent, ships, companies, initialFacilities);
             ships.Add(new RegionalShipConfiguration(new ShipConfiguration(WorldIds.PlayerShipId,
                 charter.CargoCapacity, charter.StartingPortId, charter.Cargo), WorldIds.PlayerOwnerId,
                 "Ledger", 0, RunScenario.StartingShipSpeed, priority: 1000, isPlayer: true,
@@ -39,7 +41,7 @@ namespace SaltAndLedger.Simulation
                 industryBlueprints: reverseConfiguration ? generation.Blueprints.Reverse() : generation.Blueprints,
                 challenge: identity.Commission == null ? null :
                     GrandCommission.Create(generation.RecoveryPortId, identity.GenerationConfiguration.DeadlineDays),
-                initialFacilities: charter.Facilities, initialGrantProvenance: charter.Id,
+                initialFacilities: initialFacilities, initialGrantProvenance: charter.Id,
                 difficulty: identity.Difficulty, runIdentity: identity,
                 economy: ExpandingEconomyConfiguration.CreateDefault(generation.MintPortId, generation.SilverPortId,
                     generation.ShipyardPortId, generation.Configuration.FleetLimit, generation.Configuration.DeadlineDays,
@@ -116,9 +118,9 @@ namespace SaltAndLedger.Simulation
                 cashReserve: M(80), allowEmptyReturn: true);
         }
 
-        /// <summary>Finite merchants connect actual producers with local industrial or household demand.</summary>
+        /// <summary>Starting preferences and finite endowments for regional companies.</summary>
         private static void AddCompanies(ExpandingEconomyGeneration generation, ContentCatalog content,
-            List<RegionalShipConfiguration> ships, List<CompanyConfiguration> companies)
+            List<RegionalShipConfiguration> ships, List<CompanyConfiguration> companies, List<PrivateFacilityConfiguration> facilities)
         {
             var settings = generation.Configuration.Npc;
             var count = Math.Max(settings.MinimumCount, Math.Min(settings.MaximumCount,
@@ -162,27 +164,43 @@ namespace SaltAndLedger.Simulation
                                     content.GetRecipe(other.RecipeId).Inputs.Any(input => input.GoodId == output.GoodId)))))
                                 candidates.Add(new MerchantConnection(origin, destination.Id, output.GoodId,
                                     Duration(origin, destination.Id)));
+            // Sparse worlds can begin without a matching producer and consumer. A starting focus is only a preference.
             if (candidates.Count == 0)
-                throw new ArgumentException("NPC trader count is positive but no enabled producer-to-consumer route exists. Enable complementary industries or set NPC minimum/count density to zero.", nameof(generation));
+                foreach (var origin in generation.Ports)
+                {
+                    var nearest = generation.Ports.Where(port => port.Id != origin.Id)
+                        .OrderBy(port => Duration(origin.Id, port.Id)).ThenBy(port => port.Id, StringComparer.Ordinal).First();
+                    foreach (var good in generation.Configuration.EnabledGoods)
+                        candidates.Add(new MerchantConnection(origin.Id, nearest.Id, good, Duration(origin.Id, nearest.Id)));
+                }
             // Round-robin goods prevents every merchant selecting the same short food route.
             var groups = candidates.GroupBy(candidate => candidate.GoodId).OrderBy(group => group.Key, StringComparer.Ordinal)
                 .Select(group => group.OrderBy(candidate => candidate.DurationDays)
                     .ThenBy(candidate => StableDraw(generation.Seed, candidate.Origin + "/" + candidate.Destination + "/" + candidate.GoodId))
                     .ThenBy(candidate => candidate.Origin, StringComparer.Ordinal)
                     .ThenBy(candidate => candidate.Destination, StringComparer.Ordinal).ToArray()).ToArray();
+            var endowmentOffset = (int)(StableDraw(generation.Seed, "company-endowment-offset") % 100);
+            var profileWeights = new[] { settings.MerchantWeight, settings.IndustrialWeight, settings.DiversifiedWeight };
+            var profileCredits = new int[profileWeights.Length];
+            var totalProfileWeight = profileWeights.Sum();
             for (var index = 0; index < count; index++)
             {
                 var group = groups[index % groups.Length];
                 var route = group[(index / groups.Length) % group.Length];
-                var capacity = settings.CargoCapacity.Minimum + (int)(StableDraw(generation.Seed, "merchant-capacity:" + index.ToString(System.Globalization.CultureInfo.InvariantCulture)) %
+                var capacity = settings.CargoCapacity.Minimum + (int)(StableDraw(generation.Seed, "merchant-capacity:" + index.ToString(CultureInfo.InvariantCulture)) %
                     (uint)(settings.CargoCapacity.Maximum - settings.CargoCapacity.Minimum + 1));
-                var cash = settings.StartingCash.Minimum + (int)(StableDraw(generation.Seed, "merchant-cash:" + index.ToString(System.Globalization.CultureInfo.InvariantCulture)) %
+                var cash = settings.StartingCash.Minimum + (int)(StableDraw(generation.Seed, "merchant-cash:" + index.ToString(CultureInfo.InvariantCulture)) %
                     (uint)(settings.StartingCash.Maximum - settings.StartingCash.Minimum + 1));
-                var suffix = (index + 1).ToString("D3", System.Globalization.CultureInfo.InvariantCulture);
+                var suffix = (index + 1).ToString("D3", CultureInfo.InvariantCulture);
                 var owner = "merchant_company_" + suffix;
-                var strategy = index % (settings.MerchantWeight + settings.IndustrialWeight + settings.DiversifiedWeight);
-                var profile = strategy < settings.MerchantWeight ? NpcCompanyProfile.Merchant :
-                    strategy < settings.MerchantWeight + settings.IndustrialWeight ? NpcCompanyProfile.Industrial : NpcCompanyProfile.Diversified;
+                var preferredProfile = 0;
+                for (var candidate = 0; candidate < profileWeights.Length; candidate++)
+                {
+                    profileCredits[candidate] += profileWeights[candidate];
+                    if (profileCredits[candidate] > profileCredits[preferredProfile]) preferredProfile = candidate;
+                }
+                profileCredits[preferredProfile] -= totalProfileWeight;
+                var profile = (NpcCompanyProfile)preferredProfile;
                 // Round-robin commodities and seeded site ranking preserve diversity without observing future markets.
                 var eligible = generation.Blueprints.Where(b => content.GetRecipe(b.RecipeId).Outputs.Any(o => o.GoodId == route.GoodId))
                     .SelectMany(b => b.EligiblePortIds.Select(port => new { Blueprint = b, Port = port }))
@@ -197,18 +215,61 @@ namespace SaltAndLedger.Simulation
                         content.GetRecipe(f.Instance.RecipeId).Inputs.Any(i => i.GoodId == route.GoodId)))
                     .ThenBy(port => Duration(home, port.Id)).ThenBy(port => port.Id, StringComparer.Ordinal).First().Id;
                 if (profile == NpcCompanyProfile.Merchant) { home = route.Origin; destination = route.Destination; }
-                // A merchant's later supporting industry must be eligible at its real home harbor.
                 var blueprint = generation.Blueprints.FirstOrDefault(b => b.EligiblePortIds.Contains(home) &&
                     content.GetRecipe(b.RecipeId).Outputs.Any(o => o.GoodId == route.GoodId));
+                var endowmentSample = (endowmentOffset + 37 * index) % 100;
+                var established = endowmentSample < settings.EstablishedCompanyPercent;
+                var investor = !established && endowmentSample < settings.EstablishedCompanyPercent + settings.InvestorCompanyPercent;
+                var shipCount = settings.InitialShips;
+                if (established)
+                {
+                    var startingSites = profile == NpcCompanyProfile.Merchant ? 0 : AddEstablishedSites(owner, home,
+                        route.GoodId, generation, content, facilities, Duration);
+                    if (profile != NpcCompanyProfile.Industrial || startingSites == 0)
+                        shipCount = Math.Min(settings.MaximumShips, shipCount + settings.EstablishedExtraShips);
+                    cash = checked(cash * settings.EstablishedCashPercent / 100);
+                }
+                if (investor) cash = checked(cash * settings.InvestorCashPercent / 100);
+                var reviewPhase = (int)(StableDraw(generation.Seed, owner + "/planning-phase") % (uint)(settings.PlanningStaggerDays + 1));
                 var plan = new NpcCompanyState(content.GetGood(route.GoodId).Name + " " + profile + " Company " + suffix,
-                    profile, home, destination, route.GoodId, blueprint?.Id);
-                for (var shipIndex = 0; shipIndex < settings.InitialShips; shipIndex++)
+                    profile, home, destination, route.GoodId, blueprint?.Id, nextReviewDay: reviewPhase,
+                    personality: NpcPersonality.Generate(generation.Seed, owner, settings), nextStrategyDay: reviewPhase,
+                    randomState: NpcPersonality.Hash(unchecked((uint)generation.Seed), owner + "/opportunity-selection"));
+                for (var shipIndex = 0; shipIndex < shipCount; shipIndex++)
                     ships.Add(new RegionalShipConfiguration(new ShipConfiguration("merchant_" + suffix +
-                        (shipIndex == 0 ? "" : "_initial_" + shipIndex.ToString(System.Globalization.CultureInfo.InvariantCulture)), Q(capacity), home),
-                        owner, content.GetGood(route.GoodId).Name + " Carrier " + suffix + "/" + (shipIndex + 1).ToString(System.Globalization.CultureInfo.InvariantCulture),
+                        (shipIndex == 0 ? "" : "_initial_" + shipIndex.ToString(CultureInfo.InvariantCulture)), Q(capacity), home),
+                        owner, content.GetGood(route.GoodId).Name + " Carrier " + suffix + "/" + (shipIndex + 1).ToString(CultureInfo.InvariantCulture),
                         0, settings.Speed, priority: index));
                 companies.Add(new CompanyConfiguration(owner, M(cash), plan));
             }
+        }
+
+        private static int AddEstablishedSites(string owner, string home, string good, ExpandingEconomyGeneration generation,
+            ContentCatalog content, List<PrivateFacilityConfiguration> facilities, Func<string, string, int> duration)
+        {
+            var settings = generation.Configuration.Npc;
+            var limit = Math.Min(settings.EstablishedSiteLimit, settings.MaximumIndustries);
+            if (limit == 0) return 0;
+            var sites = generation.Blueprints.SelectMany(blueprint => blueprint.EligiblePortIds.Select(port =>
+                    (Blueprint: blueprint, Port: port, Recipe: content.GetRecipe(blueprint.RecipeId))))
+                .OrderByDescending(site => site.Recipe.Outputs.Any(output => output.GoodId == good))
+                .ThenBy(site => site.Port == home ? 0 : duration(home, site.Port))
+                .ThenBy(site => StableDraw(generation.Seed, owner + "/starter/" + site.Blueprint.Id + "/" + site.Port))
+                .ThenBy(site => site.Blueprint.Id, StringComparer.Ordinal).ThenBy(site => site.Port, StringComparer.Ordinal)
+                .Take(limit).ToArray();
+            for (var index = 0; index < sites.Length; index++)
+            {
+                var site = sites[index];
+                var batchInput = site.Recipe.Inputs.Sum(input => (long)input.Quantity);
+                var batchOutput = site.Recipe.Outputs.Sum(output => (long)output.Quantity);
+                var available = site.Blueprint.WarehouseCapacity / EconomicUnits.QuantityScale - Math.Max(0L, batchOutput - batchInput);
+                var batches = batchInput == 0 ? 0 : Math.Min(settings.InitialSiteStockBatches, Math.Max(0L, available) / batchInput);
+                var stock = site.Recipe.Inputs.ToDictionary(input => input.GoodId,
+                    input => Q(checked((int)(input.Quantity * batches))), StringComparer.Ordinal);
+                facilities.Add(new PrivateFacilityConfiguration(owner + "_starter_site_" + (index + 1).ToString(CultureInfo.InvariantCulture),
+                    owner, site.Port, site.Blueprint.Id, stock, provenance: "npc_endowment_" + owner));
+            }
+            return sites.Length;
         }
 
         private sealed class MerchantConnection

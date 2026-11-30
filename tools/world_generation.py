@@ -54,6 +54,14 @@ def validate_world_generation(value: dict, content: dict | None = None) -> dict:
         fail("At least one NPC strategy weight must be positive.")
     bounds(npc["startingCash"], "npc.startingCash")
     bounds(npc["cargoCapacity"], "npc.cargoCapacity")
+    for key in ("riskTolerance", "liquidityPreference", "adaptability", "exploration"):
+        bounds(npc[key], "npc." + key)
+    if not npc["shortObservationDays"] < npc["mediumObservationDays"] < npc["longObservationDays"]:
+        fail("npc observation windows must increase from short to medium to long.")
+    if npc["establishedCompanyPercent"] + npc["investorCompanyPercent"] > 100:
+        fail("npc establishedCompanyPercent and investorCompanyPercent must sum to at most 100.")
+    if npc["maximumCount"] * npc["maximumIndustries"] > 511:
+        fail("Configured NPC industries exceed the durable facility bound.")
     institutions = value["institutions"]
     for key, index in institutions.items():
         if index is not None and index >= count:

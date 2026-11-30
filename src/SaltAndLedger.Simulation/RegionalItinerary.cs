@@ -9,6 +9,7 @@ namespace SaltAndLedger.Simulation
             RegionalWorldSnapshot? expectedSnapshot = null) => Mutate(work =>
         {
             EnsureCurrent(expectedSnapshot);
+            if (!state.Ships[shipId].IsPlayer) throw new InvalidOperationException("Manual itinerary configuration requires a player ship.");
             CargoItineraryEvaluator.ValidatePolicy(state, shipId, policy);
             var ship = work.Ships[shipId];
             if (policy.EquivalentTo(ship.Itinerary))
@@ -71,12 +72,11 @@ namespace SaltAndLedger.Simulation
                 if (decision.Trade != null)
                 {
                     var command = decision.Trade;
-                    var preview = View().PreviewTrade(decision.ShipId, command.PortId, command.Trade);
-                    if (preview.Outcome != TradeOutcome.Traded || decision.Preview == null ||
-                        preview.ExecutedAmount != decision.Preview.ExecutedAmount || preview.ExecutedQuantity != decision.SelectedQuantity)
-                        throw new InvalidOperationException("The itinerary trade no longer matches its exact preview.");
                     var actual = Trade(decision.ShipId, command.PortId, command.Trade);
-                    if (actual.Outcome != TradeOutcome.Traded) throw new InvalidOperationException("A validated itinerary trade must execute.");
+                    if (actual.Outcome != TradeOutcome.Traded || decision.Preview == null ||
+                        actual.ExecutedAmount != decision.Preview.ExecutedAmount || actual.ExecutedQuantity != decision.SelectedQuantity ||
+                        actual.ServiceFee != decision.Preview.ServiceFee)
+                        throw new InvalidOperationException("The itinerary trade no longer matches its exact preview.");
                 }
                 if (decision.Transfer != null)
                 {

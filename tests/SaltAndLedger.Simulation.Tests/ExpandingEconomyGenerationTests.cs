@@ -215,7 +215,7 @@ public sealed class ExpandingEconomyGenerationTests
         world.ConstructFacility(WorldIds.PlayerOwnerId, port, ExpandingEconomyGeneration.MillBlueprint, "mill_one");
         world.ConstructFacility(WorldIds.PlayerOwnerId, port, ExpandingEconomyGeneration.MillBlueprint, "mill_two");
         var snapshot = world.Snapshot();
-        Assert.Equal(2, snapshot.PrivateFacilities.Count);
+        Assert.Equal(2, snapshot.PrivateFacilities.Values.Count(facility => facility.OwnerId == WorldIds.PlayerOwnerId));
         Assert.Equal(snapshot.PrivateFacilities["mill_one"].SharedStockpileId, snapshot.PrivateFacilities["mill_two"].SharedStockpileId);
         Assert.Equal(12800000, snapshot.Companies[WorldIds.PlayerOwnerId].Cash);
     }

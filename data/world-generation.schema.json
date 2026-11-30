@@ -363,6 +363,246 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 100
+        },
+        "shortObservationDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 118
+        },
+        "mediumObservationDays": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 119
+        },
+        "longObservationDays": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 120
+        },
+        "businessIntervalDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "planningStaggerDays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "reservationDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "commitmentDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "candidateLimit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "diagnosticLimit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "minimumProfitPerDay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "maximumPaybackDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "switchingImprovementPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "maximumItineraryStops": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 4
+        },
+        "routeSearchBudget": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "routeAlternativesPerStop": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "routeImprovementPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "fleetCommitmentDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "fleetSwitchingCost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "freightReliabilityPercent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "integratedInvestmentMinimumProfit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "cargoRecoveryDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "profitWeight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "returnWeight": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "reliabilityWeight": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "selectionBandPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "riskTolerance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ]
+        },
+        "liquidityPreference": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ]
+        },
+        "adaptability": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ]
+        },
+        "exploration": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ]
+        },
+        "establishedCompanyPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "investorCompanyPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "establishedSiteLimit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "establishedExtraShips": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "establishedCashPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "investorCashPercent": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 500
+        },
+        "initialSiteStockBatches": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
         }
       },
       "required": []

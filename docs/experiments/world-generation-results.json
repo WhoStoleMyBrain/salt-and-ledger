@@ -1,5 +1,5 @@
 {
-  "ReportVersion": 1,
+  "ReportVersion": 2,
   "GeneratorVersion": 4,
   "Configuration": {
     "schemaVersion": 1,
@@ -174,7 +174,55 @@
       "cashReserve": 80,
       "merchantWeight": 1,
       "industrialWeight": 1,
-      "diversifiedWeight": 1
+      "diversifiedWeight": 1,
+      "shortObservationDays": 8,
+      "mediumObservationDays": 24,
+      "longObservationDays": 60,
+      "businessIntervalDays": 6,
+      "planningStaggerDays": 5,
+      "reservationDays": 2,
+      "commitmentDays": 16,
+      "candidateLimit": 48,
+      "diagnosticLimit": 8,
+      "minimumProfitPerDay": 1,
+      "maximumPaybackDays": 180,
+      "switchingImprovementPercent": 20,
+      "maximumItineraryStops": 4,
+      "routeSearchBudget": 36,
+      "routeAlternativesPerStop": 4,
+      "routeImprovementPercent": 12,
+      "fleetCommitmentDays": 24,
+      "fleetSwitchingCost": 12,
+      "freightReliabilityPercent": 75,
+      "integratedInvestmentMinimumProfit": 2,
+      "cargoRecoveryDays": 24,
+      "profitWeight": 100,
+      "returnWeight": 40,
+      "reliabilityWeight": 30,
+      "selectionBandPercent": 25,
+      "riskTolerance": {
+        "min": 20,
+        "max": 80
+      },
+      "liquidityPreference": {
+        "min": 20,
+        "max": 80
+      },
+      "adaptability": {
+        "min": 20,
+        "max": 80
+      },
+      "exploration": {
+        "min": 15,
+        "max": 55
+      },
+      "establishedCompanyPercent": 45,
+      "investorCompanyPercent": 15,
+      "establishedSiteLimit": 1,
+      "establishedExtraShips": 1,
+      "establishedCashPercent": 55,
+      "investorCashPercent": 150,
+      "initialSiteStockBatches": 2
     },
     "institutions": {
       "startingPortIndex": null,
@@ -199,7 +247,7 @@
     {
       "Seed": -42,
       "GeneratorVersion": 4,
-      "ConfigurationFingerprint": "72293b6921bfdc3136295e58b3e3f0ce0cec5eee05463715f6fa347196175e3f",
+      "ConfigurationFingerprint": "565301f7030e2cda5ef4b9f860da354078040f762b62cce5afb13129c8c2a9bb",
       "Quality": {
         "TownCount": 8,
         "LaneCount": 10,
@@ -562,22 +610,26 @@
         "SilverPortId": "town_004",
         "ShipyardPortId": "town_008"
       },
-      "NpcMerchants": 4,
-      "InitialAllAccountCash": "238870000",
+      "NpcCompanies": 4,
+      "NpcStartingShips": 5,
+      "NpcStartingFactories": 2,
+      "NpcStartingCash": 28840000,
+      "NpcStartingWarehouseStock": 80000,
+      "InitialAllAccountCash": "230060000",
       "Checkpoint": {
         "Day": 30,
         "Revision": 30,
-        "AllAccountCash": "238870000",
-        "Population": 297,
+        "AllAccountCash": "230060000",
+        "Population": 298,
         "PlayerCash": 18000000,
-        "StateChecksum": "c41f642d08c9443714c856e025239212e52241be7627c535440be95f29eb00a6"
+        "StateChecksum": "0e846f18ca865598b0187e49f698df384bcab48b9209adac7aaa65630c614dd3"
       },
       "DeterministicContinuationChecked": true
     },
     {
       "Seed": 42,
       "GeneratorVersion": 4,
-      "ConfigurationFingerprint": "72293b6921bfdc3136295e58b3e3f0ce0cec5eee05463715f6fa347196175e3f",
+      "ConfigurationFingerprint": "565301f7030e2cda5ef4b9f860da354078040f762b62cce5afb13129c8c2a9bb",
       "Quality": {
         "TownCount": 8,
         "LaneCount": 10,
@@ -935,22 +987,26 @@
         "SilverPortId": "town_003",
         "ShipyardPortId": "town_001"
       },
-      "NpcMerchants": 4,
-      "InitialAllAccountCash": "274100000",
+      "NpcCompanies": 4,
+      "NpcStartingShips": 6,
+      "NpcStartingFactories": 0,
+      "NpcStartingCash": 38110000,
+      "NpcStartingWarehouseStock": 0,
+      "InitialAllAccountCash": "270100000",
       "Checkpoint": {
         "Day": 30,
         "Revision": 30,
-        "AllAccountCash": "274100000",
-        "Population": 376,
+        "AllAccountCash": "270100000",
+        "Population": 377,
         "PlayerCash": 18000000,
-        "StateChecksum": "48ff3bbf8784ff8a50f076d45fb5277d3b15c649c78d2cfdc3fc507217c23987"
+        "StateChecksum": "b2582bf773fb1b3256c2327c231e58641113ec96ad97556195abd113c2892682"
       },
       "DeterministicContinuationChecked": true
     },
     {
       "Seed": 99,
       "GeneratorVersion": 4,
-      "ConfigurationFingerprint": "72293b6921bfdc3136295e58b3e3f0ce0cec5eee05463715f6fa347196175e3f",
+      "ConfigurationFingerprint": "565301f7030e2cda5ef4b9f860da354078040f762b62cce5afb13129c8c2a9bb",
       "Quality": {
         "TownCount": 8,
         "LaneCount": 10,
@@ -1313,22 +1369,26 @@
         "SilverPortId": "town_004",
         "ShipyardPortId": "town_008"
       },
-      "NpcMerchants": 4,
-      "InitialAllAccountCash": "282430000",
+      "NpcCompanies": 4,
+      "NpcStartingShips": 6,
+      "NpcStartingFactories": 0,
+      "NpcStartingCash": 34000000,
+      "NpcStartingWarehouseStock": 0,
+      "InitialAllAccountCash": "277690000",
       "Checkpoint": {
         "Day": 30,
         "Revision": 30,
-        "AllAccountCash": "282430000",
-        "Population": 332,
+        "AllAccountCash": "277690000",
+        "Population": 334,
         "PlayerCash": 18000000,
-        "StateChecksum": "e9404261f7725be1bb6b66d4e468f1986a96844bd7cdf62cfcdbbdb0e75cab79"
+        "StateChecksum": "ce7f41cbaec81352c81c98bed353aba936553acb80aa21664531ee0ab28a6fd0"
       },
       "DeterministicContinuationChecked": true
     },
     {
       "Seed": -2147483648,
       "GeneratorVersion": 4,
-      "ConfigurationFingerprint": "72293b6921bfdc3136295e58b3e3f0ce0cec5eee05463715f6fa347196175e3f",
+      "ConfigurationFingerprint": "565301f7030e2cda5ef4b9f860da354078040f762b62cce5afb13129c8c2a9bb",
       "Quality": {
         "TownCount": 12,
         "LaneCount": 14,
@@ -1804,22 +1864,26 @@
         "SilverPortId": "town_006",
         "ShipyardPortId": "town_007"
       },
-      "NpcMerchants": 6,
-      "InitialAllAccountCash": "361200000",
+      "NpcCompanies": 6,
+      "NpcStartingShips": 9,
+      "NpcStartingFactories": 1,
+      "NpcStartingCash": 49620000,
+      "NpcStartingWarehouseStock": 40000,
+      "InitialAllAccountCash": "351790000",
       "Checkpoint": {
         "Day": 30,
         "Revision": 30,
-        "AllAccountCash": "361200000",
+        "AllAccountCash": "351790000",
         "Population": 473,
         "PlayerCash": 18000000,
-        "StateChecksum": "6328c9e4529020d20fa4e36cc4fdc3c4848b0f7f291b9812c6ee4cd499454dc1"
+        "StateChecksum": "265921aba8194ad8c4c87a622e7ebce1e922a8776b145397f12b118011ecd88f"
       },
       "DeterministicContinuationChecked": true
     },
     {
       "Seed": 2147483647,
       "GeneratorVersion": 4,
-      "ConfigurationFingerprint": "72293b6921bfdc3136295e58b3e3f0ce0cec5eee05463715f6fa347196175e3f",
+      "ConfigurationFingerprint": "565301f7030e2cda5ef4b9f860da354078040f762b62cce5afb13129c8c2a9bb",
       "Quality": {
         "TownCount": 9,
         "LaneCount": 11,
@@ -2211,15 +2275,19 @@
         "SilverPortId": "town_005",
         "ShipyardPortId": "town_009"
       },
-      "NpcMerchants": 5,
-      "InitialAllAccountCash": "308810000",
+      "NpcCompanies": 5,
+      "NpcStartingShips": 7,
+      "NpcStartingFactories": 0,
+      "NpcStartingCash": 52930000,
+      "NpcStartingWarehouseStock": 0,
+      "InitialAllAccountCash": "309830000",
       "Checkpoint": {
         "Day": 30,
         "Revision": 30,
-        "AllAccountCash": "308810000",
-        "Population": 416,
+        "AllAccountCash": "309830000",
+        "Population": 417,
         "PlayerCash": 18000000,
-        "StateChecksum": "a11914270b2ee6ba30c41c83dbd40662e8c4c10a2225bd896f5db96042a048a4"
+        "StateChecksum": "370aac35c54edb5e2d5c3c58d1429f96437cd937c74f5a3fb1f5c3038f61ad60"
       },
       "DeterministicContinuationChecked": true
     }

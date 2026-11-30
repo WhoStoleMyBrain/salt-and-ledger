@@ -11,7 +11,7 @@ namespace SaltAndLedger.Simulation
             Require((ship.Itinerary == null) == (ship.ItineraryProgress == null),
                 "An itinerary and its exact progress must be saved together.");
             if (ship.Itinerary == null) return;
-            Count(ship.Itinerary.Stops, 2, 4);
+            Count(ship.Itinerary.Stops, 2, CargoItineraryPolicy.MaximumStops);
             var commands = 0;
             foreach (var stop in ship.Itinerary.Stops)
             {
@@ -26,15 +26,15 @@ namespace SaltAndLedger.Simulation
         {
             if (saved.Itinerary == null) return null;
             Require(initial.RunIdentity?.ItineraryVersion == CargoItineraryPolicy.CurrentVersion &&
-                initial.UsesPooledCompanyStorage && ship.IsPlayer,
-                "Itineraries require a player ship and the explicit pooled v3 itinerary identity.");
+                initial.UsesPooledCompanyStorage,
+                "Itineraries require the explicit pooled v3 itinerary identity.");
             var policy = saved.Itinerary;
             return new CargoItineraryPolicy(policy.Id, policy.Stops.Select(stop =>
                 new CargoItineraryStop(stop.PortId, stop.Commands.Select(command => new CargoItineraryCommand(
                     (CargoItineraryCommandKind)command.Kind, command.GoodId, command.MaximumQuantity,
                     command.MinimumQuantity, (CargoItineraryShortagePolicy)command.ShortagePolicy,
                     command.MarginalPriceLimit, command.CashReserve, command.MaximumExpenditure,
-                    command.WarehouseReserve, command.ContractId)))), policy.Version);
+                    command.WarehouseReserve, command.ContractId, command.ProtectCostBasis, command.ResalePortId)))), policy.Version);
         }
 
         private static CargoItineraryProgress? RestoreItineraryProgress(RegionalWorldSnapshot initial,

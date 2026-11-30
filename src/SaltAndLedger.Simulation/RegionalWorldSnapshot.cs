@@ -170,6 +170,8 @@ namespace SaltAndLedger.Simulation
         public CommissionHistory? CommissionHistory { get; }
         public bool ShouldSerializeCommissionHistory() => CommissionHistory != null;
         [JsonIgnore]
+        public RegionalEconomicHistory? EconomicHistory { get; }
+        [JsonIgnore]
         public int QuantityScale => Economy == null ? 1 : 10000;
         [JsonIgnore]
         public int MoneyScale => Economy == null ? 1 : 10000;
@@ -187,7 +189,8 @@ namespace SaltAndLedger.Simulation
             AccountingSnapshot accounting, RunDifficulty difficulty = RunDifficulty.Normal,
             RunIdentity? runIdentity = null, ExpandingEconomySnapshot? economy = null,
             CommissionHistory? commissionHistory = null, IEnumerable<CompanyStockpileSnapshot>? companyStockpiles = null,
-            CirculationSnapshot? circulation = null, OpportunityBoardSnapshot? opportunities = null)
+            CirculationSnapshot? circulation = null, OpportunityBoardSnapshot? opportunities = null,
+            RegionalEconomicHistory? economicHistory = null)
         {
             Day = day;
             Revision = revision;
@@ -213,6 +216,8 @@ namespace SaltAndLedger.Simulation
             Circulation = circulation;
             Opportunities = opportunities;
             CommissionHistory = commissionHistory;
+            EconomicHistory = economicHistory ?? (runIdentity == null || economy == null ? null :
+                RegionalEconomicHistory.Start(Ports.Values, day));
         }
 
         public SeaRoute GetRoute(string from, string to)

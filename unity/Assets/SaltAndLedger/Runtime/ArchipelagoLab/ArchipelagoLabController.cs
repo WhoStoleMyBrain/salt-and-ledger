@@ -291,7 +291,8 @@ namespace SaltAndLedger.UnityHost
         private void RefreshShip(RegionalShipSnapshot ship)
         {
             SetText("selectionTitle", ship.Name);
-            SetText("selectionSubtitle", ship.IsPlayer ? "Player ship · " + ship.OwnerId : "NPC company · " + Session.Snapshot.Companies[ship.OwnerId].Name + " · " + Session.Snapshot.Companies[ship.OwnerId].Npc?.Profile);
+            SetText("selectionSubtitle", ship.IsPlayer ? "Player ship · " + ship.OwnerId :
+                "NPC company · " + Session.Snapshot.Companies[ship.OwnerId].Name);
             SetText("shipStateLabel", ship.DockedPortId != null ? "Docked at " + PortName(ship.DockedPortId) :
                 "Sailing " + PortName(ship.OriginPortId) + " → " + PortName(ship.DestinationPortId) +
                 "\n" + ship.RemainingTravelDays + " of " + ship.VoyageDurationDays + " days remaining");
@@ -307,7 +308,8 @@ namespace SaltAndLedger.UnityHost
                 "\nReserve " + Money(policy.CashReserve) + (policy.AllowEmptyReturn ? " · empty return allowed" : " · loaded return only"));
             if (ship.Itinerary != null)
                 SetText("shipPolicyLabel", "Ordered itinerary · " + string.Join(" → ", ship.Itinerary.Stops.Select(stop => PortName(stop.PortId))) +
-                    " → loop\n" + ship.Itinerary.Stops.Sum(stop => stop.Commands.Count) + " actions · mixed cargo retained · open Route planner to inspect each action.");
+                    " → loop\n" + ship.Itinerary.Stops.Sum(stop => stop.Commands.Count) +
+                    (ship.IsPlayer ? " actions · open Route planner to inspect each action." : " scheduled cargo orders · company controlled."));
             else if (UsesItineraries && ship.IsPlayer) SetText("shipPolicyLabel", "No itinerary assigned. Open Fleet / Route planner to draft this ship's ordered work.");
             if (ship.IndustrialPolicy != null)
                 SetText("shipPolicyLabel", "Company logistics · " + PortName(ship.IndustrialPolicy.OriginPortId) + " → " +
@@ -324,13 +326,20 @@ namespace SaltAndLedger.UnityHost
             var company = world.Companies[ownerId];
             var fleet = world.Ships.Values.Where(s => s.OwnerId == ownerId).OrderBy(s => s.Id, StringComparer.Ordinal);
             var sites = world.PrivateFacilities.Values.Where(f => f.OwnerId == ownerId).OrderBy(f => f.Id, StringComparer.Ordinal);
-            return "Inspection only · " + company.Name + " · " + company.Npc?.Profile +
+            var orders = world.Economy?.ShipOrders.Where(o => o.OwnerId == ownerId).ToArray() ?? Array.Empty<ShipConstructionOrder>();
+            return "Inspection only · " + company.Name +
                 "\nFleet: " + string.Join(", ", fleet.Select(s => s.Name + " (" +
-                    (s.DockedPortId == null ? "sailing to " + PortName(s.DestinationPortId) : PortName(s.DockedPortId)) + ")")) +
+                    (s.DockedPortId == null ? "sailing to " + PortName(s.DestinationPortId) : PortName(s.DockedPortId)) + ")" +
+                    (s.Policy == null ? "" : " · " + PortName(s.Policy.OriginPortId) + " → " + PortName(s.Policy.DestinationPortId)) +
+                    (s.IndustrialPolicy == null ? "" : " · company logistics to " + PortName(s.IndustrialPolicy.DestinationPortId)) +
+                    (s.Itinerary == null ? "" : " · " + string.Join(" → ", s.Itinerary.Stops.Select(stop => PortName(stop.PortId)))))) +
                 "\nIndustries: " + (sites.Any() ? string.Join(", ", sites.Select(f => Session.Content.GetBuilding(f.Blueprint.BuildingId).Name +
-                    " at " + PortName(f.PortId) + " · " + f.ConstructionStatus + " · " + f.BatchesProduced + " batches")) : "none") +
+                    " at " + PortName(f.PortId) + " · " + (f.ConstructionStatus == FacilityConstructionStatus.UnderConstruction
+                        ? "completes day " + f.ConstructionCompletionDay : f.Enabled ? "operating rate " + f.OperatingRate + "%" : "suspended") +
+                    " · " + f.BatchesProduced + " batches")) : "none") +
                 "\nWarehouses: " + world.CompanyStockpiles.Values.Count(w => w.OwnerId == ownerId) +
-                " · ships under construction: " + (world.Economy?.ShipOrders.Count(o => o.OwnerId == ownerId) ?? 0);
+                "\nShips under construction: " + (orders.Length == 0 ? "none" : string.Join(", ", orders.Select(o =>
+                    PortName(o.PortId) + " · completes day " + o.CompletionDay)));
         }
 
         private void RefreshPreviews() => RefreshTradeOverlay();

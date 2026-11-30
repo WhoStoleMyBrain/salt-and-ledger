@@ -77,11 +77,11 @@ public sealed class Task22SaveTests
         world.CommissionShip(Owner, world.Snapshot().Economy!.Configuration.ShipwrightPortId);
         world.Depart(Ship, generation.RecoveryPortId);
         var before = world.Snapshot();
-        var pool = Assert.Single(before.CompanyStockpiles.Values);
+        var pool = Assert.Single(before.CompanyStockpiles.Values, stock => stock.OwnerId == Owner);
         Assert.Equal(40000, pool.Inventory["grain"]);
         Assert.Equal(800000, pool.Capacity);
         Assert.All(before.PrivateFacilities.Values, f => Assert.All(f.Inventory.Values, q => Assert.Equal(0, q)));
-        Assert.All(before.PrivateFacilities.Values, f => Assert.Equal(pool.Id, f.SharedStockpileId));
+        Assert.All(before.PrivateFacilities.Values.Where(f => f.OwnerId == Owner), f => Assert.Equal(pool.Id, f.SharedStockpileId));
         Assert.DoesNotContain(before.Accounting.Stores.Keys, id => id.StartsWith("facility:", StringComparison.Ordinal));
         var cargoLot = Assert.Single(before.Accounting.Stores["ship:" + Ship].Goods["grain"].Lots);
         Assert.Equal(2501, cargoLot.Start);

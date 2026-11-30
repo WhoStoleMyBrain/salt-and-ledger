@@ -18,6 +18,8 @@ namespace SaltAndLedger.Simulation
         public long LotId { get; }
         public InventoryCostOrigin Origin { get; }
         public string Provenance { get; }
+        public string? ProductionFacilityId { get; }
+        public bool ShouldSerializeProductionFacilityId() => ProductionFacilityId != null;
         public long OriginalQuantity { get; }
         public long OriginalCost { get; }
         public long Start { get; }
@@ -25,14 +27,20 @@ namespace SaltAndLedger.Simulation
         public long CostBasis => CostThrough(checked(Start + Quantity)) - CostThrough(Start);
 
         internal InventoryCostLot(long lotId, InventoryCostOrigin origin, string provenance,
-            long originalQuantity, long originalCost, long start, int quantity)
+            long originalQuantity, long originalCost, long start, int quantity, string? productionFacilityId = null)
         {
             if (lotId < 1 || originalQuantity < 1 || originalCost < 0 || start < 0 || quantity < 1 ||
                 start > originalQuantity - quantity) throw new ArgumentOutOfRangeException(nameof(quantity));
             if (!Enum.IsDefined(typeof(InventoryCostOrigin), origin)) throw new ArgumentOutOfRangeException(nameof(origin));
             if (string.IsNullOrWhiteSpace(provenance)) throw new ArgumentException("Cost provenance is required.", nameof(provenance));
+            if (productionFacilityId != null)
+            {
+                RuntimeIdentifier.Validate(productionFacilityId, nameof(productionFacilityId));
+                if (origin != InventoryCostOrigin.Manufactured)
+                    throw new ArgumentException("Only manufactured lots can identify a production facility.", nameof(productionFacilityId));
+            }
             LotId = lotId; Origin = origin; Provenance = provenance; OriginalQuantity = originalQuantity;
-            OriginalCost = originalCost; Start = start; Quantity = quantity;
+            OriginalCost = originalCost; Start = start; Quantity = quantity; ProductionFacilityId = productionFacilityId;
         }
 
         private long CostThrough(long end) => checked((long)((BigInteger)OriginalCost * end / OriginalQuantity));
@@ -41,7 +49,7 @@ namespace SaltAndLedger.Simulation
             if (offset < 0 || quantity < 1 || offset > Quantity - quantity)
                 throw new ArgumentOutOfRangeException(nameof(quantity));
             return new InventoryCostLot(LotId, Origin, Provenance, OriginalQuantity, OriginalCost,
-                checked(Start + offset), quantity);
+                checked(Start + offset), quantity, ProductionFacilityId);
         }
     }
 
@@ -76,6 +84,21 @@ namespace SaltAndLedger.Simulation
         }
         public int GetQuantity(string goodId) => Goods.TryGetValue(goodId, out var good) ? good.Quantity : 0;
         public long GetCostBasis(string goodId) => Goods.TryGetValue(goodId, out var good) ? good.CostBasis : 0;
+
+        public long GetFifoCost(string goodId, int quantity)
+        {
+            if (quantity < 0 || quantity > GetQuantity(goodId)) throw new ArgumentOutOfRangeException(nameof(quantity));
+            if (quantity == 0) return 0;
+            var cost = 0L;
+            foreach (var lot in Goods[goodId].Lots)
+            {
+                var used = Math.Min(quantity, lot.Quantity);
+                cost = checked(cost + (used == lot.Quantity ? lot.CostBasis : lot.Slice(0, used).CostBasis));
+                quantity -= used;
+                if (quantity == 0) break;
+            }
+            return cost;
+        }
     }
 
     public sealed class CompanyFinancialSnapshot
@@ -226,6 +249,8 @@ namespace SaltAndLedger.Simulation
         private readonly SortedDictionary<string, Store> stores = new SortedDictionary<string, Store>(StringComparer.Ordinal);
         private readonly List<EconomicEvent> events = new List<EconomicEvent>();
         private long nextLotId = 1;
+        internal int EventCount => events.Count;
+        internal IReadOnlyList<EconomicEvent> ObservationEvents => events;
         internal WorkingAccounting() { }
         internal WorkingAccounting(AccountingSnapshot before)
         {
@@ -369,7 +394,7 @@ namespace SaltAndLedger.Simulation
             {
                 var amount = checked(output.Quantity * quantityScale);
                 var lot = new InventoryCostLot(lotId, InventoryCostOrigin.Manufactured, recipe.Id,
-                    totalOutput, totalCost, offset, amount);
+                    totalOutput, totalCost, offset, amount, facilityId);
                 store.Append(output.GoodId, new[] { lot });
                 produced.Add(new EconomicGoodsMovement(output.GoodId, new[] { lot }));
                 offset = checked(offset + amount);
@@ -428,6 +453,52 @@ namespace SaltAndLedger.Simulation
         {
             if (day < 0 || revision < 0) throw new ArgumentOutOfRangeException(nameof(day));
             return Array.AsReadOnly(events.Select(e => e.AtCommit(day, revision)).ToArray());
+        }
+
+        internal long RealizedTradingMargin(string shipId, int startIndex)
+        {
+            var storeId = "ship:" + shipId;
+            return RealizedSales(startIndex, storeId).Where(sale => sale.FacilityId == null).Sum(sale => sale.Margin);
+        }
+
+        internal Dictionary<(string OwnerId, string FacilityId), long> RealizedIndustryMargins()
+        {
+            var totals = new Dictionary<(string OwnerId, string FacilityId), long>();
+            foreach (var sale in RealizedSales(0, null))
+                if (sale.FacilityId != null) AddMargin(sale.OwnerId, sale.FacilityId, sale.Margin);
+            foreach (var entry in events)
+                if (entry.Kind == EconomicEventKind.Wage && entry.FacilityId != null)
+                    AddMargin(entry.CompanyId, entry.FacilityId, -entry.CashTotal);
+            return totals;
+
+            void AddMargin(string ownerId, string facilityId, long amount)
+            {
+                var key = (ownerId, facilityId);
+                totals.TryGetValue(key, out var total);
+                totals[key] = checked(total + amount);
+            }
+        }
+
+        private IEnumerable<(string OwnerId, string? FacilityId, long Margin)> RealizedSales(int startIndex, string? storeId)
+        {
+            for (var index = startIndex; index < events.Count; index++)
+            {
+                var sale = events[index];
+                if (sale.Kind != EconomicEventKind.Sale || (storeId != null && storeId != sale.SourceStoreId)) continue;
+                var receipts = sale.CashTotal;
+                // Local service fees follow their sale in the same staged transaction.
+                while (index + 1 < events.Count && events[index + 1].Kind == EconomicEventKind.ServiceFee)
+                    receipts -= events[++index].CashTotal;
+                var quantity = 0L;
+                var allocated = 0L;
+                foreach (var lot in sale.Consumed[0].Lots)
+                {
+                    quantity += lot.Quantity;
+                    var through = (long)((BigInteger)receipts * quantity / sale.Quantity);
+                    yield return (sale.CompanyId, lot.ProductionFacilityId, checked(through - allocated - lot.CostBasis));
+                    allocated = through;
+                }
+            }
         }
         private long NextLotId()
         {

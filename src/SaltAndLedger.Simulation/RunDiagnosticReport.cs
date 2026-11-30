@@ -10,7 +10,7 @@ namespace SaltAndLedger.Simulation
     /// <summary>Read-only, bounded diagnostics over a committed snapshot. The host owns export paths.</summary>
     public static class RunDiagnosticReport
     {
-        public const int FormatVersion = 1;
+        public const int FormatVersion = 2;
         public const int MaximumRecentEvents = 100;
         public const int MaximumEventCharacters = 1000;
         public const int MaximumReportCharacters = 4 * 1024 * 1024;
@@ -40,7 +40,7 @@ namespace SaltAndLedger.Simulation
                 {
                     GoodsSubunitsPerUnit = snapshot.QuantityScale,
                     CurrencySubunitsPerCoin = snapshot.MoneyScale,
-                    Note = "All quantities and accounts below are exact raw integers. Marginal prices describe the next inventory edge; exact order amounts use authoritative bulk previews. Company Value is a reference valuation, not liquidation proceeds or profit."
+                    Note = "Committed quantities and accounts are exact raw integers. Marginal prices describe the next inventory edge. Exact order amounts use authoritative bulk previews. Company Value is a reference valuation."
                 },
                 Identity = snapshot.RunIdentity,
                 snapshot.Day,
@@ -128,6 +128,7 @@ namespace SaltAndLedger.Simulation
                 }).ToArray(),
                 PublicDevelopment = snapshot.Economy,
                 Opportunities = snapshot.Opportunities,
+                AdaptiveEconomy = AdaptiveEconomy(content, snapshot),
                 SeaRoutes = snapshot.Routes,
                 RecentHistory = new
                 {
@@ -141,6 +142,47 @@ namespace SaltAndLedger.Simulation
             if (text.Length > MaximumReportCharacters)
                 throw new WorldSaveException("The diagnostic report exceeds the supported size.");
             return text;
+        }
+
+        private static object? AdaptiveEconomy(ContentCatalog content, RegionalWorldSnapshot snapshot)
+        {
+            if (snapshot.Economy == null || snapshot.RunIdentity == null) return null;
+            var configuration = snapshot.RunIdentity.GenerationConfiguration.Npc;
+            var analysis = RegionalEconomicAnalysis.Build(snapshot, content);
+            return new
+            {
+                Measurement = "Market stocks, prices and accounting are observed. Demand, supply and candidate profit forecasts are estimates in subunits per simulated day. Observed windows prorate partial four-day buckets. Review records describe their review day. PaybackDays equal to Int64.MaxValue means no payback estimate. Route trade and industrial contributions are forecasts per cycle. Internal transfers earn no direct margin. Executed manufactured sales contribute to the facility.",
+                Markets = analysis.Markets,
+                PendingFacilities = snapshot.PrivateFacilities.Values
+                    .Where(f => f.ConstructionStatus == FacilityConstructionStatus.UnderConstruction)
+                    .Select(f => new { f.Id, f.OwnerId, f.PortId, f.Blueprint, f.ConstructionCompletionDay, f.FirstProductionDay }),
+                PendingVessels = snapshot.Economy.ShipOrders,
+                Companies = snapshot.Companies.Values.Where(c => c.Npc != null).Select(c =>
+                {
+                    var plan = c.Npc!;
+                    return new
+                    {
+                        c.Id, c.Name, c.Cash, StartingPreference = plan.Profile,
+                        OperatingReserve = plan.OperatingReserve(configuration),
+                        plan.Personality, plan.Focus, plan.NextStrategyDay, plan.NextReviewDay, plan.LastReviewDay,
+                        plan.Businesses, plan.Decisions, plan.LastInvestment,
+                        Reservation = plan.ReservationId != null && plan.ReservationUntilDay > snapshot.Day
+                            ? new { plan.ReservationId, plan.ReservationUntilDay } : null,
+                        Vessels = snapshot.Ships.Values.Where(s => s.OwnerId == c.Id).Select(s => new
+                        {
+                            s.Id, s.DockedPortId, s.DestinationPortId, s.RemainingTravelDays, s.Cargo, s.Itinerary, s.ItineraryProgress,
+                            Status = RouteStatus(snapshot, s.Id)
+                        }),
+                        Sites = snapshot.PrivateFacilities.Values.Where(f => f.OwnerId == c.Id).Select(f => f.Id),
+                        Warehouses = snapshot.CompanyStockpiles.Values.Where(w => w.OwnerId == c.Id).Select(w => new
+                        {
+                            w.Id, w.PortId, w.Inventory, w.Policy,
+                            InternalFreightPerDay = w.Inventory.Keys.Select(g => new { GoodId = g, Rate = analysis.InternalDeliveries(c.Id, w.PortId, g) })
+                                .Where(g => g.Rate > 0)
+                        })
+                    };
+                })
+            };
         }
 
         private static object[] RecipeInputs(ContentCatalog content, string recipeId,

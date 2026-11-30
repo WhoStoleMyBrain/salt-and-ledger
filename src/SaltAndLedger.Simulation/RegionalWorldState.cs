@@ -426,10 +426,8 @@ namespace SaltAndLedger.Simulation
             _ = checked(state.Revision + 1);
             work.BeginCityDay();
             work.PlanCompanies();
-            foreach (var ship in work.Ships.Values.OrderBy(s => s.Configuration.Priority)
-                .ThenBy(s => s.Configuration.Ship.Id, StringComparer.Ordinal))
-                if (ship.AutomationEnabled) work.RunAutomation(ship.Configuration.Ship.Id,
-                    ship.Itinerary == null ? MaximumDocksideActions : CargoItineraryPolicy.MaximumDailyOperations);
+            foreach (var shipId in work.DailyShipOrder())
+                work.RunDailyShip(shipId);
             work.Procure();
             work.ReviewMunicipalBudgets(nextDay);
             work.Produce(nextDay);
@@ -463,6 +461,8 @@ namespace SaltAndLedger.Simulation
                 var before = state;
                 var work = new WorkingWorld(content, before);
                 operation(work);
+                work.RecordIndustrialPerformance();
+                work.ObserveEconomy();
                 work.EvaluateChallenge();
                 var after = work.Changed ? work.View(checked(before.Revision + 1)) : before;
                 if (after.TotalCash != initialCombinedCash + (after.Economy?.MintedCurrency ?? 0))
@@ -706,7 +706,7 @@ namespace SaltAndLedger.Simulation
                 Companies.Values.Select(c => c.Snapshot()), before.IndustryBlueprints.Values,
                 PrivateFacilities.Values.Select(f => f.Snapshot(Day)), Challenge, Accounting.Snapshot(),
                 before.Difficulty, before.RunIdentity, Economy?.Snapshot(), Commission?.Snapshot(),
-                CompanyStockpiles.Values.Select(s => s.Snapshot()), Circulation, Opportunities);
+                CompanyStockpiles.Values.Select(s => s.Snapshot()), Circulation, Opportunities, CurrentEconomicHistory);
 
             internal void EvaluateChallenge()
             {
@@ -935,6 +935,7 @@ namespace SaltAndLedger.Simulation
             private void TradeWarehouses(TradeDirection direction)
             {
                 var buy = direction == TradeDirection.Buy;
+                var arrivals = buy ? IncomingWarehouseCargo() : null;
                 foreach (var store in CompanyStockpiles.Values.OrderBy(s => s.PortId, StringComparer.Ordinal)
                     .ThenBy(s => s.OwnerId, StringComparer.Ordinal))
                 {
@@ -944,7 +945,15 @@ namespace SaltAndLedger.Simulation
                         var port = Ports[store.PortId];
                         var company = Companies[store.OwnerId];
                         var quote = port.Quotes[rule.GoodId];
-                        var selection = WarehouseTradeRules.Preview(store.Policy, rule, rule.GoodId, direction,
+                        var procurement = rule;
+                        if (buy && company.Npc != null && arrivals!.TryGetValue((store.Id, rule.GoodId), out var arriving))
+                        {
+                            var today = RequiredForDueProduction(store.OwnerId, store.PortId, rule.GoodId);
+                            var target = (int)Math.Min(rule.BuyTarget, Math.Max(today, rule.BuyTarget - arriving));
+                            procurement = new WarehouseCommodityRule(rule.GoodId, rule.BuyEnabled, target, rule.MaximumBuyPrice,
+                                rule.SellEnabled, rule.SellReserve, rule.MinimumSellPrice);
+                        }
+                        var selection = WarehouseTradeRules.Preview(store.Policy, procurement, rule.GoodId, direction,
                             quote, port.Inventory.GetQuantity(rule.GoodId), store.Inventory.GetQuantity(rule.GoodId),
                             port.Cash, company.Cash, store.Capacity - store.StoredUnits,
                             command => PreviewLocalTrade(company.Id, port, TradeCalculator.Preview(quote, command,

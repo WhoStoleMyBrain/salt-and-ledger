@@ -78,10 +78,58 @@ namespace SaltAndLedger.Simulation
         public int MerchantWeight { get; }
         public int IndustrialWeight { get; }
         public int DiversifiedWeight { get; }
+        public int ShortObservationDays { get; }
+        public int MediumObservationDays { get; }
+        public int LongObservationDays { get; }
+        public int BusinessIntervalDays { get; }
+        public int PlanningStaggerDays { get; }
+        public int ReservationDays { get; }
+        public int CommitmentDays { get; }
+        public int CandidateLimit { get; }
+        public int DiagnosticLimit { get; }
+        public int MinimumProfitPerDay { get; }
+        public int MaximumPaybackDays { get; }
+        public int SwitchingImprovementPercent { get; }
+        public int MaximumItineraryStops { get; }
+        public int RouteSearchBudget { get; }
+        public int RouteAlternativesPerStop { get; }
+        public int RouteImprovementPercent { get; }
+        public int FleetCommitmentDays { get; }
+        public int FleetSwitchingCost { get; }
+        public int FreightReliabilityPercent { get; }
+        public int IntegratedInvestmentMinimumProfit { get; }
+        public int CargoRecoveryDays { get; }
+        public int ProfitWeight { get; }
+        public int ReturnWeight { get; }
+        public int ReliabilityWeight { get; }
+        public int SelectionBandPercent { get; }
+        public GenerationRange RiskTolerance { get; }
+        public GenerationRange LiquidityPreference { get; }
+        public GenerationRange Adaptability { get; }
+        public GenerationRange Exploration { get; }
+        public int EstablishedCompanyPercent { get; }
+        public int InvestorCompanyPercent { get; }
+        public int EstablishedSiteLimit { get; }
+        public int EstablishedExtraShips { get; }
+        public int EstablishedCashPercent { get; }
+        public int InvestorCashPercent { get; }
+        public int InitialSiteStockBatches { get; }
+
         [JsonConstructor] public NpcGenerationSettings(int tradersPerTownPermille = 500, int minimumCount = 2,
             int maximumCount = 24, GenerationRange? startingCash = null, GenerationRange? cargoCapacity = null, int speed = 100,
             int initialShips = 1, int maximumShips = 3, int maximumIndustries = 2, int investmentIntervalDays = 16,
-            int cashReserve = 80, int merchantWeight = 1, int industrialWeight = 1, int diversifiedWeight = 1)
+            int cashReserve = 80, int merchantWeight = 1, int industrialWeight = 1, int diversifiedWeight = 1,
+            int shortObservationDays = 8, int mediumObservationDays = 24, int longObservationDays = 60,
+            int businessIntervalDays = 6, int planningStaggerDays = 5, int reservationDays = 2, int commitmentDays = 16,
+            int candidateLimit = 48, int diagnosticLimit = 8, int minimumProfitPerDay = 1, int maximumPaybackDays = 180,
+            int switchingImprovementPercent = 20, int profitWeight = 100, int returnWeight = 40, int reliabilityWeight = 30,
+            int selectionBandPercent = 25, GenerationRange? riskTolerance = null, GenerationRange? liquidityPreference = null,
+            GenerationRange? adaptability = null, GenerationRange? exploration = null, int establishedCompanyPercent = 45,
+            int investorCompanyPercent = 15, int establishedSiteLimit = 1, int establishedExtraShips = 1,
+            int establishedCashPercent = 55, int investorCashPercent = 150, int initialSiteStockBatches = 2,
+            int maximumItineraryStops = 4, int routeSearchBudget = 36, int routeAlternativesPerStop = 4,
+            int routeImprovementPercent = 12, int fleetCommitmentDays = 24, int fleetSwitchingCost = 12,
+            int freightReliabilityPercent = 75, int integratedInvestmentMinimumProfit = 2, int cargoRecoveryDays = 24)
         {
             TradersPerTownPermille = tradersPerTownPermille; MinimumCount = minimumCount; MaximumCount = maximumCount;
             StartingCash = startingCash ?? new GenerationRange(800, 1200);
@@ -89,6 +137,74 @@ namespace SaltAndLedger.Simulation
             InitialShips = initialShips; MaximumShips = maximumShips; MaximumIndustries = maximumIndustries;
             InvestmentIntervalDays = investmentIntervalDays; CashReserve = cashReserve;
             MerchantWeight = merchantWeight; IndustrialWeight = industrialWeight; DiversifiedWeight = diversifiedWeight;
+            ShortObservationDays = shortObservationDays; MediumObservationDays = mediumObservationDays;
+            LongObservationDays = longObservationDays; BusinessIntervalDays = businessIntervalDays;
+            PlanningStaggerDays = planningStaggerDays; ReservationDays = reservationDays; CommitmentDays = commitmentDays;
+            CandidateLimit = candidateLimit; DiagnosticLimit = diagnosticLimit; MinimumProfitPerDay = minimumProfitPerDay;
+            MaximumPaybackDays = maximumPaybackDays; SwitchingImprovementPercent = switchingImprovementPercent;
+            ProfitWeight = profitWeight; ReturnWeight = returnWeight; ReliabilityWeight = reliabilityWeight;
+            SelectionBandPercent = selectionBandPercent;
+            RiskTolerance = riskTolerance ?? new GenerationRange(20, 80);
+            LiquidityPreference = liquidityPreference ?? new GenerationRange(20, 80);
+            Adaptability = adaptability ?? new GenerationRange(20, 80);
+            Exploration = exploration ?? new GenerationRange(15, 55);
+            EstablishedCompanyPercent = establishedCompanyPercent; InvestorCompanyPercent = investorCompanyPercent;
+            EstablishedSiteLimit = establishedSiteLimit; EstablishedExtraShips = establishedExtraShips;
+            EstablishedCashPercent = establishedCashPercent; InvestorCashPercent = investorCashPercent;
+            InitialSiteStockBatches = initialSiteStockBatches;
+            MaximumItineraryStops = maximumItineraryStops; RouteSearchBudget = routeSearchBudget;
+            RouteAlternativesPerStop = routeAlternativesPerStop; RouteImprovementPercent = routeImprovementPercent;
+            FleetCommitmentDays = fleetCommitmentDays; FleetSwitchingCost = fleetSwitchingCost;
+            FreightReliabilityPercent = freightReliabilityPercent; IntegratedInvestmentMinimumProfit = integratedInvestmentMinimumProfit;
+            CargoRecoveryDays = cargoRecoveryDays;
+        }
+
+        internal void ValidateAdaptiveSettings()
+        {
+            if (ShortObservationDays < 1 || MediumObservationDays <= ShortObservationDays ||
+                LongObservationDays <= MediumObservationDays || LongObservationDays > 120)
+                throw new WorldGenerationException("npc requires 1 <= shortObservationDays < mediumObservationDays < longObservationDays <= 120.");
+            Check(BusinessIntervalDays, 1, 90, "businessIntervalDays");
+            Check(PlanningStaggerDays, 0, 60, "planningStaggerDays");
+            Check(ReservationDays, 1, 30, "reservationDays");
+            Check(CommitmentDays, 1, 365, "commitmentDays");
+            Check(CandidateLimit, 1, 128, "candidateLimit");
+            Check(DiagnosticLimit, 1, 16, "diagnosticLimit");
+            Check(MinimumProfitPerDay, 0, 1000, "minimumProfitPerDay");
+            Check(MaximumPaybackDays, 1, 3650, "maximumPaybackDays");
+            Check(SwitchingImprovementPercent, 0, 500, "switchingImprovementPercent");
+            Check(MaximumItineraryStops, 2, CargoItineraryPolicy.MaximumStops, "maximumItineraryStops");
+            Check(RouteSearchBudget, 1, 256, "routeSearchBudget");
+            Check(RouteAlternativesPerStop, 1, 16, "routeAlternativesPerStop");
+            Check(RouteImprovementPercent, 0, 500, "routeImprovementPercent");
+            Check(FleetCommitmentDays, 1, 365, "fleetCommitmentDays");
+            Check(FleetSwitchingCost, 0, 10000, "fleetSwitchingCost");
+            Check(FreightReliabilityPercent, 1, 100, "freightReliabilityPercent");
+            Check(IntegratedInvestmentMinimumProfit, 0, 1000, "integratedInvestmentMinimumProfit");
+            Check(CargoRecoveryDays, 1, 365, "cargoRecoveryDays");
+            Check(ProfitWeight, 1, 1000, "profitWeight");
+            Check(ReturnWeight, 0, 1000, "returnWeight");
+            Check(ReliabilityWeight, 0, 1000, "reliabilityWeight");
+            Check(SelectionBandPercent, 0, 100, "selectionBandPercent");
+            RiskTolerance.Validate("npc.riskTolerance", 0, 100);
+            LiquidityPreference.Validate("npc.liquidityPreference", 0, 100);
+            Adaptability.Validate("npc.adaptability", 0, 100);
+            Exploration.Validate("npc.exploration", 0, 100);
+            Check(EstablishedCompanyPercent, 0, 100, "establishedCompanyPercent");
+            Check(InvestorCompanyPercent, 0, 100, "investorCompanyPercent");
+            if (EstablishedCompanyPercent + InvestorCompanyPercent > 100)
+                throw new WorldGenerationException("npc establishedCompanyPercent and investorCompanyPercent must sum to at most 100.");
+            Check(EstablishedSiteLimit, 0, 8, "establishedSiteLimit");
+            Check(EstablishedExtraShips, 0, 8, "establishedExtraShips");
+            Check(EstablishedCashPercent, 0, 100, "establishedCashPercent");
+            Check(InvestorCashPercent, 100, 500, "investorCashPercent");
+            Check(InitialSiteStockBatches, 0, 12, "initialSiteStockBatches");
+
+            void Check(int value, int minimum, int maximum, string property)
+            {
+                if (value < minimum || value > maximum)
+                    throw new WorldGenerationException("npc." + property + " must be in " + minimum + ".." + maximum + ".");
+            }
         }
     }
 
@@ -246,12 +362,21 @@ namespace SaltAndLedger.Simulation
                 Range(industry["publicTowns"]!); Range(industry["privateTowns"]!);
             }
             Keys((JObject)root["geography"]!, "width", "height", "margin", "minimumTownSpacing", "minimumLaneDistance", "maximumLaneDistance", "extraLaneCount", "candidateCount", "placementAttempts");
-            Keys((JObject)root["npc"]!, "tradersPerTownPermille", "minimumCount", "maximumCount", "startingCash", "cargoCapacity", "speed", "initialShips", "maximumShips", "maximumIndustries", "investmentIntervalDays", "cashReserve", "merchantWeight", "industrialWeight", "diversifiedWeight");
+            Keys((JObject)root["npc"]!, "tradersPerTownPermille", "minimumCount", "maximumCount", "startingCash", "cargoCapacity", "speed",
+                "initialShips", "maximumShips", "maximumIndustries", "investmentIntervalDays", "cashReserve", "merchantWeight", "industrialWeight", "diversifiedWeight",
+                "shortObservationDays", "mediumObservationDays", "longObservationDays", "businessIntervalDays", "planningStaggerDays", "reservationDays",
+                "commitmentDays", "candidateLimit", "diagnosticLimit", "minimumProfitPerDay", "maximumPaybackDays", "switchingImprovementPercent",
+                "profitWeight", "returnWeight", "reliabilityWeight", "selectionBandPercent", "riskTolerance", "liquidityPreference", "adaptability", "exploration",
+                "establishedCompanyPercent", "investorCompanyPercent", "establishedSiteLimit", "establishedExtraShips", "establishedCashPercent",
+                "investorCashPercent", "initialSiteStockBatches", "maximumItineraryStops", "routeSearchBudget", "routeAlternativesPerStop",
+                "routeImprovementPercent", "fleetCommitmentDays", "fleetSwitchingCost", "freightReliabilityPercent",
+                "integratedInvestmentMinimumProfit", "cargoRecoveryDays");
             Keys((JObject)root["institutions"]!, "startingPortIndex", "mintPortIndex", "silverPortIndex", "shipyardPortIndex");
             foreach (var property in ((JObject)root["geography"]!).Properties())
                 if (property.Value.Type != JTokenType.Integer) throw new WorldGenerationException(property.Path + " must be an integer.");
             foreach (var property in ((JObject)root["npc"]!).Properties())
-                if (property.Name == "startingCash" || property.Name == "cargoCapacity") Range(property.Value);
+                if (property.Name == "startingCash" || property.Name == "cargoCapacity" || property.Name == "riskTolerance" ||
+                    property.Name == "liquidityPreference" || property.Name == "adaptability" || property.Name == "exploration") Range(property.Value);
                 else if (property.Value.Type != JTokenType.Integer) throw new WorldGenerationException(property.Path + " must be an integer.");
             foreach (var property in ((JObject)root["institutions"]!).Properties())
                 if (property.Value.Type != JTokenType.Integer && property.Value.Type != JTokenType.Null)
@@ -296,6 +421,9 @@ namespace SaltAndLedger.Simulation
                 Npc.MerchantWeight + Npc.IndustrialWeight + Npc.DiversifiedWeight == 0)
                 throw new WorldGenerationException("NPC fleet, industry, investment, reserve or strategy bounds are invalid (total fleet <= 256).");
             Npc.StartingCash.Validate("npc.startingCash", 0, 1000000); Npc.CargoCapacity.Validate("npc.cargoCapacity", 1, 1000);
+            Npc.ValidateAdaptiveSettings();
+            if (Npc.MaximumCount * Npc.MaximumIndustries >= WorldSaveCodec.MaximumFacilities)
+                throw new WorldGenerationException("Configured NPC industries exceed the durable facility bound.");
             foreach (var pair in new[] { ("startingPortIndex", Institutions.StartingPortIndex), ("mintPortIndex", Institutions.MintPortIndex),
                 ("silverPortIndex", Institutions.SilverPortIndex), ("shipyardPortIndex", Institutions.ShipyardPortIndex) })
                 if (pair.Item2.HasValue && (pair.Item2.Value < 0 || pair.Item2.Value >= TownCount.Min))

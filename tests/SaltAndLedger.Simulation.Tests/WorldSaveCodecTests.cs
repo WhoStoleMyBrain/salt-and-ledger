@@ -304,7 +304,7 @@ public sealed class WorldSaveCodecTests
         obsolete["SchemaVersion"] = 5;
         obsolete["Facilities"]![0]!["Policy"] = new JObject();
         var failure = Assert.Throws<WorldSaveException>(() => WorldSaveCodec.Load(Content(), obsolete.ToString(Formatting.None)));
-        Assert.Contains("schema 9", failure.Message);
+        Assert.Contains($"schema {WorldSaveCodec.SchemaVersion}", failure.Message);
         Assert.Same(snapshot, world.Snapshot());
     }
     private static void AdvanceBoth(RegionalWorldState first, RegionalWorldState second) =>
@@ -317,7 +317,7 @@ public sealed class WorldSaveCodecTests
         var before = world.Snapshot();
         var saved = WorldSaveCodec.Save(world);
         foreach (var damaged in new[] { "", saved[..^1], saved + " {}", saved.Replace("\"Day\":0", "\"Day\":1"),
-            saved.Replace("\"SchemaVersion\":9", "\"SchemaVersion\":99"),
+            saved.Replace($"\"SchemaVersion\":{WorldSaveCodec.SchemaVersion}", "\"SchemaVersion\":99"),
             saved.Replace("\"Day\":0", "\"Day\":0,\"Day\":0"),
             saved.Replace("\"Day\":0", "\"Day\":0.0"),
             saved.Insert(1, "\"$type\":\"System.IO.FileInfo\","), saved.Insert(1, "\"unexpected\":0,") })
@@ -344,7 +344,7 @@ public sealed class WorldSaveCodecTests
         var json = JObject.Parse(WorldSaveCodec.Save(world));
         var ships = (JArray)json["Ships"]!;
         var stores = (JArray)json["Stores"]!;
-        var populated = stores.Single(s => ((JArray)s["Goods"]!).Count > 0);
+        var populated = stores.Single(store => (string?)store["Id"] == "ship:" + Ship);
         var lots = (JArray)populated["Goods"]![0]!["Lots"]!;
         switch (corruption)
         {
