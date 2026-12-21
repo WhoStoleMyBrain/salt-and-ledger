@@ -121,7 +121,7 @@ namespace SaltAndLedger.Simulation
                     "Starter facility identity changed.");
             }
             var ships = data.Ships.Select(s => RestoreShip(content, initial, shipConfigurations[s.Id], s,
-                companies.Single(c => c.Id == shipConfigurations[s.Id].OwnerId).Cash, data.Day)).ToArray();
+                companies.Single(c => c.Id == shipConfigurations[s.Id].OwnerId).Cash, data.Day, opportunities)).ToArray();
             var stores = RestoreStores(content, data, ships, facilities, stockpiles, initial.QuantityScale);
             var financial = data.Companies.Select(c => RestoreCompany(content, initial, c, stores,
                 facilities.Where(f => f.OwnerId == c.Id && data.Sites.ContainsKey(f.Id))
@@ -258,7 +258,7 @@ namespace SaltAndLedger.Simulation
         }
 
         private static RegionalShipSnapshot RestoreShip(ContentCatalog content, RegionalWorldSnapshot initial,
-            RegionalShipConfiguration config, RegionalSaveShip s, long cash, long day)
+            RegionalShipConfiguration config, RegionalSaveShip s, long cash, long day, OpportunityBoardSnapshot? opportunities)
         {
             Defined(s.IndustrialStage);
             Require((s.Policy == null ? 0 : 1) + (s.IndustrialPolicy == null ? 0 : 1) +
@@ -289,7 +289,7 @@ namespace SaltAndLedger.Simulation
             var cargo = Inventory(content, s.Cargo);
             Require(cargo.Values.All(q => q % initial.QuantityScale == 0), "Ship cargo must contain whole cargo units.");
             var itinerary = RestoreItinerary(initial, config, s);
-            var progress = RestoreItineraryProgress(initial, s, itinerary, day);
+            var progress = RestoreItineraryProgress(opportunities, s, itinerary, day);
             return new RegionalShipSnapshot(config, new ShipSnapshot(s.Id, config.Ship.CargoCapacity, cargo,
                 s.Dock, s.Origin, s.Destination, s.RemainingDays), cash, s.Policy, s.AutomationEnabled,
                 s.VoyageDays, s.IndustrialPolicy, s.IndustrialStage, itinerary, progress);

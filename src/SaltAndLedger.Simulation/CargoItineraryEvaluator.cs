@@ -7,6 +7,15 @@ namespace SaltAndLedger.Simulation
     /// <summary>Pure bounded proposals. Remote draft previews never grant execution permission.</summary>
     public static class CargoItineraryEvaluator
     {
+        // A bill can advance while a ship is sailing or under manual control.
+        // An order for a completed line stays valid but never changes cargo type.
+        private static bool LineFulfilled(OpportunitySnapshot contract, string good) =>
+            contract.Bill?.Materials.Any(m => m.GoodId == good && contract.Delivered(good) >= m.Quantity) == true;
+
+        internal static bool IsFinishedDelivery(CargoItineraryCommand command, OpportunitySnapshot? contract) =>
+            command.Kind == CargoItineraryCommandKind.DeliverContract &&
+            (contract == null || contract.IsTerminal || LineFulfilled(contract, command.GoodId));
+
         public static void ValidatePolicy(RegionalWorldSnapshot snapshot, string shipId, CargoItineraryPolicy policy)
         {
             if (snapshot == null) throw new ArgumentNullException(nameof(snapshot));
@@ -33,7 +42,8 @@ namespace SaltAndLedger.Simulation
                     {
                         if (!ship.IsPlayer) throw new ArgumentException("Only player ships can accept contract orders.", nameof(policy));
                         var contract = snapshot.Opportunities?.Entries.SingleOrDefault(item => item.Id == command.ContractId);
-                        if (contract != null && (contract.IsProject || contract.PortId != stop.PortId || contract.GoodId != command.GoodId))
+                        if (contract != null && (contract.IsProject || contract.PortId != stop.PortId ||
+                            (contract.GoodId != command.GoodId && !LineFulfilled(contract, command.GoodId))))
                             throw new ArgumentException("A contract delivery must name its issuing town and required good.", nameof(policy));
                     }
                 }
@@ -115,11 +125,13 @@ namespace SaltAndLedger.Simulation
                 return Block(CargoItineraryBlockReason.CargoFull, "Hold has " + Quantity(free) + " free; free space for " + Quantity(minimum) + " " + command.GoodId + ".");
             var contract = command.Kind == CargoItineraryCommandKind.DeliverContract
                 ? snapshot.Opportunities?.Entries.SingleOrDefault(item => item.Id == command.ContractId) : null;
-            if (command.Kind == CargoItineraryCommandKind.DeliverContract && (contract == null || contract.IsTerminal))
+            if (IsFinishedDelivery(command, contract))
                 return new CargoItineraryDecision(snapshot, shipId, CargoItineraryDecisionKind.Skip,
                     CargoItineraryBlockReason.ContractUnavailable,
-                    "This contract has ended or left retained history. Skip its finished obligation and keep the cargo; edit this order before a future visit.",
+                    "This delivery is complete or the contract has ended. Keep the cargo and skip this order. Edit it to deliver another good.",
                     stopIndex, actionIndex, command);
+            if (contract != null && contract.GoodId != command.GoodId)
+                return Block(CargoItineraryBlockReason.ContractUnavailable, "The contract currently requires another good.");
             if (!acquiring && cargo < minimum)
                 return Block(CargoItineraryBlockReason.SourceStock, "Ship carries " + Quantity(cargo) + " " + command.GoodId + "; need at least " + Quantity(minimum) + ".");
             if (command.Kind == CargoItineraryCommandKind.DeliverContract)
