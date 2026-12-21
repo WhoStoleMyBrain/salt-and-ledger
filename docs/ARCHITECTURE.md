@@ -1,20 +1,20 @@
 # Architecture
 
-Salt & Ledger has one supported player world: Expanding Economy v3 with circulation1, pooled company stock2 and cargo itinerary1. `RunScenario` creates Grand Commission or Sandbox runs from immutable `RunIdentity`. There is one Unity scene and host: ArchipelagoLab. Prototype owners, scenes, modes and fixed challenges have been removed.
+Salt & Ledger has one supported player world. Expanding Economy v3 uses Model C with circulation1, pooled company stock2 and cargo itinerary1. `RunScenario` creates Grand Commission or Sandbox runs from immutable `RunIdentity`. There is one Unity scene and host: ArchipelagoLab. Prototype owners, scenes, modes and fixed challenges have been removed.
 
 ## Dependency boundaries
 
 `SaltAndLedger.Simulation` targets C#8 / netstandard2.1 and depends only on Newtonsoft.Json. It owns content validation, pure world generation, exact calculations, regional state and portable save serialization. It knows nothing about Unity, paths, screens or documentation generation. The demo and xUnit project target .NET10. Unity consumes its staged DLL and canonical content; Unity's pinned UPM Newtonsoft package is the sole JSON assembly.
 
-Canonical stable IDs live in `data/content.json`; structural validation uses `data/content.schema.json`. Python and C# semantic checks agree. Generated towns use ordinal stable IDs. `WorldIds` retains actor/blueprint IDs and low-level fixture constants. `ExpandingEconomyScenario` owns the current endowments and configurations. The base content scope and `ForExpandingEconomy()` extension remain explicit to keep validation and small recipe fixtures simple; player worlds always select the seven-good scope.
+Canonical stable IDs live in `data/content.json`; structural validation uses `data/content.schema.json`. Python and C# semantic checks agree. Generated towns use ordinal stable IDs. `WorldIds` retains actor/blueprint IDs and low-level fixture constants. `ExpandingEconomyScenario` owns the current endowments and configurations. The base content scope and `ForExpandingEconomy()` extension remain explicit to keep validation and small recipe fixtures simple; player worlds always select the Full or Core scope.
 
 ## One atomic owner
 
 `RegionalWorldState` owns ports, companies, physical stores, ships, policies, construction, households, public development, accounting, objective history, day and revision. Snapshots are immutable. Instant commands change revision but never the day; no-op/rejected commands retain snapshot identity. Snapshot-bound previews reject stale execution. Working copies stage all changes, including FIFO, route cursor/budget and earlier daily attempts, before a single commit. Exceptional failure rolls everything back.
 
-Company cash is counted once; ship cash is a compatibility projection used by the shared merchant evaluator. Each company/town pool is its sole private material/FIFO owner. Facilities reference that pool but keep individual schedules, lifecycle, enabled/rate/priority controls, production credit, batches and wages. The pool owns its one local Buy/Sell policy and trading counters. Cargo, public markets, other companies and other towns never alias the pool.
+Count company cash once. A ship displays the company balance. Each company has a single physical FIFO store per town. Facilities reference it and retain their own production settings, jobs and per-mode claims. A snapshot exposes the resulting Sites, Towns and Investments. Only the regional owner stages a new state.
 
-Daily order starts with staggered company reviews, then automated ship actions with rotating company and fleet priority, town warehouse buying, due fiscal review, public production by port/priority/ID, private production by port/priority/ordinal ID, town warehouse selling, and consumption by port/kind/rule. Welfare, next-day quotes, voyages, construction and opportunity progression follow. Observation history records executed flows and closing quotes in the staged commit. All-account cash includes the finite external authority and accepted-contract reservations and equals initial cash plus explicit Mint issuance. Regional cash additionally includes net inflow from the finite outside authority.
+Daily order starts with staggered company reviews, then automated ship actions with rotating company and fleet priority, town warehouse buying, due fiscal review, local household income on opening residents, public production by port/priority/ID, private production by port/priority/ordinal ID, town warehouse selling, and consumption by port/kind/rule. Welfare, next-day quotes, voyages, construction and opportunity progression follow. Observation history records executed flows and closing quotes in the staged commit. All-account cash includes the finite external authority and accepted-contract reservations. Every commit reconciles the opening boundary with Mint issuance, local income and the model-specific [market and payroll flows](experiments/task-3.5b/SETTLEMENT.md). Regional cash additionally includes net inflow from the finite outside authority.
 
 ## Reused algorithms and bounded state
 
@@ -26,9 +26,9 @@ Small custom test worlds retain unscaled quantities, fixed prices and separate-s
 
 ## Identity, objectives and saves
 
-Identity includes seed, generator4/content3, canonical generation configuration, valuation1, pricing, charter, Ascension, commission draft/signature, storage2, itinerary1 and economic rules1. The comparison identity also distinguishes company rules version2. Retry recreates the initial identity, while loading restores the actual portfolios and economic history. The typed Grand Commission evaluator derives current conditions and bounded cumulative visits/net-sale history from committed state. All four goals plus solvency are required. Terminal runs freeze.
+Identity includes seed, generator4/content4, canonical generation configuration, valuation2, pricing, charter, Ascension, commission draft/signature, storage2, itinerary1 and economic rules1. The comparison identity also distinguishes company rules version 3, settlement version, Model C replenishment horizon and versioned daily local income rate. Retry recreates the initial identity, while loading restores the actual portfolios and economic history. The typed Grand Commission evaluator derives current conditions and bounded cumulative visits/net-sale history from committed state. All four goals plus solvency are required. Terminal runs freeze.
 
-`WorldSaveCodec` accepts only schema10 and current rules. Strict bounded JSON, checksums, configuration/content fingerprints, ownership, lots, quantities, accounts, routes, company portfolio assignments and history are validated before returning a reconstructed owner. The host installs it only after success. See [save policy](SAVES.md).
+`WorldSaveCodec` validates schema 13 for Model C and headless B, and continues schema 12 strictly as A. Strict bounded JSON, checksums, configuration/content fingerprints, ownership, lots, quantities, accounts, routes, company portfolio assignments and history are validated before returning a reconstructed owner. The host installs it only after success. See [save policy](SAVES.md).
 
 ## Unity and documentation
 

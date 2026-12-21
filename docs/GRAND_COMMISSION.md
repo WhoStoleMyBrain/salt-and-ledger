@@ -24,7 +24,7 @@ Targets below are authored for every seed, not adjusted after testing an individ
 | Navigation | Second Command | Own two completed ships; the second acquired ship must visit two towns | Current fleet; permanent second-ship visits |
 | Navigation | Regional Survey | Visit recovery, processing and furniture-role towns | Permanent visits |
 | Navigation | Open the Routes | Visit three towns and retain a positive net sale of one good away from the initial town | Permanent visits; reversible net sale |
-| Industry | A New Industry | Operational Mill and Bakery in **different towns**, each with at least one funded completed batch in that exact facility | Current sites; permanent batch evidence |
+| Industry | A New Industry | Operational Mill and Bakery in different towns, each with a paid production settlement |
 | Industry | Timber Chain | Operational Lumber Camp and Sawmill; four privately produced Planks | Current sites; permanent output |
 | Industry | Artisan Guild | Operational Sawmill and Furniture Workshop; two privately produced Furniture | Current sites; permanent output |
 | Industry | Breadworks | Operational Bakeries in two towns; four privately produced Bread | Current sites; permanent output |
@@ -41,7 +41,7 @@ The Open the Routes sale must have a positive signed quantity for at least one g
 
 ### Production is more than possession
 
-A New Industry evaluates the same identified Mill and Bakery for operational state and actual funded batches. Choose actual eligible Mill and Bakery towns from the map. Default specialization prevents these directly dependent industries from sharing a town. Each must have actual recipe inputs, output space and company-funded payroll. Pending construction or an unsuccessful attempt grants no batch credit. The Journal identifies the relevant facilities and shows each site and batch separately.
+A New Industry evaluates the same identified Mill and Bakery for operational state and actual paid production. Choose actual eligible Mill and Bakery towns from the map. Default specialization prevents these directly dependent industries from sharing a town. Each must have actual recipe inputs, output space and company-funded payroll. Pending construction or an unsuccessful attempt grants no production credit. The Journal identifies the relevant facilities and shows work at each site separately.
 
 In a new pooled run, same-town facilities share their company's stock and material FIFO, but retain separate production counters and payroll. Default specialization requires Flour shipping between Mill and Bakery towns; shared local storage does not bypass construction eligibility. Harbor's paid local-stock trades count as ordinary town market transactions, while Load/Unload transfers confer no production or sale credit.
 
@@ -59,7 +59,7 @@ Ship trades and private warehouse market trades share this rule, including autom
 
 ### Food must actually be paid for
 
-The welfare conditions inspect the recovery town's last six scheduled food opportunities. Fulfillment uses actual purchased Bread over the sum of the greater current-population and initial-population needs for those observations. Shrinking population cannot erase the baseline. The displayed percentage rounds down; exact integer quantities determine it. Six observations with low or zero consumption are not six completed meals.
+The welfare conditions inspect the recovery town's last six scheduled food opportunities. Fulfillment uses actual paid Food satisfaction over the sum of the greater current-population and initial-population needs for those observations. Shrinking population cannot erase the baseline. The displayed percentage rounds down; exact integer quantities determine it. Six observations with low or zero consumption are not six completed meals.
 
 Delivering Bread does not itself fulfill food: households must afford and buy it at a due opportunity. Missing stock or household funds can later reduce the rolling window, and prosperity can fall. Public/NPC contributions help regional welfare without claiming personal player attribution. Public Works still separately requires actual treasury-funded procurement. Mint ownership remains public.
 
@@ -75,7 +75,7 @@ Every atomic economic operation reevaluates the conjunction of all four cards an
 
 ## Deterministic identity and bounded history
 
-Generator4 and content3 retain valuation1, storage2, itinerary1 and economic rules1. Mission draft2 resolves the generated geography and capability distribution, filters structurally unavailable objectives, then uses four independent salted deterministic category streams. The configuration fingerprint and resolved card parameters belong to the plan signature and complete run identity. Charter, pricing, difficulty, culture and screen visits do not change offers for the same seed and configuration.
+New runs use Model C. Generator4 and content4 retain valuation2, storage2, itinerary1 and economic rules1. Mission draft2 resolves the generated geography and capability distribution, filters structurally unavailable objectives, then uses four independent salted deterministic category streams. The configuration fingerprint and resolved card parameters belong to the plan signature and complete run identity. Charter, pricing, difficulty, culture and screen visits do not change offers for the same seed and configuration.
 
 All Harbors targets the actual generated town count. Named destinations resolve from actual generated capabilities. Fleet cards require a sufficient configured fleet limit; industry cards require legal construction towns; supply and horizon checks remove unsupported templates. These checks establish structural opportunity, not profitability or guaranteed victory.
 
@@ -83,7 +83,7 @@ All Harbors targets the actual generated town count. Named destinations resolve 
 
 ## Saves and compatibility
 
-Current schema10 retains the exact draft, bounded history, all economic state and itinerary progress. Unsupported historical saves fail safely. See [save policy](SAVES.md).
+Current schema 13 retains the exact draft, bounded history, all economic state and itinerary progress. Unsupported historical saves fail safely. See [save policy](SAVES.md).
 
 ## Verification
 
@@ -92,6 +92,6 @@ dotnet run --project samples/SaltAndLedger.Demo -c Release -- data/content.json 
 dotnet run --project samples/SaltAndLedger.Demo -c Release -- data/content.json --world-generation --check
 ```
 
-The commission witness resolves current generated production sites and uses ordinary construction, paid purchases, funded batches, physical voyages/transfers, finite exports and Silver issuance. It checks exact mid-voyage and terminal save restoration. Procedural integration tests cover a separate paid Mill-to-Bakery shipping journey and objective progress.
+The positive commission journeys use a controlled market with finite A2 materials for purchase. The [Task 3.5 assessment](TASK-3.5-VERIFICATION.md) reports normal starts independently.
 
 See [Task3.1 verification](TASK-3.1-VERIFICATION.md) for actual executed results and remaining Unity checks. Earlier four-town seed-specific balances, names and completion days remain historical evidence in Git; they are not generator4 predictions. The longer provisional horizon does not increase objective quantities or finite external budgets.

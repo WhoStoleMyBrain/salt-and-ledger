@@ -33,14 +33,14 @@ Projects accept partial cash and material contributions. Cash pays the destinati
 
 | Project | Initial terms | Permanent effect |
 | --- | --- | --- |
-| Public Industry Commission | Canonical blueprint construction price plus six construction materials | A public facility using the canonical recipe, interval, output limit and market-funded wages |
-| Trading Depot | 120 coins plus four construction materials | 40 whole goods of company storage at the town, without requiring a factory |
+| Public Industry Commission | The industry kit and A3 cash | A funded public site subject to local specialisation and daily production |
+| Trading Depot | Six Planks, four Bricks, one Tools and 150 coins | Adds 40 crates to the single local company store |
 
-The board names the actual construction material, normally Planks with a reachable enabled alternative where necessary. Ship contributions require real cargo at the project dock. Existing local company stock may also contribute; remote ship cargo cannot. Money may be contributed separately.
+The board follows the current line of a multi-good bill. Deliver real docked ship cargo or local pool stock. Cash contributions may be separate. Accepted A7 orders reserve finite external funds. Domestic deliveries enter the market. The original Royal export contracts remove cargo from the region.
 
 On **Projects**, choose **Start project**. Select **Selected ship cargo** or **Local company warehouse**, enter material units and coins, then review and choose **Contribute**. **Fill available contribution** proposes the remaining amounts limited to current holdings and cash; it spends nothing until contribution. Set material units to zero to invest money separately. Finished projects appear in **History**, with their actual facility or warehouse details.
 
-A commissioned public factory starts empty of private inventory and first becomes due one complete recipe interval after completion. Its inputs and outputs use the ordinary public market, and successful batches pay real local wages. It is public property and does not count as a company factory or private Company Value.
+A completed public commission becomes eligible for staffing on its next scheduled daily step. It uses the same feasible work plan, public wages and physical inputs as other public sites.
 
 A depot joins the company's one physical/FIFO store at that town. Its capacity adds to actual local facility capacity; it adds no production or recipe output ceiling. Harbor market trading, loading/unloading and warehouse automation use the same store. Depot investment counts once as private capital while pending or completed, and its held goods are counted separately once. Public commissions remain excluded from private assets.
 
@@ -50,6 +50,6 @@ Add **Deliver contract** to an existing ship itinerary, select the contract and 
 
 Royal export contracts appear on the same board and use the same delivery lifecycle. Existing royal API callers retain an atomic accept-and-deliver convenience path; it does not create a second entitlement or bypass active limits and finite funds. The Grand Commission's existing export objective remains functional.
 
-Schema8 saves retain the complete bounded board, deterministic generation sequence, funding reservations, current windows, production/consumption contribution evidence, partial project investments, permanent facilities/depots and privileges. Loading restores exact state without running generation, settling rewards or advancing a day. Older schemas are rejected safely.
+Schema 13 saves retain the complete bounded board, deterministic generation sequence, funding reservations, current windows, production/consumption contribution evidence, partial project investments, permanent facilities/depots and privileges. Loading restores exact state without running generation, settling rewards or advancing a day. Older schemas are rejected safely.
 
 The world-generation configuration controls the active limit, offer-pool limit, review interval, offer lifetime and retained ordinary history. Defaults are three active contracts, eight available ordinary contracts (plus up to three authored royal exports), a 16-day review, 24-day ordinary offer lifetime and 64 ordinary history entries. Infrastructure records and still-effective privileges remain authoritative after ordinary history pruning. See [world configuration](WORLD_GENERATION.md), [automation](AUTOMATION.md), and [verification](TASK-3.2-VERIFICATION.md).

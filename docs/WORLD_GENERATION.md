@@ -1,6 +1,6 @@
 # Configurable procedural worlds
 
-Generator **4** is the single supported player-world generator. The default creates **8–12 towns**, all seven current goods and industries, a connected sparse network, finite stocks and accounts, and adaptive NPC companies. Grand Commission defaults to **720 days**. Sandbox remains unlimited. Additional days leave objective quantities, external entitlements and Mint lifetime issuance fixed.
+Generator **4** is the single supported player-world generator. The default creates **8–12 towns**, the selected Full or Core catalogue, a connected sparse network, finite stocks and accounts, and adaptive NPC companies. Grand Commission defaults to **720 days**. Sandbox remains unlimited. Additional days leave objective quantities, external entitlements and Mint lifetime issuance fixed.
 
 ## Configuration and reproducibility
 
@@ -103,13 +103,13 @@ Examples:
 
 - `sparse-eight.json`: eight towns, a spanning tree without extra loops, fleet limit five, 540-day horizon.
 - `twelve-town-commerce.json`: twelve towns, eight extra links, more merchants, fleet limit six, 1,080-day horizon.
-- `narrow-specialization.json`: ten towns, exactly one public and one private town per industry, 330 maximum lane distance and reduced market liquidity.
+- `narrow-specialization.json`: ten towns, exactly one public and one private town per industry, 330 maximum lane distance and a smaller opening civic fund.
 
 Unity stages the same default JSON with `prepare_unity.py`. An optional `world-generation.json` under `Application.persistentDataPath` supplies a file-based custom run. Invalid configuration disables setup with its error; it does not fall back silently. Preview, draft and Start retain that configuration. Existing saves embed their own complete JSON; editing the file does not reinterpret a loaded run. No Custom Run editor is included in this milestone.
 
 ## Identity and verification
 
-Run identity retains generator4, content3, valuation1, full configuration/fingerprint, seed, charter, pricing, Ascension, draft2, storage2, itinerary1, economic rules1 and companies2. The active save schema reconstructs the exact configured starting world before validating and restoring mutable state. Retry starts its original configuration. Load resumes exact stocks, accounts, voyages and schedules.
+Run identity retains generator4, content4, valuation2, full configuration/fingerprint, seed, charter, pricing, Ascension, draft2, storage2, itinerary1, economic rules1 and companies2. The active save schema reconstructs the exact configured starting world before validating and restoring mutable state. Retry starts its original configuration. Load resumes exact stocks, accounts, voyages and schedules.
 
 See [Task3.1 verification](TASK-3.1-VERIFICATION.md) for actual results, test scope and the remaining Unity Editor/player checks. Bounded generation and simulation evidence do not establish long-run balance or universal profitability.
 

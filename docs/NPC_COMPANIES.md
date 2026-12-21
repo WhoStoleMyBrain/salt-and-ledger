@@ -10,6 +10,9 @@ Merchant, Industrial and Diversified profiles only bias initial specialization a
 
 ## Economic evidence and opportunities
 
+New runs use Model C. A visible bid may have no remaining depth. Discovery, current destination repricing, paired purchases, liquidation, production estimates and the dock executor use the ordinary acceptance limit. Commercial plans still estimate travel, repetition, repositioning, other deliveries and feasible returns. A planned voyage can reduce a planner's estimate without reserving any demand. Only the settled cargo changes stocks and cash. Private working capital includes purchases and wages across the company. Construction and public supply estimates can still fail before arrival.
+
+
 The regional analysis pairs current market stock and quotes with measured flows over short, medium and long windows. Defaults are 8, 24 and 60 days. Four-day buckets retain totals and closing quote samples, with partial boundary buckets prorated. Purchases, sales, paid needs, actual industrial inputs, completed production and commercial deliveries have separate measures. Moving goods between a company's own stores creates neither new economic demand nor sale revenue. A shortage can remain visible even when production failed and actual allocated inputs were zero.
 
 Potential demand describes modeled needs at feasible schedules. Effective demand considers purchasing power, payroll, operating settings and feasibility of the other inputs. Actual demand reflects observed consumption, including industrial use. Sustainable and pending supply estimates use installed capacity, input constraints, observed distribution and known commitments. Public stock on hand is separate from these flow estimates. Town market and household balances are distinct. Expected shipments, sales and installed or pending production contribute to forecasts through their relevant channels instead of all being treated as additional consumption.
@@ -30,7 +33,7 @@ Fleet reviews compare a route's estimated contribution and observed trade margin
 
 The default two-day opportunity reservation applies to the exact route or industrial site and recipe. Reservations expire automatically. They reduce duplicate new commitments during adjacent reviews. Paid construction and estimates of committed shipping capacity provide the longer-lived signal. Observed and arriving shipments offset that capacity estimate before it reduces unmet demand. The player can pursue the same opportunity throughout. Daily automated ship priority rotates deterministically across companies and ships in a fleet. Manual decisions and actual arrivals keep their ordinary timing.
 
-Company portfolios, assignments, bounded evidence and decisions, personality, review dates, reservations and selection state share the atomic regional commit and persist in [schema11 saves](SAVES.md). Current load validates controller identity, actual ownership and compatible assignments. NPCs use ordinary money, materials, FIFO and construction. Player-only Royal privileges and Grand Commission credit remain with the player.
+Company portfolios, assignments, bounded evidence and decisions, personality, review dates, reservations and selection state share the atomic regional commit and persist in [current saves](SAVES.md). Current load validates controller identity, actual ownership and compatible assignments. NPCs use ordinary money, materials, FIFO and construction. Player-only Royal privileges and Grand Commission credit remain with the player.
 
 ## Inspection and scope
 
@@ -48,3 +51,11 @@ dotnet run --project samples/SaltAndLedger.Demo -c Release -- data/content.json 
 The first command runs a Sandbox with no player orders and prints one snapshot. Optional `--config` selects a canonical generation configuration. The second inspects a valid current save at its existing day by default. The last two check the reproducible company and logistics scenarios. [Task 3.4 verification](TASK-3.4-VERIFICATION.md) · [Task 3.4a verification](TASK-3.4a-VERIFICATION.md)
 
 Developer controls cover read-only inspection, single-day advance and export. Per-company planning overrides, secondary asset sales and dismantling remain deferred. [Roadmap](ROADMAP.md)
+
+## Paid procurement and private modes
+
+A company can compare a missing construction line with an ordinary trading opportunity. The bounded search inspects paid stock and enabled public processors, including the inputs that would make production possible. A quote allows four dependency edges, up to 24 transport legs and 64 supply requests. A final availability check considers all bill lines together. It reserves no output and applies no proceeds from hoped-for sales to working capital.
+
+Only a commercially acceptable first leg can enter the normal route system. The ship still has to make each purchase and find a paying market on arrival. Later reviews can revise the plan and the sale of an input gives no right to the resulting product. A paid voyage can still settle after a project loses its appeal. Search uses a bounded supplier choice and a short, conditional estimate of staffed production, so rejection does not establish impossibility.
+
+Private companies may choose one compatible mode for an owned facility at review. Changes take effect at the next production boundary. Opening mode order and the controls on player and public sites are unchanged.

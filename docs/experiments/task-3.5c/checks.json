@@ -1,0 +1,126 @@
+{
+  "base": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+  "sdk": "10.0.402",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "preservedBeforeFiles": 193,
+  "release": {
+    "Demo": "088CE89BF1D71D3A086C1FCF5146B07C4018356B91BE77802E291468840B7F95",
+    "Simulation": "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43"
+  },
+  "isolatedSource": {
+    "exits": {
+      "restore": 0,
+      "build": 0,
+      "validate": 0,
+      "generator": 0,
+      "prepare": 0,
+      "staged": 0,
+      "lanes": 0,
+      "core": 0,
+      "full": 0
+    },
+    "endStates": {
+      "core": "6A480631809CDE16B0B594E8EAF7A42AE444A9FDDACC5F59D024F84EA21199D7",
+      "full": "400085875E958811BEE01F40F5FD3B641AE5910EA3FD38BFFA046E37B066D33F"
+    }
+  },
+  "tests": {
+    "passed": 1134,
+    "failed": 0,
+    "skipped": 0,
+    "rawTrxSha256": "2A1A60E342F62482B7D3FA4D943D6F43DE770B280CBCB0E41F5FD476D0954D4F"
+  },
+  "unityTests": {
+    "EditMode": {
+      "total": 78,
+      "passed": 78,
+      "xmlSha256": "B49AB3A3CED7F9FCBB15A130F285EE4205EBE008F5D3125336662A5F17D63BFC"
+    },
+    "PlayMode": {
+      "total": 100,
+      "passed": 100,
+      "xmlSha256": "653D89D3F08F0766D34945E90A557E55F2FBCCADE352792BEB1FB6A502857820"
+    },
+    "trialPlayMode": {
+      "total": 1,
+      "passed": 1,
+      "xmlSha256": "5B246D3D442BD39438F206F56B63C5993A83BD396E2B3388D83202FAAA1AD0E6"
+    }
+  },
+  "focusedSubset": 73,
+  "pythonTests": 83,
+  "referenceFiles": 156,
+  "pythonExits": {
+    "data": 0,
+    "fresh": 0,
+    "tests": 0,
+    "unity": 0,
+    "strict": 0
+  },
+  "demo": {
+    "grand-commission": {
+      "exit": 0,
+      "seconds": 87.4251913,
+      "rawLogSha256": "B274CFA63A2C2B10E2050FEBDDFA4EFDF133CDD33619B9D2BBE3D1362C96D1C8"
+    },
+    "npc-companies": {
+      "exit": 0,
+      "seconds": 56.4682114,
+      "rawLogSha256": "2119A93DFC2082069F744C2C543165EC9ADB0D0D665C25F8D141A8B7F9BE2AB7"
+    },
+    "adaptive-logistics": {
+      "exit": 0,
+      "seconds": 5.916928,
+      "rawLogSha256": "3DC612928019934329655438CC70B203BAA4EFEB2C6412E5AEAD49799E64C252"
+    },
+    "world-generation": {
+      "exit": 0,
+      "seconds": 90.9890324,
+      "rawLogSha256": "A792D36FCAB5F46E41A2285578FC410E7AF70C156D13AA7C60564A8206AAB4C3"
+    },
+    "expanding-economy": {
+      "exit": 0,
+      "seconds": 357.4138442,
+      "rawLogSha256": "A48E9AD332F8D6B367CF8D3076563EB4EC0899F23DB5A171C293F0E1F7429053"
+    },
+    "economic-circulation": {
+      "exit": 0,
+      "seconds": 755.6511029,
+      "rawLogSha256": "4AAEBA0B99DCF19598FA7E56F848407B1F7171E18A9F93D5ED63451B2183216F"
+    }
+  },
+  "portableHostTowns": [
+    8,
+    10,
+    12
+  ],
+  "unityFilesParsed": 67,
+  "cardReplaySha256": {
+    "7-merchant": "56622632a67686b598b8c5f46e5b2c973cd67cfa2ab910b9ebd339e2184d6fec",
+    "42-merchant": "fd5bacb168ced45f5dbde7ac1a41593ae48eef9f5c1f9a37641589dd93675854",
+    "42-industrial": "0064c59e8e8625e5b9df5d5ab78f1c292d42673ed5eb0200948c7d821e4119b5"
+  },
+  "report": "Separate Unity measurements and command transcripts are indexed by unity.md. The 73 focused cases belong to the full test suite.",
+  "players": [
+    {
+      "file": "unity/Builds/ArchipelagoLab/Windows-35c/SaltAndLedger.ArchipelagoLab.exe",
+      "executableSha256": "AC52A872FC9DD41F49F03A796A85AF890447405B28CC0167EEF7679267FF04EB",
+      "hostSha256": "E4EC1A04D6208247BB3D59EAB98E624767CA5524E4CC224513D664BA62967AC5",
+      "simulation": "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+      "product": [
+        "DefaultCompany",
+        "unity"
+      ]
+    },
+    {
+      "file": "unity/Builds/ArchipelagoLab/Windows-35c-C3/SaltAndLedger.ArchipelagoLab.exe",
+      "executableSha256": "AC52A872FC9DD41F49F03A796A85AF890447405B28CC0167EEF7679267FF04EB",
+      "hostSha256": "D781463073F2470C96D7161B45B6F6D5DA5FAEF6D1C2DDC0838706D225A0A764",
+      "simulation": "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+      "product": [
+        "SaltAndLedgerPlaytests",
+        "SaltAndLedger-35c-C3"
+      ]
+    }
+  ]
+}

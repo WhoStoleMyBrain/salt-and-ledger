@@ -47,4 +47,4 @@ These run real commands and validate current objectives, exact continuation, phy
 
 [Player guide](docs/PLAYER_GUIDE.md) · [Grand Commission](docs/GRAND_COMMISSION.md) · [Architecture](docs/ARCHITECTURE.md) · [Mechanics](docs/MECHANICS.md) · [Save policy](docs/SAVES.md) · [Roadmap](docs/ROADMAP.md) · [Cleanup verification](docs/REPOSITORY-CLEANUP.md).
 
-Local saves require schema10. Unsupported or damaged files fail without replacing the active session. GitHub Pages publication remains manual.
+New Full and Core games use Model C with zero background income (C0). The separate C3 development playtest uses 0.16 coins per resident-day. Launch ArchipelagoLab and choose Grand Commission or Sandbox. New saves use schema 13. The original schema 12 economy resumes under its own rules. See [market and employment rules](docs/MECHANICS.md) and [the verification report](docs/TASK-3.5c-VERIFICATION.md).

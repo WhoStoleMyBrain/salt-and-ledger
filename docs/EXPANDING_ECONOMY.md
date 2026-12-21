@@ -1,6 +1,6 @@
 # The Expanding Economy
 
-Task 2.0 is an explicit **Expanding Economy / ruleset v3** selection. It uses the existing atomic regional simulation with exact quantities, expandable private production, a bounded player fleet, public monetary institutions, reference Company Value and durable local run state. The current game uses this ruleset with circulation1 and pooled stock; retired player modes are recoverable from Git history.
+The supported Expanding Economy uses generator 4, daily production revision 1, content 4, valuation 2 and Model C and save schema 13. Full supplies 39 goods and 41 recipes. Core supplies 32 goods and 32 recipes. Both use the same world and economy.
 
 The rules and authored numbers below describe the implementation contract. Construction prices, wage rates, monetary ratios and objective thresholds are **provisional design hypotheses**. Numerical tests, economic comparisons and actual Unity interactions are separate evidence; the [acceptance record](REPOSITORY-CLEANUP.md) separates these evidence types. Nothing in the generator guarantees a winning strategy, a healthy idle economy or perpetual growth.
 
@@ -8,21 +8,9 @@ The rules and authored numbers below describe the implementation contract. Const
 
 V3 stores **10,000 physical subunits per whole good** and **10,000 monetary subunits per displayed coin**. Inventory fields are nonnegative checked `int` subunits, up to 2,147,483,647, equivalent to 214,748.3647 goods. Cash fields are nonnegative checked `long` monetary subunits. Wider `BigInteger` intermediates protect products and aggregates; converting back outside the public bounds throws and rolls back the whole operation. Legacy inventories retain scale 1 and their original API meanings.
 
-One physical scale applies to market stock, private stock, cargo, recipe execution, Silver, consumption and FIFO lots. Complete canonical batches multiply their declared ingredient quantities by 10,000. There is no fractional production batch. A ship trade or transfer must be a positive multiple of 10,000, while household retail and local warehouse trades may move subunits. A market holding 2.75 Bread can sell two whole Bread to a ship, leaving 0.75. Loading cannot evade the hold's actual total quantity capacity.
+Markets, daily inputs, output and local holdings may use subunits. Ship cargo is whole. See [daily mechanics](MECHANICS.md).
 
-Bread remains due every four days. Desired quantity is proportional:
-
-| Population | Desired Bread per opportunity |
-| ---: | ---: |
-| 10 | 0.50 |
-| 15 | 0.75 |
-| 20 | 1.00 |
-| 21 | 1.05 |
-| 30 | 1.50 |
-
-For scaled configured quantity `Q`, population `P`, denominator `N` and retained remainder `R`, compute `DivRem(Q*P + R, N)`. The quotient is this opportunity's desired physical subunits; the remainder carries to the next opportunity. Preview leaves it unchanged. Current-population and initial-population baseline needs retain separate remainders. This supports finer authored fractions without repeatedly discarding their residual. Municipal Planks remain a constant unpaid physical own-use sink.
-
-Retail determines available stock first, then the largest affordable exact-price subunit quantity. `unmet stock = desired - available`; `unmet affordability = available - purchased`. Only purchased quantities disappear and exactly their payment moves household→market. With desired 0.75, stock 0.60 and funds for 0.40, consumption is 0.40, stock shortfall 0.15 and affordability shortfall 0.20. Bread and Furniture never automatically print or retire money.
+Households buy daily Food and Everyday floors from real stock, paying out of savings, daily local income, wages and net transfers. Their paid retail spend leaves circulation in Model C. The [daily basket](MECHANICS.md) keeps missing stock, affordability gaps and discretionary purchases distinct. Municipal use consumes stock separately.
 
 ### Pricing retains the shared inventory-edge formula
 
@@ -38,36 +26,20 @@ Food histories retain at most six exact observations. Welfare combines exact ful
 
 Generator4 distributes the existing economic content over 8–12 towns by default. Integer placement, sparse connected sea lanes and constrained public/private availability are configured in `data/world-generation.default.json`. See [configuration and algorithms](WORLD_GENERATION.md).
 
-Canonical economic specifications remain separate from distribution settings:
-
-| Private industry | Construction coins | Batch interval | Wage coins/batch | Warehouse / output ceiling, whole goods |
-| --- | ---: | ---: | ---: | ---: |
-| Farm | 240 | 2 | 8 | 60 / 48 |
-| Lumber Camp | 220 | 2 | 6 | 40 / 36 |
-| Mill | 260 | 2 | 6 | 40 / 24 |
-| Sawmill | 280 | 2 | 6 | 40 / 20 |
-| Bakery | 300 | 2 | 6 | 40 / 30 |
-| Furniture Workshop | 360 | 3 | 8 | 40 / 15 |
-| Silver Mine | 320 | 4 | 12 | 20 / 8 |
-
+Canonical economic specifications live in the daily catalogue. The [recipe reference calculations](experiments/task-3.5/reference.csv) give worker requirements, base payroll and return at flat reference prices.
 Eligibility follows actual generated capabilities. With default specialization, public industries, permitted private industries and starter grants cannot contain a direct producer/consumer pair in the same town. This is derived from canonical recipes, including all direct dependencies on Grain, Flour, Logs and Planks. Inputs may still be imported, stored and traded. Structural supply checks require potential reachable production; they do not guarantee profitable or timely operation.
 
-Multiple facilities of the same kind may coexist in v3. Their IDs, enabled/rate/priority controls, production deadlines and counters remain distinct; one company store and Buy/Sell policy serves each town under the [storage rules](HARBOR.md#shared-stock-rules-version-2). There is no one-Mill-per-town rule. Ascension0 is instant; Ascension1 new private sites complete at the end of D+2 and first produce one full interval later. Pending factories skip production, including their completion day, while their paid warehouse capacity can trade. Starter grants are already operational.
+Multiple same-kind sites may coexist. Each has individual controls, work history and eligible daily output. Company inventory and FIFO lots remain pooled by town.
 
-An additional Mill adds a real potential Flour batch every two days, requiring two actual Grain and a funded wage. A complete food chain still needs extraction, processing, Logs for fuel, bakery capacity, storage, customers and transport. Missing inputs, payroll, output ceiling and warehouse capacity prevent the complete batch and its wage. A blocked due site does not accumulate catch-up batches. Wages for private extraction are actual company expenditure, never free starter income.
+A Mill requests five workers and converts up to one Grain to one Flour per base day. Tools can increase throughput by a fifth only with spare Grain and capacity.
 
-V3 charters start with Merchant **1,800**, Industrial **1,200**, or Independent **1,500 coins**. Whole hold sizes and physical starter grants remain 10/8/12 units, an operational bakery with two Flour/two Logs for Industrial, or four Grain/two Logs aboard for Independent. Merchant/Independent use the generated starting location; Industrial starts at a valid Bakery location. These explicitly authored investment budgets replace the v3 opening only; they never replenish later balances.
+Merchant starts with 1,800 coins, Industrial 1,200 and Independent 1,500. Ordinary starter grants remain operational and carry zero paid basis.
 
 ## Money boundaries and finite outside commerce
 
-Regional accounts are all markets, households, companies and the public treasury. The external trading authority is outside that boundary, with one finite cash account. Ship cash is merely the company's projection and is never counted again.
+New games pay for accepted deliveries immediately. A ten-day replenishment horizon, shared household needs, real industrial customers and finite bills bound what a town will buy. Ask how much it will take before sailing. Another ship can fill that need before you arrive. Public work needs useful output and the necessary inputs. Working for the town pays residents directly. Private payroll, household purchases, company capital, Crown procurement and contract funds remain finite.
 
-```text
-regional cash = initial regional cash + minted currency + external net inflow
-all-account cash = initial all-account cash + minted currency
-```
-
-There is no currency retirement in this milestone. Every commit checks both identities, including instantaneous development commands. Ordinary trade, payroll, retail, construction and treasury expenditure are zero-sum transfers. Population and day advancement cannot create cash. Mint issuance is the sole modeled increase to all-account money.
+The [3.5b accounts](experiments/task-3.5b/SETTLEMENT.md) now include one further external credit for [local household income](MECHANICS.md#household-income-and-orders). The former market cash draw becomes the town civic fund. Its balance supports limited food relief independently of ordinary trade and industrial hiring.
 
 The external authority begins with **1,200 coins**, with no periodic reset. The generated royal harbor offers these player-company cargo contracts when their goods are enabled. Their deadlines are capped to the configured run horizon, without increasing quantities:
 
@@ -81,25 +53,25 @@ The maximum combined commitment is 890 coins; the remaining initial authority fu
 
 ## Public Royal Mint and Silver
 
-Silver is the single new canonical good. The generated private Silver Mine extracts one complete Silver per funded successful batch, every four days with the listed storage/wage constraints. It begins with no free Silver. The sole authorized Royal Mint is in a town with no local Silver capability, so mining and monetary use require an actual voyage.
+Silver Mines require a Mine kit including Rope. Base production is 0.21 Silver per full day. Jewelry competes for the same Silver.
 
 Commissioning the Mint pays **400 coins company→treasury**, once, and takes **four days**. It is public property, has no private factory warehouse and never appears in Company Value. Its delay is explicit and independent of private-facility Ascension timing. A pending Mint cannot issue currency.
 
-An active ready Mint accepts exactly **one whole Silver** from the selected owned ship physically docked at its harbor. That Silver leaves cargo/FIFO ownership and enters the cumulative public reserve. Each authorized exchange creates **80 coins**: **60 to the supplier company, 20 to treasury**. The next exchange waits four days, with a lifetime maximum **24 batches** (24 Silver, 1,920 minted coins). Silver cannot be surrendered twice, pending construction cannot issue, and no timer issues without a real explicit delivery/exchange.
+The active public Mint accepts one whole Silver at the real dock. Issuance is 120 coins, with 95 for the supplier and 25 for the treasury. Leave four days between deliveries. Sixteen exchanges exhaust the 1,920 coin authorisation.
 
-For a hand-checkable exchange, a company with 100 coins and one Silver, plus treasury 400, becomes company 160 and treasury 420, with one more Silver in the public reserve. Regional and all-account cash rise by exactly 80. The supplier's released Silver material basis and issuance receipt are distinct from ordinary trade revenue/material gross margin. The public share is counted once.
+A buyer offering more than 95 after fees and transport can beat the Mint. A Jeweller can use 0.23 Silver to produce 0.16 Jewelry per fully staffed day, subject to inputs, storage and actual demand.
 
-Public works may buy up to **20 delivered Planks at 25 coins each**, consuming the physical Planks. Payment comes only from actual treasury cash, including commissioning and public issuance shares. It is a bounded funded procurement, not an automatic household bailout. The separate circulation rules provide a bounded municipal levy/relief review. There is no bank, debt, credit line, Gold, Iron or inflation controller.
+Public works may buy up to **20 delivered Planks at 25 coins each**, consuming the physical Planks. Payment comes only from actual treasury cash, including commissioning and public issuance shares. It is a bounded funded procurement, not an automatic household bailout. The separate circulation rules provide a bounded municipal levy/relief review. There is no bank, debt, credit line or inflation controller.
 
 ## Fleet construction and per-ship execution
 
-The generated shipyard can expand the player fleet to the configured limit, **three completed or pending ships by default**. Each new order costs **500 coins** and consumes **four actual local-market Planks** for the hull. Of the payment, 460 goes to the market and 40 to local households for labor. Insufficient cash/materials or the fleet cap rejects the order without any partial payment, stock removal or ship creation.
+The normal limit is three ships including orders. Small, Large and Ocean use the complete A2 bills and 200, 450 and 777 cash respectively. Forty coins of each cash component go to local labour. Purchased materials leave circulation at the actual ask. The cash share after labour goes to civic funds. Ocean requires Full.
 
 An order placed on D completes after daily voyages on **D+4**. The completed ship is empty, docked at the shipwright, has capacity ten whole goods and speed 100, and receives a deterministic unique ID. Pending capital is replaced by the completed asset exactly once. Private-facility Ascensions do not change this schedule.
 
 All owned ships share company cash; each keeps separate cargo, dock/voyage, policy, enablement and priority. Historical routes retain their industrial stage and at most four dockside actions per chain. New v3 pooled runs expose [ordered cargo itineraries](AUTOMATION.md#ordered-cargo-itineraries): exact stop/action/pass state and at most eight operations per ship per day, including skips and departure. Manual and automated commands target the selected `shipId`, validate actual dock/ownership and share the ordinary trade/transfer/departure operations. Stable priority/ordinal-ID execution still runs through one staged world operation. Switching selection or editing a draft is passive. Saving a blocked itinerary retains its next action, budget and all unsold mixed cargo.
 
-The player explicitly chooses ordered market and company-stock actions through two to four towns; NPC merchants keep their complementary two-port policies. Neither system optimizes a strategy. Returning with a local export can fund the importing town, but still needs actual output, destination demand, company liquidity and a viable margin. An empty-return import route can drain local accounts even when food arrives. The [headless route evidence](AUTOMATION.md#headless-evidence) checks repeated physical loops and funded Bakery output without introducing grants or subsidies.
+The player explicitly chooses ordered market and company-stock actions through two to four towns; NPC merchants keep their complementary two-port policies. Neither system optimizes a strategy. An empty return still ties up the hull and exposes cargo to rival deliveries. The [headless route evidence](AUTOMATION.md#headless-evidence) checks repeated physical loops and funded Bakery output without introducing grants or subsidies.
 
 ## Reference Company Value and honest finance
 
@@ -111,7 +83,7 @@ Company Value = company cash
               + paid pending ship/facility capital
 ```
 
-Valuation version 1 uses the following stable coins/good: Grain **6**, Logs **10**, Flour **15**, Planks **20**, Bread **30**, Furniture **80**, Silver **40**. A ship is worth **50 coins per whole capacity unit**; a completed facility uses its authored replacement construction cost. Raw stock × raw marginal reference rate already produces monetary subunits. Wider sums are checked before returning the bounded public value.
+Valuation version 2 uses A1 reference prices. Starting ships retain 50 coins per whole slot. Completed orders use A2 replacement total including materials and cash. Completed industries use A3 outlay. Value each held item once.
 
 Starter gifts have positive reference value but zero historical paid basis. Multiple stores are counted once each. FIFO held basis is not added again. Treasury, households, public Mint, other owners and surrendered Silver are excluded. No depreciation or liquidation simulation exists. A finite market might be unable to buy the holdings at all; reference value is never described as realizable proceeds.
 
@@ -121,7 +93,7 @@ Material FIFO retains original interval slices: `floor(C*end/Q)-floor(C*start/Q)
 
 ## Run identity, local saves and objectives
 
-The current identity is generator4/content3 plus the complete canonical generation configuration, valuation1, current pricing, seed, charter, Ascension, Grand Commission draft or Sandbox, storage2, itinerary1 and circulation1. Company rules version2 appears in the comparison identity. Retry recreates that initial identity. Current schema10 saves restore the complete world at its saved day. See [save policy](SAVES.md).
+The current identity is generator4/content4 plus the complete canonical generation configuration, valuation2, current pricing, seed, charter, Ascension, Grand Commission draft or Sandbox, storage2, itinerary1 and circulation1. Company rules version 3 appears in the comparison identity. Retry recreates that initial identity. Current schema 13 saves restore the complete world at its saved day. See [save policy](SAVES.md).
 
 Grand Commission is the sole scored challenge, with four mandatory drafted goals and100 liquid coins by the configured deadline, day720 by default. The [Journal](GRAND_COMMISSION.md) distinguishes cumulative accomplishments and reversible conditions. Sandbox has no deadline. Current charters retain their real endowments; public Mint assets never count as company property.
 
