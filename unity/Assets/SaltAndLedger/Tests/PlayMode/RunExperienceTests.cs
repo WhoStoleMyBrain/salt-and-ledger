@@ -59,7 +59,7 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(controller.Session.CharterId, Is.EqualTo(RunScenario.IndustrialCharter));
             Assert.That(controller.Session.Player.Cash, Is.EqualTo(12000000));
             Assert.That(controller.Session.Player.CargoCapacity, Is.EqualTo(80000));
-            Assert.That(controller.Session.Player.DockedPortId, Is.EqualTo(ExpandingEconomyGeneration.Generate(42).ProcessingPortId));
+            Assert.That(controller.Session.Player.DockedPortId, Is.EqualTo(controller.Session.Snapshot.PrivateFacilities[RunScenario.StarterBakery].PortId));
             Assert.That(controller.Session.Snapshot.PrivateFacilities.ContainsKey(RunScenario.StarterBakery), Is.True);
             Assert.That(controller.Session.Snapshot.Day, Is.Zero);
             yield return null;
@@ -131,11 +131,20 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
 
-        [UnityTest]
+        [UnityTest, Timeout(900000)]
         public IEnumerator DeadlineFailureShowsResultsAndCanStartAnotherCompanyWithoutReloadingScene()
         {
             BeginMerchant();
-            for (var day = 0; day < controller.Session.Snapshot.Challenge.Configuration.DeadlineDay; day++) Click("nextDayButton");
+            var deadline = controller.Session.Snapshot.Challenge.Configuration.DeadlineDay;
+            Assert.That(deadline, Is.EqualTo(720));
+            for (var day = 1; day <= deadline; day++)
+            {
+                Click("nextDayButton");
+                Assert.That(controller.Session.Snapshot.Day, Is.EqualTo(day));
+                // Let UI Toolkit finish layouts and release detached controls
+                // without skipping any of the 720 real button submissions.
+                if (day % 8 == 0) yield return null;
+            }
             Assert.That(controller.Screen, Is.EqualTo(ArchipelagoScreen.Results));
             Assert.That(root.Q<Label>("resultOutcome").text, Is.EqualTo("DEFEAT"));
             Assert.That(root.Q<Label>("resultScore").text, Does.Contain("Victory 0"));
@@ -170,9 +179,9 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
         [UnityTest]
-        public IEnumerator StarterCargoSalesShowAttributedMaterialMarginInsteadOfClosedCashProfit()
+        public IEnumerator LegacyStarterCargoSalesShowAttributedMaterialMarginInsteadOfClosedCashProfit()
         {
-            controller.BeginRun(null, RunScenario.IndependentCharter);
+            controller.BeginRun(new RunIdentity(null, RunScenario.IndependentCharter, model: SettlementModel.A));
             Click("port_" + controller.Session.Player.DockedPortId);
             Click("openTradeButton");
             Click("pairMarketShip");

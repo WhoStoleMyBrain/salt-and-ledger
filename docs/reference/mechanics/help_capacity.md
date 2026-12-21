@@ -10,9 +10,9 @@ Every physical item uses one unit of ship or private storage capacity\.
 
 Capacity counts all commodities together\. A hold containing several kinds of goods has less room for the next shipment even if the selected commodity's quantity is small\.
 
-Buying and transfers respect available stock and receiving capacity\. Production checks the complete resulting private inventory before consuming inputs\. A blocked batch does not partly consume materials\.
+Buying and transfers respect available stock and receiving capacity\. Production checks the complete resulting private inventory before consuming inputs\. A site consumes materials only for feasible work\. A worker is still paid if a shortage stops production\.
 
-Maximum trade quantities reflect current stock, exact payment, liquidity, and capacity\. They remain previews and cannot authorize a remote transaction\.
+Maximum purchases reflect your cash, space and available stock\. Maximum sales reflect your stock and current town demand\. A quote never lets you move remote cargo\.
 
 New v3 runs pool company storage per town\. Capacity sums all granted and paid local facility warehouse capacities, including pending sites\. Operational facilities with the same recipe add their output ceilings together\. Pending sites provide storage but cannot produce early\.
 

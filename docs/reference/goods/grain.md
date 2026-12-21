@@ -8,31 +8,37 @@ title: "Grain"
 
 ID: `grain`
 
-Harvested grain milled into flour for the food supply chain\.
+Staple\. Food\. Reference price 12 coins per crate\. Also used for Raise cattle \(optional\), Famine relief, Agricultural recovery\.
 
 ## Used as input
 
+- [Brew beer](../recipes/brew_beer.md)
 - [Mill flour](../recipes/mill_flour.md)
 
 ## Produced as output
 
-- [Harvest grain](../recipes/harvest_grain.md)
+- [Grow grain](../recipes/harvest_grain.md)
 
 ## Related buildings
 
-- [Farm](../buildings/farm.md)
+- [Brewery](../buildings/brewery.md)
+- [Grain Farm](../buildings/farm.md)
 - [Mill](../buildings/mill.md)
 
 ## Production relationships
 
-- Harvest grain \(Farm\): No tradeable inputs → 4 Grain\.
-- Mill flour \(Mill\): 2 Grain → 1 Flour\.
+- Brew beer \(Brewery\): 1\.4 Grain → 1 Beer\.
+- Grow grain \(Grain Farm\): No tradeable inputs → 1\.2 Grain\.
+- Mill flour \(Mill\): 1 Grain → 1 Flour\.
 
 ## Related entries
 
-- [Farm](../buildings/farm.md)
+- [Beer](../goods/beer.md)
+- [Brew beer](../recipes/brew_beer.md)
+- [Brewery](../buildings/brewery.md)
+- [Grain Farm](../buildings/farm.md)
 - [Flour](../goods/flour.md)
-- [Harvest grain](../recipes/harvest_grain.md)
+- [Grow grain](../recipes/harvest_grain.md)
 - [Mill](../buildings/mill.md)
 - [Mill flour](../recipes/mill_flour.md)
 

@@ -8,7 +8,7 @@ title: "Planks"
 
 ID: `planks`
 
-Sawn timber produced by the sample sawmill recipe\.
+Building material\. No household demand\. Reference price 35 coins per crate\. Also used for Light kit, Workshop kit, Heavy Shop kit, Mine kit, Foundry kit, Fine Shop kit, Warehouse kit, Small Ship kit, Large Ship kit, Ocean Ship kit, Mining settlement, Merchant Guild, Harbour expansion, Town administration, Royal Trading House\.
 
 ## Used as input
 
@@ -20,18 +20,18 @@ Sawn timber produced by the sample sawmill recipe\.
 
 ## Related buildings
 
-- [Furniture Workshop](../buildings/furniture_workshop.md)
+- [Furniture Shop](../buildings/furniture_workshop.md)
 - [Sawmill](../buildings/sawmill.md)
 
 ## Production relationships
 
-- Make furniture \(Furniture Workshop\): 2 Planks → 1 Furniture\.
-- Saw planks \(Sawmill\): 2 Logs → 1 Planks\.
+- Make furniture \(Furniture Shop\): 0\.9 Planks → 0\.45 Furniture\.
+- Saw planks \(Sawmill\): 1\.5 Logs → 1 Planks\.
 
 ## Related entries
 
 - [Furniture](../goods/furniture.md)
-- [Furniture Workshop](../buildings/furniture_workshop.md)
+- [Furniture Shop](../buildings/furniture_workshop.md)
 - [Logs](../goods/logs.md)
 - [Make furniture](../recipes/make_furniture.md)
 - [Saw planks](../recipes/saw_planks.md)

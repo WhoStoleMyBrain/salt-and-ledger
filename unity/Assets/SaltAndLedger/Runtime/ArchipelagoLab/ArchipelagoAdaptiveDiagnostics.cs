@@ -150,8 +150,9 @@ namespace SaltAndLedger.UnityHost
             {
                 var card = Panel(adaptiveRows, null, "run-card");
                 Text(card, null, PortName(row.PortId) + " · " + Session.Content.GetGood(row.GoodId).Name, "run-heading");
-                Text(card, null, "Stock " + Q(row.MarketStock) + " · bid per good " + DiagnosticUnitPrice(row.Bid) +
-                    " · ask per good " + DiagnosticUnitPrice(row.Ask) + " · market cash " + Money(row.MarketCash) +
+                Text(card, null, (UsesLocalDemand ? OfferText(UnitOffer(snapshot, row.PortId, row.GoodId), true) + " · ship estimate\n" : "") +
+                    "Stock " + Q(row.MarketStock) + " · theoretical bid per good " + DiagnosticUnitPrice(row.Bid) +
+                    " · ask per good " + DiagnosticUnitPrice(row.Ask) + " · " + TownAccount + " " + Money(row.MarketCash) +
                     " · household cash " + Money(row.HouseholdCash) +
                     "\nPotential demand " + GoodsPerDay(row.PotentialDemandPerDay) + " · effective " + GoodsPerDay(row.EffectiveDemandPerDay) +
                     " · observed consumption " + GoodsPerDay(row.ActualDemandPerDay) + " · unserved " + GoodsPerDay(row.UnservedDemandPerDay) +

@@ -29,6 +29,9 @@ try
         var data = JObject.Parse(WorldGenerationConfiguration.Default.ToJson());
         data["townCount"] = new JObject { ["min"] = townCount, ["max"] = townCount };
         data["deadlineDays"] = 730;
+        // Isolated UI test. Ensure a legal Workshop bill is on hand at the visual checkpoint.
+        foreach (var material in new[] { "tools", "bricks", "planks" })
+            data["startingInventories"][material] = new JObject { ["min"] = 10, ["max"] = 10 };
         var config = WorldGenerationConfiguration.Parse(data.ToString());
         var path = Path.Combine(temporary, "world-generation.json");
         File.WriteAllText(path, config.ToJson());
@@ -68,7 +71,7 @@ try
         var progressed = session.Snapshot;
         var dayVisual = VoyageVisualInterval.Between(departed, progressed, session.Player.Id, true);
         Check(dayVisual.StartDays == 0 && dayVisual.EndDays == 1, "Voyage interpolation did not bind committed days");
-        var blueprint = session.Snapshot.IndustryBlueprints.Values.First(item => item.EligiblePortIds.Count > 0);
+        var blueprint = session.Snapshot.IndustryBlueprints[WorldIds.BakeryBlueprint];
         session.SelectPort(blueprint.EligiblePortIds[0]);
         session.Construct(blueprint.Id);
         var commandVisual = VoyageVisualInterval.Between(progressed, session.Snapshot, session.Player.Id, true);

@@ -22,16 +22,19 @@ namespace SaltAndLedger.UnityHost.Tests
             controller = Object.FindAnyObjectByType<ArchipelagoLabController>();
             Assert.That(controller, Is.Not.Null);
             controller.TextScale.Apply(ArchipelagoUiScale.Default, false);
-            controller.BeginRun(new RunIdentity(null, RunScenario.IndustrialCharter, RunWorldMode.ExpandingEconomy, 42));
+            controller.BeginRun(new RunIdentity(null, RunScenario.IndustrialCharter, RunWorldMode.ExpandingEconomy, 42,
+                generationConfiguration: GeneratedWorldFixture.Stocked()));
             root = controller.Root;
         }
 
         [UnityTest]
         public IEnumerator MultipleMillsAndFractionalWarehouseUseExactControlsWithoutFractionalCargo()
         {
+            var session = controller.Session;
+            var blueprint = session.Snapshot.IndustryBlueprints.Values.Single(b => b.BuildingId == "mill");
+            var town = blueprint.EligiblePortIds.First();
+            Click("port_" + town);
             Click("openIndustryButton");
-            var blueprint = controller.Session.Snapshot.IndustryBlueprints.Values.Single(b => b.BuildingId == "mill" &&
-                b.EligiblePortIds.Contains(controller.Session.SelectedPortId));
             Click("construct_" + blueprint.Id);
             Click("industryBackToOverview");
             Assert.That(root.Q<Button>("construct_" + blueprint.Id).enabledInHierarchy, Is.True);
@@ -40,7 +43,9 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(mills.Length, Is.EqualTo(2));
             Click("industryBackToOverview");
             foreach (var mill in mills) Assert.That(root.Q<Button>("manageFactory_" + mill.Id), Is.Not.Null);
-            Assert.That(root.Q<Label>("construction_" + blueprint.Id).text, Does.Contain("260 coins"));
+            var quote = controller.Session.Snapshot.PreviewBill(controller.Session.Player.OwnerId,
+                controller.Session.SelectedPortId, blueprint.Id);
+            Assert.That(root.Q<Label>("construction_" + blueprint.Id).text, Does.Contain(controller.Session.Coins(quote.Payment) + " coins"));
             var stocked = mills.Last();
             Click("manageFactory_" + stocked.Id);
             Click("factoryWarehouseButton");
@@ -54,7 +59,7 @@ namespace SaltAndLedger.UnityHost.Tests
             Click("pairWarehouseShip");
             Assert.That(root.Q("tradeGood_grain").Q<Button>("rightArrow").enabledInHierarchy, Is.False);
             Click("closeTradeButton");
-            Assert.That(root.Q<Label>("facilityInputStatusLabel").text, Does.Contain("warehouse 0.75/2").And.Contain("missing 1.25"));
+            Assert.That(root.Q<Label>("facilityInputStatusLabel").text, Does.Contain("warehouse 0.75/1").And.Contain("missing 0.25"));
             Click("factoryAutomationButton");
             root.Q<Toggle>("warehouseBuyEnabled_grain").value = true;
             root.Q<TextField>("warehouseBuyTarget_grain").value = "2.5";
@@ -77,10 +82,11 @@ namespace SaltAndLedger.UnityHost.Tests
         {
             var session = controller.Session;
             var owner = session.Player.OwnerId;
+            session.SelectPort(session.Snapshot.Economy.Configuration.ShipwrightPortId);
             var beforeValue = session.Snapshot.CompanyValue(owner).Total;
             Assert.That(session.CommissionShip().Development.Single().Outcome, Is.EqualTo(DevelopmentOutcome.Started));
             Click("ledgerButton");
-            Assert.That(root.Q<Label>("ledgerAssets").text, Does.Contain("paid construction in progress 500").And.Contain("Public Mint"));
+            Assert.That(root.Q<Label>("ledgerAssets").text, Does.Contain("paid construction in progress " + session.Coins(session.Snapshot.CompanyValue(owner).PendingCapital)).And.Contain("Public Mint"));
             Assert.That(root.Q<Label>("ledgerFinances").text, Does.Contain("COMPANY VALUE").And.Contain("OPERATING SURPLUS AFTER WAGES"));
             Assert.That(session.Snapshot.CompanyValue(owner).Total, Is.EqualTo(beforeValue));
             Click("ledgerBackButton");
@@ -104,12 +110,27 @@ namespace SaltAndLedger.UnityHost.Tests
             var session = controller.Session;
             for (var day = 0; day < 4; day++) Click("nextDayButton");
             var port = session.Snapshot.Ports[session.SelectedPortId];
-            var need = port.Consumption.Single(c => c.Configuration.Kind == ConsumptionKind.Essential);
-            Click("cityEconomyButton"); Click("cityNeedsTab");
+            var needs = session.Snapshot.Towns[port.Id].Baskets;
+            Click("port_" + port.Id); Click("cityEconomyButton"); Click("economyDetailsButton"); Click("cityNeedsTab");
+            Assert.That(controller.Screen, Is.EqualTo(ArchipelagoScreen.CityEconomy));
+            var summary = "Local income " + session.Coins(session.Snapshot.Towns[port.Id].LocalIncome);
+            foreach (var id in new[] { "cityCashFlows", "economyHouseholds" })
+                Assert.That(root.Q<Label>(id).text, Does.Contain(summary)
+                    .And.Contain("Earned wages " + session.Coins(port.City.LastWagesReceived))
+                    .And.Contain("Spent " + session.Coins(port.City.LastRetailSpend))
+                    .And.Contain("Savings " + session.Coins(port.City.HouseholdCash))
+                    .And.Contain("Industrial employment"));
             var text = root.Q<Label>("cityNeedsDetail").text;
-            Assert.That(text, Does.Contain("desired " + session.Quantity(need.LastDesiredQuantity)));
-            Assert.That(text, Does.Contain("paid " + session.Coins(need.LastPayment)));
-            Click("cityEconomyBackButton");
+            Assert.That(needs.Select(b => b.Category.ToString()), Does.Contain("Everyday").And.Contain("Food"));
+            foreach (var need in needs)
+            {
+                Assert.That(text, Does.Contain(need.Category + " / basic " + session.Coins(need.Basic) +
+                    " of " + session.Coins(need.Floor) + (need.Covered ? " covered" : " short")));
+                Assert.That(text, Does.Contain("paid " + session.Coins(need.Paid)));
+                Assert.That(text, Does.Contain("Stock gap " + session.Coins(need.StockGap))
+                    .And.Contain("unaffordable " + session.Coins(need.CashGap)));
+            }
+            Click("cityEconomyBackButton"); Click("modeMap");
             Click("openIndustryButton");
             var facility = session.Snapshot.PrivateFacilities[RunScenario.StarterBakery];
             Click("manageFactory_" + facility.Id);

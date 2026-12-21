@@ -94,7 +94,7 @@ namespace SaltAndLedger.UnityHost
         private void InstallWorld(RegionalWorldState replacement, bool loaded)
         {
             world = replacement;
-            Content = baseContent.ForExpandingEconomy();
+            Content = Snapshot.RunIdentity.GenerationConfiguration.IsCore ? baseContent.ForCore() : baseContent.ForExpandingEconomy();
             ActivePlayerShipId = WorldIds.PlayerShipId;
             initialPlayerCash = Snapshot.Accounting.Companies[Player.OwnerId].InitialCash;
             LastSavedRevision = loaded ? Snapshot.Revision : (long?)null;
@@ -111,7 +111,8 @@ namespace SaltAndLedger.UnityHost
             PlayerInputs = 0;
             AutomatedActions = 0;
             lastReasons.Clear();
-            LastStatus = loaded ? "Saved run restored exactly on day " + Snapshot.Day + ". Playback is paused." :
+            LastStatus = loaded ? "Saved run restored exactly on day " + Snapshot.Day + ". Playback is paused." +
+                (Snapshot.Model == SettlementModel.A ? " Legacy run · town purchases and public wages require market cash." : "") :
                 "New archipelago. Paused on day 0. Select a port to inspect, or your ship to plan a voyage.";
             Add(null, null, LastStatus);
         }
@@ -142,6 +143,8 @@ namespace SaltAndLedger.UnityHost
             // Parsing and all semantic checks finish before even host selection or playback changes.
             var replacement = WorldSaveCodec.Load(baseContent, json);
             var identity = replacement.Snapshot().RunIdentity;
+            if (identity.Model == SettlementModel.B)
+                throw new InvalidOperationException("This comparison save requires the headless runner. The active game is unchanged.");
             Identity = identity;
             CharterId = identity.CharterId;
             ChallengeId = identity.ChallengeId;
@@ -283,6 +286,7 @@ namespace SaltAndLedger.UnityHost
             LastStatus = trade.Outcome == TradeOutcome.Traded
                 ? (direction == TradeDirection.Buy ? "Bought " : "Sold ") + Quantity(trade.ExecutedQuantity) + " " +
                   Content.GetGood(goodId).Name + " for " + Coins(trade.ExecutedAmount) +
+                  (trade.Direction == TradeDirection.Sell ? " gross · fee " + Coins(trade.ServiceFee) + " · net " + Coins(trade.TraderCashChange.Delta) : "") +
                   ". Still day " + Number(Snapshot.Day) + "."
                 : "Trade rejected: " + EconomicText.Outcome(trade.Outcome) + ". No economic state or day changed.";
             return result;
@@ -327,7 +331,7 @@ namespace SaltAndLedger.UnityHost
             LastStatus = "Itinerary applied with manual control. Cargo, cash and day are unchanged. Enable route actions when ready.";
         }
 
-        public RegionalResult Construct(string blueprintId)
+        public RegionalResult Construct(string blueprintId, RegionalWorldSnapshot expected = null)
         {
             Pause();
             var facilityId = Player.OwnerId + "_" + SelectedPortId + "_" + blueprintId;
@@ -338,13 +342,20 @@ namespace SaltAndLedger.UnityHost
                 while (Snapshot.PrivateFacilities.ContainsKey(facilityId))
                     facilityId = prefix + "_" + (++suffix).ToString(CultureInfo.InvariantCulture);
             }
-            var result = world.ConstructFacility(Player.OwnerId, SelectedPortId, blueprintId, facilityId);
+            var result = world.ConstructFacility(Player.OwnerId, SelectedPortId, blueprintId, facilityId, expected);
             Observe(result);
             LastStatus = result.After.PrivateFacilities.TryGetValue(facilityId, out var site)
                 ? (site.IsOperational ? "Facility operational. " : "Construction ordered; completes on day " + site.ConstructionCompletionDay + ". ") +
                     "The town received the full investment. First eligible production: day " + site.FirstProductionDay + ", if inputs and capacity allow."
-                : "Construction needs more company cash. No money or day changed.";
+                : "Check the construction materials and available company cash. No payment or day changed.";
             return result;
+        }
+
+        public void ConfigureDailyMode(string id, string recipe, BoostPolicy boost, int premium, RegionalWorldSnapshot expected)
+        {
+            Pause();
+            Observe(world.ConfigureMode(Player.OwnerId, id, recipe, boost, premium, expected));
+            LastStatus = "Daily work settings saved for the next production day.";
         }
 
         public void ConfigureProduction(string facilityId, bool enabled, int operatingRate, ProductionPriority priority,
@@ -387,7 +398,8 @@ namespace SaltAndLedger.UnityHost
         public RegionalDecision DecisionFor(string shipId) => world.EvaluateAutomation(shipId);
 
         public RegionalResult CommissionMint() => Development(() => world.CommissionMint(Player.OwnerId));
-        public RegionalResult CommissionShip() => Development(() => world.CommissionShip(Player.OwnerId, SelectedPortId));
+        public RegionalResult CommissionShip(string hull = "kit_small_ship", RegionalWorldSnapshot expected = null) =>
+            Development(() => world.CommissionShip(Player.OwnerId, SelectedPortId, expected, hull));
         public RegionalResult MintSilver() => Development(() => world.MintSilver(Player.Id, Snapshot.Economy.Configuration.SilverPerBatch));
         public RegionalResult FulfillContract(string contractId, int quantity) =>
             Development(() => world.FulfillExternalContract(Player.Id, contractId, quantity));
@@ -456,12 +468,12 @@ namespace SaltAndLedger.UnityHost
             {
                 if (!result.Before.PrivateFacilities.TryGetValue(facility.Id, out var prior))
                     Add(facility.PortId, null, (facility.IsOperational ? "Constructed private " : "Started construction of private ") +
-                        result.After.Companies[facility.OwnerId].Name + " · " + Content.GetBuilding(facility.Blueprint.BuildingId).Name + "; first eligible batch day " + facility.FirstProductionDay + ".");
+                        result.After.Companies[facility.OwnerId].Name + " · " + Content.GetBuilding(facility.Blueprint.BuildingId).Name + "; first production day " + facility.FirstProductionDay + ".");
                 else if (!prior.IsOperational && facility.IsOperational)
                     Add(facility.PortId, null, "Construction completed: " + Content.GetBuilding(facility.Blueprint.BuildingId).Name +
-                        ". First eligible batch day " + facility.FirstProductionDay + "; inputs and capacity still required.");
+                        ". First eligible work day " + facility.FirstProductionDay + "; inputs and capacity still required.");
                 else if (facility.BatchesProduced > prior.BatchesProduced)
-                    Add(facility.PortId, null, result.After.Companies[facility.OwnerId].Name + " · " + Content.GetBuilding(facility.Blueprint.BuildingId).Name + " completed a batch into private storage.");
+                    Add(facility.PortId, null, result.After.Companies[facility.OwnerId].Name + " · " + Content.GetBuilding(facility.Blueprint.BuildingId).Name + " produced goods in company storage.");
             }
             if (result.Movements.Any(movement => movement.ShipId == Player.Id &&
                 (movement.Kind == ShipMovementKind.Departure || movement.Kind == ShipMovementKind.Arrival)))
@@ -476,7 +488,8 @@ namespace SaltAndLedger.UnityHost
                 Add(item.PortId, item.ShipId, ship.Name + " " +
                     (trade.Direction == TradeDirection.Buy ? "bought " : "delivered ") + Quantity(trade.ExecutedQuantity) +
                     " " + Content.GetGood(trade.GoodId).Name + " at " + result.After.Ports[item.PortId].Name +
-                    " for " + Coins(trade.ExecutedAmount) + ".");
+                    " for " + Coins(trade.ExecutedAmount) +
+                    (trade.Direction == TradeDirection.Sell ? " gross · fee " + Coins(trade.ServiceFee) + " · net " + Coins(trade.TraderCashChange.Delta) : "") + ".");
             }
             foreach (var production in result.Production)
             {
@@ -557,11 +570,12 @@ namespace SaltAndLedger.UnityHost
                 case ScheduledProductionOutcome.NotDue: return "scheduled; not due yet";
                 case ScheduledProductionOutcome.Disabled: return "production disabled";
                 case ScheduledProductionOutcome.RateLimited: return "scheduled opportunity skipped by operating rate";
-                case ScheduledProductionOutcome.Produced: return "last batch completed";
+                case ScheduledProductionOutcome.Produced: return "produced last work day";
                 case ScheduledProductionOutcome.InputShortage: return "waiting for inputs";
                 case ScheduledProductionOutcome.OutputLimit: return "waiting for output stock space";
                 case ScheduledProductionOutcome.WarehouseCapacity: return "waiting for private warehouse capacity";
-                case ScheduledProductionOutcome.PayrollShortage: return "waiting for employer payroll funds; no unpaid batch";
+                case ScheduledProductionOutcome.NoDemand: return "waiting for local or export demand";
+                case ScheduledProductionOutcome.PayrollShortage: return "waiting for employer payroll funds";
                 default: return outcome.ToString();
             }
         }

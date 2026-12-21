@@ -11,7 +11,8 @@ namespace SaltAndLedger.UnityHost.Tests
         private static ArchipelagoLabSession CreateSession()
         {
             var session = new ArchipelagoLabSession(ContentLoader.Load(Resources.Load<TextAsset>("CanonicalContent").text));
-            session.StartRun(new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42));
+            session.StartRun(new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42,
+                generationConfiguration: GeneratedWorldFixture.Stocked()));
             return session;
         }
 

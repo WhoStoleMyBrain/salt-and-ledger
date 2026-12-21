@@ -6,17 +6,15 @@ title: "Production and scheduling"
 
 # Production and scheduling
 
-Complete canonical recipes run at explicitly scheduled economic days\.
+Each staffed building can produce part of its daily recipe\.
 
-A recipe lists its actual input and output quantities\. Transformation requires every input\. Extraction has no tradeable inputs and creates its configured output\. Canonical recipe pages describe quantities; the active scenario supplies intervals and limits\.
+The reference lists the flow for a full working day\. A site with half its workers can run at most half that amount\. A shortage of any required input or space for any output can reduce it further\. Both ranch products need room\.
 
-A private factory consumes and produces only within its actual owned store: the shared company town stockpile\. Public market goods never silently supply a private batch\. A successful batch schedules the next opportunity one interval later\. Missing inputs, disabled production or full output storage keep the batch due without accumulating catch\-up batches\.
+Ships act before warehouse purchases\. Fiscal review and hiring follow\. Town buildings produce before private factories\. Local sales follow production\. Residents shop before voyages and construction finish\.
 
-Daily ship actions precede town warehouse buying, municipal review, public production, private production, warehouse selling, scheduled consumption, welfare and quotes, voyage progress and due construction completion\. Fresh output cannot be loaded by an earlier ship action in that same daily operation\. Pending factories skip production even on completion day; their real paid warehouse storage can trade during construction\.
+Public sites request workers only for feasible work with a local or reachable export use\. Private employers can still pay idle workers if required inputs run out\. Pause your idle site before hiring to save wages and release labour\.
 
-A successful public batch pays the configured wage from market cash to local households; a private batch pays from its company\. Insufficient payroll blocks the whole batch and keeps it due\. Blocked, disabled, input\-starved and pending batches pay nothing\. After retail, city observations and population reviews occur before voyages and construction completion\.
-
-Economy keeps each facility's recipe, readiness and next eligible day visible\. Expand Inputs, payroll &amp; last outcome for current stock, employer funds, wage, capacity, output ceiling and previous attempt\. Ready from current state is conditional: earlier operations or another facility can use shared inputs first\. Open Industry to manage an owned facility; inspecting the signal never runs a batch\.
+Only whole crates travel by sea\. Fractions stay in the local store and can accumulate across days\. Missed work cannot accumulate\.
 
 ## Related entries
 

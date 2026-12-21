@@ -9,27 +9,27 @@ These explanations are shared with the offline in-game encyclopedia. For exact d
 - [Ordered cargo itineraries](mechanics/help_cargo_itineraries.md) — Plan mixed cargo and ordered market or company\-stock work through two to four towns\.
 - [Challenges and run outcomes](mechanics/help_challenges.md) — A challenge ends in victory, deadline defeat, or confirmed voluntary abandonment\.
 - [Starting company charters](mechanics/help_charters.md) — Choose one replacement starting package with understandable tradeoffs\.
-- [Living city accounts and wages](mechanics/help_city_accounts.md) — Household money, market liquidity and company cash have separate owners\.
-- [Food, furniture and municipal use](mechanics/help_city_needs.md) — Different consumers need different goods on explicit schedules\.
-- [Population, prosperity and recovery](mechanics/help_city_welfare.md) — Sustained paid food and purchasing power shape bounded city welfare\.
+- [Living city accounts and wages](mechanics/help_city_accounts.md) — Household savings, civic funds and company cash serve different purposes\.
+- [Food, furniture and municipal use](mechanics/help_city_needs.md) — Residents compare goods within four shared budgets every day\.
+- [Population, prosperity and recovery](mechanics/help_city_welfare.md) — Food, Everyday essentials and paid employment all matter\.
 - [Company Value and operating results](mechanics/help_company_value.md) — Reference holdings, liquidity and realized earnings are different measures\.
 - [Contracts and development projects](mechanics/help_contracts_projects.md) — Choose funded delivery commitments and invest actual materials and money in permanent infrastructure\.
 - [Historical inventory cost](mechanics/help_cost_basis.md) — Held goods carry actual acquisition or input\-material expenditure through their journey\.
-- [Fractional goods and exact coins](mechanics/help_exact_units.md) — V3 households buy proportional quantities while ships carry whole cargo units\.
-- [Expanding production chains](mechanics/help_expanding_industry.md) — Invest in real capacity and inspect the next finite bottleneck\.
-- [Owning a factory](mechanics/help_factories.md) — Set production enabled, operating rate and priority; trade through the town warehouse\.
+- [Fractional goods and exact coins](mechanics/help_exact_units.md) — Towns trade fractions and ships carry whole crates\.
+- [Expanding production chains](mechanics/help_expanding_industry.md) — Inspect potential supply and the cost of starting a business\.
+- [Owning a factory](mechanics/help_factories.md) — Set a daily rate, priority, recipe, optional input and hiring premium\.
 - [Financial reports and the ledger](mechanics/help_finances.md) — Separate cash, revenue, attributed costs, realized margin, and capital\.
 - [Commission and direct a fleet](mechanics/help_fleet_expansion.md) — A configurable fleet of owned ships share cash but keep separate cargo and routes\.
 - [The Grand Commission and Objectives Journal](mechanics/help_grand_commission.md) — Read the seeded map, draft four mandatory goals, and track real economic accomplishments\.
-- [Market liquidity](mechanics/help_liquidity.md) — Stock and money are separate finite limits\.
+- [How much a town will buy](mechanics/help_liquidity.md) — A town pays immediately for accepted goods\. A rival can meet the same need first\.
 - [Commodity roles and twelve\-day signals](mechanics/help_market_signals.md) — Read local production, input needs and possible trade destinations without forecasting stock\.
 - [Map, inspector, pause and navigation](mechanics/help_navigation.md) — Inspect, pause, and begin another run without accidentally advancing the economy\.
 - [Company, market, and private ownership](mechanics/help_ownership.md) — One company cash account supports distinct ship cargo and private warehouses\.
 - [Marginal prices and execution averages](mechanics/help_prices.md) — The displayed next price and the cost of a whole order answer different questions\.
 - [Warehouse buying and selling](mechanics/help_procurement.md) — One local Buy/Sell policy for each company town warehouse, independent of its factories\.
-- [Production and scheduling](mechanics/help_production.md) — Complete canonical recipes run at explicitly scheduled economic days\.
+- [Production and scheduling](mechanics/help_production.md) — Each staffed building can produce part of its daily recipe\.
 - [Text size and readable controls](mechanics/help_readability.md) — Choose one presentation scale for every ArchipelagoLab screen\.
-- [External trade and the public Royal Mint](mechanics/help_royal_economy.md) — Finite outside purchases import cash; bounded Silver\-backed issuance creates it\.
+- [External trade and the public Royal Mint](mechanics/help_royal_economy.md) — Compare a limited Silver exchange with ordinary sales and funded contracts\.
 - [Save, Continue and exact retry](mechanics/help_saves.md) — Local explicit saves preserve an economic run; retry starts its identity fresh\.
 - [Results and scoring](mechanics/help_scoring.md) — Read the explicit score breakdown alongside the actual economy\.
 - [Seeded worlds and exact retries](mechanics/help_seeded_worlds.md) — Inspect the seeded economic map and retry the exact current run identity\.

@@ -8,9 +8,9 @@ title: "Make furniture"
 
 ID: `make_furniture`
 
-Manufacture one furniture from two planks\.
+Manufacturing\. Rates are per fully staffed day\. Optional Resin uses up to 0\.13 crates for 1/15 extra yield \(Later\)\.
 
-Building: [Furniture Workshop](../buildings/furniture_workshop.md)
+Building: [Furniture Shop](../buildings/furniture_workshop.md)
 
 Recipe kind: **transformation**.
 
@@ -18,18 +18,18 @@ Recipe kind: **transformation**.
 
 | Good | Quantity |
 | --- | ---: |
-| [Planks](../goods/planks.md) | 2 |
+| [Planks](../goods/planks.md) | 0.9 |
 
 ## Outputs
 
 | Good | Quantity |
 | --- | ---: |
-| [Furniture](../goods/furniture.md) | 1 |
+| [Furniture](../goods/furniture.md) | 0.45 |
 
 ## Related entries
 
 - [Furniture](../goods/furniture.md)
-- [Furniture Workshop](../buildings/furniture_workshop.md)
+- [Furniture Shop](../buildings/furniture_workshop.md)
 - [Planks](../goods/planks.md)
 
 [Production chains](../chains.md) · [All content](../index.md)

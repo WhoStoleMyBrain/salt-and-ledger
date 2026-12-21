@@ -43,7 +43,8 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator NpcInspectionShowsCompanyFleetAndIndustryWithoutChangingOwnershipOrTime()
         {
-            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 42));
+            // This seed grants a real NPC site. A company need not invest by D20.
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 48));
             for (var day = 0; day < 20; day++) Click("nextDayButton");
             var world = controller.Session.Snapshot;
             var company = world.Companies.Values.First(c => c.Npc != null && world.PrivateFacilities.Values.Any(f => f.OwnerId == c.Id));
@@ -54,6 +55,16 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(root.Q<Label>("shipControlLabel").text, Does.Contain("Industries:"));
             Assert.That(controller.Map.Q<Button>("ship_" + ship.Id).tooltip, Does.Contain(company.Name));
             Assert.That(controller.Session.Snapshot, Is.SameAs(world));
+            if (ship.DockedPortId == null)
+            {
+                Assert.That(root.Q<Button>("openTradeButton").enabledInHierarchy, Is.False);
+                var destination = ship.DestinationPortId;
+                for (var day = 0; day < ship.RemainingTravelDays; day++) Click("nextDayButton");
+                world = controller.Session.Snapshot;
+                Assert.That(world.Ships[ship.Id].DockedPortId, Is.EqualTo(destination));
+                Click("ship_" + ship.Id);
+                Assert.That(controller.Session.Snapshot, Is.SameAs(world));
+            }
             Click("openTradeButton");
             Assert.That(root.Q<Label>("tradeAvailabilityLabel").text, Does.Contain("NPC inspection"));
             Assert.That(controller.Session.Snapshot, Is.SameAs(world));
@@ -101,9 +112,9 @@ namespace SaltAndLedger.UnityHost.Tests
             root.Q<DropdownField>("challengePicker").value = "Unlimited sandbox";
             var identity = controller.SetupIdentity;
             Assert.That(identity.WorldMode, Is.EqualTo(RunWorldMode.ExpandingEconomy));
-            Assert.That(identity.GeneratorVersion, Is.EqualTo(3));
-            Assert.That(identity.ContentVersion, Is.EqualTo(3));
-            Assert.That(identity.ValuationVersion, Is.EqualTo(1));
+            Assert.That(identity.GeneratorVersion, Is.EqualTo(4));
+            Assert.That(identity.ContentVersion, Is.EqualTo(4));
+            Assert.That(identity.ValuationVersion, Is.EqualTo(2));
             Assert.That(identity.Ascension, Is.EqualTo(1));
             Assert.That(identity.LivingPricingMode, Is.EqualTo(LivingPricingMode.Coverage));
             Assert.That(root.Q<Label>("setupWorldIdentity").text, Does.Contain("Expanding Economy"));
@@ -112,12 +123,13 @@ namespace SaltAndLedger.UnityHost.Tests
             var cards = string.Join("\n", generation.Ports.Select(p => root.Q<Label>("setupCapabilities_" + p.Id).text));
             foreach (var blueprint in generation.Blueprints)
                 Assert.That(cards, Does.Contain(controller.Session.CanonicalContent.ForExpandingEconomy().GetBuilding(blueprint.BuildingId).Name));
-            Assert.That(root.Q<Label>("setupCapabilities_" + generation.MintPortId).text, Does.Contain("Public Mint and shipwright"));
+            Assert.That(root.Q<Label>("setupCapabilities_" + generation.MintPortId).text, Does.Contain("Public Mint"));
+            Assert.That(root.Q<Label>("setupCapabilities_" + generation.ShipyardPortId).text, Does.Contain("Shipwright service harbor"));
             Assert.That(controller.Session.Snapshot, Is.SameAs(before));
             Click("startRunButton");
             Assert.That(controller.Session.Identity, Is.EqualTo(identity));
             Assert.That(controller.Session.Player.Cash, Is.EqualTo(18000000));
-            Assert.That(controller.Session.Content.Goods.Count, Is.EqualTo(7));
+            Assert.That(controller.Session.Content.Goods.Count, Is.EqualTo(39));
             Assert.That(controller.Session.Snapshot.Day, Is.Zero);
             foreach (var position in SeededArchipelago.Generate(identity.Seed.Value).Positions.Values)
             {
@@ -130,7 +142,8 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator RoyalControlsRequireRealSilverAndDockingAndCommitOnlyOneAuthorizedIssuance()
         {
-            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42));
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42,
+                generationConfiguration: GeneratedWorldFixture.Stocked()));
             var session = controller.Session;
             var config = session.Snapshot.Economy.Configuration;
             OpenCompany(); Click("developmentTab1");
@@ -150,7 +163,11 @@ namespace SaltAndLedger.UnityHost.Tests
             Click("construct_" + mineBlueprint.Id); Click("closeIndustryButton");
             for (var day = 0; day < 4; day++) Click("nextDayButton");
             var mine = session.Snapshot.PrivateFacilities.Values.Single(f => f.OwnerId == WorldIds.PlayerOwnerId && f.Blueprint.BuildingId == "silver_mine");
-            Assert.That(session.Snapshot.GetFacilityStorage(mine.Id).Inventory["silver"], Is.EqualTo(10000));
+            Assert.That(session.Snapshot.GetFacilityStorage(mine.Id).Inventory["silver"], Is.EqualTo(mine.ProducedQuantities["silver"]));
+            Assert.That(mine.ProducedQuantities["silver"], Is.InRange(1L, 8400L));
+            for (var day = 4; day < 30 && session.Snapshot.GetFacilityStorage(mine.Id).Inventory["silver"] < 10000; day++)
+                Click("nextDayButton");
+            Assert.That(session.Snapshot.GetFacilityStorage(mine.Id).Inventory["silver"], Is.GreaterThanOrEqualTo(10000));
             Assert.That(mine.WagesPaid, Is.GreaterThan(0));
             Assert.That(session.Snapshot.Economy.MintStatus, Is.EqualTo(MintStatus.Active));
             OpenCompany(); Click("developmentTab0"); Click("selectOwned_player_ship_2");
@@ -174,11 +191,11 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(session.Player.Cargo["silver"], Is.Zero);
             Assert.That(session.Snapshot.Economy.SilverReserve, Is.EqualTo(10000));
             Assert.That(session.Snapshot.Economy.MintBatches, Is.EqualTo(1));
-            Assert.That(session.Snapshot.Economy.MintedCurrency, Is.EqualTo(800000));
-            Assert.That(session.Player.Cash - supplied.Companies[session.Player.OwnerId].Cash, Is.EqualTo(600000));
-            Assert.That(session.Snapshot.Economy.TreasuryCash - supplied.Economy.TreasuryCash, Is.EqualTo(200000));
-            Assert.That(session.Snapshot.TotalCash - supplied.TotalCash, Is.EqualTo(new System.Numerics.BigInteger(800000)));
-            Assert.That(root.Q<Label>("mintSummary").text, Does.Contain("Issued 80 coins = suppliers 60 + treasury 20"));
+            Assert.That(session.Snapshot.Economy.MintedCurrency, Is.EqualTo(1200000));
+            Assert.That(session.Player.Cash - supplied.Companies[session.Player.OwnerId].Cash, Is.EqualTo(950000));
+            Assert.That(session.Snapshot.Economy.TreasuryCash - supplied.Economy.TreasuryCash, Is.EqualTo(250000));
+            Assert.That(session.Snapshot.TotalCash - supplied.TotalCash, Is.EqualTo(new System.Numerics.BigInteger(1200000)));
+            Assert.That(root.Q<Label>("mintSummary").text, Does.Contain("Issued 120 coins = suppliers 95 + treasury 25"));
             Assert.That(root.Q<Button>("mintSilverButton").enabledInHierarchy, Is.False);
             yield return null;
         }
@@ -186,7 +203,8 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator ChosenOwnedShipReceivesOnlyWholeTradeOrdersAndNpcRemainsInspectionOnly()
         {
-            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42));
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42,
+                generationConfiguration: GeneratedWorldFixture.Stocked()));
             var session = controller.Session;
             OpenCompany(); Click("commissionShipButton"); CloseCompany();
             for (var day = 0; day < 4; day++) Click("nextDayButton");
@@ -223,7 +241,8 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator LocalSaveFlowRestoresPendingTravelAndProjectsRejectsCorruptionAndReturnsThroughNestedScreens()
         {
-            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42));
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42,
+                generationConfiguration: GeneratedWorldFixture.Stocked()));
             var session = controller.Session;
             var mintPort = session.Snapshot.Economy.Configuration.MintPortId;
             OpenCompany(); Click("commissionShipButton"); Click("developmentTab1"); Click("commissionMintButton");

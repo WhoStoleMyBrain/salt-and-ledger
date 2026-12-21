@@ -78,6 +78,24 @@
 .ux-owner { font-size: var(--sl-caption); -unity-font-style: bold; color: #53646a; width: 25%; white-space: normal; }
 .ux-trade-columns .ux-eyebrow { flex-grow: 1; flex-shrink: 1; min-width: 0; -unity-text-align: middle-center; }
 .ux-trade-row { flex-direction: row; align-items: center; min-height: 65px; border-bottom-width: 1px; border-bottom-color: #c6c9bb; padding: 3px 0; }
+.ux-town-offer { flex-grow: 1; flex-basis: 0; min-width: 50px; }
+.ux-town-offer .ux-stock { flex-grow: 0; flex-basis: auto; }
+.ux-town-offer .ux-market-stock {
+    font-size: var(--sl-caption);
+    -unity-font-style: normal;
+    white-space: normal;
+    margin: 0;
+    padding: 0;
+}
+.ux-town-offer .ux-bid-depth {
+    color: #295548;
+    font-size: var(--sl-caption);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin: 0;
+    padding: 0;
+}
 .ux-trade-row.sl-selected { background-color: #dde8dc; }
 .ux-stock { flex-grow: 1; flex-basis: 0; min-width: 50px; font-size: var(--sl-emphasis); -unity-font-style: bold; -unity-text-align: middle-center; color: #253640; }
 .ux-shell .ux-trade-arrow { min-width: 100px; margin: 0 6px; border-color: #9faf9f; background-color: #d6e6da; color: #253640; border-radius: 7px; }
@@ -105,7 +123,7 @@
 .ui-narrow .ux-shell .ux-trade-arrow { min-width: 76px; margin: 0 3px; }
 .ui-narrow .ux-activity { margin-top: 12px; min-height: 116px; max-height: 150px; }
 .ui-narrow .ux-shell .run-navigation.ux-route-screen { left: 108px; top: 72px; right: 12px; bottom: 12px; }
-.ui-large-layout .ux-shell .command-mode-nav { width: 120px; }
+.ui-large-layout .ux-shell .command-mode-nav { width: 130px; padding-left: 4px; padding-right: 4px; }
 .ui-large-layout .ux-shell .main-layout { margin-left: 134px; }
 .ui-large-layout .ux-shell .command-mode { height: 78px; min-height: 78px; margin-bottom: 9px; }
 .ui-large-layout .ux-shell .command-deck.ux-inspector { min-width: 310px; }
@@ -114,12 +132,20 @@
 .ui-large-layout .ux-shell .top-bar { flex-wrap: wrap; max-height: 112px; min-height: 100px; }
 .ui-large-layout .ux-shell .command-mode-nav { top: 112px; }
 .ui-large-layout .ux-shell .run-navigation.ux-route-screen { top: 100px; left: 134px; }
+/* Keep the inherited caption size and leave space for the second line of status. */
+.ui-large-layout .ux-shell .ux-activity-card { padding: 2px 6px; justify-content: flex-start; }
+.ui-large-layout .ux-shell .ux-activity-card .unity-label { margin: 0; padding: 0; }
+.ui-large-layout .ux-shell .ux-need { flex-wrap: wrap; }
+.ui-large-layout .ux-shell .ux-production-tile { min-width: 154px; }
+.ui-large-layout .ux-shell .ux-scroll { overflow: hidden; }
 .ui-short .ux-activity-card .ux-copy { max-height: 60px; overflow: hidden; }
 .ux-shell .hidden { display: none; }
 .ux-shell .command-mode { flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
 .sl-theme .ux-shell .ux-activity-card .unity-label,
 .sl-theme .ux-shell .ux-production-tile .unity-label,
 .sl-theme .ux-shell .ux-trade-good .unity-label { color: #253640; }
+.sl-theme .ux-shell .ux-trade-good:hover,
+.sl-theme .ux-shell .ux-trade-good:active { background-color: #dce5d8; }
 .ux-shell .trade-body, .ux-shell .trade-market { flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
 .ux-shell #tradeGoodsRows, .ux-shell #approvedTradeColumns, .ux-shell #approvedTradeDetails, .ux-shell #approvedHarborActions { flex-shrink: 0; }
 .ux-shell .ux-trade-row { flex-shrink: 0; }

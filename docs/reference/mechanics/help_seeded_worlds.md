@@ -14,7 +14,7 @@ Bounded integer placement enforces spacing\. A minimum spanning tree connects ev
 
 Public production and permitted private construction share recipe\-derived specialization\. A producer cannot share a town with another industry consuming its output\. Imports and stored goods remain legal\. Public/private counts, economic ranges, NPC density, institutions, fleet limit and deadline can be configured in a file\.
 
-Identity includes seed, generator4/content3, full generation configuration, valuation1, pricing, charter, Ascension, objective draft2, storage2, itinerary1 and circulation1\. Retry starts the same world; Load resumes the exact saved state\. Structural supply paths do not guarantee profitability or victory\.
+Identity includes seed, generator 4, content 4, daily profile 1, generation configuration, valuation 2, pricing, charter, Ascension, objective draft2, storage2, itinerary1 and circulation1\. Retry starts the same world; Load resumes the exact saved state\. Structural supply paths do not guarantee profitability or victory\.
 
 ## Related entries
 

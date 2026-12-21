@@ -8,7 +8,7 @@ title: "Sawmill"
 
 ID: `sawmill`
 
-A building that can use the logs\-to\-planks recipe\.
+River district\. Employs 7 workers\. Construction takes 6 Planks \+ 5 Bricks \+ 2 Tools and 105 coins\.
 
 ## Recipes
 
@@ -16,9 +16,9 @@ A building that can use the logs\-to\-planks recipe\.
 
 ## Inputs and outputs
 
-- Saw planks \(Sawmill\): 2 Logs → 1 Planks\.
+- Saw planks \(Sawmill\): 1\.5 Logs → 1 Planks\.
 
-Construction payments, eligibility and production intervals belong to the active scenario.
+Check local eligibility, kit stock and cash before building.
 
 ## Related entries
 

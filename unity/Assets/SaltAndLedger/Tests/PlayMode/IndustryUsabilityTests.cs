@@ -45,9 +45,10 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(applied.Priority, Is.EqualTo(ProductionPriority.High));
             Assert.That(applied.NextProductionDay, Is.EqualTo(facility.NextProductionDay));
             Assert.That(applied.ProductionCredit, Is.EqualTo(facility.ProductionCredit));
-            Assert.That(root.Q<Label>("facilityFlowLabel").text, Does.Contain("0 Bread"));
+            Assert.That(root.Q<Label>("facilityFlowLabel").text, Does.Contain("0 Bread").And.Contain("12d potential"));
+            Assert.That(root.Q<Label>("factoryRecipeRateState").text, Is.EqualTo("DAILY RATE"));
             Click("factoryAutomationButton");
-            Assert.That(root.Q("warehouseBuyRows").childCount, Is.EqualTo(7));
+            Assert.That(root.Q("warehouseBuyRows").childCount, Is.EqualTo(39));
             root.Q<TextField>("warehouseBuyTarget_grain").value = "2.5";
             root.Q<Toggle>("warehouseBuyEnabled_grain").value = true;
             Click("editWarehouseCashReserve");
@@ -99,15 +100,15 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator MissingInputsUseLocalQuotesAndFinancialFeedbackUsesCommittedAmounts()
         {
-            controller.BeginRun(null, RunScenario.MerchantCharter);
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 42, generationConfiguration: GeneratedWorldFixture.Stocked()));
             OpenBakeryInvestment();
             var facility = controller.Session.Snapshot.PrivateFacilities.Values.Single(f => f.OwnerId == WorldIds.PlayerOwnerId);
             var preview = controller.Session.Snapshot.PreviewWarehouseTrade(facility.OwnerId, facility.Id,
                 new TradeCommand(TradeDirection.Buy, "flour", 10000));
             var ask = controller.Session.Snapshot.GetMarketQuote(facility.PortId, "flour").Ask.Value;
             Assert.That(root.Q<Label>("facilityStateLabel").text, Does.Contain("waiting for inputs"));
-            Assert.That(root.Q<Label>("facilityInputsSummary").text, Does.Contain("Flour 0/1").And.Contain("Logs 0/1"));
-            Assert.That(root.Q<Label>("factoryPayroll").text, Does.Contain("Wages " + controller.Session.Coins(facility.Blueprint.WagePerBatch) + " / completed batch"));
+            Assert.That(root.Q<Label>("facilityInputsSummary").text, Does.Contain("Flour 0/1").And.Contain("Logs 0/0.15"));
+            Assert.That(root.Q<Label>("factoryPayroll").text, Does.Contain("Wages " + controller.Session.Coins(facility.Blueprint.WagePerBatch) + " / full day"));
             Assert.That(root.Q<Label>("facilityInputStatusLabel").text, Does.Contain("next buy " + ask));
             Assert.That(root.Q<Label>("facilityInputStatusLabel").text, Does.Contain("exact " + controller.Session.Coins(preview.TotalAmount) + " for 1"));
             BuyFactoryInput("flour");
@@ -125,7 +126,8 @@ namespace SaltAndLedger.UnityHost.Tests
         {
             foreach (var difficulty in new[] { RunDifficulty.Normal, RunDifficulty.SlowFoundations })
             {
-                controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, difficulty: difficulty));
+                controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, difficulty: difficulty,
+                    generationConfiguration: GeneratedWorldFixture.Stocked()));
                 OpenBakeryInvestment();
                 var schedule = controller.Session.Snapshot.PreviewConstructionSchedule(controller.Session.Player.OwnerId,
                     WorldIds.BakeryBlueprint);
@@ -186,9 +188,15 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
         [UnityTest]
-        public IEnumerator WarehouseBuysBeforeProductionAndRetainsUnsoldOutputWithExactFeedback()
+        public IEnumerator WarehouseBuysBeforeProductionAndRetainsUnsoldOutputWithExactFeedback() =>
+            CheckWarehouseWait(SettlementModel.C);
+
+        [UnityTest]
+        public IEnumerator LegacyCheckWarehouseWait() => CheckWarehouseWait(SettlementModel.A);
+
+        private IEnumerator CheckWarehouseWait(SettlementModel model)
         {
-            controller.BeginRun(null, RunScenario.MerchantCharter);
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 42, generationConfiguration: GeneratedWorldFixture.Stocked(), model: model));
             OpenBakeryInvestment();
             var facility = controller.Session.Snapshot.PrivateFacilities.Values.Single(f => f.OwnerId == WorldIds.PlayerOwnerId);
             Click("factoryAutomationButton");
@@ -218,8 +226,17 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(pool.Inventory["bread"], Is.GreaterThan(0));
             Assert.That(pool.ProcurementCost, Is.GreaterThan(0));
             Assert.That(pool.SalesRevenue, Is.Zero);
-            Assert.That(pool.SalesWaitReason, Is.EqualTo(IndustryWaitReason.SellPriceLimit));
-            Assert.That(root.Q<Label>("warehouseAutomationAccounting").text, Does.Contain("bid below limit"));
+            if (model == SettlementModel.C)
+            {
+                Assert.That(controller.Session.Snapshot.PurchaseDemandAt(facility.PortId, "bread").Remaining, Is.Zero);
+                Assert.That(pool.SalesWaitReason, Is.EqualTo(IndustryWaitReason.Demand));
+                Assert.That(root.Q<Label>("warehouseAutomationAccounting").text, Does.Contain("local demand limit reached"));
+            }
+            else
+            {
+                Assert.That(pool.SalesWaitReason, Is.EqualTo(IndustryWaitReason.SellPriceLimit));
+                Assert.That(root.Q<Label>("warehouseAutomationAccounting").text, Does.Contain("bid below limit"));
+            }
             Assert.That(root.Q<Label>("facilityStatsLabel").text, Does.Contain("paid wages " + controller.Session.Coins(facility.WagesPaid)));
             Click("factoryAutomationButton");
             var flow = EconomicSignals.CommodityFlow(controller.Session.Snapshot, controller.Session.Content, facility.PortId, "bread", facility.OwnerId);

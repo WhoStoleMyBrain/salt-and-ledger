@@ -41,6 +41,7 @@ namespace SaltAndLedger.UnityHost
                 case TradeOutcome.InsufficientMarketInventory: return "Market does not have enough stock";
                 case TradeOutcome.InsufficientTraderInventory: return "Ship does not carry enough of this good";
                 case TradeOutcome.InsufficientTraderFunds: return "Trader does not have enough cash";
+                case TradeOutcome.InsufficientDemand: return "The town wants less. Reduce the order or compare towns.";
                 case TradeOutcome.InsufficientMarketFunds: return "Market does not have enough cash";
                 case TradeOutcome.InsufficientCargoCapacity: return "Purchase exceeds free cargo capacity";
                 default: return outcome.ToString();

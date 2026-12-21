@@ -122,6 +122,10 @@ namespace SaltAndLedger.UnityHost
             }
             var details = new Foldout { text = "Terms, stock & travel", value = entry.Status == OpportunityStatus.Active };
             card.Add(details);
+            if (entry.Bill != null)
+                Text(details, null, "DELIVER IN ORDER\n" + string.Join("\n", entry.Bill.Materials.Select(m =>
+                    Session.Content.GetGood(m.GoodId).Name + "  " + Q(entry.Delivered(m.GoodId)) + "/" + Q(m.Quantity) +
+                    (entry.GoodId == m.GoodId && entry.RemainingQuantity > 0 ? "  ·  next" : ""))), "run-copy");
             Text(details, null, OpportunityTerms(entry), "run-copy");
             Text(details, null, OpportunityStockAndTravel(world, entry), "run-copy");
             var actions = Panel(card, null, "row run-actions");
@@ -130,7 +134,11 @@ namespace SaltAndLedger.UnityHost
             {
                 var accept = Button(actions, "opportunityAccept_" + entry.Id, entry.IsProject ? "Start project" : "Accept contract", () => Run(() =>
                     Session.AcceptOpportunity(entry.Id, world)), "primary");
-                accept.SetEnabled(!Session.IsChallengeEnded);
+                var inTime = entry.IsProject || entry.BillId == null || world.Day <= entry.DeadlineDay;
+                var funded = entry.IsProject || entry.FundingRequired <= world.Economy.ExternalCash;
+                accept.SetEnabled(!Session.IsChallengeEnded && inTime && funded);
+                if (!inTime || !funded) Text(card, null, !inTime ? "The delivery deadline has passed." :
+                    "The authority has insufficient unreserved cash.", "run-copy");
                 var decline = Button(actions, "opportunityDecline_" + entry.Id, "Decline", () => Run(() => Session.DeclineOpportunity(entry.Id, world)));
                 decline.SetEnabled(!Session.IsChallengeEnded);
             }
@@ -146,7 +154,7 @@ namespace SaltAndLedger.UnityHost
         {
             switch (entry.Kind)
             {
-                case OpportunityKind.BulkProcurement: return "Bulk procurement · " + Session.Content.GetGood(entry.GoodId).Name;
+                case OpportunityKind.BulkProcurement: return entry.Bill != null ? entry.Bill.Name : "Bulk procurement · " + Session.Content.GetGood(entry.GoodId).Name;
                 case OpportunityKind.RecurringSupply: return "Recurring supply · " + Session.Content.GetGood(entry.GoodId).Name;
                 case OpportunityKind.IndustrialSupply: return "Industrial supply · " + Session.Content.GetGood(entry.GoodId).Name;
                 case OpportunityKind.EmergencyRelief: return "Emergency economic relief";
@@ -159,17 +167,18 @@ namespace SaltAndLedger.UnityHost
 
         private string OpportunityProgress(OpportunitySnapshot entry)
         {
-            var text = entry.Status + " · " + Q(entry.DeliveredQuantity) + "/" + Q(entry.RequiredQuantity) + " " + Session.Content.GetGood(entry.GoodId).Name;
+            var text = entry.Status + " · " + Q(entry.DeliveredQuantity) + "/" + Q(entry.RequiredQuantity) +
+                (entry.Bill == null ? " " + Session.Content.GetGood(entry.GoodId).Name : " total crates");
             if (entry.IsProject) return text + " · invested " + Money(entry.ContributedCash) + "/" + Money(entry.RequiredCash) + " coins";
-            var prospective = entry.Status == OpportunityStatus.Available &&
+            var prospective = entry.BillId == null && entry.Status == OpportunityStatus.Available &&
                 !Session.Snapshot.Economy.Configuration.Contracts.Any(contract => contract.Id == entry.Id);
             text += prospective ? " · " + (entry.DeadlineDay - entry.CreatedDay) + " days from acceptance" : " · due day " + entry.DeadlineDay;
-            if (entry.Status == OpportunityStatus.Available) text += " · accept by D" + entry.ExpiresDay;
+            if (entry.Status == OpportunityStatus.Available) text += " · accept by D" + (entry.BillId == null ? entry.ExpiresDay : Math.Min(entry.ExpiresDay, entry.DeadlineDay));
             if (entry.Kind == OpportunityKind.RecurringSupply)
                 text += "\nWindow " + Math.Min(entry.WindowIndex + 1, entry.WindowCount) + "/" + entry.WindowCount +
                     " · this window " + Q(entry.WindowDelivered) + "/" + Q(entry.RequiredQuantity / entry.WindowCount) +
                     (prospective ? " · first window lasts " + entry.WindowDays + " days" : " · window closes D" + entry.CurrentWindowDeadlineDay);
-            if (entry.EvidenceRequired > 0) text += "\nVerified " + (entry.Kind == OpportunityKind.IndustrialSupply ? "funded batches " : "paid food opportunities ") +
+            if (entry.EvidenceRequired > 0) text += "\nVerified " + (entry.Kind == OpportunityKind.IndustrialSupply ? "funded production days " : "paid food opportunities ") +
                 entry.EvidenceCount + "/" + entry.EvidenceRequired;
             if (entry.IsTerminal && entry.CompletedDay.HasValue) text += " · resolved D" + entry.CompletedDay.Value;
             return text;
@@ -180,7 +189,7 @@ namespace SaltAndLedger.UnityHost
             if (entry.IsProject) return entry.Kind == OpportunityKind.TradingDepot ?
                 "Permanent company storage: " + Q(entry.StorageCapacity) + " capacity; local trading, warehouse automation and docked load/unload." :
                 "Permanent public factory: ordinary recipe inputs, town-funded wages and output sold through the local market.";
-            var text = "External authority payment: " + Money(checked((long)entry.RequiredQuantity * entry.UnitPrice)) +
+            var text = "External authority payment: " + Money(entry.FundingRequired - entry.CashReward) +
                 " for deliveries + " + Money(entry.CashReward) + " completion bonus · received " + Money(entry.PaidCash);
             if (entry.RewardKind == OpportunityRewardKind.CommercialPrivilege)
                 text += "\nLocal sale handling fee reduced to 1% for " + entry.PrivilegeDays + " days" +
@@ -204,7 +213,7 @@ namespace SaltAndLedger.UnityHost
                 Session.Content.GetGood(entry.GoodId).Name + " in each of " + entry.WindowCount + " windows of " + entry.WindowDays +
                 " days. Missing a window fails the agreement and forfeits the completion bonus; already earned delivery payments remain yours.";
             if (entry.Kind == OpportunityKind.IndustrialSupply) text += "\nThe named public factory must complete " + entry.EvidenceRequired +
-                " actual funded batches using contribution credit. Arrival alone is insufficient. Facility: " + entry.FacilityId + ".";
+                " actual funded production days using contribution credit. Arrival alone is insufficient. Facility: " + entry.FacilityId + ".";
             if (entry.Kind == OpportunityKind.EmergencyRelief) text += "\nHouseholds must afford and consume sufficient food over " + entry.EvidenceRequired +
                 " opportunities, backed by your delivered food contribution. Unrelated town recovery alone does not complete this commitment.";
             return text;
@@ -233,7 +242,7 @@ namespace SaltAndLedger.UnityHost
         }
 
         private static long OpportunityDeliveryDeadline(RegionalWorldSnapshot world, OpportunitySnapshot entry) =>
-            entry.Status == OpportunityStatus.Available && !entry.IsProject && !world.Economy.Configuration.Contracts.Any(contract => contract.Id == entry.Id)
+            entry.Status == OpportunityStatus.Available && entry.BillId == null && !entry.IsProject && !world.Economy.Configuration.Contracts.Any(contract => contract.Id == entry.Id)
                 ? checked(world.Day + entry.DeadlineDay - entry.CreatedDay) : entry.DeadlineDay;
 
         private void BuildContractDelivery(VisualElement parent, RegionalWorldSnapshot world, OpportunitySnapshot entry)
@@ -241,7 +250,7 @@ namespace SaltAndLedger.UnityHost
             if (entry.RemainingQuantity == 0)
             {
                 Text(parent, null, "All contracted cargo is delivered. Waiting for " +
-                    (entry.Kind == OpportunityKind.IndustrialSupply ? "actual funded factory batches" : "sufficient paid household food consumption") +
+                    (entry.Kind == OpportunityKind.IndustrialSupply ? "paid factory production" : "sufficient paid household food consumption") +
                     "; progress updates during ordinary day advances.", "run-copy");
                 return;
             }

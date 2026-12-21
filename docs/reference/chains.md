@@ -6,10 +6,44 @@ Every relationship below is generated from canonical recipe inputs and outputs. 
 
 | Building | Recipe | Inputs → outputs |
 | --- | --- | --- |
-| [Bakery](buildings/bakery.md) | [Bake bread](recipes/bake_bread.md) | 1 [Flour](goods/flour.md) + 1 [Logs](goods/logs.md) → 2 [Bread](goods/bread.md) |
-| [Farm](buildings/farm.md) | [Harvest grain](recipes/harvest_grain.md) | No tradeable inputs → 4 [Grain](goods/grain.md) |
-| [Lumber Camp](buildings/lumber_camp.md) | [Harvest logs](recipes/harvest_logs.md) | No tradeable inputs → 2 [Logs](goods/logs.md) |
-| [Furniture Workshop](buildings/furniture_workshop.md) | [Make furniture](recipes/make_furniture.md) | 2 [Planks](goods/planks.md) → 1 [Furniture](goods/furniture.md) |
-| [Mill](buildings/mill.md) | [Mill flour](recipes/mill_flour.md) | 2 [Grain](goods/grain.md) → 1 [Flour](goods/flour.md) |
-| [Silver Mine](buildings/silver_mine.md) | [Mine Silver](recipes/mine_silver.md) | No tradeable inputs → 1 [Silver](goods/silver.md) |
-| [Sawmill](buildings/sawmill.md) | [Saw planks](recipes/saw_planks.md) | 2 [Logs](goods/logs.md) → 1 [Planks](goods/planks.md) |
+| [Bakery](buildings/bakery.md) | [Bake bread](recipes/bake_bread.md) | 1 [Flour](goods/flour.md) + 0.15 [Logs](goods/logs.md) → 1 [Bread](goods/bread.md) |
+| [Perfumer](buildings/perfumer.md) | [Blend perfume](recipes/blend_perfume.md) | 0.2 [Olive Oil](goods/olive_oil.md) + 0.23 [Resin](goods/resin.md) + 0.1 [Spices](goods/spices.md) → 0.24 [Perfume](goods/perfume.md) |
+| [Brewery](buildings/brewery.md) | [Brew beer](recipes/brew_beer.md) | 1.4 [Grain](goods/grain.md) → 1 [Beer](goods/beer.md) |
+| [Fishery](buildings/fishery.md) | [Catch fish](recipes/catch_fish.md) | No tradeable inputs → 0.55 [Fish](goods/fish.md) |
+| [Dairy Farm](buildings/dairy_farm.md) | [Collect milk](recipes/collect_milk.md) | No tradeable inputs → 1.1 [Milk](goods/milk.md) |
+| [Clay Pit](buildings/clay_pit.md) | [Dig clay](recipes/dig_clay.md) | No tradeable inputs → 1.5 [Clay](goods/clay.md) |
+| [Tailor](buildings/tailor.md) | [Dye fine garments](recipes/dye_fine_garments.md) | 0.67 [Cloth](goods/cloth.md) + 0.17 [Dyes](goods/dyes.md) → 0.32 [Fine Garments](goods/fine_garments.md) |
+| [Brickworks](buildings/brickworks.md) | [Fire bricks](recipes/fire_bricks.md) | 1.45 [Clay](goods/clay.md) + 0.3 [Logs](goods/logs.md) → 1.25 [Bricks](goods/bricks.md) |
+| [Tool Workshop](buildings/tool_workshop.md) | [Forge tools](recipes/forge_tools.md) | 0.61 [Iron](goods/iron.md) → 0.55 [Tools](goods/tools.md) |
+| [Dye Garden](buildings/dye_garden.md) | [Grow dyes](recipes/grow_dyes.md) | No tradeable inputs → 0.26 [Dyes](goods/dyes.md) |
+| [Vineyard](buildings/vineyard.md) | [Grow grapes](recipes/grow_grapes.md) | No tradeable inputs → 0.68 [Grapes](goods/grapes.md) |
+| [Hemp Farm](buildings/hemp_farm.md) | [Grow hemp](recipes/grow_hemp.md) | No tradeable inputs → 1 [Hemp](goods/hemp.md) |
+| [Olive Grove](buildings/olive_grove.md) | [Grow olives](recipes/grow_olives.md) | No tradeable inputs → 0.9 [Olives](goods/olives.md) |
+| [Spice Garden](buildings/spice_garden.md) | [Grow spices](recipes/grow_spices.md) | No tradeable inputs → 0.125 [Spices](goods/spices.md) |
+| [Grain Farm](buildings/farm.md) | [Grow grain](recipes/harvest_grain.md) | No tradeable inputs → 1.2 [Grain](goods/grain.md) |
+| [Lumber Camp](buildings/lumber_camp.md) | [Fell timber](recipes/harvest_logs.md) | No tradeable inputs → 1.23 [Logs](goods/logs.md) |
+| [Saltworks](buildings/saltworks.md) | [Harvest salt](recipes/harvest_salt.md) | No tradeable inputs → 0.8 [Salt](goods/salt.md) |
+| [Cheesemaker](buildings/cheesemaker.md) | [Make cheese](recipes/make_cheese.md) | 1.3 [Milk](goods/milk.md) + 0.12 [Salt](goods/salt.md) → 0.6 [Cheese](goods/cheese.md) |
+| [Soap Works](buildings/soap_works.md) | [Make fish soap](recipes/make_fish_soap.md) | 0.88 [Fish](goods/fish.md) + 0.16 [Salt](goods/salt.md) → 0.7 [Soap](goods/soap.md) |
+| [Furniture Shop](buildings/furniture_workshop.md) | [Make furniture](recipes/make_furniture.md) | 0.9 [Planks](goods/planks.md) → 0.45 [Furniture](goods/furniture.md) |
+| [Soap Works](buildings/soap_works.md) | [Make olive soap](recipes/make_olive_soap.md) | 0.58 [Olive Oil](goods/olive_oil.md) + 0.16 [Salt](goods/salt.md) → 0.7 [Soap](goods/soap.md) |
+| [Cobbler](buildings/cobbler.md) | [Make shoes](recipes/make_shoes.md) | 0.5 [Leather](goods/leather.md) → 0.45 [Shoes](goods/shoes.md) |
+| [Winery](buildings/winery.md) | [Make wine](recipes/make_wine.md) | 1.1 [Grapes](goods/grapes.md) + 0.16 [Pottery](goods/pottery.md) → 0.65 [Wine](goods/wine.md) |
+| [Mill](buildings/mill.md) | [Mill flour](recipes/mill_flour.md) | 1 [Grain](goods/grain.md) → 1 [Flour](goods/flour.md) |
+| [Iron Mine](buildings/iron_mine.md) | [Mine iron ore](recipes/mine_iron_ore.md) | No tradeable inputs → 1 [Iron Ore](goods/iron_ore.md) |
+| [Silver Mine](buildings/silver_mine.md) | [Mine silver](recipes/mine_silver.md) | No tradeable inputs → 0.21 [Silver](goods/silver.md) |
+| [Oil Press](buildings/oil_press.md) | [Press oil](recipes/press_oil.md) | 1.1 [Olives](goods/olives.md) + 0.14 [Pottery](goods/pottery.md) → 0.8 [Olive Oil](goods/olive_oil.md) |
+| [Cattle Ranch](buildings/cattle_ranch.md) | [Raise cattle](recipes/raise_cattle.md) | No tradeable inputs → 0.2 [Hides](goods/hides.md) + 0.6 [Meat](goods/meat.md) |
+| [Silk Estate](buildings/silk_estate.md) | [Reel silk](recipes/reel_silk.md) | No tradeable inputs → 0.16 [Silk](goods/silk.md) |
+| [Sawmill](buildings/sawmill.md) | [Saw planks](recipes/saw_planks.md) | 1.5 [Logs](goods/logs.md) → 1 [Planks](goods/planks.md) |
+| [Jeweller](buildings/jeweller.md) | [Set jewelry](recipes/set_jewelry.md) | 0.23 [Silver](goods/silver.md) → 0.16 [Jewelry](goods/jewelry.md) |
+| [Tailor](buildings/tailor.md) | [Sew clothing](recipes/sew_clothing.md) | 0.69 [Cloth](goods/cloth.md) → 0.5 [Clothing](goods/clothing.md) |
+| [Tailor](buildings/tailor.md) | [Sew silk garments](recipes/sew_silk_garments.md) | 0.34 [Silk](goods/silk.md) → 0.3 [Fine Garments](goods/fine_garments.md) |
+| [Sheep Farm](buildings/sheep_farm.md) | [Shear sheep](recipes/shear_sheep.md) | No tradeable inputs → 0.7 [Wool](goods/wool.md) |
+| [Ironworks](buildings/ironworks.md) | [Smelt iron](recipes/smelt_iron.md) | 1.05 [Iron Ore](goods/iron_ore.md) + 0.55 [Logs](goods/logs.md) → 0.8 [Iron](goods/iron.md) |
+| [Tannery](buildings/tannery.md) | [Tan hides](recipes/tan_hides.md) | 0.45 [Hides](goods/hides.md) + 0.25 [Salt](goods/salt.md) → 0.5 [Leather](goods/leather.md) |
+| [Resin Camp](buildings/resin_camp.md) | [Tap resin](recipes/tap_resin.md) | No tradeable inputs → 0.64 [Resin](goods/resin.md) |
+| [Pottery Shop](buildings/pottery_shop.md) | [Throw pottery](recipes/throw_pottery.md) | 1.03 [Clay](goods/clay.md) + 0.3 [Logs](goods/logs.md) → 0.8 [Pottery](goods/pottery.md) |
+| [Ropewalk](buildings/ropewalk.md) | [Twist rope](recipes/twist_rope.md) | 1.05 [Hemp](goods/hemp.md) → 0.8 [Rope](goods/rope.md) |
+| [Weavery](buildings/weavery.md) | [Weave hemp](recipes/weave_hemp.md) | 1.25 [Hemp](goods/hemp.md) → 0.8 [Cloth](goods/cloth.md) |
+| [Weavery](buildings/weavery.md) | [Weave wool](recipes/weave_wool.md) | 1 [Wool](goods/wool.md) → 0.9 [Cloth](goods/cloth.md) |

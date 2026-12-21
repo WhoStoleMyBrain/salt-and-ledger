@@ -8,23 +8,21 @@ title: "Silver Mine"
 
 ID: `silver_mine`
 
-An eligible v3 extraction site producing Silver in complete batches, subject to actual payroll and storage limits\.
-
-**Content scope: Expanding Economy v3 only.** Historical worlds retain their original catalog.
+Silver vein\. Employs 8 workers\. Construction takes 6 Planks \+ 4 Bricks \+ 2 Tools \+ 2 Rope and 240 coins\.
 
 ## Recipes
 
-- [Mine Silver](../recipes/mine_silver.md)
+- [Mine silver](../recipes/mine_silver.md)
 
 ## Inputs and outputs
 
-- Mine Silver \(Silver Mine\): No tradeable inputs → 1 Silver\.
+- Mine silver \(Silver Mine\): No tradeable inputs → 0\.21 Silver\.
 
-Construction payments, eligibility and production intervals belong to the active scenario.
+Check local eligibility, kit stock and cash before building.
 
 ## Related entries
 
-- [Mine Silver](../recipes/mine_silver.md)
+- [Mine silver](../recipes/mine_silver.md)
 - [Silver](../goods/silver.md)
 
 [Production chains](../chains.md) · [All content](../index.md)

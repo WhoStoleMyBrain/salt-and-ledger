@@ -137,7 +137,7 @@ namespace SaltAndLedger.UnityHost
             var people = Panel(parent, null, "ux-tiles");
             Text(people, null, "POPULATION\n" + (port.City == null ? "—" : port.City.Population.ToString(CultureInfo.InvariantCulture)), "ux-stat");
             Text(people, null, "PROSPERITY\n" + (port.City == null ? "—" : port.City.Prosperity + "/100"), "ux-stat");
-            Text(parent, null, "HOUSEHOLD NEEDS", "ux-eyebrow");
+            Text(parent, null, "REFERENCE DEMAND", "ux-eyebrow");
             foreach (var id in new[] { "bread", "furniture" })
             {
                 var signal = EconomicSignals.CommodityFlow(Session.Snapshot, Session.Content, port.Id, id, null);
@@ -145,7 +145,7 @@ namespace SaltAndLedger.UnityHost
                 row.Add(new MaritimeGlyph(id));
                 Text(row, null, Session.Content.GetGood(id).Name, "ux-grow");
                 Text(row, null, Q(signal.ConsumptionNeedQuantity) + " / 12d", "ux-metric");
-                row.tooltip = "Need at current population and eligibility, carrying exact saved demand fractions. A need is not a completed purchase.";
+                row.tooltip = "Reference schedule with current population, eligibility and demand fractions. Actual basket orders and purchases can differ.";
             }
         }
 
@@ -176,7 +176,7 @@ namespace SaltAndLedger.UnityHost
         {
             var cards = Element<VisualElement>("approvedActivityCards"); cards.Clear();
             var problem = Session.Snapshot.Ports.Values.OrderBy(p => p.Id, StringComparer.Ordinal)
-                .Select(p => new { Port = p, Need = EconomicSignals.NextEssentialNeed(Session.Snapshot, p.Id) })
+                .Select(p => new { Port = p, Need = new BreadOffer(Session.Snapshot, p.Id) })
                 .FirstOrDefault(p => p.Need.StockShortfall > 0 || p.Need.AffordabilityShortfall > 0);
             if (problem != null)
             {
@@ -190,7 +190,9 @@ namespace SaltAndLedger.UnityHost
             Text(fleet, null, ship.DockedPortId == null ? "To " + PortName(ship.DestinationPortId) + " · " + ship.RemainingTravelDays + "d" :
                 "Docked · " + PortName(ship.DockedPortId), "ux-copy");
             var goal = Button(cards, "approvedGoalAlert", "", OpenObjectives, "ux-activity-card");
-            Text(goal, null, "COMMISSION", "ux-eyebrow"); Text(goal, null, ObjectiveText(), "ux-copy");
+            Text(goal, null, "COMMISSION", "ux-eyebrow");
+            Text(goal, null, Session.Snapshot.Challenge == null ? "Sandbox · no deadline" : ObjectiveText(), "ux-copy");
+            goal.tooltip = ObjectiveText();
         }
     }
 }

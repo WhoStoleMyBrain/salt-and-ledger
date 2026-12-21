@@ -10,13 +10,13 @@ Read local production, input needs and possible trade destinations without forec
 
 Harbor commodity buttons show compact signed output/use and open details for Produces, Uses, Makes \+ uses or Trade only\. Town market information covers public facilities and household/municipal needs; Company warehouse information covers your local industrial recipes\. Market quotes remain public\. This information scope is independent of the paired physical inventories and never changes where an order moves goods\.
 
-Signed production and use in the rows, and net in the selected\-good breakdown, share the next 12 economic days: tomorrow through day \+12 inclusive\. Output and input totals assume each scheduled enabled operational batch succeeds\. Overdue work gets one next\-day opportunity followed by its usual interval, with no catch\-up output\. Disabled and pending sites remain visible as installed capability in the breakdown but do not contribute to enabled totals\.
+Compare potential production with actual paid demand and local stock\. A scheduled daily rate assumes people, materials, cash and room\. Residents can substitute other goods in the same category\.
 
 Blocked marks current input, payroll, storage or output limits; the row still shows conditional enabled potential\. Even Ready from current state does not reserve materials or wages\. Another local facility can consume shared inputs first\. Net is potential enabled output minus recipe inputs and consumption needs, not a promised future inventory\. No trade, procurement, automatic sale, ship transfer, voyage, contract or Mint flow is counted as passive production\.
 
 Household needs hold current population and luxury eligibility fixed, using the saved exact fractional demand carry\. Need is not actual consumption\. Select the good and open breakdown for per\-facility schedules and blockers, next stock/affordability gaps and Last actual consumption, payment and unmet quantities\. Before the first observation, the panel says so\. Stock &lt; need compares today's stock with gross window needs; production or imports can still cover the gap\.
 
-Open compare towns for the selected good's real public stock, current marginal bids/asks, finite market buying power and travel time from the selected ship's dock\. Choosing a row inspects that town and retains the good\. A price spread is a lead to investigate, not guaranteed profit or remote permission to move cargo\. Exact bulk pricing, fees, finite cash and physical voyages still govern every order\. Eligible construction remains in Industry\.
+Compare towns shows how much each town will buy by ship, net proceeds for one crate, stock, ask and travel time from the selected dock\. A dash replaces the net offer when no crate fits\. Select a row to inspect that town\. Check bulk totals before sailing\. Rivals can fill the order first\.
 
 ## Related entries
 

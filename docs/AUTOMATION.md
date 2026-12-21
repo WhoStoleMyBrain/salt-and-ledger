@@ -1,34 +1,38 @@
 # Cargo itineraries and automation
 
-Player routes use ordered cargo itineraries. NPC merchants retain their proven two-port market policies. Controlled economic experiments also retain industrial two-port policies; these are research controls, not alternate player editors.
+Player routes use ordered cargo itineraries. NPC merchants share the same itinerary executor. Controlled economic experiments also retain industrial two-port policies; these are research controls, not alternate player editors.
 
 ## Factory, warehouse and ship responsibilities
 
-**Factories produce, warehouses trade locally, ships transport.** Industry's overview opens an individual factory with Enabled, Operating rate and Priority. **Apply changes** commits those settings together; Cancel restores the applied settings. Full-rate Normal is the default. Lower rates admit fewer complete scheduled batches, preserving exact material quantities and full wages. High priority takes shared inputs before Normal and Low; ties use stable factory IDs. A blocked admitted batch retries without accumulating missed batches. See [exact production scheduling](MECHANICS.md#production-construction-and-storage).
+Industry sets each facility's enabled state, priority, rate, mode, optional policy and premium. Rate scales daily work. A recipe change takes effect on the next production step. Closing before hiring releases positions.
 
-Industry's Warehouse tab and Harbor's Warehouse automation button open the same company/town Buy/Sell rules. All seven goods can be configured, including goods only needed for logistics. Each Buy row has enabled, desired stock and maximum marginal price; each Sell row has enabled, retained stock and minimum marginal price. Zero price means unrestricted. Buy target must not exceed Sell reserve when both are enabled. The common cash reserve protects purchases, not payroll.
+Industry and Harbor open the same local warehouse rules. Configure Buy targets and maximum marginal prices separately from Sell reserves and minimum marginal prices. Where both apply the Buy target cannot exceed the Sell reserve.
 
 Warehouse V2 applies a valid completed edit or switch immediately. Invalid values remain highlighted while the previous applied policy continues; fix the error or reload the applied rules. There is no separate warehouse Apply step. Switching Buy/Sell or editing another commodity preserves the other settings. The reserve popup edits the same buy cash reserve from either tab, not a new constraint on sales. These configuration changes execute no trades or economic days and do not write a local save slot; save the run separately.
 
-Buying runs before private production and selling afterward, once per enabled good in stable order. Proposals use current stock, exact marginal prices, finite market/company funds and actual capacity. They are not future reservations. Warehouse rules remain active when factories are disabled and may stock real paid construction sites. They never create a warehouse, goods or money. Ship loading and unloading stay separate physical operations at the actual dock.
+Buying runs before private production and selling afterward, once per enabled good in stable order. Proposals use current stock, exact marginal prices, finite company cash, local demand and actual capacity. They are not future reservations. Warehouse rules remain active when factories are disabled and may stock real paid construction sites. They cannot create a warehouse, manufacture stock or force a town to buy. Ship loading and unloading stay separate physical operations at the actual dock.
 
-The warehouse shows conditional private output/input needs over12 days, current stock and rule blockers. Rate-adjusted totals count admitted whole batches; installed full-rate capacity remains in breakdowns. A factory's missing-input action opens the ordinary Market ↔ Store trade pair with the relevant good and quantity, then returns to that factory. Warehouse automation is a separate action. Buying an ingredient does not advance production or fix an unrelated payroll/storage blocker. Local factory trading forms are retired.
+An ordinary Load draws only from the company pool. The explicit top-up command can use unreserved private stock and purchase a fractional local shortage as a single whole-cargo operation. A rejected minimum spends nothing.
 
 ## Ordered cargo itineraries
 
-Immutable `CargoItineraryPolicy` version 1 applies to player ships in v3 pooled-stock runs. It has **2–4 unique port stops**, **1–8 ordered commands per stop**, and **at most 24 commands total**. The last stop connects back to the first through a traversable sea path. Each leg may cross intermediate towns; transit neither executes their orders nor grants dock visits. Every port, connection, commodity and ship ownership is validated before application. Company storage need not exist yet: a future Load/Unload is a valid plan, with a missing-warehouse warning. Existing NPC merchants keep their original two-port policies and finite budgets.
+Immutable `CargoItineraryPolicy` version 1 applies to player ships in v3 pooled-stock runs. It has **2–4 unique port stops**, **1–8 ordered commands per stop**, and **at most 24 commands total**. The last stop connects back to the first through a traversable sea path. Each leg may cross intermediate towns; transit neither executes their orders nor grants dock visits. Every port, connection, commodity and ship ownership is validated before application. Company storage need not exist yet: a future Load/Unload is a valid plan, with a missing-warehouse warning. NPC merchants spend finite company budgets.
 
 | Instruction | Physical and financial effect | Applicable limits |
 | --- | --- | --- |
 | Buy from public market | Market stock moves into the docked hold; company pays the market | Maximum marginal ask, company cash reserve, per-order expenditure cap |
-| Sell to public market | Named cargo moves into the local market; finite market cash pays the company | Minimum marginal bid |
+| Sell to public market | Named cargo moves into the local market; the town pays immediately for accepted goods | Current town demand and minimum marginal bid |
 | Load from company town stock | Local owned stock moves into the docked hold; no payment | Quantity retained in that town's company stock |
 | Unload to company town stock | Named cargo moves into the local owned store; no payment | Actual remaining company storage capacity |
 | Deliver contract | Named cargo goes to the accepted contract recipient; reserved funds pay once | Actual destination, remaining current-window obligation and cargo |
 
-Every instruction has a positive **maximum whole units per visit**, a positive **minimum whole quantity** (default one), and **Skip for this visit** or **Wait at this stop**. The maximum is an order cap, not a cargo target. Execution chooses the largest quantity satisfying current stock, space, exact prices, real funds and applicable limits. It executes that quantity once and advances even if less than the maximum. If less than the minimum is possible, Skip advances without a transaction; Wait retains that exact instruction without spending. Earlier completed orders are never repeated because a later one waits.
+Every instruction has a positive **maximum whole units per visit**, a positive **minimum whole quantity** (default one), and **Skip for this visit** or **Wait at this stop**. The maximum is an order cap, not a cargo target. Execution chooses the largest quantity satisfying current stock, space, exact prices, local demand, company cash and applicable limits. It executes that quantity once and advances even if less than the maximum. If less than the minimum is possible, Skip advances without a transaction; Wait retains that exact instruction without spending. Earlier completed orders are never repeated because a later one waits.
 
 Only the named good is affected. Bread, Flour and Logs may remain aboard together within the combined hold capacity; unmentioned or unsold goods stay aboard. A full hold produces a specific capacity blocker. A partial sale is a completed instruction and can leave some of that good aboard for later explicitly configured work. Skipping a bad sale can therefore constrain later purchases. Automation never empties incompatible cargo, tops up stock or loans money.
+
+For new games the Sell preview shows what the town wants now, plus exact proceeds after fees when a current order qualifies. Rivals and substitute deliveries can fill that need while the ship is away. For example, a ship with six Logs, a minimum of one and a town limit of two sells two and keeps four. A minimum of three triggers Skip or Wait with no sale. A final fraction of real demand can justify one whole crate if there is room. Surplus counts against later need. See [Harbor](HARBOR.md#why-a-town-stops-buying).
+
+When drafting a sale, **Buys now** shows the current town limit. The estimate assumes cargo up to your order maximum or ship capacity, whichever is smaller. It applies the minimum quantity and bid, then shows the accepted quantity and net proceeds after fees. A dash explains why the offer fails. Check the detailed quote against your current hold. Earlier orders in the draft and rival deliveries can change the outcome at the dock.
 
 Price limits constrain the worst marginal unit, not the first quote or execution average. A price limit of zero is unrestricted; a blank UI spending cap is unrestricted within the real account bounds. Purchase reserve and spending cap apply independently to each purchase. A warehouse reserve applies only to loading and can retain fractional local stock, while the transferred amount remains whole. Current remote quotes and source-stock previews are informational: they reserve nothing and can change before arrival. All paid actions and transfers reuse the ordinary preview, transaction and FIFO paths.
 
@@ -58,7 +62,7 @@ Missing company storage is an ordinary **Skip/Wait** blocker when the instructio
 
 ### Exact continuation
 
-Schema8 saves preserve complete typed plans, exact stop/action/cycle, last reason and daily budget. Loading never resets completed work. Retry recreates the original initial world. Historical player route editors and old save schemas are retired.
+Schema 13 saves preserve complete typed plans, exact stop/action/cycle, last reason and daily budget. Loading never resets completed work. Retry recreates the original initial world. Schema 12 games continue under their original market cash rules.
 
 ### Headless evidence
 

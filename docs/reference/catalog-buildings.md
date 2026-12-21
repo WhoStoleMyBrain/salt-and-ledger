@@ -2,13 +2,43 @@
 
 # Buildings
 
-- [Bakery](buildings/bakery.md) — A building that bakes flour into bread using logs as fuel\.
-- [Farm](buildings/farm.md) — A resource\-producing building that harvests grain without tradeable inputs\.
-- [Furniture Workshop](buildings/furniture_workshop.md) — A building that manufactures furniture from planks\.
-- [Lumber Camp](buildings/lumber_camp.md) — A resource\-producing building that extracts logs without tradeable inputs\.
-- [Mill](buildings/mill.md) — A building that processes grain into flour\.
+- [Bakery](buildings/bakery.md) — Market town\. Employs 6 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 425 coins\.
+- [Brewery](buildings/brewery.md) — Fresh water\. Employs 5 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 170 coins\.
+- [Brickworks](buildings/brickworks.md) — Kiln district\. Employs 6 workers\. Construction takes 6 Planks \+ 5 Bricks \+ 2 Tools and 115 coins\.
+- [Cattle Ranch](buildings/cattle_ranch.md) — Pasture\. Employs 8 workers\. Construction takes 4 Planks \+ 1 Tools and 180 coins\.
+- [Cheesemaker](buildings/cheesemaker.md) — Market town\. Employs 5 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 170 coins\.
+- [Clay Pit](buildings/clay_pit.md) — Clay beds\. Employs 7 workers\. Construction takes 4 Planks \+ 1 Tools and 125 coins\.
+- [Cobbler](buildings/cobbler.md) — Market town\. Employs 5 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 210 coins\.
+- [Dairy Farm](buildings/dairy_farm.md) — Wet pasture\. Employs 7 workers\. Construction takes 4 Planks \+ 1 Tools and 150 coins\.
+- [Dye Garden](buildings/dye_garden.md) — Warm river valley\. Employs 8 workers\. Construction takes 4 Planks \+ 1 Tools and 235 coins\.
+- [Grain Farm](buildings/farm.md) — Fertile plains\. Employs 8 workers\. Construction takes 4 Planks \+ 1 Tools and 275 coins\.
+- [Fishery](buildings/fishery.md) — Fishing banks\. Employs 7 workers\. Construction takes 4 Planks \+ 1 Tools and 285 coins\.
+- [Furniture Shop](buildings/furniture_workshop.md) — Craft district\. Employs 6 workers\. Construction takes 6 Planks \+ 5 Bricks \+ 2 Tools and 395 coins\.
+- [Hemp Farm](buildings/hemp_farm.md) — Alluvial plain\. Employs 7 workers\. Construction takes 4 Planks \+ 1 Tools and 145 coins\.
+- [Iron Mine](buildings/iron_mine.md) — Ore deposit\. Employs 10 workers\. Construction takes 6 Planks \+ 4 Bricks \+ 2 Tools \+ 2 Rope and 200 coins\.
+- [Ironworks](buildings/ironworks.md) — Foundry district\. Employs 10 workers\. Construction takes 8 Planks \+ 8 Bricks \+ 3 Tools \+ 2 Iron and 145 coins\.
+- [Jeweller](buildings/jeweller.md) — Craft district\. Employs 4 workers\. Construction takes 5 Planks \+ 4 Bricks \+ 2 Tools and 350 coins\.
+- [Lumber Camp](buildings/lumber_camp.md) — Forest\. Employs 9 workers\. Construction takes 4 Planks \+ 1 Tools and 110 coins\.
+- [Mill](buildings/mill.md) — Wind or river\. Employs 5 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 280 coins\.
+- [Oil Press](buildings/oil_press.md) — Orchard district\. Employs 5 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 170 coins\.
+- [Olive Grove](buildings/olive_grove.md) — Sunny slopes\. Employs 7 workers\. Construction takes 4 Planks \+ 1 Tools and 150 coins\.
+- [Perfumer](buildings/perfumer.md) — Craft district\. Employs 5 workers\. Construction takes 5 Planks \+ 4 Bricks \+ 2 Tools and 365 coins\.
+- [Pottery Shop](buildings/pottery_shop.md) — Kiln district\. Employs 6 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 185 coins\.
+- [Resin Camp](buildings/resin_camp.md) — Pine woodland\. Employs 6 workers\. Construction takes 4 Planks \+ 1 Tools and 140 coins\.
+- [Ropewalk](buildings/ropewalk.md) — Waterfront\. Employs 5 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 150 coins\.
 - [Royal Mint](buildings/royal_mint.md) — The unique public v3 institution commissioned by a company\. It accepts physically delivered Silver into a reserve and issues bounded currency to the supplier and treasury\. It is not a private factory or a Company Value asset\.
-- [Sawmill](buildings/sawmill.md) — A building that can use the logs\-to\-planks recipe\.
-- [Silver Mine](buildings/silver_mine.md) — An eligible v3 extraction site producing Silver in complete batches, subject to actual payroll and storage limits\.
+- [Saltworks](buildings/saltworks.md) — Salt flats\. Employs 4 workers\. Construction takes 4 Planks \+ 1 Tools and 110 coins\.
+- [Sawmill](buildings/sawmill.md) — River district\. Employs 7 workers\. Construction takes 6 Planks \+ 5 Bricks \+ 2 Tools and 105 coins\.
+- [Sheep Farm](buildings/sheep_farm.md) — Dry uplands\. Employs 8 workers\. Construction takes 4 Planks \+ 1 Tools and 165 coins\.
+- [Silk Estate](buildings/silk_estate.md) — Mulberry groves\. Employs 10 workers\. Construction takes 4 Planks \+ 1 Tools and 330 coins\.
+- [Silver Mine](buildings/silver_mine.md) — Silver vein\. Employs 8 workers\. Construction takes 6 Planks \+ 4 Bricks \+ 2 Tools \+ 2 Rope and 240 coins\.
+- [Soap Works](buildings/soap_works.md) — Workshop district\. Employs 6 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 200 coins\.
+- [Spice Garden](buildings/spice_garden.md) — Warm islands\. Employs 9 workers\. Construction takes 4 Planks \+ 1 Tools and 320 coins\.
+- [Tailor](buildings/tailor.md) — Textile district\. Employs 5 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 425 coins\.
+- [Tannery](buildings/tannery.md) — River district\. Employs 6 workers\. Construction takes 6 Planks \+ 5 Bricks \+ 2 Tools and 190 coins\.
+- [Tool Workshop](buildings/tool_workshop.md) — Craft district\. Employs 6 workers\. Construction takes 6 Planks \+ 5 Bricks \+ 2 Tools and 240 coins\.
+- [Vineyard](buildings/vineyard.md) — Sunny slopes\. Employs 7 workers\. Construction takes 4 Planks \+ 1 Tools and 155 coins\.
+- [Weavery](buildings/weavery.md) — Textile district\. Employs 6 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 190 coins\.
+- [Winery](buildings/winery.md) — Orchard district\. Employs 5 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 200 coins\.
 
 [Production chains](chains.md) · [All content](index.md)

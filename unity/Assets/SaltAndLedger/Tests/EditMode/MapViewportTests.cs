@@ -58,6 +58,7 @@ namespace SaltAndLedger.UnityHost.Tests
         public void ContextualRoutesAndExplicitOverlayAreReadOnlyAndKeepAllMarkers()
         {
             var session = CreateSession();
+            AdvanceToMerchantDeparture(session);
             var snapshot = session.Snapshot;
             var saved = session.SaveText();
             var map = new ArchipelagoMap();
@@ -78,9 +79,9 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(map.HighlightedRoutePortIds, Is.Empty);
             Assert.That(map.Q<Button>("ship_" + session.Player.Id).focusable, Is.True);
             Assert.That(map.Query<Button>(className: "port-marker").ToList().All(marker => !marker.text.Contains("0 player")), Is.True);
-            var npc = snapshot.Ships.Values.First(ship => !ship.IsPlayer && ship.Policy != null);
+            var npc = snapshot.Ships.Values.First(ship => !ship.IsPlayer && ship.Itinerary != null);
             map.Present(snapshot, null, npc.Id, false, 1);
-            Assert.That(map.VisibleRouteCount, Is.EqualTo(PathCount(snapshot, new[] { npc.Policy.OriginPortId, npc.Policy.DestinationPortId }, npc.Configuration.Speed)), "NPC merchant policy follows real sea lanes.");
+            Assert.That(map.VisibleRouteCount, Is.EqualTo(PathCount(snapshot, npc.Itinerary.Stops.Select(stop => stop.PortId).ToArray(), npc.Configuration.Speed)), "NPC merchant policy follows real sea lanes.");
             Assert.That(session.Snapshot, Is.SameAs(snapshot));
             Assert.That(session.SaveText(), Is.EqualTo(saved));
         }
@@ -139,7 +140,7 @@ namespace SaltAndLedger.UnityHost.Tests
         public void GeneratedTownLabelsAvoidRealSailingMarkersWithoutChangingTheWorld()
         {
             var session = CreateSession();
-            session.NextDay();
+            AdvanceToMerchantDeparture(session);
             var snapshot = session.Snapshot;
             var saved = session.SaveText();
             var minimum = new Vector2(snapshot.Ports.Values.Min(port => port.X), snapshot.Ports.Values.Min(port => port.Y));
@@ -177,7 +178,7 @@ namespace SaltAndLedger.UnityHost.Tests
             var session = CreateSession();
             session.SailTo(session.Snapshot.Ports.Keys.Where(id => id != session.Player.DockedPortId)
                 .OrderByDescending(id => session.Snapshot.TravelDays(session.Player.Id, id)).First());
-            session.NextDay();
+            AdvanceToMerchantDeparture(session);
             var snapshot = session.Snapshot;
             var saved = session.SaveText();
             var minimum = new Vector2(snapshot.Ports.Values.Min(port => port.X), snapshot.Ports.Values.Min(port => port.Y));
@@ -259,6 +260,19 @@ namespace SaltAndLedger.UnityHost.Tests
             }
             var destination = snapshot.Ports[ship.DestinationPortId];
             return new Vector2(destination.X, destination.Y);
+        }
+
+        private static void AdvanceToMerchantDeparture(ArchipelagoLabSession session)
+        {
+            // Generated firms begin with idle hulls. A real review must assign
+            // and depart before inspecting the path and interpolated positions.
+            for (var day = 0; day < 8; day++)
+            {
+                session.NextDay();
+                if (session.Snapshot.Ships.Values.Any(ship => !ship.IsPlayer &&
+                    ship.DockedPortId == null && ship.Itinerary != null)) return;
+            }
+            Assert.Fail("Expected a live merchant departure in the seed-99 opening.");
         }
 
         private static ArchipelagoLabSession CreateSession()

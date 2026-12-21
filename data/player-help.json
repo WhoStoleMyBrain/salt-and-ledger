@@ -6,11 +6,11 @@
       "name": "Buying and selling",
       "description": "Exchange goods with a town using the company's finite cash account.",
       "paragraphs": [
-        "Buy follows Market → Ship or Market → Warehouse and pays the town. Sell follows Ship → Market or Warehouse → Market; the market pays your company less the sale fee. Ship orders require the actual local dock. Company warehouse trades can be managed remotely, but goods remain at that town.",
-        "Choose Market ↔ Ship, Market ↔ Store or Store ↔ Ship, where Store means your company warehouse. Set the order quantity, then use the commodity row's directional arrow to execute immediately. Paid arrows show current first marginal prices; their tooltip and selected-good details show the exact bulk amount and sale fee. Quantity shortcuts only edit the proposal. A manual order executes its complete quantity or leaves goods and cash unchanged, without advancing the day.",
+        "Buy from the market into your ship or warehouse. Sell to the market for immediate payment after the sale fee. Ship orders require the actual local dock. You can manage warehouse trades remotely, but the goods remain at that town.",
+        "Choose Market ↔ Ship, Market ↔ Store or Store ↔ Ship. Set an order quantity. Buys now shows the town limit. “For” shows an estimate if you bring the goods. “Try” shows the smaller sale available from your stock and the net after fees. Enter the smaller quantity first. A dash and a reason mean there is no executable offer for that order. Arrows execute the exact order or leave everything unchanged. Time stays paused.",
         "Select a town or owned ship, then open Harbor from its right inspector or the left navigation rail. Without a selection, Harbor offers a town chooser. Opening Harbor pauses playback; closing it restores the previous context and stays paused. Pause that ship's automation before manual cargo trades or sailing orders.",
-        "The paired inventories identify the source and destination of each arrow. Store ↔ Ship uses Load: Warehouse → Ship and Unload: Ship → Warehouse, with no cash and only at the real dock. Select the center commodity button for economic details and town comparison. The details' Town market or Company warehouse information scope never redirects the selected order pair. Blocked arrows explain the actual dock, control, stock, capacity or financial constraint.",
-        "New modern v3 circulation runs charge 2% port handling on completed company sales, including NPC sales. Harbor shows the gross market payment, exact fee, net receipts and local market/worker shares. Buying, private transfers and public contracts have no handling fee. Rejected orders and previews charge nothing."
+        "Store ↔ Ship transfers your own goods at the dock without payment. Select the commodity for the exact order, production and a comparison across towns. The Inspect setting changes the information shown without changing who trades.",
+        "Ordinary sales carry a 2% handling fee, subject to earned privileges. Local workers and the civic fund share it. Harbor shows gross proceeds, fee and net receipts. Purchases, private transfers, Mint exchanges and contract deliveries are exempt."
       ],
       "relatedIds": [
         "help_prices",
@@ -26,10 +26,10 @@
       "description": "Read local production, input needs and possible trade destinations without forecasting stock.",
       "paragraphs": [
         "Harbor commodity buttons show compact signed output/use and open details for Produces, Uses, Makes + uses or Trade only. Town market information covers public facilities and household/municipal needs; Company warehouse information covers your local industrial recipes. Market quotes remain public. This information scope is independent of the paired physical inventories and never changes where an order moves goods.",
-        "Signed production and use in the rows, and net in the selected-good breakdown, share the next 12 economic days: tomorrow through day +12 inclusive. Output and input totals assume each scheduled enabled operational batch succeeds. Overdue work gets one next-day opportunity followed by its usual interval, with no catch-up output. Disabled and pending sites remain visible as installed capability in the breakdown but do not contribute to enabled totals.",
+        "Compare potential production with actual paid demand and local stock. A scheduled daily rate assumes people, materials, cash and room. Residents can substitute other goods in the same category.",
         "Blocked marks current input, payroll, storage or output limits; the row still shows conditional enabled potential. Even Ready from current state does not reserve materials or wages. Another local facility can consume shared inputs first. Net is potential enabled output minus recipe inputs and consumption needs, not a promised future inventory. No trade, procurement, automatic sale, ship transfer, voyage, contract or Mint flow is counted as passive production.",
         "Household needs hold current population and luxury eligibility fixed, using the saved exact fractional demand carry. Need is not actual consumption. Select the good and open breakdown for per-facility schedules and blockers, next stock/affordability gaps and Last actual consumption, payment and unmet quantities. Before the first observation, the panel says so. Stock < need compares today's stock with gross window needs; production or imports can still cover the gap.",
-        "Open compare towns for the selected good's real public stock, current marginal bids/asks, finite market buying power and travel time from the selected ship's dock. Choosing a row inspects that town and retains the good. A price spread is a lead to investigate, not guaranteed profit or remote permission to move cargo. Exact bulk pricing, fees, finite cash and physical voyages still govern every order. Eligible construction remains in Industry."
+        "Compare towns shows how much each town will buy by ship, net proceeds for one crate, stock, ask and travel time from the selected dock. A dash replaces the net offer when no crate fits. Select a row to inspect that town. Check bulk totals before sailing. Rivals can fill the order first."
       ],
       "relatedIds": [
         "help_trading",
@@ -44,11 +44,11 @@
       "name": "Marginal prices and execution averages",
       "description": "The displayed next price and the cost of a whole order answer different questions.",
       "paragraphs": [
-        "Ask is what you pay to buy; bid is what the market pays when you sell. In the regional scenario each unit changes public stock, so later units in a large order may have different prices.",
+        "Ask shows the next purchase price. The theoretical bid in the commodity tooltip is the next sale price before fees, if the town will buy. Each unit changes public stock, so later units in a large order may have different prices.",
         "The exact total adds the actual prices across the complete order. Average execution price is that total divided by quantity for display. Neither average nor the first marginal price replaces the exact total used for payment.",
         "An automation price limit applies to the worst marginal unit in its selected order. A profitable-looking current quote does not guarantee the same price after a voyage, production, consumption, or another merchant's trade.",
-        "Modern circulation Coverage pricing protects Furniture with a two-good target floor even when luxury purchases are suspended. Actual stock and each town's reference price still determine bid and ask; the target creates neither demand nor goods.",
-        "Harbor's selected-good compare towns panel lists real current marginal bids/asks, public stock, buying power and travel days from the selected ship's dock. Select a town to inspect it without losing the good selection. Price differences do not guarantee a profitable shipment: exact bulk prices, sale fees, finite liquidity and changes during travel still apply."
+        "Reference prices anchor comparisons. Local stock changes quotes. The order preview accounts for the complete range of prices crossed by your quantity.",
+        "A bid is a rate. A town can quote a high rate yet want zero crates today. Check Buys now before choosing a destination. Earlier deliveries reduce the room for yours."
       ],
       "relatedIds": [
         "help_trading",
@@ -58,12 +58,12 @@
     },
     {
       "id": "help_liquidity",
-      "name": "Market liquidity",
-      "description": "Stock and money are separate finite limits.",
+      "name": "How much a town will buy",
+      "description": "A town pays immediately for accepted goods. A rival can meet the same need first.",
       "paragraphs": [
-        "A town can have goods to sell but too little cash to buy your cargo. Your company likewise needs actual cash to procure inputs, buy cargo, or construct a facility.",
-        "A blocked automated sale keeps unsold cargo aboard and explains the wait. Lowering a price limit cannot create buyer cash. Nothing silently replenishes stock or funds.",
-        "Households pay exact retail prices from their separate finite cash account; municipal Plank use is unpaid own-use. Extraction creates goods, not money. Wages, retail, construction and trade transfer actual cash between named accounts."
+        "New games look ten days ahead for recurring needs. Expected local income helps predict demand. Households can spend only money already received, and they share their budget across substitutes. Bread can reduce demand for Fish. Working industries and local bills can create separate needs. Stock already available reduces what the town wants. A full market has no room for more.",
+        "Ships deliver whole crates. A town that still needs a fraction can accept one final crate if it fits. The entire crate counts against future demand for competing goods. A store can sell the exact fraction. Reloading, splitting an order or changing ships cannot reopen a filled need.",
+        "Select a smaller quantity to make a manual sale. Routes can sell a partial load at or above the minimum and leave the rest aboard. A bid or a planned voyage reserves nothing. In a legacy run, the market still needs enough money to pay the whole bill."
       ],
       "relatedIds": [
         "help_trading",
@@ -78,8 +78,8 @@
       "description": "Every physical item uses one unit of ship or private storage capacity.",
       "paragraphs": [
         "Capacity counts all commodities together. A hold containing several kinds of goods has less room for the next shipment even if the selected commodity's quantity is small.",
-        "Buying and transfers respect available stock and receiving capacity. Production checks the complete resulting private inventory before consuming inputs. A blocked batch does not partly consume materials.",
-        "Maximum trade quantities reflect current stock, exact payment, liquidity, and capacity. They remain previews and cannot authorize a remote transaction.",
+        "Buying and transfers respect available stock and receiving capacity. Production checks the complete resulting private inventory before consuming inputs. A site consumes materials only for feasible work. A worker is still paid if a shortage stops production.",
+        "Maximum purchases reflect your cash, space and available stock. Maximum sales reflect your stock and current town demand. A quote never lets you move remote cargo.",
         "New v3 runs pool company storage per town. Capacity sums all granted and paid local facility warehouse capacities, including pending sites. Operational facilities with the same recipe add their output ceilings together. Pending sites provide storage but cannot produce early."
       ],
       "relatedIds": [
@@ -111,7 +111,7 @@
         "A public market owns its stock. Buying from it changes ownership and moves cash. A factory's private stock belongs to its company and is separate from the town market, even when they occupy the same port.",
         "Transfers between your ship and your warehouse preserve ownership and historical cost. They are not sales and move no cash or time. Both stores must have the same owner and the ship must be docked at the warehouse's town.",
         "Remote management may buy or sell against a factory's local market. It cannot move goods to another port. Company cash shown beside a ship is the same account, not another balance.",
-        "Storage rules 2 give each company one town stockpile and one FIFO account shared by its local industries. Ships, public markets, other owners and other towns remain separate. Facility reports keep individual labor and production counters. Current schema11 saves require storage rules 2.",
+        "Storage rules 2 give each company one town stockpile and one FIFO account shared by its local industries. Ships, public markets, other owners and other towns remain separate. Facility reports keep individual labor and production counters. Current saves use storage rules 2.",
         "NPC companies have persistent Merchant, Industrial or Diversified specializations. They pay for ships, factories, inputs, wages and market fees from finite company accounts. Select an NPC ship to inspect its company fleet and industries; local Industry lists show competing private factories. NPC assets are read-only. Companies can run short of money or materials and receive no hidden rescue."
       ],
       "relatedIds": [
@@ -123,13 +123,12 @@
     {
       "id": "help_production",
       "name": "Production and scheduling",
-      "description": "Complete canonical recipes run at explicitly scheduled economic days.",
+      "description": "Each staffed building can produce part of its daily recipe.",
       "paragraphs": [
-        "A recipe lists its actual input and output quantities. Transformation requires every input. Extraction has no tradeable inputs and creates its configured output. Canonical recipe pages describe quantities; the active scenario supplies intervals and limits.",
-        "A private factory consumes and produces only within its actual owned store: the shared company town stockpile. Public market goods never silently supply a private batch. A successful batch schedules the next opportunity one interval later. Missing inputs, disabled production or full output storage keep the batch due without accumulating catch-up batches.",
-        "Daily ship actions precede town warehouse buying, municipal review, public production, private production, warehouse selling, scheduled consumption, welfare and quotes, voyage progress and due construction completion. Fresh output cannot be loaded by an earlier ship action in that same daily operation. Pending factories skip production even on completion day; their real paid warehouse storage can trade during construction.",
-        "A successful public batch pays the configured wage from market cash to local households; a private batch pays from its company. Insufficient payroll blocks the whole batch and keeps it due. Blocked, disabled, input-starved and pending batches pay nothing. After retail, city observations and population reviews occur before voyages and construction completion.",
-        "Economy keeps each facility's recipe, readiness and next eligible day visible. Expand Inputs, payroll & last outcome for current stock, employer funds, wage, capacity, output ceiling and previous attempt. Ready from current state is conditional: earlier operations or another facility can use shared inputs first. Open Industry to manage an owned facility; inspecting the signal never runs a batch."
+        "The reference lists the flow for a full working day. A site with half its workers can run at most half that amount. A shortage of any required input or space for any output can reduce it further. Both ranch products need room.",
+        "Ships act before warehouse purchases. Fiscal review and hiring follow. Town buildings produce before private factories. Local sales follow production. Residents shop before voyages and construction finish.",
+        "Public sites request workers only for feasible work with a local or reachable export use. Private employers can still pay idle workers if required inputs run out. Pause your idle site before hiring to save wages and release labour.",
+        "Only whole crates travel by sea. Fractions stay in the local store and can accumulate across days. Missed work cannot accumulate."
       ],
       "relatedIds": [
         "help_procurement",
@@ -141,15 +140,13 @@
     {
       "id": "help_factories",
       "name": "Owning a factory",
-      "description": "Set production enabled, operating rate and priority; trade through the town warehouse.",
+      "description": "Set a daily rate, priority, recipe, optional input and hiring premium.",
       "paragraphs": [
-        "The active scenario lists blueprints, eligible towns, construction payments, intervals and storage limits. Construction pays the local market once and creates empty owned storage. Ascension 0 is immediately operational; Ascension 1 new player sites complete after two economic days. The first batch is eligible one full production interval after completion, with inputs and capacity still required.",
-        "Industry opens an overview of public facilities, owned factories and eligible Build cards. Select an owned factory to manage Enabled, Operating rate from 0 to 100%, and Low/Normal/High priority. Apply changes commits these settings together; Cancel restores the applied settings. Its recipe, real shared inputs, full wage, production opportunity and blocker remain visible. Advanced accounting and shipping information stay available.",
-        "A charter may grant an initial facility or goods. Those starter assets are grants, not purchases or construction payments during the run. Starter facilities are already operational at both ascensions and retain their initial schedule. Capital spending remains separate from material cost and sale margin.",
-        "Construction eligibility is specific to each town. An industry may be absent and also impossible to build locally. Cash alone cannot override this restriction; use the eligible-town list and import missing inputs through real trades or shipping.",
-        "V3 makes Farms, Lumber Camps, Mills, Sawmills, Bakeries, Furniture Workshops and Silver Mines constructible somewhere, with eligibility visible before purchase. Multiple separate sites of the same eligible kind are allowed. A second Mill still needs Grain, paid labor, storage and customers; no construction creates free inputs. The public Royal Mint is commissioned separately and is never a private blueprint.",
-        "Same-town factories share one owned store. High priority runs before Normal and Low; equal priorities use stable facility IDs. Only a successful complete batch consumes materials and pays its full wage. Rate50 admits every second scheduled opportunity, rate25 every fourth; skipped opportunities do not become catch-up batches. An admitted shortage retries without earning another admission. Disabled or rate0 preserves scheduling phase and consumes nothing.",
-        "A missing-input action opens Market ↔ Store with the needed commodity and quantity. Make the ordinary paid purchase, then close Harbor to return to the same factory. The purchase spends no day and runs no batch; stock can become ready while production still waits for its scheduled opportunity. Missing wages, storage or construction readiness require their own remedies. Warehouse automation is a separate action."
+        "The build card lists local eligibility, cash and the material bill. Owned goods in town go first. Any balance must be available to buy locally. Construction pays once and adds space to the company store.",
+        "Choose one mode per site. The next production day uses that choice even if a different recipe has inputs. A Weavery waiting for Hemp leaves Wool alone.",
+        "Set the rate to request a fraction of a working day. At zero the site hires nobody. A higher premium can attract workers at a real cost. Priority controls shared company resources. Equal priorities use site ID order.",
+        "Auto spends an optional good only for a positive estimated increment. On uses the feasible amount regardless of the estimate. Off saves the good. Yield increases the primary product. Throughput also needs more ordinary inputs.",
+        "Check last day's work, paid wages and the limiting resource. Use the warehouse for paid local trades, automatic procurement and real dockside transfers."
       ],
       "relatedIds": [
         "help_production",
@@ -164,8 +161,8 @@
       "name": "Warehouse buying and selling",
       "description": "One local Buy/Sell policy for each company town warehouse, independent of its factories.",
       "paragraphs": [
-        "Open Warehouse from Industry or Warehouse automation from Harbor. Buy and Sell tabs list all seven commodities, including logistics goods unrelated to local recipes. Each direction has an ON/OFF switch, stock target or retained reserve, and a marginal price limit. Zero price means unrestricted. The Buy cash reserve popup is available from either tab and edits the same purchase reserve; it does not reserve cash for sales, production wages or ship orders.",
-        "Buying runs before private production; selling runs afterward. Each good receives at most one ordinary paid transaction in each phase. Exact marginal pricing, finite market cash and stock, actual warehouse capacity, FIFO material basis and sale fees are the same as manual trades. A proposal explains the current limiting constraint and is not a guarantee about the next day.",
+        "Open Warehouse from Industry or Warehouse automation from Harbor. Buy and Sell tabs list all enabled commodities, including logistics goods unrelated to local recipes. Each direction has an ON/OFF switch, stock target or retained reserve, and a marginal price limit. Zero price means unrestricted. The Buy cash reserve popup is available from either tab and edits the same purchase reserve; it does not reserve cash for sales, production wages or ship orders.",
+        "Buying runs before private production; selling runs afterward. Each good receives at most one ordinary paid transaction in each phase. Exact marginal pricing, finite town demand, company cash and stock, actual warehouse capacity, FIFO material basis and sale fees are the same as manual trades. A proposal explains the current limiting constraint and is not a guarantee about the next day.",
         "When both directions are enabled, the Buy target must be no greater than the Sell reserve. Buying therefore cannot immediately create sellable surplus. Production or delivered cargo may create a real surplus. Retain inputs or shipping stock explicitly; rules never reserve it from production or create missing resources.",
         "Town warehouse trading is independent of factory enabled states and rates. Real paid pending facilities already provide storage which can buy or sell; the factories themselves cannot produce until operational and due. Company storage requires a real local facility or a completed Trading Depot project. New warehouses begin with every automatic rule off.",
         "Valid completed field edits and switches apply automatically to the town warehouse policy. Invalid text or a Buy target above an enabled Sell reserve stays highlighted and leaves the previous applied rule active. Fix it or use Discard invalid drafts. Changing tabs or commodities retains the other settings; pausing a rule retains its limits. There is no separate warehouse Apply step. These changes run no trade or day and do not save a local run slot: save the run separately."
@@ -204,7 +201,7 @@
         "Inventory purchases are cash outflows, while held inventory cost describes the purchased or manufactured goods still owned. Construction is separate capital spending, not another cargo purchase or a recurring charge on every manufactured unit.",
         "The ledger identifies committed transactions, transfers, production, and grants with their company, store, commodity, quantity, time, and relevant cash or cost. The visible journal is bounded; authoritative lifetime summaries remain available after old detail entries leave the display.",
         "Expanding Economy v3 reports a disclosed reference Company Value, not liquidation proceeds. Material gross margin remains revenue minus FIFO material cost. The accounts separately expense all actual wages: operating surplus after wages subtracts them, including wages for output still held. This is not full net profit after travel, depreciation, overhead or taxes.",
-        "Port service fees are separate from material FIFO and wages. Surplus after wages and fees subtracts both operating expenses from realized material margin; it excludes construction capital, Mint receipts and unmodeled costs. Fees are paid from actual sale proceeds, half to the local market and the remainder to local workers. Lifetime rounding is shared across the company's sales in each town."
+        "Port service fees are separate from material FIFO and wages. Surplus after wages and fees subtracts both operating expenses from realized material margin; it excludes construction capital, Mint receipts and unmodeled costs. Fees are paid from actual sale proceeds, half to the civic fund and the remainder to local workers. Lifetime rounding is shared across the company's sales in each town."
       ],
       "relatedIds": [
         "help_cost_basis",
@@ -292,7 +289,7 @@
         "Generator4 creates 8–12 towns by default from a canonical validated configuration. Enter an ASCII signed integer from -2147483648 through 2147483647, without spaces or separators. The same seed, configuration, content and generator version reproduce the same world.",
         "Bounded integer placement enforces spacing. A minimum spanning tree connects every town, with additional configured lanes for loops. Navigation follows the fastest physical connected path, including intermediate lanes. Passing a town grants no dock visit or trade.",
         "Public production and permitted private construction share recipe-derived specialization. A producer cannot share a town with another industry consuming its output. Imports and stored goods remain legal. Public/private counts, economic ranges, NPC density, institutions, fleet limit and deadline can be configured in a file.",
-        "Identity includes seed, generator4/content3, full generation configuration, valuation1, pricing, charter, Ascension, objective draft2, storage2, itinerary1 and circulation1. Retry starts the same world; Load resumes the exact saved state. Structural supply paths do not guarantee profitability or victory."
+        "Identity includes seed, generator 4, content 4, daily profile 1, generation configuration, valuation 2, pricing, charter, Ascension, objective draft2, storage2, itinerary1 and circulation1. Retry starts the same world; Load resumes the exact saved state. Structural supply paths do not guarantee profitability or victory."
       ],
       "relatedIds": [
         "help_shipping",
@@ -310,7 +307,7 @@
       "paragraphs": [
         "Select Ascension 0: Normal or Ascension 1: Slow Foundations before starting. Difficulty belongs to this run; it is not an unlock, prestige reward, stacking curse or permanent bonus. Ascension 0 preserves instant construction without a construction delay.",
         "At Ascension 1, ordering a new player facility pays its full cost immediately and creates an under-construction site without advancing the day. Two successful AdvanceDay operations complete it. The factory skips production throughout both days, including completion day. Its real paid warehouse capacity remains usable by ordinary manual and automatic trading during construction.",
-        "A two-day bakery ordered on day 0 completes after day 2's voyage phase and has its first scheduled production opportunity on day 4. Its shared company stock, enabled state, operating-rate admission and capacity must still permit the batch. Completion grants no free inputs, does not charge again, and is recorded as a zero-cash event.",
+        "An Ascension 1 Bakery ordered on day 0 completes after voyages on day 2. It can first hire and produce on day 3.",
         "Manual local warehouse buying/selling, storage and physically docked owned transfers remain legal during construction under the normal cash, stock and capacity rules. They cannot produce early. Already-built starter facilities, including the Industrial Consortium bakery, retain their original schedule and grant provenance; later purchases still wait. This narrow industrial penalty need not affect every strategy equally."
       ],
       "relatedIds": [
@@ -341,14 +338,15 @@
     {
       "id": "help_city_accounts",
       "name": "Living city accounts and wages",
-      "description": "Household money, market liquidity and company cash have separate owners.",
+      "description": "Household savings, civic funds and company cash serve different purposes.",
       "paragraphs": [
-        "Each living town has a public market account and an aggregate household account. Every company has one cash account. The current economy also has a public treasury and finite external authority: external commerce transfers existing money across the regional boundary, and only an explicit Silver-backed Mint exchange creates new currency. There is no daily allowance or hidden stock repair.",
-        "A successful public production batch moves its wage from market to households. Private production moves its wage from the owning company to households. For example, a wage of 10 moves market 40 to 30 and household 20 to 30; no money is created.",
-        "If households then buy Bread for an exact order total of 18, household cash becomes 12 and market cash 48. Only the purchased Bread is consumed. Actual quantities use marginal price totals, stock and affordability; a first-unit quote multiplied by quantity is not the bill.",
-        "Market insolvency can block your sale even when households still have money. Retail may later fund the market only if food exists, households can afford it and a need is due. Buying locally, exports and private employment can move real funds; none guarantees a recovery day.",
-        "Select the town and open Economy for current food shortfalls, production and separate market/household funds. Food affordability & demand reveals exact next-need calculations. Accounts & pricing opens actual wage/retail payments, observed food and fiscal detail. Back retains the town and prior workspace. Missing stock and unaffordable available stock are different constraints.",
-        "Modern circulation towns review accounts every four days before public production. Only ready public work can trigger a payroll levy, and households keep twice their next essential food budget. Otherwise food relief requires actual food on the shelf and protects upcoming public payroll. Each direction is limited to the shortfall, 12 coins and 10% of the payer's unreserved cash. The town screen shows recorded reserves, reason, totals and next review. No money or food is created."
+        "Standard new games use zero local income. In the separate development trial, each resident present at the start of the day receives 0.16 coins before shopping, even if they also earn wages. No industrial jobs are created by this income. New arrivals first earn it here tomorrow. A save from before local income keeps its zero rate.",
+        "Households shop with savings and actual receipts. Each company pays for inputs, construction and private staff from its own cash. The public treasury and the outside trading authority also have limited funds.",
+        "Public sites hire for useful work with available inputs and room for every output. Their wages reach households before shopping, independently of civic funds. Public and private employers compete for the same workers. Everyone hired earns their wage, even if work is later blocked.",
+        "Households pay the current ask and consume the purchased stock. A paid job can support more spending. A missing basic good can stop spending on extras.",
+        "A town pays immediately for the goods it accepts. Its civic fund can help residents afford available food. An empty civic fund cannot veto an ordinary sale or a public job.",
+        "Open Economy for local income, earned wages, actual spending, savings and industrial employment. People & money shows the rate per resident and food relief. Needs & coverage separates missing goods from goods residents cannot afford.",
+        "Every four days the town reviews the cost of available food and can offer limited relief. No available food means no food relief. In legacy saves the market still funds public wages."
       ],
       "relatedIds": [
         "help_liquidity",
@@ -360,13 +358,12 @@
     {
       "id": "help_city_needs",
       "name": "Food, furniture and municipal use",
-      "description": "Different consumers need different goods on explicit schedules.",
+      "description": "Residents compare goods within four shared budgets every day.",
       "paragraphs": [
-        "Bread is the essential household good, due every four days. The current economy uses exact proportional quantities: population 10 needs 0.50, 15 needs 0.75, 20 needs 1.00, 21 needs 1.05 and 30 needs 1.50 Bread. Retail buys only actual affordable stock.",
-        "Essentials run before luxuries. Furniture is an infrequent durable household need: one per 80 residents every 24 days when sustained welfare enables it. V2 rounds upward; v3 is proportional with exact residual carry. Luxury spending reserves the exact current price of the next Bread need and cannot spend an unlimited future income.",
-        "Municipal Planks are a separate public own-use sink every 12 days. They move no cash to a fictional buyer. Grain, Flour and Logs are industrial inputs and traded goods, not household staples in this model.",
-        "Food coverage estimates physical stock divided by scheduled eligible household demand; it is not a guaranteed spending forecast. Goods without household demand show not applicable. Stock-only pricing remains the baseline. Experimental coverage pricing derives bounded stock targets from a seven-day need horizon constrained by actual household funds. Effective pricing parameters stay fixed until the next daily boundary; marginal bid/ask prices still respond to every inventory change.",
-        "The town inspector and Economy show next Bread due day and exact prospective quantity at current population, including the saved fractional demand remainder. Compare it with current public stock; the separate retail preview uses current quotes and household money. Awaiting first need means no meal has yet been observed. These read-only facts do not promise future stock, funds or prices."
+        "Residents first seek 0.16 reference coins of Food and 0.04 of Everyday goods per person. They pay local prices. Missing Food still lets them buy Everyday basics.",
+        "Both basics must be covered before extra spending. Remaining money is shared in proportion to unmet desires across Food, Everyday, Comfort and Luxury. Unspent money stays in town savings. Furniture competes with Beer and Wine for Comfort spending.",
+        "Residents prefer a lower ask relative to the reference price. The first pass allows up to two thirds of the stage target from one good. The second can use any remaining stock. A substitute can cover the entire need.",
+        "Planks used by the town are a separate municipal expense in goods. Nobody earns a retail payment for this use."
       ],
       "relatedIds": [
         "help_city_accounts",
@@ -378,12 +375,12 @@
     {
       "id": "help_city_welfare",
       "name": "Population, prosperity and recovery",
-      "description": "Sustained paid food and purchasing power shape bounded city welfare.",
+      "description": "Food, Everyday essentials and paid employment all matter.",
       "paragraphs": [
-        "Prosperity is a 0 to 100 indicator, not a cash or price multiplier. Up to six recent scheduled food opportunities, including failures to buy, supply a paid-fulfillment share. Current household cash is compared with a reserve benchmark for the next Bread need, priced exactly using current parameters and a hypothetical shelf containing at least that need. This is not a future availability or price promise. Three parts fulfillment and one part purchasing power set the target; prosperity moves toward it by at most three points per observation.",
-        "Furniture demand turns on after three consecutive qualifying observations with prosperity at least 65 and full food plus an affordable next-need reserve. It turns off after three consecutive observations with prosperity at most 40 or purchasing power below 25 percent. This hysteresis prevents daily threshold flicker; demand remains subject to real stock and budgets.",
-        "Population reviews occur every 12 days after six food observations. At most one resident is gained after sustained adequate food and prosperity at least 65, or lost after sustained severe deprivation and prosperity at most 35. Generated bounds are 10 to 80. New population changes subsequent desired need, not past records.",
-        "A city can keep household money yet decline because food is absent; another may have food but no purchasing power. Production inputs, payroll, market buying power and transport can all stall a chain. The model has no guaranteed long-run equilibrium. Grand Commission welfare cards test sustained paid food against the declared baseline, not a one-time shipment."
+        "Half the population, rounded down, can work. A tight labour market pushes tomorrow's wages higher. Only real funded positions count.",
+        "Weekly reviews check whether each day covered 95% of basic Food, 85% of basic Everyday demand and 90% of available workers. Distressed households can move with their savings to healthier towns with openings.",
+        "Wealth starts from the town's initial prosperity. After 28 days, local income and earned wages per resident, savings and both basic coverage rates determine wealth. The prosperity display uses 20 points per wealth level.",
+        "Even a wealthy town can stop buying Jewelry if basic goods disappear, the residents run out of money or a competing luxury offers better value."
       ],
       "relatedIds": [
         "help_city_needs",
@@ -395,12 +392,12 @@
     {
       "id": "help_exact_units",
       "name": "Fractional goods and exact coins",
-      "description": "V3 households buy proportional quantities while ships carry whole cargo units.",
+      "description": "Towns trade fractions and ships carry whole crates.",
       "paragraphs": [
-        "Expanding Economy v3 stores 10,000 physical subunits per good and 10,000 monetary subunits per coin. Displays format those integers; they never change balances. Canonical recipes execute complete batches at this scale. For example, consuming 0.75 Bread from a shelf holding 2.00 leaves exactly 1.25.",
+        "Expanding Economy v3 stores 10,000 physical subunits per good and 10,000 monetary subunits per coin. Displays format those integers; they never change balances. Each operating day settles the staffed share that fits available stock and storage. For example, consuming 0.75 Bread from a shelf holding 2.00 leaves exactly 1.25.",
         "A ship order must be a whole cargo-unit quantity. With 2.75 Bread for sale, a ship can load at most two whole Bread and leaves 0.75. Household purchases and local private storage can retain fractional stock. Capacity counts the actual combined goods once.",
         "Exact totals sum marginal inventory edges. Splitting an uninterrupted order across fractional boundaries has the same total as buying the combined quantity, while every debit equals its credit. The displayed average is informational. Unrepresentable amounts fail rather than wrap or disappear.",
-        "An authored population fraction finer than one physical subunit carries its exact residual numerator to the next due opportunity. Food observations retain actual desired, purchased, stock-short and funds-short quantities. Current and initial-population need have separate carry, so population decline cannot erase the recovery baseline."
+        "Tiny unrepresentable satisfaction balances carry over only when the next physical subunit is available and affordable. A real shortage still blocks extras."
       ],
       "relatedIds": [
         "help_prices",
@@ -412,11 +409,11 @@
     {
       "id": "help_expanding_industry",
       "name": "Expanding production chains",
-      "description": "Invest in real capacity and inspect the next finite bottleneck.",
+      "description": "Inspect potential supply and the cost of starting a business.",
       "paragraphs": [
-        "Every default world enables all current production industries. Town eligibility is generated from canonical recipe inputs and outputs. Farms cannot share a town with Mills; Mills cannot share with Bakeries; Lumber Camps cannot share with Sawmills or Bakeries; Sawmills cannot share with Furniture Workshops. These direct restrictions cover public production, allowed private construction and starter grants. Only direct dependencies are excluded.",
-        "Each owned facility has a separate schedule, enabled state, operating rate, priority, scheduling credit and production/payroll counters. Each company shares one owned stockpile and one local trading policy per town. Multiple Mills may coexist. Public and private extraction create only declared complete batch outputs; successful batches pay their full wage from the real employer.",
-        "An extra Mill expands potential Flour output. Actual results still require Grain, wages and warehouse space, then a Bakery with Flour and Logs, and actual distribution to households able to pay. Overbuilding can consume cash without improving food access. Distinguish a recorded last-attempt failure from current conditions before changing policy."
+        "A source on the map can still lack money, labour or imported inputs. Check the actual local inventories and ship route before investing.",
+        "Light sites need Planks and Tools. Many workshops also need Bricks. A mine requires Rope. Deliver missing materials before attempting to build.",
+        "A new factory and a Trading Depot extend the same town store. Local transfers preserve material cost. Warehouse procurement and sales use real cash."
       ],
       "relatedIds": [
         "farm",
@@ -432,13 +429,13 @@
     {
       "id": "help_royal_economy",
       "name": "External trade and the public Royal Mint",
-      "description": "Finite outside purchases import cash; bounded Silver-backed issuance creates it.",
+      "description": "Compare a limited Silver exchange with ordinary sales and funded contracts.",
       "paragraphs": [
         "The external authority has one visible finite account. A contract specifies goods, whole-unit quantity, harbor, payment and deadline. You must own and physically deliver its cargo there. Delivered goods leave the region; payment moves existing authority cash into the company. Completed quantities and spent funds never refill on expiry.",
-        "A generated harbor hosts the public Royal Mint, separated from Silver-producing towns. Commissioning pays the treasury once and starts its explicit construction delay. The institution belongs to the region and never counts as Company Value. Silver must arrive through real shipping.",
-        "An active ready Mint accepts one physically delivered Silver from the selected docked owned ship. That metal enters the public reserve and cannot be used twice. The authored batch creates 80 coins, paying 60 to the supplier and 20 to the treasury, with four days between batches and at most 24 batches. Silver material basis and Mint receipts remain separate from ordinary sale margin.",
-        "The treasury can buy a bounded real quantity of delivered Planks only while funded. Commission and minted public shares are actual treasury funds, not an unlimited credit line. Regional cash counts markets, households, companies and treasury. All-account cash also counts the outside authority. Only recorded Mint issuance increases all-account money.",
-        "Bread and Furniture purchases move existing household cash to markets and consume actual goods. Neither creates nor destroys coins. Extra money cannot replace missing Grain, Flour, Logs, employers or voyages."
+        "Commission the public Mint for 400 coins. It opens after four days in a town separate from the Silver source. The region owns it. Ship real Silver there to make an exchange.",
+        "The Mint takes one Silver from a docked player ship. Each exchange issues 120 coins, paying 95 to you and 25 to the treasury. Wait four days between exchanges. Sixteen exchanges use the full 1,920 coins. Compare an ordinary sale or making Jewelry first.",
+        "The treasury can buy a limited quantity of delivered Planks while funds last. It receives the commission and its public share of each exchange.",
+        "Public wages, local income and ordinary sales also bring money into circulation. Company purchases from markets and household spending take money out. None of these payments can replace missing materials, workers or ships."
       ],
       "relatedIds": [
         "silver",
@@ -455,7 +452,7 @@
       "name": "Commission and direct a fleet",
       "description": "A configurable fleet of owned ships share cash but keep separate cargo and routes.",
       "paragraphs": [
-        "The configured fleet limit defaults to three ships including the starting vessel. The generated shipyard charges 500 coins and consumes four real local-market Planks. Of that payment, 460 goes to the market and 40 to local households for labor. Construction takes four economic days and creates an empty ten-unit ship at that harbor. With default specialization, the shipyard cannot share a town with hull-material production; it uses imported Planks.",
+        "The shipwright needs a complete bill and cash. Select the Small, Large or Full-only Ocean bill and inspect the missing goods. Each uses the current ten-slot commissioned hull. The price includes labour. Delivery takes four days.",
         "Pending orders count toward the configured fleet limit (three by default) and retain paid capital in Company Value. Missing company cash or actual market Planks prevents the order without partial payment or a phantom ship. Private-factory Ascension timing is separate from this shipbuilding schedule.",
         "Select the intended owned ship before trading, sailing, transfer or route editing. All ships share one company account, but each has its own cargo, position, policy and enabled state. Player itineraries retain an exact stop/action/pass and daily budget. Ships act in stable priority and ID order through one atomic day; one ship cannot load another ship's cargo.",
         "Fleet lists owned ships beside the map and selected-ship inspector. Cargo, dock or ETA, route and next instruction or wait reason remain visible; Committed activity reveals the cursor, daily work budget and last reason. Route planner separates plotting towns, editing stop orders, reviewing and applying. Starting or pausing route execution is separate. Company / shipwright opens purchases and public services. Inspection never changes route enablement, cargo, funds or time."
@@ -474,7 +471,7 @@
       "paragraphs": [
         "V3 Company Value equals company cash plus reference value of every owned cargo and warehouse good, completed ships and factories, and paid pending ship or facility capital. Every store and asset appears once. Reference prices are stable authored values, not a promise that a finite local market will buy everything.",
         "Starter goods and operational grants have positive reference value where appropriate but zero historical paid basis. FIFO paid basis is not added again to Company Value. Moving goods between owned stores neither creates value nor realizes a sale.",
-        "A ship is valued at 50 coins per whole capacity unit. Facilities use their authored replacement construction cost. A paid pending order is replaced by its completed asset at completion, without double counting. The public Mint, treasury, households and other companies are excluded.",
+        "Starting ships are valued at 50 coins per slot. Completed ship orders and facilities use the reference value of their materials plus the construction cash. A paid pending order is replaced by its completed asset at completion, without double counting. The public Mint, treasury, households and other companies are excluded.",
         "Cash pays orders and wages now. Realized material margin is actual sale revenue less released FIFO material basis; operating surplus after wages also subtracts all paid wages, including wages for held output. Mint receipts, surrendered Silver basis and public commissions are shown separately. Company Value change is not realized profit or liquidation proceeds."
       ],
       "relatedIds": [
@@ -490,8 +487,8 @@
       "description": "Local explicit saves preserve an economic run; retry starts its identity fresh.",
       "paragraphs": [
         "Save explicitly to one of three local slots. Continue or Load restores a current Expanding Economy v3 Grand Commission or Sandbox run without advancing time. Saves are local; there is no cloud recovery.",
-        "Save files require schema11, circulation1, storage2 and itinerary1. The current format preserves adaptive company portfolios, planned freight and economic observations. A failed load preserves the active run.",
-        "Saves retain exact identity and drafted goals, accounts, fractional stock and demand residuals, FIFO lots, every voyage and route cursor/budget, pending construction, household history, fees, contracts, Mint and public treasury. Terminal outcomes remain frozen. Factory rate/priority and admitted scheduling phase, plus town warehouse Buy/Sell rules and counters, resume exactly.",
+        "New games use schema 13. A supported schema 12 game continues under its original market cash and public payroll rules. Comparison-only saves cannot be played here. Keep separate slots for different runs.",
+        "Saves retain exact identity and drafted goals, accounts, fractional stock and demand residuals, FIFO lots, every voyage and route cursor/budget, pending construction, household history, fees, contracts, Mint and public treasury. Terminal outcomes remain frozen. Factory rate, priority, recipe and fractional work, plus town warehouse Buy/Sell rules and counters, resume exactly.",
         "Complete validation precedes session replacement. Unsupported versions, damage or inconsistent state show an error and preserve the active world, selection and playback. Retry starts the original identity fresh. Text size remains an independent preference."
       ],
       "relatedIds": [
@@ -511,9 +508,9 @@
       "paragraphs": [
         "Grand Commission is the default scored Expanding Economy v3 choice. Review all generated towns, actual sea routes and building capabilities first. Then choose one of up to three feasible distinct cards in each of four rounds: Navigation/Fleet, Production/Industry, Markets/Commerce and Civic/Capital. Each category filters its candidate templates against generated capabilities. Backtracking preserves offers and never advances time. Review all four selections before Begin.",
         "All four selected cards must be satisfied together by the configured deadline (day 720 by default), with at least 100 liquid company coins. Completed visits and actual production are permanent evidence; signed net sales, current facilities, cash, Company Value and recent paid-food conditions can become unmet. Each card shows its least-complete condition rather than hiding a blocker behind an average.",
-        "A New Industry needs an operational private Mill and Bakery in different towns, with a funded completed batch in each exact site. Default specialization prevents a Mill and Bakery from sharing a town. Pending construction, missing inputs, unfunded payroll, public output and purchased stock are not private production.",
+        "A New Industry needs an operational private Mill and Bakery in different towns, with actual paid production in each of those sites. Default specialization prevents a Mill and Bakery from sharing a town. Pending construction, missing inputs, unfunded payroll, public output and purchased stock are not private production.",
         "Destination commerce counts your company's actual sales minus purchases of the named good at the named town, for ship and private warehouse market trades. Buying four Flour and reselling those four locally earns zero; a later buyback can reverse imported delivery credit. NPC trades, quotes and unsold cargo do not count. Navigation records actual owned-ship docks and arrivals; a new second ship must sail beyond its shipyard to earn its second visit.",
-        "The navigation choices require visits to every generated town, three named role towns, a second ship visiting two towns, or three towns plus a positive remote net sale. Industry choices require distinct-town funded Mill/Bakery batches, a Lumber Camp/Sawmill with four private Planks, a Sawmill/Workshop with two private Furniture, or two-town Bakeries with four private Bread. Commerce requires four net Bread, Planks or Flour at the resolved destination, or 100 coins in finite external contract receipts.",
+        "The navigation choices require visits to every generated town, three named role towns, a second ship visiting two towns, or three towns plus a positive remote net sale. Industry choices require paid production by a Mill and Bakery in different towns, a Lumber Camp/Sawmill with four private Planks, a Sawmill/Workshop with two private Furniture, or two-town Bakeries with four private Bread. Commerce requires four net Bread, Planks or Flour at the resolved destination, or 100 coins in finite external contract receipts.",
         "Civic choices require a company-commissioned public Mint and one physical Silver issuance; recovery-town food coverage of 80 percent across six recent opportunities plus prosperity 50; Company Value growth of 100 coins with 100 cash; or two funded public-works Planks plus six recent food opportunities at 60 percent. Food uses actual paid consumption against the greater current and initial-population need. Deliveries alone are not meals, and welfare may fall again.",
         "Open Objectives from play, pause or results for compact current/target values, completion bars and Current/Cumulative markers. Cumulative evidence stays earned; current conditions can fall again. Each card's Details & blockers retains the full explanation, actual facility identifiers and reasons. Cash floor and deadline stay visible. Journal inspection pauses playback, and zero-clamped bars never erase a negative net balance.",
         "Mission draft version 2 and its exact four resolved cards are part of run identity. The same seed and configuration keep the same offers regardless of charter, pricing, Ascension or earlier choices, without changing the economic world. Save/Continue restores the current plan and progress exactly; Retry Same World starts that same commission fresh. Explicit reroll returns to a new preview."
@@ -534,13 +531,13 @@
       "paragraphs": [
         "Open Route planner from Fleet, the selected owned ship's inspector or Harbor. Plot two to four unique towns on the route chart, reorder or remove stops, then choose Set stop orders. A stop's Sell / Buy / Unload / Load grid opens an inline editor for each commodity/action. Save order edits only the draft; Cancel keeps the previous instruction. Review route and Apply route assign the whole validated plan. Each stop still permits one to eight ordered actions, at most 24 total. Drafting and inspection spend no stock, cash or time.",
         "Buy and Sell exchange the named good with the public market for its exact bulk price. Load and Unload transfer owned stock between the actual docked ship and its company town stock without payment. Company storage requires an owned facility or a completed Trading Depot, but you can apply the plan before building. Missing storage skips or waits as configured; later facility or depot construction lets the unchanged route use the real store. A route never creates goods, storage or buildings. Different goods can remain aboard together within the combined hold capacity; unmentioned goods are never discarded.",
-        "Every action executes once per visit, choosing the largest whole quantity between its minimum and maximum that current stock, capacity and real funds permit. Maximum is an order cap, not a hold target. A partial qualifying order advances once. Below minimum, Skip continues with no transaction; Wait keeps that exact action and stops. Earlier completed buys or transfers never repeat because another instruction waits.",
-        "Buy limits include maximum marginal ask, company cash reserve and a per-order spending cap; Sell uses a minimum marginal bid. Price zero means unrestricted and a blank spending cap means unrestricted within actual funds. Loading can preserve a fractional town-stock reserve. Maximum and minimum cargo quantities are whole units; coin and warehouse reserves support four decimal places. Remote quotes describe current conditions, not reserved future prices or permission to move goods.",
+        "The ship executes each order once per visit at the largest whole quantity allowed by current stock, space, local demand, price limits and your cash. A sale above or at the minimum can leave unsold cargo aboard. Below minimum, Skip advances without a transaction. Wait keeps that order in place. Earlier orders stay complete.",
+        "Buy limits include maximum marginal ask, company cash reserve and a per-order spending cap; Sell uses a minimum marginal bid. Price zero means unrestricted and a blank spending cap means unrestricted within actual funds. Loading can preserve a fractional town-stock reserve. Maximum and minimum cargo quantities are whole units; coin and warehouse reserves support four decimal places. A Sell estimate shows what the town would pay now if you arrived with the cargo. A minimum quantity or price can rule out a sale. The ship rechecks its actual cargo and the offer when it docks.",
         "Each ship can use eight itinerary operations per economic day, counting successful orders, intentional skips and departure. Eight commands can leave departure for tomorrow. Repeated Run dockside actions, pause and save/load cannot reset this budget. Ships keep the ordinary priority and ID order, real voyages and shared company cash; a blocked ship does not prevent the other ships from acting.",
         "Apply route assigns the reviewed draft and leaves actions paused; Start route enables execution separately. Replacement requires a paused route, an actual dock included in the new plan, no partially completed old stop and no itinerary operations performed today. Advance a day after completed work before replacement. Viewing never requires empty cargo, applying preserves it, and equivalent reapplication keeps progress. New stops retain Unload → Sell → Load → Buy execution defaults, separate from the visual grid order. The ordered list preserves custom ordering and separate duplicate instructions.",
         "Draft Grain–Flour–Bread loop resolves the actual role towns: A unloads two Flour and two Logs and loads up to four Bread; B sells up to four Bread and buys four Grain plus two Logs; C sells four Grain and buys two Flour before returning. All orders use minimum one and Skip. Purchases retain 100 company coins and cap each order at 200. You may apply before building, but must construct the eligible Bakery and fund wages yourself for production; the example creates no stock, facilities or money.",
         "The planner shows actual dock or voyage, next stop/action, current hold and authoritative blockers; it does not predict or reserve arrival cargo. Route tools & details contains Cargo, last outcome & daily budget, the example draft, Reload saved route and Inspect harbor. Reload saved route restores the applied policy, not a run slot. The inline editor exposes price, cash and technical limits. Pass count advances when leaving the last listed stop, so an initial middle-stop pass is not a completed circuit. Harbor and Back preserve the originating context.",
-        "Schema8 retains itinerary format1 plans, exact stop/action/cycle, last outcome and daily budget across mid-stop and mid-voyage saves. Load continues the exact next work; Retry starts fresh with the same identity."
+        "Load takes only private stock. Choose Load + buy shortfall to buy the exact local balance after using owned stock above reserve. Set the maximum ask, cash reserve and spending limit. If a whole minimum shipment cannot be completed, nothing moves or changes hands."
       ],
       "relatedIds": [
         "help_shipping",
@@ -561,8 +558,9 @@
         "Bulk procurement transfers actual docked cargo to its named recipient. Recurring supply tracks separate delivery windows: each delivery earns its payment; missing a window fails the remaining agreement and its completion reward. Industrial supply credits successful production at the named public facility after your delivered inputs. Emergency relief requires your material contribution and actual paid household food fulfillment; stock on a shelf or unrelated NPC activity alone cannot complete it.",
         "Accept at most the configured active-contract limit, three by default. Accepted cash rewards reserve existing finite external funds. Ordinary market sales never complete a contract. Use the board delivery action or a Deliver contract order in an existing ship itinerary. Cargo must be aboard the actual ship at the named town; normal route capacity, Skip/Wait and daily action limits still apply. Resolved or pruned contracts automatically skip so they cannot trap a partially completed route stop.",
         "Cash, a time-limited local handling-fee privilege and infrastructure access are different rewards. Privileges affect real transactions and expire on their displayed terms. Access cannot bypass a town’s structural production constraints. Completed or failed commitments remain inspectable in bounded history; failure forfeits the remaining opportunity, not an undisclosed penalty.",
-        "Public Industry Commissions consume contributed money and construction materials, then add a real public facility with the canonical recipe, production interval, input requirements and market-funded wages. Trading Depots create finite company storage without a factory. Both accept partial contributions; the contribution is a real irreversible investment, and completion creates no free goods or cash. Choose Start project, then select Selected ship cargo or Local company warehouse, enter material units and coins, review the exact contribution, and choose Contribute. Money can be invested with material units set to zero.",
-        "A completed depot uses ordinary warehouse buying/selling, FIFO, ship loading/unloading and automation. Save preserves accepted funding, current recurring windows, evidence, partial investments, completed infrastructure and privileges exactly; loading never repeats a payment or contribution."
+        "Public Industry Commissions consume contributed money and construction materials, then add a real public facility with the canonical daily recipe, input requirements and public wages for useful work. Trading Depots create finite company storage without a factory. Both accept partial contributions; the contribution is a real irreversible investment, and completion creates no free goods or cash. Choose Start project, then select Selected ship cargo or Local company warehouse, enter material units and coins, review the exact contribution, and choose Contribute. Money can be invested with material units set to zero.",
+        "A completed depot uses ordinary warehouse buying/selling, FIFO, ship loading/unloading and automation. Save preserves accepted funding, current recurring windows, evidence, partial investments, completed infrastructure and privileges exactly; loading never repeats a payment or contribution.",
+        "A multi-good bill requests one line at a time. Check the outstanding good before each delivery. A public workshop consumes its actual kit. A local depot uses the Warehouse bill and extends your pooled store."
       ],
       "relatedIds": [
         "help_cargo_itineraries",

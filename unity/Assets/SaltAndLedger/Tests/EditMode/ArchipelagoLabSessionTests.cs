@@ -34,8 +34,9 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
         [Test]
-        public void InstantTradingUpdatesStateAndPricesWithoutProductionOrDays()
+        public void LegacyInstantTradingUpdatesStateAndPricesWithoutProductionOrDays()
         {
+            session.StartRun(new RunIdentity(null, RunScenario.MerchantCharter, model: SettlementModel.A));
             var before = session.Snapshot;
             var port = session.Player.DockedPortId;
             var quote = before.GetMarketQuote(port, "logs");
@@ -86,8 +87,9 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
         [Test]
-        public void ConfiguredVoyageArrivesAfterWholeDaysAndAllowsImmediateTrade()
+        public void LegacyConfiguredVoyageArrivesAfterWholeDaysAndAllowsImmediateTrade()
         {
+            session.StartRun(new RunIdentity(null, RunScenario.MerchantCharter, model: SettlementModel.A));
             session.Trade(TradeDirection.Buy, "logs", 20000);
             var days = session.Snapshot.TravelDays(session.Player.Id, GeneratedWorldFixture.Destination(session.Snapshot));
             session.SelectShip(session.Player.Id);
@@ -158,14 +160,31 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
 
-        [Test]
-        public void ScheduledEconomyAndNpcMovementAreObservedFromStructuredResults()
+        [TestCase(SettlementModel.A)]
+        [TestCase(SettlementModel.C)]
+        public void ScheduledEconomyAndNpcMovementAreObservedFromStructuredResults(SettlementModel model)
         {
+            session.StartRun(model == SettlementModel.A
+                ? new RunIdentity(null, RunScenario.MerchantCharter, model: model)
+                : new RunIdentity(null, RunScenario.IndustrialCharter, seed: 42, model: model));
             var first = session.NextDay();
-            Assert.That(first.Movements.Any(movement => !session.Snapshot.Ships[movement.ShipId].IsPlayer &&
-                movement.Kind == ShipMovementKind.Departure), Is.True);
+            if (model == SettlementModel.A)
+                Assert.That(first.Movements.Any(movement => !session.Snapshot.Ships[movement.ShipId].IsPlayer &&
+                    movement.Kind == ShipMovementKind.Departure), Is.True);
             Assert.That(session.Snapshot.DockedShips(session.Player.DockedPortId).Any(s => s.Id == session.Player.Id), Is.True);
             var results = Enumerable.Range(0, 5).Select(_ => session.NextDay()).ToArray();
+            if (model == SettlementModel.C)
+            {
+                // A finite buyer no longer guarantees every NPC a departure on day one.
+                var sailed = new[] { first }.Concat(results).SelectMany(step => step.Movements)
+                    .Where(m => m.Kind == ShipMovementKind.Departure).Select(m => m.ShipId);
+                var delivery = results[3].Trades.Single(t => t.PortId == "town_008" &&
+                    t.Trade.GoodId == "planks" && t.Trade.Direction == TradeDirection.Sell &&
+                    t.Trade.Outcome == TradeOutcome.Traded);
+                Assert.That(sailed, Does.Contain(delivery.ShipId));
+                Assert.That(session.Snapshot.Ships[delivery.ShipId].IsPlayer, Is.False);
+                Assert.That(results[3].After.PurchaseDemandAt(delivery.PortId, "planks").WholeLimit, Is.Zero);
+            }
             Assert.That(results.Any(result => result.Production.Any(item => item.Outcome == ScheduledProductionOutcome.Produced)), Is.True);
             Assert.That(results.Any(result => result.Consumption.Count > 0), Is.True);
             Assert.That(session.Activity.Any(item => item.Message.Contains("consumed") || item.Message.Contains("unmet demand")), Is.True);

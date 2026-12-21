@@ -494,6 +494,8 @@ namespace SaltAndLedger.UnityHost
                         point = candidate;
                         bestDistance = distance;
                     }
+                    if (float.IsPositiveInfinity(bestDistance) &&
+                        TryPackCaptions(portLabelBounds.Values.Concat(shipBounds))) break;
                 }
                 occupiedCaptions.Add(new Rect(point.x - labelWidth / 2 - 4, point.y - labelHeight / 2 - 4,
                     labelWidth + 8, labelHeight + 8));
@@ -501,6 +503,49 @@ namespace SaltAndLedger.UnityHost
                 distanceLabels[i].style.translate = new Translate(point.x - labelWidth / 2, point.y - labelHeight / 2);
             }
             MarkDirtyRepaint();
+        }
+
+        // Greedy midpoint choices can fragment the remaining room on a dense
+        // chart. Repack only the captions, keeping all hit targets fixed.
+        private bool TryPackCaptions(IEnumerable<Rect> markers)
+        {
+            const float gap = 2;
+            var visible = Enumerable.Range(0, distanceLabels.Count).Where(i => RouteIsVisible(snapshot.Routes[i])).ToArray();
+            var width = visible.Max(i => ElementWidth(distanceLabels[i], 120));
+            var height = visible.Max(i => ElementHeight(distanceLabels[i], 24));
+            var occupied = markers.OrderBy(b => b.xMin).ToList();
+            var rows = new SortedSet<float>(occupied.Select(b => b.yMax + gap)) { gap };
+            var slots = new List<Vector2>();
+            while (rows.Count > 0 && slots.Count < visible.Length)
+            {
+                var y = rows.Min;
+                rows.Remove(y);
+                if (y + height + gap > contentRect.height) break;
+                var x = gap;
+                foreach (var obstacle in occupied)
+                {
+                    if (y + height + gap <= obstacle.yMin || obstacle.yMax + gap <= y) continue;
+                    if (x + width + gap <= obstacle.xMin) break;
+                    x = Mathf.Max(x, obstacle.xMax + gap);
+                }
+                if (x + width + gap > contentRect.width) continue;
+                var slot = new Rect(x, y, width, height);
+                slots.Add(slot.center);
+                occupied.Insert(occupied.FindLastIndex(r => r.xMin <= x) + 1, slot);
+                rows.Add(y);
+                rows.Add(slot.yMax + gap);
+            }
+            if (slots.Count < visible.Length) return false;
+            foreach (var i in visible)
+            {
+                var route = snapshot.Routes[i];
+                var middle = (PortPoint(route.OriginPortId) + PortPoint(route.DestinationPortId)) / 2;
+                var point = slots.OrderBy(p => (p - middle).sqrMagnitude).First();
+                slots.Remove(point);
+                captionCenters[i] = point;
+                distanceLabels[i].style.translate = new Translate(point.x - width / 2, point.y - height / 2);
+            }
+            return true;
         }
 
         public static Rect PlacePortLabel(Vector2 anchor, Vector2 size, Rect viewport, IReadOnlyList<Rect> obstacles)
@@ -523,10 +568,11 @@ namespace SaltAndLedger.UnityHost
             if (bestDistance == 0) return best;
             foreach (var obstacle in obstacles)
             {
-                var left = obstacle.xMin - size.x / 2 - 6;
-                var right = obstacle.xMax + size.x / 2 + 6;
-                var above = obstacle.yMin - size.y / 2 - 6;
-                var below = obstacle.yMax + size.y / 2 + 6;
+                // Preserve the berth gap when a ship or town has to move off its anchor.
+                var left = obstacle.xMin - size.x / 2 - 8;
+                var right = obstacle.xMax + size.x / 2 + 8;
+                var above = obstacle.yMin - size.y / 2 - 8;
+                var below = obstacle.yMax + size.y / 2 + 8;
                 Consider(new Vector2(left, anchor.y)); Consider(new Vector2(right, anchor.y));
                 Consider(new Vector2(anchor.x, above)); Consider(new Vector2(anchor.x, below));
                 Consider(new Vector2(left, above)); Consider(new Vector2(right, above));

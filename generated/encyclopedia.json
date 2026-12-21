@@ -4,13 +4,40 @@
   "sourceHelpSchemaVersion": 1,
   "goods": [
     {
+      "id": "beer",
+      "name": "Beer",
+      "description": "Drink",
+      "wikiPath": "reference/goods/beer.md",
+      "paragraphs": [
+        "Production sources: Brew beer (Brewery): 1.4 Grain → 1 Beer.",
+        "Used by: None defined.",
+        "Drink. Comfort. Reference price 28 coins per crate."
+      ],
+      "relatedIds": [
+        "brew_beer",
+        "brewery",
+        "grain"
+      ],
+      "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "brew_beer"
+      ],
+      "relatedBuildingIds": [
+        "brewery"
+      ],
+      "relatedGoodIds": [
+        "grain"
+      ]
+    },
+    {
       "id": "bread",
       "name": "Bread",
-      "description": "Finished food baked from flour using logs as fuel.",
+      "description": "Staple",
       "wikiPath": "reference/goods/bread.md",
       "paragraphs": [
-        "Production sources: Bake bread (Bakery): 1 Flour + 1 Logs → 2 Bread.",
-        "Used by: None defined."
+        "Production sources: Bake bread (Bakery): 1 Flour + 0.15 Logs → 1 Bread.",
+        "Used by: None defined.",
+        "Staple. Food. Reference price 39 coins per crate. Also used for Naval expedition, Famine relief."
       ],
       "relatedIds": [
         "bake_bread",
@@ -31,13 +58,276 @@
       ]
     },
     {
+      "id": "bricks",
+      "name": "Bricks",
+      "description": "Building material",
+      "wikiPath": "reference/goods/bricks.md",
+      "paragraphs": [
+        "Production sources: Fire bricks (Brickworks): 1.45 Clay + 0.3 Logs → 1.25 Bricks.",
+        "Used by: None defined.",
+        "Building material. No household demand. Reference price 25 coins per crate. Also used for Workshop kit, Heavy Shop kit, Mine kit, Foundry kit, Fine Shop kit, Warehouse kit, Mining settlement, Merchant Guild, Harbour expansion, Town administration, Governor’s residence."
+      ],
+      "relatedIds": [
+        "brickworks",
+        "clay",
+        "fire_bricks",
+        "logs"
+      ],
+      "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "fire_bricks"
+      ],
+      "relatedBuildingIds": [
+        "brickworks"
+      ],
+      "relatedGoodIds": [
+        "clay",
+        "logs"
+      ]
+    },
+    {
+      "id": "cheese",
+      "name": "Cheese",
+      "description": "Processed food",
+      "wikiPath": "reference/goods/cheese.md",
+      "paragraphs": [
+        "Production sources: Make cheese (Cheesemaker): 1.3 Milk + 0.12 Salt → 0.6 Cheese.",
+        "Used by: None defined.",
+        "Processed food. Food. Reference price 52 coins per crate. Also used for Famine relief, Royal banquet."
+      ],
+      "relatedIds": [
+        "cheesemaker",
+        "make_cheese",
+        "milk",
+        "salt"
+      ],
+      "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "make_cheese"
+      ],
+      "relatedBuildingIds": [
+        "cheesemaker"
+      ],
+      "relatedGoodIds": [
+        "milk",
+        "salt"
+      ]
+    },
+    {
+      "id": "clay",
+      "name": "Clay",
+      "description": "Mineral",
+      "wikiPath": "reference/goods/clay.md",
+      "paragraphs": [
+        "Production sources: Dig clay (Clay Pit): No tradeable inputs → 1.5 Clay.",
+        "Used by: Fire bricks (Brickworks): 1.45 Clay + 0.3 Logs → 1.25 Bricks.; Throw pottery (Pottery Shop): 1.03 Clay + 0.3 Logs → 0.8 Pottery.",
+        "Mineral. No household demand. Reference price 10 coins per crate."
+      ],
+      "relatedIds": [
+        "bricks",
+        "brickworks",
+        "clay_pit",
+        "dig_clay",
+        "fire_bricks",
+        "logs",
+        "pottery",
+        "pottery_shop",
+        "throw_pottery"
+      ],
+      "consumedByRecipeIds": [
+        "fire_bricks",
+        "throw_pottery"
+      ],
+      "producedByRecipeIds": [
+        "dig_clay"
+      ],
+      "relatedBuildingIds": [
+        "brickworks",
+        "clay_pit",
+        "pottery_shop"
+      ],
+      "relatedGoodIds": [
+        "bricks",
+        "logs",
+        "pottery"
+      ]
+    },
+    {
+      "id": "cloth",
+      "name": "Cloth",
+      "description": "Textile",
+      "wikiPath": "reference/goods/cloth.md",
+      "paragraphs": [
+        "Production sources: Weave hemp (Weavery): 1.25 Hemp → 0.8 Cloth.; Weave wool (Weavery): 1 Wool → 0.9 Cloth.",
+        "Used by: Dye fine garments (Tailor): 0.67 Cloth + 0.17 Dyes → 0.32 Fine Garments.; Sew clothing (Tailor): 0.69 Cloth → 0.5 Clothing.",
+        "Textile. No household demand. Reference price 42 coins per crate. Also used for Small Ship kit, Large Ship kit, Ocean Ship kit, Naval expedition, Hospital."
+      ],
+      "relatedIds": [
+        "clothing",
+        "dye_fine_garments",
+        "dyes",
+        "fine_garments",
+        "hemp",
+        "sew_clothing",
+        "tailor",
+        "weave_hemp",
+        "weave_wool",
+        "weavery",
+        "wool"
+      ],
+      "consumedByRecipeIds": [
+        "dye_fine_garments",
+        "sew_clothing"
+      ],
+      "producedByRecipeIds": [
+        "weave_hemp",
+        "weave_wool"
+      ],
+      "relatedBuildingIds": [
+        "tailor",
+        "weavery"
+      ],
+      "relatedGoodIds": [
+        "clothing",
+        "dyes",
+        "fine_garments",
+        "hemp",
+        "wool"
+      ]
+    },
+    {
+      "id": "clothing",
+      "name": "Clothing",
+      "description": "Household good",
+      "wikiPath": "reference/goods/clothing.md",
+      "paragraphs": [
+        "Production sources: Sew clothing (Tailor): 0.69 Cloth → 0.5 Clothing.",
+        "Used by: None defined.",
+        "Household good. Everyday. Reference price 85 coins per crate. Also used for Mining settlement, Equip the guard, Royal uniforms, Customs office."
+      ],
+      "relatedIds": [
+        "cloth",
+        "sew_clothing",
+        "tailor"
+      ],
+      "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "sew_clothing"
+      ],
+      "relatedBuildingIds": [
+        "tailor"
+      ],
+      "relatedGoodIds": [
+        "cloth"
+      ]
+    },
+    {
+      "id": "dyes",
+      "name": "Dyes",
+      "description": "Regional specialty",
+      "wikiPath": "reference/goods/dyes.md",
+      "paragraphs": [
+        "Production sources: Grow dyes (Dye Garden): No tradeable inputs → 0.26 Dyes.",
+        "Used by: Dye fine garments (Tailor): 0.67 Cloth + 0.17 Dyes → 0.32 Fine Garments.",
+        "Regional specialty. No household demand. Reference price 65 coins per crate. Also used for Royal uniforms, Customs office."
+      ],
+      "relatedIds": [
+        "cloth",
+        "dye_fine_garments",
+        "dye_garden",
+        "fine_garments",
+        "grow_dyes",
+        "tailor"
+      ],
+      "consumedByRecipeIds": [
+        "dye_fine_garments"
+      ],
+      "producedByRecipeIds": [
+        "grow_dyes"
+      ],
+      "relatedBuildingIds": [
+        "dye_garden",
+        "tailor"
+      ],
+      "relatedGoodIds": [
+        "cloth",
+        "fine_garments"
+      ]
+    },
+    {
+      "id": "fine_garments",
+      "name": "Fine Garments",
+      "description": "Fine textile",
+      "wikiPath": "reference/goods/fine_garments.md",
+      "paragraphs": [
+        "Production sources: Dye fine garments (Tailor): 0.67 Cloth + 0.17 Dyes → 0.32 Fine Garments.; Sew silk garments (Tailor): 0.34 Silk → 0.3 Fine Garments.",
+        "Used by: None defined.",
+        "Fine textile. Luxury. Reference price 180 coins per crate. Also used for Royal coronation, Overseas mission."
+      ],
+      "relatedIds": [
+        "cloth",
+        "dye_fine_garments",
+        "dyes",
+        "sew_silk_garments",
+        "silk",
+        "tailor"
+      ],
+      "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "dye_fine_garments",
+        "sew_silk_garments"
+      ],
+      "relatedBuildingIds": [
+        "tailor"
+      ],
+      "relatedGoodIds": [
+        "cloth",
+        "dyes",
+        "silk"
+      ]
+    },
+    {
+      "id": "fish",
+      "name": "Fish",
+      "description": "Staple",
+      "wikiPath": "reference/goods/fish.md",
+      "paragraphs": [
+        "Production sources: Catch fish (Fishery): No tradeable inputs → 0.55 Fish.",
+        "Used by: Make fish soap (Soap Works): 0.88 Fish + 0.16 Salt → 0.7 Soap.",
+        "Staple. Food. Reference price 30 coins per crate. Also used for Tan hides (optional), Naval expedition, Famine relief, Royal banquet."
+      ],
+      "relatedIds": [
+        "catch_fish",
+        "fishery",
+        "make_fish_soap",
+        "salt",
+        "soap",
+        "soap_works"
+      ],
+      "consumedByRecipeIds": [
+        "make_fish_soap"
+      ],
+      "producedByRecipeIds": [
+        "catch_fish"
+      ],
+      "relatedBuildingIds": [
+        "fishery",
+        "soap_works"
+      ],
+      "relatedGoodIds": [
+        "salt",
+        "soap"
+      ]
+    },
+    {
       "id": "flour",
       "name": "Flour",
-      "description": "Milled grain used with timber fuel to bake bread.",
+      "description": "Milled food",
       "wikiPath": "reference/goods/flour.md",
       "paragraphs": [
-        "Production sources: Mill flour (Mill): 2 Grain → 1 Flour.",
-        "Used by: Bake bread (Bakery): 1 Flour + 1 Logs → 2 Bread."
+        "Production sources: Mill flour (Mill): 1 Grain → 1 Flour.",
+        "Used by: Bake bread (Bakery): 1 Flour + 0.15 Logs → 1 Bread.",
+        "Milled food. No household demand. Reference price 23 coins per crate."
       ],
       "relatedIds": [
         "bake_bread",
@@ -67,11 +357,12 @@
     {
       "id": "furniture",
       "name": "Furniture",
-      "description": "Finished household goods manufactured from sawn planks.",
+      "description": "Household good",
       "wikiPath": "reference/goods/furniture.md",
       "paragraphs": [
-        "Production sources: Make furniture (Furniture Workshop): 2 Planks → 1 Furniture.",
-        "Used by: None defined."
+        "Production sources: Make furniture (Furniture Shop): 0.9 Planks → 0.45 Furniture.",
+        "Used by: None defined.",
+        "Household good. Comfort. Reference price 104 coins per crate. Also used for Royal coronation, Merchant Guild, Hospital, Customs office, Town administration, Royal Trading House, Governor’s residence."
       ],
       "relatedIds": [
         "furniture_workshop",
@@ -92,13 +383,17 @@
     {
       "id": "grain",
       "name": "Grain",
-      "description": "Harvested grain milled into flour for the food supply chain.",
+      "description": "Staple",
       "wikiPath": "reference/goods/grain.md",
       "paragraphs": [
-        "Production sources: Harvest grain (Farm): No tradeable inputs → 4 Grain.",
-        "Used by: Mill flour (Mill): 2 Grain → 1 Flour."
+        "Production sources: Grow grain (Grain Farm): No tradeable inputs → 1.2 Grain.",
+        "Used by: Brew beer (Brewery): 1.4 Grain → 1 Beer.; Mill flour (Mill): 1 Grain → 1 Flour.",
+        "Staple. Food. Reference price 12 coins per crate. Also used for Raise cattle (optional), Famine relief, Agricultural recovery."
       ],
       "relatedIds": [
+        "beer",
+        "brew_beer",
+        "brewery",
         "farm",
         "flour",
         "harvest_grain",
@@ -106,65 +401,497 @@
         "mill_flour"
       ],
       "consumedByRecipeIds": [
+        "brew_beer",
         "mill_flour"
       ],
       "producedByRecipeIds": [
         "harvest_grain"
       ],
       "relatedBuildingIds": [
+        "brewery",
         "farm",
         "mill"
       ],
       "relatedGoodIds": [
+        "beer",
         "flour"
+      ]
+    },
+    {
+      "id": "grapes",
+      "name": "Grapes",
+      "description": "Orchard crop",
+      "wikiPath": "reference/goods/grapes.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Production sources: Grow grapes (Vineyard): No tradeable inputs → 0.68 Grapes.",
+        "Used by: Make wine (Winery): 1.1 Grapes + 0.16 Pottery → 0.65 Wine.",
+        "Orchard crop. Food. Reference price 24 coins per crate."
+      ],
+      "relatedIds": [
+        "grow_grapes",
+        "make_wine",
+        "pottery",
+        "vineyard",
+        "wine",
+        "winery"
+      ],
+      "consumedByRecipeIds": [
+        "make_wine"
+      ],
+      "producedByRecipeIds": [
+        "grow_grapes"
+      ],
+      "relatedBuildingIds": [
+        "vineyard",
+        "winery"
+      ],
+      "relatedGoodIds": [
+        "pottery",
+        "wine"
+      ]
+    },
+    {
+      "id": "hemp",
+      "name": "Hemp",
+      "description": "Fibre",
+      "wikiPath": "reference/goods/hemp.md",
+      "paragraphs": [
+        "Production sources: Grow hemp (Hemp Farm): No tradeable inputs → 1 Hemp.",
+        "Used by: Twist rope (Ropewalk): 1.05 Hemp → 0.8 Rope.; Weave hemp (Weavery): 1.25 Hemp → 0.8 Cloth.",
+        "Fibre. No household demand. Reference price 16 coins per crate."
+      ],
+      "relatedIds": [
+        "cloth",
+        "grow_hemp",
+        "hemp_farm",
+        "rope",
+        "ropewalk",
+        "twist_rope",
+        "weave_hemp",
+        "weavery"
+      ],
+      "consumedByRecipeIds": [
+        "twist_rope",
+        "weave_hemp"
+      ],
+      "producedByRecipeIds": [
+        "grow_hemp"
+      ],
+      "relatedBuildingIds": [
+        "hemp_farm",
+        "ropewalk",
+        "weavery"
+      ],
+      "relatedGoodIds": [
+        "cloth",
+        "rope"
+      ]
+    },
+    {
+      "id": "hides",
+      "name": "Hides",
+      "description": "Joint output",
+      "wikiPath": "reference/goods/hides.md",
+      "paragraphs": [
+        "Production sources: Raise cattle (Cattle Ranch): No tradeable inputs → 0.2 Hides + 0.6 Meat.",
+        "Used by: Tan hides (Tannery): 0.45 Hides + 0.25 Salt → 0.5 Leather.",
+        "Joint output. No household demand. Reference price 24 coins per crate."
+      ],
+      "relatedIds": [
+        "cattle_ranch",
+        "leather",
+        "meat",
+        "raise_cattle",
+        "salt",
+        "tan_hides",
+        "tannery"
+      ],
+      "consumedByRecipeIds": [
+        "tan_hides"
+      ],
+      "producedByRecipeIds": [
+        "raise_cattle"
+      ],
+      "relatedBuildingIds": [
+        "cattle_ranch",
+        "tannery"
+      ],
+      "relatedGoodIds": [
+        "leather",
+        "meat",
+        "salt"
+      ]
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "description": "Metal",
+      "wikiPath": "reference/goods/iron.md",
+      "paragraphs": [
+        "Production sources: Smelt iron (Ironworks): 1.05 Iron Ore + 0.55 Logs → 0.8 Iron.",
+        "Used by: Forge tools (Tool Workshop): 0.61 Iron → 0.55 Tools.",
+        "Metal. No household demand. Reference price 60 coins per crate. Also used for Foundry kit, Large Ship kit, Ocean Ship kit, Equip the guard, Harbour expansion."
+      ],
+      "relatedIds": [
+        "forge_tools",
+        "iron_ore",
+        "ironworks",
+        "logs",
+        "smelt_iron",
+        "tool_workshop",
+        "tools"
+      ],
+      "consumedByRecipeIds": [
+        "forge_tools"
+      ],
+      "producedByRecipeIds": [
+        "smelt_iron"
+      ],
+      "relatedBuildingIds": [
+        "ironworks",
+        "tool_workshop"
+      ],
+      "relatedGoodIds": [
+        "iron_ore",
+        "logs",
+        "tools"
+      ]
+    },
+    {
+      "id": "iron_ore",
+      "name": "Iron Ore",
+      "description": "Mineral",
+      "wikiPath": "reference/goods/iron_ore.md",
+      "paragraphs": [
+        "Production sources: Mine iron ore (Iron Mine): No tradeable inputs → 1 Iron Ore.",
+        "Used by: Smelt iron (Ironworks): 1.05 Iron Ore + 0.55 Logs → 0.8 Iron.",
+        "Mineral. No household demand. Reference price 20 coins per crate."
+      ],
+      "relatedIds": [
+        "iron",
+        "iron_mine",
+        "ironworks",
+        "logs",
+        "mine_iron_ore",
+        "smelt_iron"
+      ],
+      "consumedByRecipeIds": [
+        "smelt_iron"
+      ],
+      "producedByRecipeIds": [
+        "mine_iron_ore"
+      ],
+      "relatedBuildingIds": [
+        "iron_mine",
+        "ironworks"
+      ],
+      "relatedGoodIds": [
+        "iron",
+        "logs"
+      ]
+    },
+    {
+      "id": "jewelry",
+      "name": "Jewelry",
+      "description": "Luxury craft",
+      "wikiPath": "reference/goods/jewelry.md",
+      "paragraphs": [
+        "Production sources: Set jewelry (Jeweller): 0.23 Silver → 0.16 Jewelry.",
+        "Used by: None defined.",
+        "Luxury craft. Luxury. Reference price 240 coins per crate. Also used for Royal coronation, Overseas mission."
+      ],
+      "relatedIds": [
+        "jeweller",
+        "set_jewelry",
+        "silver"
+      ],
+      "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "set_jewelry"
+      ],
+      "relatedBuildingIds": [
+        "jeweller"
+      ],
+      "relatedGoodIds": [
+        "silver"
+      ]
+    },
+    {
+      "id": "leather",
+      "name": "Leather",
+      "description": "Material",
+      "wikiPath": "reference/goods/leather.md",
+      "paragraphs": [
+        "Production sources: Tan hides (Tannery): 0.45 Hides + 0.25 Salt → 0.5 Leather.",
+        "Used by: Make shoes (Cobbler): 0.5 Leather → 0.45 Shoes.",
+        "Material. No household demand. Reference price 56 coins per crate. Also used for Smelt iron (optional), Equip the guard."
+      ],
+      "relatedIds": [
+        "cobbler",
+        "hides",
+        "make_shoes",
+        "salt",
+        "shoes",
+        "tan_hides",
+        "tannery"
+      ],
+      "consumedByRecipeIds": [
+        "make_shoes"
+      ],
+      "producedByRecipeIds": [
+        "tan_hides"
+      ],
+      "relatedBuildingIds": [
+        "cobbler",
+        "tannery"
+      ],
+      "relatedGoodIds": [
+        "hides",
+        "salt",
+        "shoes"
       ]
     },
     {
       "id": "logs",
       "name": "Logs",
-      "description": "Unprocessed timber used by the sample sawmill recipe.",
+      "description": "Timber and fuel",
       "wikiPath": "reference/goods/logs.md",
       "paragraphs": [
-        "Production sources: Harvest logs (Lumber Camp): No tradeable inputs → 2 Logs.",
-        "Used by: Bake bread (Bakery): 1 Flour + 1 Logs → 2 Bread.; Saw planks (Sawmill): 2 Logs → 1 Planks."
+        "Production sources: Fell timber (Lumber Camp): No tradeable inputs → 1.23 Logs.",
+        "Used by: Bake bread (Bakery): 1 Flour + 0.15 Logs → 1 Bread.; Fire bricks (Brickworks): 1.45 Clay + 0.3 Logs → 1.25 Bricks.; Saw planks (Sawmill): 1.5 Logs → 1 Planks.; Smelt iron (Ironworks): 1.05 Iron Ore + 0.55 Logs → 0.8 Iron.; Throw pottery (Pottery Shop): 1.03 Clay + 0.3 Logs → 0.8 Pottery.",
+        "Timber and fuel. No household demand. Reference price 15 coins per crate. Also used for Ocean Ship kit, Agricultural recovery."
       ],
       "relatedIds": [
         "bake_bread",
         "bakery",
         "bread",
+        "bricks",
+        "brickworks",
+        "clay",
+        "fire_bricks",
         "flour",
         "harvest_logs",
+        "iron",
+        "iron_ore",
+        "ironworks",
         "lumber_camp",
         "planks",
+        "pottery",
+        "pottery_shop",
         "saw_planks",
-        "sawmill"
+        "sawmill",
+        "smelt_iron",
+        "throw_pottery"
       ],
       "consumedByRecipeIds": [
         "bake_bread",
-        "saw_planks"
+        "fire_bricks",
+        "saw_planks",
+        "smelt_iron",
+        "throw_pottery"
       ],
       "producedByRecipeIds": [
         "harvest_logs"
       ],
       "relatedBuildingIds": [
         "bakery",
+        "brickworks",
+        "ironworks",
         "lumber_camp",
+        "pottery_shop",
         "sawmill"
       ],
       "relatedGoodIds": [
         "bread",
+        "bricks",
+        "clay",
         "flour",
-        "planks"
+        "iron",
+        "iron_ore",
+        "planks",
+        "pottery"
+      ]
+    },
+    {
+      "id": "meat",
+      "name": "Meat",
+      "description": "Joint output",
+      "wikiPath": "reference/goods/meat.md",
+      "paragraphs": [
+        "Production sources: Raise cattle (Cattle Ranch): No tradeable inputs → 0.2 Hides + 0.6 Meat.",
+        "Used by: None defined.",
+        "Joint output. Food. Reference price 20 coins per crate. Also used for Royal banquet."
+      ],
+      "relatedIds": [
+        "cattle_ranch",
+        "hides",
+        "raise_cattle"
+      ],
+      "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "raise_cattle"
+      ],
+      "relatedBuildingIds": [
+        "cattle_ranch"
+      ],
+      "relatedGoodIds": [
+        "hides"
+      ]
+    },
+    {
+      "id": "milk",
+      "name": "Milk",
+      "description": "Dairy staple",
+      "wikiPath": "reference/goods/milk.md",
+      "paragraphs": [
+        "Production sources: Collect milk (Dairy Farm): No tradeable inputs → 1.1 Milk.",
+        "Used by: Make cheese (Cheesemaker): 1.3 Milk + 0.12 Salt → 0.6 Cheese.",
+        "Dairy staple. Food. Reference price 14 coins per crate. Also used for Bake bread (optional)."
+      ],
+      "relatedIds": [
+        "cheese",
+        "cheesemaker",
+        "collect_milk",
+        "dairy_farm",
+        "make_cheese",
+        "salt"
+      ],
+      "consumedByRecipeIds": [
+        "make_cheese"
+      ],
+      "producedByRecipeIds": [
+        "collect_milk"
+      ],
+      "relatedBuildingIds": [
+        "cheesemaker",
+        "dairy_farm"
+      ],
+      "relatedGoodIds": [
+        "cheese",
+        "salt"
+      ]
+    },
+    {
+      "id": "olive_oil",
+      "name": "Olive Oil",
+      "description": "Household good",
+      "wikiPath": "reference/goods/olive_oil.md",
+      "paragraphs": [
+        "Production sources: Press oil (Oil Press): 1.1 Olives + 0.14 Pottery → 0.8 Olive Oil.",
+        "Used by: Blend perfume (Perfumer): 0.2 Olive Oil + 0.23 Resin + 0.1 Spices → 0.24 Perfume.; Make olive soap (Soap Works): 0.58 Olive Oil + 0.16 Salt → 0.7 Soap.",
+        "Household good. Everyday. Reference price 45 coins per crate."
+      ],
+      "relatedIds": [
+        "blend_perfume",
+        "make_olive_soap",
+        "oil_press",
+        "olives",
+        "perfume",
+        "perfumer",
+        "pottery",
+        "press_oil",
+        "resin",
+        "salt",
+        "soap",
+        "soap_works",
+        "spices"
+      ],
+      "consumedByRecipeIds": [
+        "blend_perfume",
+        "make_olive_soap"
+      ],
+      "producedByRecipeIds": [
+        "press_oil"
+      ],
+      "relatedBuildingIds": [
+        "oil_press",
+        "perfumer",
+        "soap_works"
+      ],
+      "relatedGoodIds": [
+        "olives",
+        "perfume",
+        "pottery",
+        "resin",
+        "salt",
+        "soap",
+        "spices"
+      ]
+    },
+    {
+      "id": "olives",
+      "name": "Olives",
+      "description": "Orchard crop",
+      "wikiPath": "reference/goods/olives.md",
+      "paragraphs": [
+        "Production sources: Grow olives (Olive Grove): No tradeable inputs → 0.9 Olives.",
+        "Used by: Press oil (Oil Press): 1.1 Olives + 0.14 Pottery → 0.8 Olive Oil.",
+        "Orchard crop. Food. Reference price 18 coins per crate."
+      ],
+      "relatedIds": [
+        "grow_olives",
+        "oil_press",
+        "olive_grove",
+        "olive_oil",
+        "pottery",
+        "press_oil"
+      ],
+      "consumedByRecipeIds": [
+        "press_oil"
+      ],
+      "producedByRecipeIds": [
+        "grow_olives"
+      ],
+      "relatedBuildingIds": [
+        "oil_press",
+        "olive_grove"
+      ],
+      "relatedGoodIds": [
+        "olive_oil",
+        "pottery"
+      ]
+    },
+    {
+      "id": "perfume",
+      "name": "Perfume",
+      "description": "Luxury craft",
+      "wikiPath": "reference/goods/perfume.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Production sources: Blend perfume (Perfumer): 0.2 Olive Oil + 0.23 Resin + 0.1 Spices → 0.24 Perfume.",
+        "Used by: None defined.",
+        "Luxury craft. Luxury. Reference price 194 coins per crate. Also used for Royal coronation."
+      ],
+      "relatedIds": [
+        "blend_perfume",
+        "olive_oil",
+        "perfumer",
+        "resin",
+        "spices"
+      ],
+      "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "blend_perfume"
+      ],
+      "relatedBuildingIds": [
+        "perfumer"
+      ],
+      "relatedGoodIds": [
+        "olive_oil",
+        "resin",
+        "spices"
       ]
     },
     {
       "id": "planks",
       "name": "Planks",
-      "description": "Sawn timber produced by the sample sawmill recipe.",
+      "description": "Building material",
       "wikiPath": "reference/goods/planks.md",
       "paragraphs": [
-        "Production sources: Saw planks (Sawmill): 2 Logs → 1 Planks.",
-        "Used by: Make furniture (Furniture Workshop): 2 Planks → 1 Furniture."
+        "Production sources: Saw planks (Sawmill): 1.5 Logs → 1 Planks.",
+        "Used by: Make furniture (Furniture Shop): 0.9 Planks → 0.45 Furniture.",
+        "Building material. No household demand. Reference price 35 coins per crate. Also used for Light kit, Workshop kit, Heavy Shop kit, Mine kit, Foundry kit, Fine Shop kit, Warehouse kit, Small Ship kit, Large Ship kit, Ocean Ship kit, Mining settlement, Merchant Guild, Harbour expansion, Town administration, Royal Trading House."
       ],
       "relatedIds": [
         "furniture",
@@ -190,38 +917,420 @@
       ]
     },
     {
-      "id": "silver",
-      "name": "Silver",
-      "description": "A physical precious metal extracted in v3 and shipped to the public Royal Mint. Surrendered Silver is retained in the monetary reserve.",
-      "wikiPath": "reference/goods/silver.md",
+      "id": "pottery",
+      "name": "Pottery",
+      "description": "Household good",
+      "wikiPath": "reference/goods/pottery.md",
       "paragraphs": [
-        "Available only in Expanding Economy ruleset v3.",
-        "Production sources: Mine Silver (Silver Mine): No tradeable inputs → 1 Silver.",
-        "Used by: None defined."
+        "Production sources: Throw pottery (Pottery Shop): 1.03 Clay + 0.3 Logs → 0.8 Pottery.",
+        "Used by: Make wine (Winery): 1.1 Grapes + 0.16 Pottery → 0.65 Wine.; Press oil (Oil Press): 1.1 Olives + 0.14 Pottery → 0.8 Olive Oil.",
+        "Household good. Everyday. Reference price 36 coins per crate. Also used for Royal banquet, Merchant Guild, Hospital, Governor’s residence."
       ],
       "relatedIds": [
-        "mine_silver",
-        "silver_mine"
+        "clay",
+        "grapes",
+        "logs",
+        "make_wine",
+        "oil_press",
+        "olive_oil",
+        "olives",
+        "pottery_shop",
+        "press_oil",
+        "throw_pottery",
+        "wine",
+        "winery"
+      ],
+      "consumedByRecipeIds": [
+        "make_wine",
+        "press_oil"
+      ],
+      "producedByRecipeIds": [
+        "throw_pottery"
+      ],
+      "relatedBuildingIds": [
+        "oil_press",
+        "pottery_shop",
+        "winery"
+      ],
+      "relatedGoodIds": [
+        "clay",
+        "grapes",
+        "logs",
+        "olive_oil",
+        "olives",
+        "wine"
+      ]
+    },
+    {
+      "id": "resin",
+      "name": "Resin",
+      "description": "Forest product",
+      "wikiPath": "reference/goods/resin.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Production sources: Tap resin (Resin Camp): No tradeable inputs → 0.64 Resin.",
+        "Used by: Blend perfume (Perfumer): 0.2 Olive Oil + 0.23 Resin + 0.1 Spices → 0.24 Perfume.",
+        "Forest product. No household demand. Reference price 24 coins per crate. Also used for Make furniture (optional), Ocean Ship kit."
+      ],
+      "relatedIds": [
+        "blend_perfume",
+        "olive_oil",
+        "perfume",
+        "perfumer",
+        "resin_camp",
+        "spices",
+        "tap_resin"
+      ],
+      "consumedByRecipeIds": [
+        "blend_perfume"
+      ],
+      "producedByRecipeIds": [
+        "tap_resin"
+      ],
+      "relatedBuildingIds": [
+        "perfumer",
+        "resin_camp"
+      ],
+      "relatedGoodIds": [
+        "olive_oil",
+        "perfume",
+        "spices"
+      ]
+    },
+    {
+      "id": "rope",
+      "name": "Rope",
+      "description": "Rigging",
+      "wikiPath": "reference/goods/rope.md",
+      "paragraphs": [
+        "Production sources: Twist rope (Ropewalk): 1.05 Hemp → 0.8 Rope.",
+        "Used by: None defined.",
+        "Rigging. No household demand. Reference price 35 coins per crate. Also used for Catch fish (optional), Mine kit, Small Ship kit, Large Ship kit, Ocean Ship kit, Naval expedition, Mining settlement, Harbour expansion."
+      ],
+      "relatedIds": [
+        "hemp",
+        "ropewalk",
+        "twist_rope"
       ],
       "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "twist_rope"
+      ],
+      "relatedBuildingIds": [
+        "ropewalk"
+      ],
+      "relatedGoodIds": [
+        "hemp"
+      ]
+    },
+    {
+      "id": "salt",
+      "name": "Salt",
+      "description": "Mineral",
+      "wikiPath": "reference/goods/salt.md",
+      "paragraphs": [
+        "Production sources: Harvest salt (Saltworks): No tradeable inputs → 0.8 Salt.",
+        "Used by: Make cheese (Cheesemaker): 1.3 Milk + 0.12 Salt → 0.6 Cheese.; Make fish soap (Soap Works): 0.88 Fish + 0.16 Salt → 0.7 Soap.; Make olive soap (Soap Works): 0.58 Olive Oil + 0.16 Salt → 0.7 Soap.; Tan hides (Tannery): 0.45 Hides + 0.25 Salt → 0.5 Leather.",
+        "Mineral. No household demand. Reference price 15 coins per crate. Also used for Naval expedition."
+      ],
+      "relatedIds": [
+        "cheese",
+        "cheesemaker",
+        "fish",
+        "harvest_salt",
+        "hides",
+        "leather",
+        "make_cheese",
+        "make_fish_soap",
+        "make_olive_soap",
+        "milk",
+        "olive_oil",
+        "saltworks",
+        "soap",
+        "soap_works",
+        "tan_hides",
+        "tannery"
+      ],
+      "consumedByRecipeIds": [
+        "make_cheese",
+        "make_fish_soap",
+        "make_olive_soap",
+        "tan_hides"
+      ],
+      "producedByRecipeIds": [
+        "harvest_salt"
+      ],
+      "relatedBuildingIds": [
+        "cheesemaker",
+        "saltworks",
+        "soap_works",
+        "tannery"
+      ],
+      "relatedGoodIds": [
+        "cheese",
+        "fish",
+        "hides",
+        "leather",
+        "milk",
+        "olive_oil",
+        "soap"
+      ]
+    },
+    {
+      "id": "shoes",
+      "name": "Shoes",
+      "description": "Household good",
+      "wikiPath": "reference/goods/shoes.md",
+      "paragraphs": [
+        "Production sources: Make shoes (Cobbler): 0.5 Leather → 0.45 Shoes.",
+        "Used by: None defined.",
+        "Household good. Everyday. Reference price 93 coins per crate. Also used for Equip the guard, Royal uniforms, Customs office."
+      ],
+      "relatedIds": [
+        "cobbler",
+        "leather",
+        "make_shoes"
+      ],
+      "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "make_shoes"
+      ],
+      "relatedBuildingIds": [
+        "cobbler"
+      ],
+      "relatedGoodIds": [
+        "leather"
+      ]
+    },
+    {
+      "id": "silk",
+      "name": "Silk",
+      "description": "Regional specialty",
+      "wikiPath": "reference/goods/silk.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Production sources: Reel silk (Silk Estate): No tradeable inputs → 0.16 Silk.",
+        "Used by: Sew silk garments (Tailor): 0.34 Silk → 0.3 Fine Garments.",
+        "Regional specialty. No household demand. Reference price 110 coins per crate."
+      ],
+      "relatedIds": [
+        "fine_garments",
+        "reel_silk",
+        "sew_silk_garments",
+        "silk_estate",
+        "tailor"
+      ],
+      "consumedByRecipeIds": [
+        "sew_silk_garments"
+      ],
+      "producedByRecipeIds": [
+        "reel_silk"
+      ],
+      "relatedBuildingIds": [
+        "silk_estate",
+        "tailor"
+      ],
+      "relatedGoodIds": [
+        "fine_garments"
+      ]
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "description": "Precious metal",
+      "wikiPath": "reference/goods/silver.md",
+      "paragraphs": [
+        "Production sources: Mine silver (Silver Mine): No tradeable inputs → 0.21 Silver.",
+        "Used by: Set jewelry (Jeweller): 0.23 Silver → 0.16 Jewelry.",
+        "Precious metal. No household demand. Reference price 90 coins per crate. Also used for Royal Mint."
+      ],
+      "relatedIds": [
+        "jeweller",
+        "jewelry",
+        "mine_silver",
+        "set_jewelry",
+        "silver_mine"
+      ],
+      "consumedByRecipeIds": [
+        "set_jewelry"
+      ],
       "producedByRecipeIds": [
         "mine_silver"
       ],
       "relatedBuildingIds": [
+        "jeweller",
         "silver_mine"
       ],
-      "relatedGoodIds": []
+      "relatedGoodIds": [
+        "jewelry"
+      ]
+    },
+    {
+      "id": "soap",
+      "name": "Soap",
+      "description": "Household good",
+      "wikiPath": "reference/goods/soap.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Production sources: Make fish soap (Soap Works): 0.88 Fish + 0.16 Salt → 0.7 Soap.; Make olive soap (Soap Works): 0.58 Olive Oil + 0.16 Salt → 0.7 Soap.",
+        "Used by: None defined.",
+        "Household good. Everyday. Reference price 57 coins per crate. Also used for Hospital."
+      ],
+      "relatedIds": [
+        "fish",
+        "make_fish_soap",
+        "make_olive_soap",
+        "olive_oil",
+        "salt",
+        "soap_works"
+      ],
+      "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "make_fish_soap",
+        "make_olive_soap"
+      ],
+      "relatedBuildingIds": [
+        "soap_works"
+      ],
+      "relatedGoodIds": [
+        "fish",
+        "olive_oil",
+        "salt"
+      ]
+    },
+    {
+      "id": "spices",
+      "name": "Spices",
+      "description": "Regional specialty",
+      "wikiPath": "reference/goods/spices.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Production sources: Grow spices (Spice Garden): No tradeable inputs → 0.125 Spices.",
+        "Used by: Blend perfume (Perfumer): 0.2 Olive Oil + 0.23 Resin + 0.1 Spices → 0.24 Perfume.",
+        "Regional specialty. Luxury. Reference price 135 coins per crate. Also used for Royal banquet, Overseas mission."
+      ],
+      "relatedIds": [
+        "blend_perfume",
+        "grow_spices",
+        "olive_oil",
+        "perfume",
+        "perfumer",
+        "resin",
+        "spice_garden"
+      ],
+      "consumedByRecipeIds": [
+        "blend_perfume"
+      ],
+      "producedByRecipeIds": [
+        "grow_spices"
+      ],
+      "relatedBuildingIds": [
+        "perfumer",
+        "spice_garden"
+      ],
+      "relatedGoodIds": [
+        "olive_oil",
+        "perfume",
+        "resin"
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Tools",
+      "description": "Equipment",
+      "wikiPath": "reference/goods/tools.md",
+      "paragraphs": [
+        "Production sources: Forge tools (Tool Workshop): 0.61 Iron → 0.55 Tools.",
+        "Used by: None defined.",
+        "Equipment. No household demand. Reference price 95 coins per crate. Also used for Grow grain (optional), Mill flour (optional), Fell timber (optional), Dig clay (optional), Mine iron ore (optional), Mine silver (optional), Light kit, Workshop kit, Heavy Shop kit, Mine kit, Foundry kit, Fine Shop kit, Warehouse kit, Mining settlement, Agricultural recovery, Royal Trading House."
+      ],
+      "relatedIds": [
+        "forge_tools",
+        "iron",
+        "tool_workshop"
+      ],
+      "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "forge_tools"
+      ],
+      "relatedBuildingIds": [
+        "tool_workshop"
+      ],
+      "relatedGoodIds": [
+        "iron"
+      ]
+    },
+    {
+      "id": "wine",
+      "name": "Wine",
+      "description": "Drink",
+      "wikiPath": "reference/goods/wine.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Production sources: Make wine (Winery): 1.1 Grapes + 0.16 Pottery → 0.65 Wine.",
+        "Used by: None defined.",
+        "Drink. Comfort. Reference price 66 coins per crate. Also used for Royal coronation, Royal banquet."
+      ],
+      "relatedIds": [
+        "grapes",
+        "make_wine",
+        "pottery",
+        "winery"
+      ],
+      "consumedByRecipeIds": [],
+      "producedByRecipeIds": [
+        "make_wine"
+      ],
+      "relatedBuildingIds": [
+        "winery"
+      ],
+      "relatedGoodIds": [
+        "grapes",
+        "pottery"
+      ]
+    },
+    {
+      "id": "wool",
+      "name": "Wool",
+      "description": "Fibre",
+      "wikiPath": "reference/goods/wool.md",
+      "paragraphs": [
+        "Production sources: Shear sheep (Sheep Farm): No tradeable inputs → 0.7 Wool.",
+        "Used by: Weave wool (Weavery): 1 Wool → 0.9 Cloth.",
+        "Fibre. No household demand. Reference price 24 coins per crate."
+      ],
+      "relatedIds": [
+        "cloth",
+        "shear_sheep",
+        "sheep_farm",
+        "weave_wool",
+        "weavery"
+      ],
+      "consumedByRecipeIds": [
+        "weave_wool"
+      ],
+      "producedByRecipeIds": [
+        "shear_sheep"
+      ],
+      "relatedBuildingIds": [
+        "sheep_farm",
+        "weavery"
+      ],
+      "relatedGoodIds": [
+        "cloth"
+      ]
     }
   ],
   "buildings": [
     {
       "id": "bakery",
       "name": "Bakery",
-      "description": "A building that bakes flour into bread using logs as fuel.",
+      "description": "Market town",
       "wikiPath": "reference/buildings/bakery.md",
       "paragraphs": [
-        "Bake bread (Bakery): 1 Flour + 1 Logs → 2 Bread.",
-        "Production intervals, construction availability and payments are supplied by the active scenario."
+        "Bake bread (Bakery): 1 Flour + 0.15 Logs → 1 Bread.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Market town. Employs 6 workers. Construction takes 4 Planks + 3 Bricks + 1 Tools and 425 coins."
       ],
       "relatedIds": [
         "bake_bread",
@@ -241,13 +1350,208 @@
       ]
     },
     {
+      "id": "brewery",
+      "name": "Brewery",
+      "description": "Fresh water",
+      "wikiPath": "reference/buildings/brewery.md",
+      "paragraphs": [
+        "Brew beer (Brewery): 1.4 Grain → 1 Beer.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Fresh water. Employs 5 workers. Construction takes 4 Planks + 3 Bricks + 1 Tools and 170 coins."
+      ],
+      "relatedIds": [
+        "beer",
+        "brew_beer",
+        "grain"
+      ],
+      "recipeIds": [
+        "brew_beer"
+      ],
+      "inputGoodIds": [
+        "grain"
+      ],
+      "outputGoodIds": [
+        "beer"
+      ]
+    },
+    {
+      "id": "brickworks",
+      "name": "Brickworks",
+      "description": "Kiln district",
+      "wikiPath": "reference/buildings/brickworks.md",
+      "paragraphs": [
+        "Fire bricks (Brickworks): 1.45 Clay + 0.3 Logs → 1.25 Bricks.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Kiln district. Employs 6 workers. Construction takes 6 Planks + 5 Bricks + 2 Tools and 115 coins."
+      ],
+      "relatedIds": [
+        "bricks",
+        "clay",
+        "fire_bricks",
+        "logs"
+      ],
+      "recipeIds": [
+        "fire_bricks"
+      ],
+      "inputGoodIds": [
+        "clay",
+        "logs"
+      ],
+      "outputGoodIds": [
+        "bricks"
+      ]
+    },
+    {
+      "id": "cattle_ranch",
+      "name": "Cattle Ranch",
+      "description": "Pasture",
+      "wikiPath": "reference/buildings/cattle_ranch.md",
+      "paragraphs": [
+        "Raise cattle (Cattle Ranch): No tradeable inputs → 0.2 Hides + 0.6 Meat.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Pasture. Employs 8 workers. Construction takes 4 Planks + 1 Tools and 180 coins."
+      ],
+      "relatedIds": [
+        "hides",
+        "meat",
+        "raise_cattle"
+      ],
+      "recipeIds": [
+        "raise_cattle"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "hides",
+        "meat"
+      ]
+    },
+    {
+      "id": "cheesemaker",
+      "name": "Cheesemaker",
+      "description": "Market town",
+      "wikiPath": "reference/buildings/cheesemaker.md",
+      "paragraphs": [
+        "Make cheese (Cheesemaker): 1.3 Milk + 0.12 Salt → 0.6 Cheese.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Market town. Employs 5 workers. Construction takes 4 Planks + 3 Bricks + 1 Tools and 170 coins."
+      ],
+      "relatedIds": [
+        "cheese",
+        "make_cheese",
+        "milk",
+        "salt"
+      ],
+      "recipeIds": [
+        "make_cheese"
+      ],
+      "inputGoodIds": [
+        "milk",
+        "salt"
+      ],
+      "outputGoodIds": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "clay_pit",
+      "name": "Clay Pit",
+      "description": "Clay beds",
+      "wikiPath": "reference/buildings/clay_pit.md",
+      "paragraphs": [
+        "Dig clay (Clay Pit): No tradeable inputs → 1.5 Clay.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Clay beds. Employs 7 workers. Construction takes 4 Planks + 1 Tools and 125 coins."
+      ],
+      "relatedIds": [
+        "clay",
+        "dig_clay"
+      ],
+      "recipeIds": [
+        "dig_clay"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "clay"
+      ]
+    },
+    {
+      "id": "cobbler",
+      "name": "Cobbler",
+      "description": "Market town",
+      "wikiPath": "reference/buildings/cobbler.md",
+      "paragraphs": [
+        "Make shoes (Cobbler): 0.5 Leather → 0.45 Shoes.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Market town. Employs 5 workers. Construction takes 4 Planks + 3 Bricks + 1 Tools and 210 coins."
+      ],
+      "relatedIds": [
+        "leather",
+        "make_shoes",
+        "shoes"
+      ],
+      "recipeIds": [
+        "make_shoes"
+      ],
+      "inputGoodIds": [
+        "leather"
+      ],
+      "outputGoodIds": [
+        "shoes"
+      ]
+    },
+    {
+      "id": "dairy_farm",
+      "name": "Dairy Farm",
+      "description": "Wet pasture",
+      "wikiPath": "reference/buildings/dairy_farm.md",
+      "paragraphs": [
+        "Collect milk (Dairy Farm): No tradeable inputs → 1.1 Milk.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Wet pasture. Employs 7 workers. Construction takes 4 Planks + 1 Tools and 150 coins."
+      ],
+      "relatedIds": [
+        "collect_milk",
+        "milk"
+      ],
+      "recipeIds": [
+        "collect_milk"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "milk"
+      ]
+    },
+    {
+      "id": "dye_garden",
+      "name": "Dye Garden",
+      "description": "Warm river valley",
+      "wikiPath": "reference/buildings/dye_garden.md",
+      "paragraphs": [
+        "Grow dyes (Dye Garden): No tradeable inputs → 0.26 Dyes.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Warm river valley. Employs 8 workers. Construction takes 4 Planks + 1 Tools and 235 coins."
+      ],
+      "relatedIds": [
+        "dyes",
+        "grow_dyes"
+      ],
+      "recipeIds": [
+        "grow_dyes"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "dyes"
+      ]
+    },
+    {
       "id": "farm",
-      "name": "Farm",
-      "description": "A resource-producing building that harvests grain without tradeable inputs.",
+      "name": "Grain Farm",
+      "description": "Fertile plains",
       "wikiPath": "reference/buildings/farm.md",
       "paragraphs": [
-        "Harvest grain (Farm): No tradeable inputs → 4 Grain.",
-        "Production intervals, construction availability and payments are supplied by the active scenario."
+        "Grow grain (Grain Farm): No tradeable inputs → 1.2 Grain.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Fertile plains. Employs 8 workers. Construction takes 4 Planks + 1 Tools and 275 coins."
       ],
       "relatedIds": [
         "grain",
@@ -262,13 +1566,36 @@
       ]
     },
     {
+      "id": "fishery",
+      "name": "Fishery",
+      "description": "Fishing banks",
+      "wikiPath": "reference/buildings/fishery.md",
+      "paragraphs": [
+        "Catch fish (Fishery): No tradeable inputs → 0.55 Fish.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Fishing banks. Employs 7 workers. Construction takes 4 Planks + 1 Tools and 285 coins."
+      ],
+      "relatedIds": [
+        "catch_fish",
+        "fish"
+      ],
+      "recipeIds": [
+        "catch_fish"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "fish"
+      ]
+    },
+    {
       "id": "furniture_workshop",
-      "name": "Furniture Workshop",
-      "description": "A building that manufactures furniture from planks.",
+      "name": "Furniture Shop",
+      "description": "Craft district",
       "wikiPath": "reference/buildings/furniture_workshop.md",
       "paragraphs": [
-        "Make furniture (Furniture Workshop): 2 Planks → 1 Furniture.",
-        "Production intervals, construction availability and payments are supplied by the active scenario."
+        "Make furniture (Furniture Shop): 0.9 Planks → 0.45 Furniture.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Craft district. Employs 6 workers. Construction takes 6 Planks + 5 Bricks + 2 Tools and 395 coins."
       ],
       "relatedIds": [
         "furniture",
@@ -286,13 +1613,110 @@
       ]
     },
     {
+      "id": "hemp_farm",
+      "name": "Hemp Farm",
+      "description": "Alluvial plain",
+      "wikiPath": "reference/buildings/hemp_farm.md",
+      "paragraphs": [
+        "Grow hemp (Hemp Farm): No tradeable inputs → 1 Hemp.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Alluvial plain. Employs 7 workers. Construction takes 4 Planks + 1 Tools and 145 coins."
+      ],
+      "relatedIds": [
+        "grow_hemp",
+        "hemp"
+      ],
+      "recipeIds": [
+        "grow_hemp"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "hemp"
+      ]
+    },
+    {
+      "id": "iron_mine",
+      "name": "Iron Mine",
+      "description": "Ore deposit",
+      "wikiPath": "reference/buildings/iron_mine.md",
+      "paragraphs": [
+        "Mine iron ore (Iron Mine): No tradeable inputs → 1 Iron Ore.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Ore deposit. Employs 10 workers. Construction takes 6 Planks + 4 Bricks + 2 Tools + 2 Rope and 200 coins."
+      ],
+      "relatedIds": [
+        "iron_ore",
+        "mine_iron_ore"
+      ],
+      "recipeIds": [
+        "mine_iron_ore"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "iron_ore"
+      ]
+    },
+    {
+      "id": "ironworks",
+      "name": "Ironworks",
+      "description": "Foundry district",
+      "wikiPath": "reference/buildings/ironworks.md",
+      "paragraphs": [
+        "Smelt iron (Ironworks): 1.05 Iron Ore + 0.55 Logs → 0.8 Iron.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Foundry district. Employs 10 workers. Construction takes 8 Planks + 8 Bricks + 3 Tools + 2 Iron and 145 coins."
+      ],
+      "relatedIds": [
+        "iron",
+        "iron_ore",
+        "logs",
+        "smelt_iron"
+      ],
+      "recipeIds": [
+        "smelt_iron"
+      ],
+      "inputGoodIds": [
+        "iron_ore",
+        "logs"
+      ],
+      "outputGoodIds": [
+        "iron"
+      ]
+    },
+    {
+      "id": "jeweller",
+      "name": "Jeweller",
+      "description": "Craft district",
+      "wikiPath": "reference/buildings/jeweller.md",
+      "paragraphs": [
+        "Set jewelry (Jeweller): 0.23 Silver → 0.16 Jewelry.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Craft district. Employs 4 workers. Construction takes 5 Planks + 4 Bricks + 2 Tools and 350 coins."
+      ],
+      "relatedIds": [
+        "jewelry",
+        "set_jewelry",
+        "silver"
+      ],
+      "recipeIds": [
+        "set_jewelry"
+      ],
+      "inputGoodIds": [
+        "silver"
+      ],
+      "outputGoodIds": [
+        "jewelry"
+      ]
+    },
+    {
       "id": "lumber_camp",
       "name": "Lumber Camp",
-      "description": "A resource-producing building that extracts logs without tradeable inputs.",
+      "description": "Forest",
       "wikiPath": "reference/buildings/lumber_camp.md",
       "paragraphs": [
-        "Harvest logs (Lumber Camp): No tradeable inputs → 2 Logs.",
-        "Production intervals, construction availability and payments are supplied by the active scenario."
+        "Fell timber (Lumber Camp): No tradeable inputs → 1.23 Logs.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Forest. Employs 9 workers. Construction takes 4 Planks + 1 Tools and 110 coins."
       ],
       "relatedIds": [
         "harvest_logs",
@@ -309,11 +1733,12 @@
     {
       "id": "mill",
       "name": "Mill",
-      "description": "A building that processes grain into flour.",
+      "description": "Wind or river",
       "wikiPath": "reference/buildings/mill.md",
       "paragraphs": [
-        "Mill flour (Mill): 2 Grain → 1 Flour.",
-        "Production intervals, construction availability and payments are supplied by the active scenario."
+        "Mill flour (Mill): 1 Grain → 1 Flour.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Wind or river. Employs 5 workers. Construction takes 4 Planks + 3 Bricks + 1 Tools and 280 coins."
       ],
       "relatedIds": [
         "flour",
@@ -331,13 +1756,166 @@
       ]
     },
     {
+      "id": "oil_press",
+      "name": "Oil Press",
+      "description": "Orchard district",
+      "wikiPath": "reference/buildings/oil_press.md",
+      "paragraphs": [
+        "Press oil (Oil Press): 1.1 Olives + 0.14 Pottery → 0.8 Olive Oil.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Orchard district. Employs 5 workers. Construction takes 4 Planks + 3 Bricks + 1 Tools and 170 coins."
+      ],
+      "relatedIds": [
+        "olive_oil",
+        "olives",
+        "pottery",
+        "press_oil"
+      ],
+      "recipeIds": [
+        "press_oil"
+      ],
+      "inputGoodIds": [
+        "olives",
+        "pottery"
+      ],
+      "outputGoodIds": [
+        "olive_oil"
+      ]
+    },
+    {
+      "id": "olive_grove",
+      "name": "Olive Grove",
+      "description": "Sunny slopes",
+      "wikiPath": "reference/buildings/olive_grove.md",
+      "paragraphs": [
+        "Grow olives (Olive Grove): No tradeable inputs → 0.9 Olives.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Sunny slopes. Employs 7 workers. Construction takes 4 Planks + 1 Tools and 150 coins."
+      ],
+      "relatedIds": [
+        "grow_olives",
+        "olives"
+      ],
+      "recipeIds": [
+        "grow_olives"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "olives"
+      ]
+    },
+    {
+      "id": "perfumer",
+      "name": "Perfumer",
+      "description": "Craft district",
+      "wikiPath": "reference/buildings/perfumer.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Blend perfume (Perfumer): 0.2 Olive Oil + 0.23 Resin + 0.1 Spices → 0.24 Perfume.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Craft district. Employs 5 workers. Construction takes 5 Planks + 4 Bricks + 2 Tools and 365 coins."
+      ],
+      "relatedIds": [
+        "blend_perfume",
+        "olive_oil",
+        "perfume",
+        "resin",
+        "spices"
+      ],
+      "recipeIds": [
+        "blend_perfume"
+      ],
+      "inputGoodIds": [
+        "olive_oil",
+        "resin",
+        "spices"
+      ],
+      "outputGoodIds": [
+        "perfume"
+      ]
+    },
+    {
+      "id": "pottery_shop",
+      "name": "Pottery Shop",
+      "description": "Kiln district",
+      "wikiPath": "reference/buildings/pottery_shop.md",
+      "paragraphs": [
+        "Throw pottery (Pottery Shop): 1.03 Clay + 0.3 Logs → 0.8 Pottery.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Kiln district. Employs 6 workers. Construction takes 4 Planks + 3 Bricks + 1 Tools and 185 coins."
+      ],
+      "relatedIds": [
+        "clay",
+        "logs",
+        "pottery",
+        "throw_pottery"
+      ],
+      "recipeIds": [
+        "throw_pottery"
+      ],
+      "inputGoodIds": [
+        "clay",
+        "logs"
+      ],
+      "outputGoodIds": [
+        "pottery"
+      ]
+    },
+    {
+      "id": "resin_camp",
+      "name": "Resin Camp",
+      "description": "Pine woodland",
+      "wikiPath": "reference/buildings/resin_camp.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Tap resin (Resin Camp): No tradeable inputs → 0.64 Resin.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Pine woodland. Employs 6 workers. Construction takes 4 Planks + 1 Tools and 140 coins."
+      ],
+      "relatedIds": [
+        "resin",
+        "tap_resin"
+      ],
+      "recipeIds": [
+        "tap_resin"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "resin"
+      ]
+    },
+    {
+      "id": "ropewalk",
+      "name": "Ropewalk",
+      "description": "Waterfront",
+      "wikiPath": "reference/buildings/ropewalk.md",
+      "paragraphs": [
+        "Twist rope (Ropewalk): 1.05 Hemp → 0.8 Rope.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Waterfront. Employs 5 workers. Construction takes 4 Planks + 3 Bricks + 1 Tools and 150 coins."
+      ],
+      "relatedIds": [
+        "hemp",
+        "rope",
+        "twist_rope"
+      ],
+      "recipeIds": [
+        "twist_rope"
+      ],
+      "inputGoodIds": [
+        "hemp"
+      ],
+      "outputGoodIds": [
+        "rope"
+      ]
+    },
+    {
       "id": "royal_mint",
       "name": "Royal Mint",
       "description": "The unique public v3 institution commissioned by a company. It accepts physically delivered Silver into a reserve and issues bounded currency to the supplier and treasury. It is not a private factory or a Company Value asset.",
       "wikiPath": "reference/buildings/royal_mint.md",
       "paragraphs": [
-        "Available only in Expanding Economy ruleset v3.",
-        "Production intervals, construction availability and payments are supplied by the active scenario."
+        "Check local eligibility, kit stock and cash before building."
       ],
       "relatedIds": [],
       "recipeIds": [],
@@ -345,13 +1923,36 @@
       "outputGoodIds": []
     },
     {
+      "id": "saltworks",
+      "name": "Saltworks",
+      "description": "Salt flats",
+      "wikiPath": "reference/buildings/saltworks.md",
+      "paragraphs": [
+        "Harvest salt (Saltworks): No tradeable inputs → 0.8 Salt.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Salt flats. Employs 4 workers. Construction takes 4 Planks + 1 Tools and 110 coins."
+      ],
+      "relatedIds": [
+        "harvest_salt",
+        "salt"
+      ],
+      "recipeIds": [
+        "harvest_salt"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "salt"
+      ]
+    },
+    {
       "id": "sawmill",
       "name": "Sawmill",
-      "description": "A building that can use the logs-to-planks recipe.",
+      "description": "River district",
       "wikiPath": "reference/buildings/sawmill.md",
       "paragraphs": [
-        "Saw planks (Sawmill): 2 Logs → 1 Planks.",
-        "Production intervals, construction availability and payments are supplied by the active scenario."
+        "Saw planks (Sawmill): 1.5 Logs → 1 Planks.",
+        "Check local eligibility, kit stock and cash before building.",
+        "River district. Employs 7 workers. Construction takes 6 Planks + 5 Bricks + 2 Tools and 105 coins."
       ],
       "relatedIds": [
         "logs",
@@ -369,14 +1970,59 @@
       ]
     },
     {
+      "id": "sheep_farm",
+      "name": "Sheep Farm",
+      "description": "Dry uplands",
+      "wikiPath": "reference/buildings/sheep_farm.md",
+      "paragraphs": [
+        "Shear sheep (Sheep Farm): No tradeable inputs → 0.7 Wool.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Dry uplands. Employs 8 workers. Construction takes 4 Planks + 1 Tools and 165 coins."
+      ],
+      "relatedIds": [
+        "shear_sheep",
+        "wool"
+      ],
+      "recipeIds": [
+        "shear_sheep"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "wool"
+      ]
+    },
+    {
+      "id": "silk_estate",
+      "name": "Silk Estate",
+      "description": "Mulberry groves",
+      "wikiPath": "reference/buildings/silk_estate.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Reel silk (Silk Estate): No tradeable inputs → 0.16 Silk.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Mulberry groves. Employs 10 workers. Construction takes 4 Planks + 1 Tools and 330 coins."
+      ],
+      "relatedIds": [
+        "reel_silk",
+        "silk"
+      ],
+      "recipeIds": [
+        "reel_silk"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "silk"
+      ]
+    },
+    {
       "id": "silver_mine",
       "name": "Silver Mine",
-      "description": "An eligible v3 extraction site producing Silver in complete batches, subject to actual payroll and storage limits.",
+      "description": "Silver vein",
       "wikiPath": "reference/buildings/silver_mine.md",
       "paragraphs": [
-        "Available only in Expanding Economy ruleset v3.",
-        "Mine Silver (Silver Mine): No tradeable inputs → 1 Silver.",
-        "Production intervals, construction availability and payments are supplied by the active scenario."
+        "Mine silver (Silver Mine): No tradeable inputs → 0.21 Silver.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Silver vein. Employs 8 workers. Construction takes 6 Planks + 4 Bricks + 2 Tools + 2 Rope and 240 coins."
       ],
       "relatedIds": [
         "mine_silver",
@@ -389,18 +2035,245 @@
       "outputGoodIds": [
         "silver"
       ]
+    },
+    {
+      "id": "soap_works",
+      "name": "Soap Works",
+      "description": "Workshop district",
+      "wikiPath": "reference/buildings/soap_works.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Make fish soap (Soap Works): 0.88 Fish + 0.16 Salt → 0.7 Soap.",
+        "Make olive soap (Soap Works): 0.58 Olive Oil + 0.16 Salt → 0.7 Soap.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Workshop district. Employs 6 workers. Construction takes 4 Planks + 3 Bricks + 1 Tools and 200 coins."
+      ],
+      "relatedIds": [
+        "fish",
+        "make_fish_soap",
+        "make_olive_soap",
+        "olive_oil",
+        "salt",
+        "soap"
+      ],
+      "recipeIds": [
+        "make_fish_soap",
+        "make_olive_soap"
+      ],
+      "inputGoodIds": [
+        "fish",
+        "olive_oil",
+        "salt"
+      ],
+      "outputGoodIds": [
+        "soap"
+      ]
+    },
+    {
+      "id": "spice_garden",
+      "name": "Spice Garden",
+      "description": "Warm islands",
+      "wikiPath": "reference/buildings/spice_garden.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Grow spices (Spice Garden): No tradeable inputs → 0.125 Spices.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Warm islands. Employs 9 workers. Construction takes 4 Planks + 1 Tools and 320 coins."
+      ],
+      "relatedIds": [
+        "grow_spices",
+        "spices"
+      ],
+      "recipeIds": [
+        "grow_spices"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "spices"
+      ]
+    },
+    {
+      "id": "tailor",
+      "name": "Tailor",
+      "description": "Textile district",
+      "wikiPath": "reference/buildings/tailor.md",
+      "paragraphs": [
+        "Dye fine garments (Tailor): 0.67 Cloth + 0.17 Dyes → 0.32 Fine Garments.",
+        "Sew clothing (Tailor): 0.69 Cloth → 0.5 Clothing.",
+        "Sew silk garments (Tailor): 0.34 Silk → 0.3 Fine Garments.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Textile district. Employs 5 workers. Construction takes 4 Planks + 3 Bricks + 1 Tools and 425 coins."
+      ],
+      "relatedIds": [
+        "cloth",
+        "clothing",
+        "dye_fine_garments",
+        "dyes",
+        "fine_garments",
+        "sew_clothing",
+        "sew_silk_garments",
+        "silk"
+      ],
+      "recipeIds": [
+        "dye_fine_garments",
+        "sew_clothing",
+        "sew_silk_garments"
+      ],
+      "inputGoodIds": [
+        "cloth",
+        "dyes",
+        "silk"
+      ],
+      "outputGoodIds": [
+        "clothing",
+        "fine_garments"
+      ]
+    },
+    {
+      "id": "tannery",
+      "name": "Tannery",
+      "description": "River district",
+      "wikiPath": "reference/buildings/tannery.md",
+      "paragraphs": [
+        "Tan hides (Tannery): 0.45 Hides + 0.25 Salt → 0.5 Leather.",
+        "Check local eligibility, kit stock and cash before building.",
+        "River district. Employs 6 workers. Construction takes 6 Planks + 5 Bricks + 2 Tools and 190 coins."
+      ],
+      "relatedIds": [
+        "hides",
+        "leather",
+        "salt",
+        "tan_hides"
+      ],
+      "recipeIds": [
+        "tan_hides"
+      ],
+      "inputGoodIds": [
+        "hides",
+        "salt"
+      ],
+      "outputGoodIds": [
+        "leather"
+      ]
+    },
+    {
+      "id": "tool_workshop",
+      "name": "Tool Workshop",
+      "description": "Craft district",
+      "wikiPath": "reference/buildings/tool_workshop.md",
+      "paragraphs": [
+        "Forge tools (Tool Workshop): 0.61 Iron → 0.55 Tools.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Craft district. Employs 6 workers. Construction takes 6 Planks + 5 Bricks + 2 Tools and 240 coins."
+      ],
+      "relatedIds": [
+        "forge_tools",
+        "iron",
+        "tools"
+      ],
+      "recipeIds": [
+        "forge_tools"
+      ],
+      "inputGoodIds": [
+        "iron"
+      ],
+      "outputGoodIds": [
+        "tools"
+      ]
+    },
+    {
+      "id": "vineyard",
+      "name": "Vineyard",
+      "description": "Sunny slopes",
+      "wikiPath": "reference/buildings/vineyard.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Grow grapes (Vineyard): No tradeable inputs → 0.68 Grapes.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Sunny slopes. Employs 7 workers. Construction takes 4 Planks + 1 Tools and 155 coins."
+      ],
+      "relatedIds": [
+        "grapes",
+        "grow_grapes"
+      ],
+      "recipeIds": [
+        "grow_grapes"
+      ],
+      "inputGoodIds": [],
+      "outputGoodIds": [
+        "grapes"
+      ]
+    },
+    {
+      "id": "weavery",
+      "name": "Weavery",
+      "description": "Textile district",
+      "wikiPath": "reference/buildings/weavery.md",
+      "paragraphs": [
+        "Weave hemp (Weavery): 1.25 Hemp → 0.8 Cloth.",
+        "Weave wool (Weavery): 1 Wool → 0.9 Cloth.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Textile district. Employs 6 workers. Construction takes 4 Planks + 3 Bricks + 1 Tools and 190 coins."
+      ],
+      "relatedIds": [
+        "cloth",
+        "hemp",
+        "weave_hemp",
+        "weave_wool",
+        "wool"
+      ],
+      "recipeIds": [
+        "weave_hemp",
+        "weave_wool"
+      ],
+      "inputGoodIds": [
+        "hemp",
+        "wool"
+      ],
+      "outputGoodIds": [
+        "cloth"
+      ]
+    },
+    {
+      "id": "winery",
+      "name": "Winery",
+      "description": "Orchard district",
+      "wikiPath": "reference/buildings/winery.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Make wine (Winery): 1.1 Grapes + 0.16 Pottery → 0.65 Wine.",
+        "Check local eligibility, kit stock and cash before building.",
+        "Orchard district. Employs 5 workers. Construction takes 4 Planks + 3 Bricks + 1 Tools and 200 coins."
+      ],
+      "relatedIds": [
+        "grapes",
+        "make_wine",
+        "pottery",
+        "wine"
+      ],
+      "recipeIds": [
+        "make_wine"
+      ],
+      "inputGoodIds": [
+        "grapes",
+        "pottery"
+      ],
+      "outputGoodIds": [
+        "wine"
+      ]
     }
   ],
   "recipes": [
     {
       "id": "bake_bread",
       "name": "Bake bread",
-      "description": "Bake one flour into two bread, consuming one log as fuel.",
+      "description": "Manufacturing",
       "wikiPath": "reference/recipes/bake_bread.md",
       "paragraphs": [
         "Building: Bakery. Recipe kind: transformation.",
-        "1 Flour + 1 Logs → 2 Bread.",
-        "A complete batch requires every input; a blocked batch consumes nothing."
+        "1 Flour + 0.15 Logs → 1 Bread.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Manufacturing. Rates are per fully staffed day. Optional Milk uses up to 0.4 crates for 3/20 extra yield (Core)."
       ],
       "relatedIds": [
         "bakery",
@@ -413,29 +2286,408 @@
       "inputs": [
         {
           "goodId": "flour",
-          "quantity": 1
+          "quantity": 10000
         },
         {
           "goodId": "logs",
-          "quantity": 1
+          "quantity": 1500
         }
       ],
       "outputs": [
         {
           "goodId": "bread",
-          "quantity": 2
+          "quantity": 10000
+        }
+      ]
+    },
+    {
+      "id": "blend_perfume",
+      "name": "Blend perfume",
+      "description": "Luxury",
+      "wikiPath": "reference/recipes/blend_perfume.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Building: Perfumer. Recipe kind: transformation.",
+        "0.2 Olive Oil + 0.23 Resin + 0.1 Spices → 0.24 Perfume.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Luxury. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "olive_oil",
+        "perfume",
+        "perfumer",
+        "resin",
+        "spices"
+      ],
+      "buildingId": "perfumer",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "olive_oil",
+          "quantity": 2000
+        },
+        {
+          "goodId": "resin",
+          "quantity": 2300
+        },
+        {
+          "goodId": "spices",
+          "quantity": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "perfume",
+          "quantity": 2400
+        }
+      ]
+    },
+    {
+      "id": "brew_beer",
+      "name": "Brew beer",
+      "description": "Processing",
+      "wikiPath": "reference/recipes/brew_beer.md",
+      "paragraphs": [
+        "Building: Brewery. Recipe kind: transformation.",
+        "1.4 Grain → 1 Beer.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "beer",
+        "brewery",
+        "grain"
+      ],
+      "buildingId": "brewery",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "grain",
+          "quantity": 14000
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "beer",
+          "quantity": 10000
+        }
+      ]
+    },
+    {
+      "id": "catch_fish",
+      "name": "Catch fish",
+      "description": "Agriculture",
+      "wikiPath": "reference/recipes/catch_fish.md",
+      "paragraphs": [
+        "Building: Fishery. Recipe kind: extraction.",
+        "No tradeable inputs → 0.55 Fish.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Agriculture. Rates are per fully staffed day. Optional Rope uses up to 0.07 crates for 1/4 extra yield (Core)."
+      ],
+      "relatedIds": [
+        "fish",
+        "fishery"
+      ],
+      "buildingId": "fishery",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "fish",
+          "quantity": 5500
+        }
+      ]
+    },
+    {
+      "id": "collect_milk",
+      "name": "Collect milk",
+      "description": "Agriculture",
+      "wikiPath": "reference/recipes/collect_milk.md",
+      "paragraphs": [
+        "Building: Dairy Farm. Recipe kind: extraction.",
+        "No tradeable inputs → 1.1 Milk.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Agriculture. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "dairy_farm",
+        "milk"
+      ],
+      "buildingId": "dairy_farm",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "milk",
+          "quantity": 11000
+        }
+      ]
+    },
+    {
+      "id": "dig_clay",
+      "name": "Dig clay",
+      "description": "Extraction",
+      "wikiPath": "reference/recipes/dig_clay.md",
+      "paragraphs": [
+        "Building: Clay Pit. Recipe kind: extraction.",
+        "No tradeable inputs → 1.5 Clay.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Extraction. Rates are per fully staffed day. Optional Tools uses up to 0.03 crates for 1/4 extra yield (Core)."
+      ],
+      "relatedIds": [
+        "clay",
+        "clay_pit"
+      ],
+      "buildingId": "clay_pit",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "clay",
+          "quantity": 15000
+        }
+      ]
+    },
+    {
+      "id": "dye_fine_garments",
+      "name": "Dye fine garments",
+      "description": "Luxury",
+      "wikiPath": "reference/recipes/dye_fine_garments.md",
+      "paragraphs": [
+        "Building: Tailor. Recipe kind: transformation.",
+        "0.67 Cloth + 0.17 Dyes → 0.32 Fine Garments.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Luxury. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "cloth",
+        "dyes",
+        "fine_garments",
+        "tailor"
+      ],
+      "buildingId": "tailor",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "cloth",
+          "quantity": 6700
+        },
+        {
+          "goodId": "dyes",
+          "quantity": 1700
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "fine_garments",
+          "quantity": 3200
+        }
+      ]
+    },
+    {
+      "id": "fire_bricks",
+      "name": "Fire bricks",
+      "description": "Processing",
+      "wikiPath": "reference/recipes/fire_bricks.md",
+      "paragraphs": [
+        "Building: Brickworks. Recipe kind: transformation.",
+        "1.45 Clay + 0.3 Logs → 1.25 Bricks.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "bricks",
+        "brickworks",
+        "clay",
+        "logs"
+      ],
+      "buildingId": "brickworks",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "clay",
+          "quantity": 14500
+        },
+        {
+          "goodId": "logs",
+          "quantity": 3000
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "bricks",
+          "quantity": 12500
+        }
+      ]
+    },
+    {
+      "id": "forge_tools",
+      "name": "Forge tools",
+      "description": "Manufacturing",
+      "wikiPath": "reference/recipes/forge_tools.md",
+      "paragraphs": [
+        "Building: Tool Workshop. Recipe kind: transformation.",
+        "0.61 Iron → 0.55 Tools.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Manufacturing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "iron",
+        "tool_workshop",
+        "tools"
+      ],
+      "buildingId": "tool_workshop",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "iron",
+          "quantity": 6100
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "tools",
+          "quantity": 5500
+        }
+      ]
+    },
+    {
+      "id": "grow_dyes",
+      "name": "Grow dyes",
+      "description": "Agriculture",
+      "wikiPath": "reference/recipes/grow_dyes.md",
+      "paragraphs": [
+        "Building: Dye Garden. Recipe kind: extraction.",
+        "No tradeable inputs → 0.26 Dyes.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Agriculture. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "dye_garden",
+        "dyes"
+      ],
+      "buildingId": "dye_garden",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "dyes",
+          "quantity": 2600
+        }
+      ]
+    },
+    {
+      "id": "grow_grapes",
+      "name": "Grow grapes",
+      "description": "Agriculture",
+      "wikiPath": "reference/recipes/grow_grapes.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Building: Vineyard. Recipe kind: extraction.",
+        "No tradeable inputs → 0.68 Grapes.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Agriculture. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "grapes",
+        "vineyard"
+      ],
+      "buildingId": "vineyard",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "grapes",
+          "quantity": 6800
+        }
+      ]
+    },
+    {
+      "id": "grow_hemp",
+      "name": "Grow hemp",
+      "description": "Agriculture",
+      "wikiPath": "reference/recipes/grow_hemp.md",
+      "paragraphs": [
+        "Building: Hemp Farm. Recipe kind: extraction.",
+        "No tradeable inputs → 1 Hemp.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Agriculture. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "hemp",
+        "hemp_farm"
+      ],
+      "buildingId": "hemp_farm",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "hemp",
+          "quantity": 10000
+        }
+      ]
+    },
+    {
+      "id": "grow_olives",
+      "name": "Grow olives",
+      "description": "Agriculture",
+      "wikiPath": "reference/recipes/grow_olives.md",
+      "paragraphs": [
+        "Building: Olive Grove. Recipe kind: extraction.",
+        "No tradeable inputs → 0.9 Olives.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Agriculture. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "olive_grove",
+        "olives"
+      ],
+      "buildingId": "olive_grove",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "olives",
+          "quantity": 9000
+        }
+      ]
+    },
+    {
+      "id": "grow_spices",
+      "name": "Grow spices",
+      "description": "Agriculture",
+      "wikiPath": "reference/recipes/grow_spices.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Building: Spice Garden. Recipe kind: extraction.",
+        "No tradeable inputs → 0.125 Spices.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Agriculture. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "spice_garden",
+        "spices"
+      ],
+      "buildingId": "spice_garden",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "spices",
+          "quantity": 1250
         }
       ]
     },
     {
       "id": "harvest_grain",
-      "name": "Harvest grain",
-      "description": "Harvest four grain in one extraction batch. Scheduling and stock limits belong to the scenario.",
+      "name": "Grow grain",
+      "description": "Agriculture",
       "wikiPath": "reference/recipes/harvest_grain.md",
       "paragraphs": [
-        "Building: Farm. Recipe kind: extraction.",
-        "No tradeable inputs → 4 Grain.",
-        "Extraction creates its configured output without tradeable inputs."
+        "Building: Grain Farm. Recipe kind: extraction.",
+        "No tradeable inputs → 1.2 Grain.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Agriculture. Rates are per fully staffed day. Optional Tools uses up to 0.03 crates for 1/4 extra yield (Core)."
       ],
       "relatedIds": [
         "farm",
@@ -447,19 +2699,20 @@
       "outputs": [
         {
           "goodId": "grain",
-          "quantity": 4
+          "quantity": 12000
         }
       ]
     },
     {
       "id": "harvest_logs",
-      "name": "Harvest logs",
-      "description": "Create two logs in one resource-extraction batch. Scheduling and stock limits belong to the scenario.",
+      "name": "Fell timber",
+      "description": "Extraction",
       "wikiPath": "reference/recipes/harvest_logs.md",
       "paragraphs": [
         "Building: Lumber Camp. Recipe kind: extraction.",
-        "No tradeable inputs → 2 Logs.",
-        "Extraction creates its configured output without tradeable inputs."
+        "No tradeable inputs → 1.23 Logs.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Extraction. Rates are per fully staffed day. Optional Tools uses up to 0.045 crates for 3/10 extra yield (Core)."
       ],
       "relatedIds": [
         "logs",
@@ -471,19 +2724,118 @@
       "outputs": [
         {
           "goodId": "logs",
-          "quantity": 2
+          "quantity": 12300
+        }
+      ]
+    },
+    {
+      "id": "harvest_salt",
+      "name": "Harvest salt",
+      "description": "Extraction",
+      "wikiPath": "reference/recipes/harvest_salt.md",
+      "paragraphs": [
+        "Building: Saltworks. Recipe kind: extraction.",
+        "No tradeable inputs → 0.8 Salt.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Extraction. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "salt",
+        "saltworks"
+      ],
+      "buildingId": "saltworks",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "salt",
+          "quantity": 8000
+        }
+      ]
+    },
+    {
+      "id": "make_cheese",
+      "name": "Make cheese",
+      "description": "Processing",
+      "wikiPath": "reference/recipes/make_cheese.md",
+      "paragraphs": [
+        "Building: Cheesemaker. Recipe kind: transformation.",
+        "1.3 Milk + 0.12 Salt → 0.6 Cheese.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "cheese",
+        "cheesemaker",
+        "milk",
+        "salt"
+      ],
+      "buildingId": "cheesemaker",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "milk",
+          "quantity": 13000
+        },
+        {
+          "goodId": "salt",
+          "quantity": 1200
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "cheese",
+          "quantity": 6000
+        }
+      ]
+    },
+    {
+      "id": "make_fish_soap",
+      "name": "Make fish soap",
+      "description": "Processing",
+      "wikiPath": "reference/recipes/make_fish_soap.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Building: Soap Works. Recipe kind: transformation.",
+        "0.88 Fish + 0.16 Salt → 0.7 Soap.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "fish",
+        "salt",
+        "soap",
+        "soap_works"
+      ],
+      "buildingId": "soap_works",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "fish",
+          "quantity": 8800
+        },
+        {
+          "goodId": "salt",
+          "quantity": 1600
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "soap",
+          "quantity": 7000
         }
       ]
     },
     {
       "id": "make_furniture",
       "name": "Make furniture",
-      "description": "Manufacture one furniture from two planks.",
+      "description": "Manufacturing",
       "wikiPath": "reference/recipes/make_furniture.md",
       "paragraphs": [
-        "Building: Furniture Workshop. Recipe kind: transformation.",
-        "2 Planks → 1 Furniture.",
-        "A complete batch requires every input; a blocked batch consumes nothing."
+        "Building: Furniture Shop. Recipe kind: transformation.",
+        "0.9 Planks → 0.45 Furniture.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Manufacturing. Rates are per fully staffed day. Optional Resin uses up to 0.13 crates for 1/15 extra yield (Later)."
       ],
       "relatedIds": [
         "furniture",
@@ -495,25 +2847,131 @@
       "inputs": [
         {
           "goodId": "planks",
-          "quantity": 2
+          "quantity": 9000
         }
       ],
       "outputs": [
         {
           "goodId": "furniture",
-          "quantity": 1
+          "quantity": 4500
+        }
+      ]
+    },
+    {
+      "id": "make_olive_soap",
+      "name": "Make olive soap",
+      "description": "Processing",
+      "wikiPath": "reference/recipes/make_olive_soap.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Building: Soap Works. Recipe kind: transformation.",
+        "0.58 Olive Oil + 0.16 Salt → 0.7 Soap.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "olive_oil",
+        "salt",
+        "soap",
+        "soap_works"
+      ],
+      "buildingId": "soap_works",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "olive_oil",
+          "quantity": 5800
+        },
+        {
+          "goodId": "salt",
+          "quantity": 1600
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "soap",
+          "quantity": 7000
+        }
+      ]
+    },
+    {
+      "id": "make_shoes",
+      "name": "Make shoes",
+      "description": "Manufacturing",
+      "wikiPath": "reference/recipes/make_shoes.md",
+      "paragraphs": [
+        "Building: Cobbler. Recipe kind: transformation.",
+        "0.5 Leather → 0.45 Shoes.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Manufacturing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "cobbler",
+        "leather",
+        "shoes"
+      ],
+      "buildingId": "cobbler",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "leather",
+          "quantity": 5000
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "shoes",
+          "quantity": 4500
+        }
+      ]
+    },
+    {
+      "id": "make_wine",
+      "name": "Make wine",
+      "description": "Processing",
+      "wikiPath": "reference/recipes/make_wine.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Building: Winery. Recipe kind: transformation.",
+        "1.1 Grapes + 0.16 Pottery → 0.65 Wine.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "grapes",
+        "pottery",
+        "wine",
+        "winery"
+      ],
+      "buildingId": "winery",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "grapes",
+          "quantity": 11000
+        },
+        {
+          "goodId": "pottery",
+          "quantity": 1600
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "wine",
+          "quantity": 6500
         }
       ]
     },
     {
       "id": "mill_flour",
       "name": "Mill flour",
-      "description": "Mill two grain into one flour.",
+      "description": "Processing",
       "wikiPath": "reference/recipes/mill_flour.md",
       "paragraphs": [
         "Building: Mill. Recipe kind: transformation.",
-        "2 Grain → 1 Flour.",
-        "A complete batch requires every input; a blocked batch consumes nothing."
+        "1 Grain → 1 Flour.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day. Optional Tools uses up to 0.022 crates for 1/5 extra throughput (Core)."
       ],
       "relatedIds": [
         "flour",
@@ -525,26 +2983,51 @@
       "inputs": [
         {
           "goodId": "grain",
-          "quantity": 2
+          "quantity": 10000
         }
       ],
       "outputs": [
         {
           "goodId": "flour",
-          "quantity": 1
+          "quantity": 10000
+        }
+      ]
+    },
+    {
+      "id": "mine_iron_ore",
+      "name": "Mine iron ore",
+      "description": "Extraction",
+      "wikiPath": "reference/recipes/mine_iron_ore.md",
+      "paragraphs": [
+        "Building: Iron Mine. Recipe kind: extraction.",
+        "No tradeable inputs → 1 Iron Ore.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Extraction. Rates are per fully staffed day. Optional Tools uses up to 0.04 crates for 1/4 extra yield (Core)."
+      ],
+      "relatedIds": [
+        "iron_mine",
+        "iron_ore"
+      ],
+      "buildingId": "iron_mine",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "iron_ore",
+          "quantity": 10000
         }
       ]
     },
     {
       "id": "mine_silver",
-      "name": "Mine Silver",
-      "description": "Extract one Silver in a complete batch. The scenario controls real wages, cadence, eligibility and output limits.",
+      "name": "Mine silver",
+      "description": "Extraction",
       "wikiPath": "reference/recipes/mine_silver.md",
       "paragraphs": [
-        "Available only in Expanding Economy ruleset v3.",
         "Building: Silver Mine. Recipe kind: extraction.",
-        "No tradeable inputs → 1 Silver.",
-        "Extraction creates its configured output without tradeable inputs."
+        "No tradeable inputs → 0.21 Silver.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Extraction. Rates are per fully staffed day. Optional Tools uses up to 0.04 crates for 1/5 extra yield (Core)."
       ],
       "relatedIds": [
         "silver",
@@ -556,19 +3039,112 @@
       "outputs": [
         {
           "goodId": "silver",
-          "quantity": 1
+          "quantity": 2100
+        }
+      ]
+    },
+    {
+      "id": "press_oil",
+      "name": "Press oil",
+      "description": "Processing",
+      "wikiPath": "reference/recipes/press_oil.md",
+      "paragraphs": [
+        "Building: Oil Press. Recipe kind: transformation.",
+        "1.1 Olives + 0.14 Pottery → 0.8 Olive Oil.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "oil_press",
+        "olive_oil",
+        "olives",
+        "pottery"
+      ],
+      "buildingId": "oil_press",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "olives",
+          "quantity": 11000
+        },
+        {
+          "goodId": "pottery",
+          "quantity": 1400
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "olive_oil",
+          "quantity": 8000
+        }
+      ]
+    },
+    {
+      "id": "raise_cattle",
+      "name": "Raise cattle",
+      "description": "Agriculture",
+      "wikiPath": "reference/recipes/raise_cattle.md",
+      "paragraphs": [
+        "Building: Cattle Ranch. Recipe kind: extraction.",
+        "No tradeable inputs → 0.2 Hides + 0.6 Meat.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Agriculture. Rates are per fully staffed day. Optional Grain uses up to 0.4 crates for 2/3 extra yield (Core)."
+      ],
+      "relatedIds": [
+        "cattle_ranch",
+        "hides",
+        "meat"
+      ],
+      "buildingId": "cattle_ranch",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "hides",
+          "quantity": 2000
+        },
+        {
+          "goodId": "meat",
+          "quantity": 6000
+        }
+      ]
+    },
+    {
+      "id": "reel_silk",
+      "name": "Reel silk",
+      "description": "Agriculture",
+      "wikiPath": "reference/recipes/reel_silk.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Building: Silk Estate. Recipe kind: extraction.",
+        "No tradeable inputs → 0.16 Silk.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Agriculture. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "silk",
+        "silk_estate"
+      ],
+      "buildingId": "silk_estate",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "silk",
+          "quantity": 1600
         }
       ]
     },
     {
       "id": "saw_planks",
       "name": "Saw planks",
-      "description": "Convert logs into planks in one sample production batch.",
+      "description": "Processing",
       "wikiPath": "reference/recipes/saw_planks.md",
       "paragraphs": [
         "Building: Sawmill. Recipe kind: transformation.",
-        "2 Logs → 1 Planks.",
-        "A complete batch requires every input; a blocked batch consumes nothing."
+        "1.5 Logs → 1 Planks.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day."
       ],
       "relatedIds": [
         "logs",
@@ -580,13 +3156,359 @@
       "inputs": [
         {
           "goodId": "logs",
-          "quantity": 2
+          "quantity": 15000
         }
       ],
       "outputs": [
         {
           "goodId": "planks",
-          "quantity": 1
+          "quantity": 10000
+        }
+      ]
+    },
+    {
+      "id": "set_jewelry",
+      "name": "Set jewelry",
+      "description": "Luxury",
+      "wikiPath": "reference/recipes/set_jewelry.md",
+      "paragraphs": [
+        "Building: Jeweller. Recipe kind: transformation.",
+        "0.23 Silver → 0.16 Jewelry.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Luxury. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "jeweller",
+        "jewelry",
+        "silver"
+      ],
+      "buildingId": "jeweller",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "silver",
+          "quantity": 2300
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "jewelry",
+          "quantity": 1600
+        }
+      ]
+    },
+    {
+      "id": "sew_clothing",
+      "name": "Sew clothing",
+      "description": "Manufacturing",
+      "wikiPath": "reference/recipes/sew_clothing.md",
+      "paragraphs": [
+        "Building: Tailor. Recipe kind: transformation.",
+        "0.69 Cloth → 0.5 Clothing.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Manufacturing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "cloth",
+        "clothing",
+        "tailor"
+      ],
+      "buildingId": "tailor",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "cloth",
+          "quantity": 6900
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "clothing",
+          "quantity": 5000
+        }
+      ]
+    },
+    {
+      "id": "sew_silk_garments",
+      "name": "Sew silk garments",
+      "description": "Luxury",
+      "wikiPath": "reference/recipes/sew_silk_garments.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Building: Tailor. Recipe kind: transformation.",
+        "0.34 Silk → 0.3 Fine Garments.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Luxury. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "fine_garments",
+        "silk",
+        "tailor"
+      ],
+      "buildingId": "tailor",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "silk",
+          "quantity": 3400
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "fine_garments",
+          "quantity": 3000
+        }
+      ]
+    },
+    {
+      "id": "shear_sheep",
+      "name": "Shear sheep",
+      "description": "Agriculture",
+      "wikiPath": "reference/recipes/shear_sheep.md",
+      "paragraphs": [
+        "Building: Sheep Farm. Recipe kind: extraction.",
+        "No tradeable inputs → 0.7 Wool.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Agriculture. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "sheep_farm",
+        "wool"
+      ],
+      "buildingId": "sheep_farm",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "wool",
+          "quantity": 7000
+        }
+      ]
+    },
+    {
+      "id": "smelt_iron",
+      "name": "Smelt iron",
+      "description": "Manufacturing",
+      "wikiPath": "reference/recipes/smelt_iron.md",
+      "paragraphs": [
+        "Building: Ironworks. Recipe kind: transformation.",
+        "1.05 Iron Ore + 0.55 Logs → 0.8 Iron.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Manufacturing. Rates are per fully staffed day. Optional Leather uses up to 0.06 crates for 1/5 extra throughput (Core)."
+      ],
+      "relatedIds": [
+        "iron",
+        "iron_ore",
+        "ironworks",
+        "logs"
+      ],
+      "buildingId": "ironworks",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "iron_ore",
+          "quantity": 10500
+        },
+        {
+          "goodId": "logs",
+          "quantity": 5500
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "iron",
+          "quantity": 8000
+        }
+      ]
+    },
+    {
+      "id": "tan_hides",
+      "name": "Tan hides",
+      "description": "Processing",
+      "wikiPath": "reference/recipes/tan_hides.md",
+      "paragraphs": [
+        "Building: Tannery. Recipe kind: transformation.",
+        "0.45 Hides + 0.25 Salt → 0.5 Leather.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day. Optional Fish uses up to 0.15 crates for 3/20 extra yield (Core)."
+      ],
+      "relatedIds": [
+        "hides",
+        "leather",
+        "salt",
+        "tannery"
+      ],
+      "buildingId": "tannery",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "hides",
+          "quantity": 4500
+        },
+        {
+          "goodId": "salt",
+          "quantity": 2500
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "leather",
+          "quantity": 5000
+        }
+      ]
+    },
+    {
+      "id": "tap_resin",
+      "name": "Tap resin",
+      "description": "Extraction",
+      "wikiPath": "reference/recipes/tap_resin.md",
+      "paragraphs": [
+        "Available only in the Full profile.",
+        "Building: Resin Camp. Recipe kind: extraction.",
+        "No tradeable inputs → 0.64 Resin.",
+        "Extraction creates its configured output without tradeable inputs.",
+        "Extraction. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "resin",
+        "resin_camp"
+      ],
+      "buildingId": "resin_camp",
+      "kind": "extraction",
+      "inputs": [],
+      "outputs": [
+        {
+          "goodId": "resin",
+          "quantity": 6400
+        }
+      ]
+    },
+    {
+      "id": "throw_pottery",
+      "name": "Throw pottery",
+      "description": "Manufacturing",
+      "wikiPath": "reference/recipes/throw_pottery.md",
+      "paragraphs": [
+        "Building: Pottery Shop. Recipe kind: transformation.",
+        "1.03 Clay + 0.3 Logs → 0.8 Pottery.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Manufacturing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "clay",
+        "logs",
+        "pottery",
+        "pottery_shop"
+      ],
+      "buildingId": "pottery_shop",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "clay",
+          "quantity": 10300
+        },
+        {
+          "goodId": "logs",
+          "quantity": 3000
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "pottery",
+          "quantity": 8000
+        }
+      ]
+    },
+    {
+      "id": "twist_rope",
+      "name": "Twist rope",
+      "description": "Processing",
+      "wikiPath": "reference/recipes/twist_rope.md",
+      "paragraphs": [
+        "Building: Ropewalk. Recipe kind: transformation.",
+        "1.05 Hemp → 0.8 Rope.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "hemp",
+        "rope",
+        "ropewalk"
+      ],
+      "buildingId": "ropewalk",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "hemp",
+          "quantity": 10500
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "rope",
+          "quantity": 8000
+        }
+      ]
+    },
+    {
+      "id": "weave_hemp",
+      "name": "Weave hemp",
+      "description": "Processing",
+      "wikiPath": "reference/recipes/weave_hemp.md",
+      "paragraphs": [
+        "Building: Weavery. Recipe kind: transformation.",
+        "1.25 Hemp → 0.8 Cloth.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "cloth",
+        "hemp",
+        "weavery"
+      ],
+      "buildingId": "weavery",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "hemp",
+          "quantity": 12500
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "cloth",
+          "quantity": 8000
+        }
+      ]
+    },
+    {
+      "id": "weave_wool",
+      "name": "Weave wool",
+      "description": "Processing",
+      "wikiPath": "reference/recipes/weave_wool.md",
+      "paragraphs": [
+        "Building: Weavery. Recipe kind: transformation.",
+        "1 Wool → 0.9 Cloth.",
+        "Daily work needs every mandatory input. Staff are paid even if production stops.",
+        "Processing. Rates are per fully staffed day."
+      ],
+      "relatedIds": [
+        "cloth",
+        "weavery",
+        "wool"
+      ],
+      "buildingId": "weavery",
+      "kind": "transformation",
+      "inputs": [
+        {
+          "goodId": "wool",
+          "quantity": 10000
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "cloth",
+          "quantity": 9000
         }
       ]
     }
@@ -599,7 +3521,7 @@
       "paragraphs": [
         "Select Ascension 0: Normal or Ascension 1: Slow Foundations before starting. Difficulty belongs to this run; it is not an unlock, prestige reward, stacking curse or permanent bonus. Ascension 0 preserves instant construction without a construction delay.",
         "At Ascension 1, ordering a new player facility pays its full cost immediately and creates an under-construction site without advancing the day. Two successful AdvanceDay operations complete it. The factory skips production throughout both days, including completion day. Its real paid warehouse capacity remains usable by ordinary manual and automatic trading during construction.",
-        "A two-day bakery ordered on day 0 completes after day 2's voyage phase and has its first scheduled production opportunity on day 4. Its shared company stock, enabled state, operating-rate admission and capacity must still permit the batch. Completion grants no free inputs, does not charge again, and is recorded as a zero-cash event.",
+        "An Ascension 1 Bakery ordered on day 0 completes after voyages on day 2. It can first hire and produce on day 3.",
         "Manual local warehouse buying/selling, storage and physically docked owned transfers remain legal during construction under the normal cash, stock and capacity rules. They cannot produce early. Already-built starter facilities, including the Industrial Consortium bakery, retain their original schedule and grant provenance; later purchases still wait. This narrow industrial penalty need not affect every strategy equally."
       ],
       "relatedIds": [
@@ -617,8 +3539,8 @@
       "description": "Every physical item uses one unit of ship or private storage capacity.",
       "paragraphs": [
         "Capacity counts all commodities together. A hold containing several kinds of goods has less room for the next shipment even if the selected commodity's quantity is small.",
-        "Buying and transfers respect available stock and receiving capacity. Production checks the complete resulting private inventory before consuming inputs. A blocked batch does not partly consume materials.",
-        "Maximum trade quantities reflect current stock, exact payment, liquidity, and capacity. They remain previews and cannot authorize a remote transaction.",
+        "Buying and transfers respect available stock and receiving capacity. Production checks the complete resulting private inventory before consuming inputs. A site consumes materials only for feasible work. A worker is still paid if a shortage stops production.",
+        "Maximum purchases reflect your cash, space and available stock. Maximum sales reflect your stock and current town demand. A quote never lets you move remote cargo.",
         "New v3 runs pool company storage per town. Capacity sums all granted and paid local facility warehouse capacities, including pending sites. Operational facilities with the same recipe add their output ceilings together. Pending sites provide storage but cannot produce early."
       ],
       "relatedIds": [
@@ -635,13 +3557,13 @@
       "paragraphs": [
         "Open Route planner from Fleet, the selected owned ship's inspector or Harbor. Plot two to four unique towns on the route chart, reorder or remove stops, then choose Set stop orders. A stop's Sell / Buy / Unload / Load grid opens an inline editor for each commodity/action. Save order edits only the draft; Cancel keeps the previous instruction. Review route and Apply route assign the whole validated plan. Each stop still permits one to eight ordered actions, at most 24 total. Drafting and inspection spend no stock, cash or time.",
         "Buy and Sell exchange the named good with the public market for its exact bulk price. Load and Unload transfer owned stock between the actual docked ship and its company town stock without payment. Company storage requires an owned facility or a completed Trading Depot, but you can apply the plan before building. Missing storage skips or waits as configured; later facility or depot construction lets the unchanged route use the real store. A route never creates goods, storage or buildings. Different goods can remain aboard together within the combined hold capacity; unmentioned goods are never discarded.",
-        "Every action executes once per visit, choosing the largest whole quantity between its minimum and maximum that current stock, capacity and real funds permit. Maximum is an order cap, not a hold target. A partial qualifying order advances once. Below minimum, Skip continues with no transaction; Wait keeps that exact action and stops. Earlier completed buys or transfers never repeat because another instruction waits.",
-        "Buy limits include maximum marginal ask, company cash reserve and a per-order spending cap; Sell uses a minimum marginal bid. Price zero means unrestricted and a blank spending cap means unrestricted within actual funds. Loading can preserve a fractional town-stock reserve. Maximum and minimum cargo quantities are whole units; coin and warehouse reserves support four decimal places. Remote quotes describe current conditions, not reserved future prices or permission to move goods.",
+        "The ship executes each order once per visit at the largest whole quantity allowed by current stock, space, local demand, price limits and your cash. A sale above or at the minimum can leave unsold cargo aboard. Below minimum, Skip advances without a transaction. Wait keeps that order in place. Earlier orders stay complete.",
+        "Buy limits include maximum marginal ask, company cash reserve and a per-order spending cap; Sell uses a minimum marginal bid. Price zero means unrestricted and a blank spending cap means unrestricted within actual funds. Loading can preserve a fractional town-stock reserve. Maximum and minimum cargo quantities are whole units; coin and warehouse reserves support four decimal places. A Sell estimate shows what the town would pay now if you arrived with the cargo. A minimum quantity or price can rule out a sale. The ship rechecks its actual cargo and the offer when it docks.",
         "Each ship can use eight itinerary operations per economic day, counting successful orders, intentional skips and departure. Eight commands can leave departure for tomorrow. Repeated Run dockside actions, pause and save/load cannot reset this budget. Ships keep the ordinary priority and ID order, real voyages and shared company cash; a blocked ship does not prevent the other ships from acting.",
         "Apply route assigns the reviewed draft and leaves actions paused; Start route enables execution separately. Replacement requires a paused route, an actual dock included in the new plan, no partially completed old stop and no itinerary operations performed today. Advance a day after completed work before replacement. Viewing never requires empty cargo, applying preserves it, and equivalent reapplication keeps progress. New stops retain Unload → Sell → Load → Buy execution defaults, separate from the visual grid order. The ordered list preserves custom ordering and separate duplicate instructions.",
         "Draft Grain–Flour–Bread loop resolves the actual role towns: A unloads two Flour and two Logs and loads up to four Bread; B sells up to four Bread and buys four Grain plus two Logs; C sells four Grain and buys two Flour before returning. All orders use minimum one and Skip. Purchases retain 100 company coins and cap each order at 200. You may apply before building, but must construct the eligible Bakery and fund wages yourself for production; the example creates no stock, facilities or money.",
         "The planner shows actual dock or voyage, next stop/action, current hold and authoritative blockers; it does not predict or reserve arrival cargo. Route tools & details contains Cargo, last outcome & daily budget, the example draft, Reload saved route and Inspect harbor. Reload saved route restores the applied policy, not a run slot. The inline editor exposes price, cash and technical limits. Pass count advances when leaving the last listed stop, so an initial middle-stop pass is not a completed circuit. Harbor and Back preserve the originating context.",
-        "Schema8 retains itinerary format1 plans, exact stop/action/cycle, last outcome and daily budget across mid-stop and mid-voyage saves. Load continues the exact next work; Retry starts fresh with the same identity."
+        "Load takes only private stock. Choose Load + buy shortfall to buy the exact local balance after using owned stock above reserve. Set the maximum ask, cash reserve and spending limit. If a whole minimum shipment cannot be completed, nothing moves or changes hands."
       ],
       "relatedIds": [
         "help_capacity",
@@ -693,14 +3615,15 @@
     {
       "id": "help_city_accounts",
       "name": "Living city accounts and wages",
-      "description": "Household money, market liquidity and company cash have separate owners.",
+      "description": "Household savings, civic funds and company cash serve different purposes.",
       "paragraphs": [
-        "Each living town has a public market account and an aggregate household account. Every company has one cash account. The current economy also has a public treasury and finite external authority: external commerce transfers existing money across the regional boundary, and only an explicit Silver-backed Mint exchange creates new currency. There is no daily allowance or hidden stock repair.",
-        "A successful public production batch moves its wage from market to households. Private production moves its wage from the owning company to households. For example, a wage of 10 moves market 40 to 30 and household 20 to 30; no money is created.",
-        "If households then buy Bread for an exact order total of 18, household cash becomes 12 and market cash 48. Only the purchased Bread is consumed. Actual quantities use marginal price totals, stock and affordability; a first-unit quote multiplied by quantity is not the bill.",
-        "Market insolvency can block your sale even when households still have money. Retail may later fund the market only if food exists, households can afford it and a need is due. Buying locally, exports and private employment can move real funds; none guarantees a recovery day.",
-        "Select the town and open Economy for current food shortfalls, production and separate market/household funds. Food affordability & demand reveals exact next-need calculations. Accounts & pricing opens actual wage/retail payments, observed food and fiscal detail. Back retains the town and prior workspace. Missing stock and unaffordable available stock are different constraints.",
-        "Modern circulation towns review accounts every four days before public production. Only ready public work can trigger a payroll levy, and households keep twice their next essential food budget. Otherwise food relief requires actual food on the shelf and protects upcoming public payroll. Each direction is limited to the shortfall, 12 coins and 10% of the payer's unreserved cash. The town screen shows recorded reserves, reason, totals and next review. No money or food is created."
+        "Standard new games use zero local income. In the separate development trial, each resident present at the start of the day receives 0.16 coins before shopping, even if they also earn wages. No industrial jobs are created by this income. New arrivals first earn it here tomorrow. A save from before local income keeps its zero rate.",
+        "Households shop with savings and actual receipts. Each company pays for inputs, construction and private staff from its own cash. The public treasury and the outside trading authority also have limited funds.",
+        "Public sites hire for useful work with available inputs and room for every output. Their wages reach households before shopping, independently of civic funds. Public and private employers compete for the same workers. Everyone hired earns their wage, even if work is later blocked.",
+        "Households pay the current ask and consume the purchased stock. A paid job can support more spending. A missing basic good can stop spending on extras.",
+        "A town pays immediately for the goods it accepts. Its civic fund can help residents afford available food. An empty civic fund cannot veto an ordinary sale or a public job.",
+        "Open Economy for local income, earned wages, actual spending, savings and industrial employment. People & money shows the rate per resident and food relief. Needs & coverage separates missing goods from goods residents cannot afford.",
+        "Every four days the town reviews the cost of available food and can offer limited relief. No available food means no food relief. In legacy saves the market still funds public wages."
       ],
       "relatedIds": [
         "help_city_needs",
@@ -713,13 +3636,12 @@
     {
       "id": "help_city_needs",
       "name": "Food, furniture and municipal use",
-      "description": "Different consumers need different goods on explicit schedules.",
+      "description": "Residents compare goods within four shared budgets every day.",
       "paragraphs": [
-        "Bread is the essential household good, due every four days. The current economy uses exact proportional quantities: population 10 needs 0.50, 15 needs 0.75, 20 needs 1.00, 21 needs 1.05 and 30 needs 1.50 Bread. Retail buys only actual affordable stock.",
-        "Essentials run before luxuries. Furniture is an infrequent durable household need: one per 80 residents every 24 days when sustained welfare enables it. V2 rounds upward; v3 is proportional with exact residual carry. Luxury spending reserves the exact current price of the next Bread need and cannot spend an unlimited future income.",
-        "Municipal Planks are a separate public own-use sink every 12 days. They move no cash to a fictional buyer. Grain, Flour and Logs are industrial inputs and traded goods, not household staples in this model.",
-        "Food coverage estimates physical stock divided by scheduled eligible household demand; it is not a guaranteed spending forecast. Goods without household demand show not applicable. Stock-only pricing remains the baseline. Experimental coverage pricing derives bounded stock targets from a seven-day need horizon constrained by actual household funds. Effective pricing parameters stay fixed until the next daily boundary; marginal bid/ask prices still respond to every inventory change.",
-        "The town inspector and Economy show next Bread due day and exact prospective quantity at current population, including the saved fractional demand remainder. Compare it with current public stock; the separate retail preview uses current quotes and household money. Awaiting first need means no meal has yet been observed. These read-only facts do not promise future stock, funds or prices."
+        "Residents first seek 0.16 reference coins of Food and 0.04 of Everyday goods per person. They pay local prices. Missing Food still lets them buy Everyday basics.",
+        "Both basics must be covered before extra spending. Remaining money is shared in proportion to unmet desires across Food, Everyday, Comfort and Luxury. Unspent money stays in town savings. Furniture competes with Beer and Wine for Comfort spending.",
+        "Residents prefer a lower ask relative to the reference price. The first pass allows up to two thirds of the stage target from one good. The second can use any remaining stock. A substitute can cover the entire need.",
+        "Planks used by the town are a separate municipal expense in goods. Nobody earns a retail payment for this use."
       ],
       "relatedIds": [
         "help_city_accounts",
@@ -732,12 +3654,12 @@
     {
       "id": "help_city_welfare",
       "name": "Population, prosperity and recovery",
-      "description": "Sustained paid food and purchasing power shape bounded city welfare.",
+      "description": "Food, Everyday essentials and paid employment all matter.",
       "paragraphs": [
-        "Prosperity is a 0 to 100 indicator, not a cash or price multiplier. Up to six recent scheduled food opportunities, including failures to buy, supply a paid-fulfillment share. Current household cash is compared with a reserve benchmark for the next Bread need, priced exactly using current parameters and a hypothetical shelf containing at least that need. This is not a future availability or price promise. Three parts fulfillment and one part purchasing power set the target; prosperity moves toward it by at most three points per observation.",
-        "Furniture demand turns on after three consecutive qualifying observations with prosperity at least 65 and full food plus an affordable next-need reserve. It turns off after three consecutive observations with prosperity at most 40 or purchasing power below 25 percent. This hysteresis prevents daily threshold flicker; demand remains subject to real stock and budgets.",
-        "Population reviews occur every 12 days after six food observations. At most one resident is gained after sustained adequate food and prosperity at least 65, or lost after sustained severe deprivation and prosperity at most 35. Generated bounds are 10 to 80. New population changes subsequent desired need, not past records.",
-        "A city can keep household money yet decline because food is absent; another may have food but no purchasing power. Production inputs, payroll, market buying power and transport can all stall a chain. The model has no guaranteed long-run equilibrium. Grand Commission welfare cards test sustained paid food against the declared baseline, not a one-time shipment."
+        "Half the population, rounded down, can work. A tight labour market pushes tomorrow's wages higher. Only real funded positions count.",
+        "Weekly reviews check whether each day covered 95% of basic Food, 85% of basic Everyday demand and 90% of available workers. Distressed households can move with their savings to healthier towns with openings.",
+        "Wealth starts from the town's initial prosperity. After 28 days, local income and earned wages per resident, savings and both basic coverage rates determine wealth. The prosperity display uses 20 points per wealth level.",
+        "Even a wealthy town can stop buying Jewelry if basic goods disappear, the residents run out of money or a competing luxury offers better value."
       ],
       "relatedIds": [
         "help_challenges",
@@ -754,7 +3676,7 @@
       "paragraphs": [
         "V3 Company Value equals company cash plus reference value of every owned cargo and warehouse good, completed ships and factories, and paid pending ship or facility capital. Every store and asset appears once. Reference prices are stable authored values, not a promise that a finite local market will buy everything.",
         "Starter goods and operational grants have positive reference value where appropriate but zero historical paid basis. FIFO paid basis is not added again to Company Value. Moving goods between owned stores neither creates value nor realizes a sale.",
-        "A ship is valued at 50 coins per whole capacity unit. Facilities use their authored replacement construction cost. A paid pending order is replaced by its completed asset at completion, without double counting. The public Mint, treasury, households and other companies are excluded.",
+        "Starting ships are valued at 50 coins per slot. Completed ship orders and facilities use the reference value of their materials plus the construction cash. A paid pending order is replaced by its completed asset at completion, without double counting. The public Mint, treasury, households and other companies are excluded.",
         "Cash pays orders and wages now. Realized material margin is actual sale revenue less released FIFO material basis; operating surplus after wages also subtracts all paid wages, including wages for held output. Mint receipts, surrendered Silver basis and public commissions are shown separately. Company Value change is not realized profit or liquidation proceeds."
       ],
       "relatedIds": [
@@ -774,8 +3696,9 @@
         "Bulk procurement transfers actual docked cargo to its named recipient. Recurring supply tracks separate delivery windows: each delivery earns its payment; missing a window fails the remaining agreement and its completion reward. Industrial supply credits successful production at the named public facility after your delivered inputs. Emergency relief requires your material contribution and actual paid household food fulfillment; stock on a shelf or unrelated NPC activity alone cannot complete it.",
         "Accept at most the configured active-contract limit, three by default. Accepted cash rewards reserve existing finite external funds. Ordinary market sales never complete a contract. Use the board delivery action or a Deliver contract order in an existing ship itinerary. Cargo must be aboard the actual ship at the named town; normal route capacity, Skip/Wait and daily action limits still apply. Resolved or pruned contracts automatically skip so they cannot trap a partially completed route stop.",
         "Cash, a time-limited local handling-fee privilege and infrastructure access are different rewards. Privileges affect real transactions and expire on their displayed terms. Access cannot bypass a town’s structural production constraints. Completed or failed commitments remain inspectable in bounded history; failure forfeits the remaining opportunity, not an undisclosed penalty.",
-        "Public Industry Commissions consume contributed money and construction materials, then add a real public facility with the canonical recipe, production interval, input requirements and market-funded wages. Trading Depots create finite company storage without a factory. Both accept partial contributions; the contribution is a real irreversible investment, and completion creates no free goods or cash. Choose Start project, then select Selected ship cargo or Local company warehouse, enter material units and coins, review the exact contribution, and choose Contribute. Money can be invested with material units set to zero.",
-        "A completed depot uses ordinary warehouse buying/selling, FIFO, ship loading/unloading and automation. Save preserves accepted funding, current recurring windows, evidence, partial investments, completed infrastructure and privileges exactly; loading never repeats a payment or contribution."
+        "Public Industry Commissions consume contributed money and construction materials, then add a real public facility with the canonical daily recipe, input requirements and public wages for useful work. Trading Depots create finite company storage without a factory. Both accept partial contributions; the contribution is a real irreversible investment, and completion creates no free goods or cash. Choose Start project, then select Selected ship cargo or Local company warehouse, enter material units and coins, review the exact contribution, and choose Contribute. Money can be invested with material units set to zero.",
+        "A completed depot uses ordinary warehouse buying/selling, FIFO, ship loading/unloading and automation. Save preserves accepted funding, current recurring windows, evidence, partial investments, completed infrastructure and privileges exactly; loading never repeats a payment or contribution.",
+        "A multi-good bill requests one line at a time. Check the outstanding good before each delivery. A public workshop consumes its actual kit. A local depot uses the Warehouse bill and extends your pooled store."
       ],
       "relatedIds": [
         "help_cargo_itineraries",
@@ -806,12 +3729,12 @@
     {
       "id": "help_exact_units",
       "name": "Fractional goods and exact coins",
-      "description": "V3 households buy proportional quantities while ships carry whole cargo units.",
+      "description": "Towns trade fractions and ships carry whole crates.",
       "paragraphs": [
-        "Expanding Economy v3 stores 10,000 physical subunits per good and 10,000 monetary subunits per coin. Displays format those integers; they never change balances. Canonical recipes execute complete batches at this scale. For example, consuming 0.75 Bread from a shelf holding 2.00 leaves exactly 1.25.",
+        "Expanding Economy v3 stores 10,000 physical subunits per good and 10,000 monetary subunits per coin. Displays format those integers; they never change balances. Each operating day settles the staffed share that fits available stock and storage. For example, consuming 0.75 Bread from a shelf holding 2.00 leaves exactly 1.25.",
         "A ship order must be a whole cargo-unit quantity. With 2.75 Bread for sale, a ship can load at most two whole Bread and leaves 0.75. Household purchases and local private storage can retain fractional stock. Capacity counts the actual combined goods once.",
         "Exact totals sum marginal inventory edges. Splitting an uninterrupted order across fractional boundaries has the same total as buying the combined quantity, while every debit equals its credit. The displayed average is informational. Unrepresentable amounts fail rather than wrap or disappear.",
-        "An authored population fraction finer than one physical subunit carries its exact residual numerator to the next due opportunity. Food observations retain actual desired, purchased, stock-short and funds-short quantities. Current and initial-population need have separate carry, so population decline cannot erase the recovery baseline."
+        "Tiny unrepresentable satisfaction balances carry over only when the next physical subunit is available and affordable. A real shortage still blocks extras."
       ],
       "relatedIds": [
         "help_capacity",
@@ -824,11 +3747,11 @@
     {
       "id": "help_expanding_industry",
       "name": "Expanding production chains",
-      "description": "Invest in real capacity and inspect the next finite bottleneck.",
+      "description": "Inspect potential supply and the cost of starting a business.",
       "paragraphs": [
-        "Every default world enables all current production industries. Town eligibility is generated from canonical recipe inputs and outputs. Farms cannot share a town with Mills; Mills cannot share with Bakeries; Lumber Camps cannot share with Sawmills or Bakeries; Sawmills cannot share with Furniture Workshops. These direct restrictions cover public production, allowed private construction and starter grants. Only direct dependencies are excluded.",
-        "Each owned facility has a separate schedule, enabled state, operating rate, priority, scheduling credit and production/payroll counters. Each company shares one owned stockpile and one local trading policy per town. Multiple Mills may coexist. Public and private extraction create only declared complete batch outputs; successful batches pay their full wage from the real employer.",
-        "An extra Mill expands potential Flour output. Actual results still require Grain, wages and warehouse space, then a Bakery with Flour and Logs, and actual distribution to households able to pay. Overbuilding can consume cash without improving food access. Distinguish a recorded last-attempt failure from current conditions before changing policy."
+        "A source on the map can still lack money, labour or imported inputs. Check the actual local inventories and ship route before investing.",
+        "Light sites need Planks and Tools. Many workshops also need Bricks. A mine requires Rope. Deliver missing materials before attempting to build.",
+        "A new factory and a Trading Depot extend the same town store. Local transfers preserve material cost. Warehouse procurement and sales use real cash."
       ],
       "relatedIds": [
         "bakery",
@@ -845,15 +3768,13 @@
     {
       "id": "help_factories",
       "name": "Owning a factory",
-      "description": "Set production enabled, operating rate and priority; trade through the town warehouse.",
+      "description": "Set a daily rate, priority, recipe, optional input and hiring premium.",
       "paragraphs": [
-        "The active scenario lists blueprints, eligible towns, construction payments, intervals and storage limits. Construction pays the local market once and creates empty owned storage. Ascension 0 is immediately operational; Ascension 1 new player sites complete after two economic days. The first batch is eligible one full production interval after completion, with inputs and capacity still required.",
-        "Industry opens an overview of public facilities, owned factories and eligible Build cards. Select an owned factory to manage Enabled, Operating rate from 0 to 100%, and Low/Normal/High priority. Apply changes commits these settings together; Cancel restores the applied settings. Its recipe, real shared inputs, full wage, production opportunity and blocker remain visible. Advanced accounting and shipping information stay available.",
-        "A charter may grant an initial facility or goods. Those starter assets are grants, not purchases or construction payments during the run. Starter facilities are already operational at both ascensions and retain their initial schedule. Capital spending remains separate from material cost and sale margin.",
-        "Construction eligibility is specific to each town. An industry may be absent and also impossible to build locally. Cash alone cannot override this restriction; use the eligible-town list and import missing inputs through real trades or shipping.",
-        "V3 makes Farms, Lumber Camps, Mills, Sawmills, Bakeries, Furniture Workshops and Silver Mines constructible somewhere, with eligibility visible before purchase. Multiple separate sites of the same eligible kind are allowed. A second Mill still needs Grain, paid labor, storage and customers; no construction creates free inputs. The public Royal Mint is commissioned separately and is never a private blueprint.",
-        "Same-town factories share one owned store. High priority runs before Normal and Low; equal priorities use stable facility IDs. Only a successful complete batch consumes materials and pays its full wage. Rate50 admits every second scheduled opportunity, rate25 every fourth; skipped opportunities do not become catch-up batches. An admitted shortage retries without earning another admission. Disabled or rate0 preserves scheduling phase and consumes nothing.",
-        "A missing-input action opens Market ↔ Store with the needed commodity and quantity. Make the ordinary paid purchase, then close Harbor to return to the same factory. The purchase spends no day and runs no batch; stock can become ready while production still waits for its scheduled opportunity. Missing wages, storage or construction readiness require their own remedies. Warehouse automation is a separate action."
+        "The build card lists local eligibility, cash and the material bill. Owned goods in town go first. Any balance must be available to buy locally. Construction pays once and adds space to the company store.",
+        "Choose one mode per site. The next production day uses that choice even if a different recipe has inputs. A Weavery waiting for Hemp leaves Wool alone.",
+        "Set the rate to request a fraction of a working day. At zero the site hires nobody. A higher premium can attract workers at a real cost. Priority controls shared company resources. Equal priorities use site ID order.",
+        "Auto spends an optional good only for a positive estimated increment. On uses the feasible amount regardless of the estimate. Off saves the good. Yield increases the primary product. Throughput also needs more ordinary inputs.",
+        "Check last day's work, paid wages and the limiting resource. Use the warehouse for paid local trades, automatic procurement and real dockside transfers."
       ],
       "relatedIds": [
         "help_ascension",
@@ -873,7 +3794,7 @@
         "Inventory purchases are cash outflows, while held inventory cost describes the purchased or manufactured goods still owned. Construction is separate capital spending, not another cargo purchase or a recurring charge on every manufactured unit.",
         "The ledger identifies committed transactions, transfers, production, and grants with their company, store, commodity, quantity, time, and relevant cash or cost. The visible journal is bounded; authoritative lifetime summaries remain available after old detail entries leave the display.",
         "Expanding Economy v3 reports a disclosed reference Company Value, not liquidation proceeds. Material gross margin remains revenue minus FIFO material cost. The accounts separately expense all actual wages: operating surplus after wages subtracts them, including wages for output still held. This is not full net profit after travel, depreciation, overhead or taxes.",
-        "Port service fees are separate from material FIFO and wages. Surplus after wages and fees subtracts both operating expenses from realized material margin; it excludes construction capital, Mint receipts and unmodeled costs. Fees are paid from actual sale proceeds, half to the local market and the remainder to local workers. Lifetime rounding is shared across the company's sales in each town."
+        "Port service fees are separate from material FIFO and wages. Surplus after wages and fees subtracts both operating expenses from realized material margin; it excludes construction capital, Mint receipts and unmodeled costs. Fees are paid from actual sale proceeds, half to the civic fund and the remainder to local workers. Lifetime rounding is shared across the company's sales in each town."
       ],
       "relatedIds": [
         "help_challenges",
@@ -888,7 +3809,7 @@
       "name": "Commission and direct a fleet",
       "description": "A configurable fleet of owned ships share cash but keep separate cargo and routes.",
       "paragraphs": [
-        "The configured fleet limit defaults to three ships including the starting vessel. The generated shipyard charges 500 coins and consumes four real local-market Planks. Of that payment, 460 goes to the market and 40 to local households for labor. Construction takes four economic days and creates an empty ten-unit ship at that harbor. With default specialization, the shipyard cannot share a town with hull-material production; it uses imported Planks.",
+        "The shipwright needs a complete bill and cash. Select the Small, Large or Full-only Ocean bill and inspect the missing goods. Each uses the current ten-slot commissioned hull. The price includes labour. Delivery takes four days.",
         "Pending orders count toward the configured fleet limit (three by default) and retain paid capital in Company Value. Missing company cash or actual market Planks prevents the order without partial payment or a phantom ship. Private-factory Ascension timing is separate from this shipbuilding schedule.",
         "Select the intended owned ship before trading, sailing, transfer or route editing. All ships share one company account, but each has its own cargo, position, policy and enabled state. Player itineraries retain an exact stop/action/pass and daily budget. Ships act in stable priority and ID order through one atomic day; one ship cannot load another ship's cargo.",
         "Fleet lists owned ships beside the map and selected-ship inspector. Cargo, dock or ETA, route and next instruction or wait reason remain visible; Committed activity reveals the cursor, daily work budget and last reason. Route planner separates plotting towns, editing stop orders, reviewing and applying. Starting or pausing route execution is separate. Company / shipwright opens purchases and public services. Inspection never changes route enablement, cargo, funds or time."
@@ -908,9 +3829,9 @@
       "paragraphs": [
         "Grand Commission is the default scored Expanding Economy v3 choice. Review all generated towns, actual sea routes and building capabilities first. Then choose one of up to three feasible distinct cards in each of four rounds: Navigation/Fleet, Production/Industry, Markets/Commerce and Civic/Capital. Each category filters its candidate templates against generated capabilities. Backtracking preserves offers and never advances time. Review all four selections before Begin.",
         "All four selected cards must be satisfied together by the configured deadline (day 720 by default), with at least 100 liquid company coins. Completed visits and actual production are permanent evidence; signed net sales, current facilities, cash, Company Value and recent paid-food conditions can become unmet. Each card shows its least-complete condition rather than hiding a blocker behind an average.",
-        "A New Industry needs an operational private Mill and Bakery in different towns, with a funded completed batch in each exact site. Default specialization prevents a Mill and Bakery from sharing a town. Pending construction, missing inputs, unfunded payroll, public output and purchased stock are not private production.",
+        "A New Industry needs an operational private Mill and Bakery in different towns, with actual paid production in each of those sites. Default specialization prevents a Mill and Bakery from sharing a town. Pending construction, missing inputs, unfunded payroll, public output and purchased stock are not private production.",
         "Destination commerce counts your company's actual sales minus purchases of the named good at the named town, for ship and private warehouse market trades. Buying four Flour and reselling those four locally earns zero; a later buyback can reverse imported delivery credit. NPC trades, quotes and unsold cargo do not count. Navigation records actual owned-ship docks and arrivals; a new second ship must sail beyond its shipyard to earn its second visit.",
-        "The navigation choices require visits to every generated town, three named role towns, a second ship visiting two towns, or three towns plus a positive remote net sale. Industry choices require distinct-town funded Mill/Bakery batches, a Lumber Camp/Sawmill with four private Planks, a Sawmill/Workshop with two private Furniture, or two-town Bakeries with four private Bread. Commerce requires four net Bread, Planks or Flour at the resolved destination, or 100 coins in finite external contract receipts.",
+        "The navigation choices require visits to every generated town, three named role towns, a second ship visiting two towns, or three towns plus a positive remote net sale. Industry choices require paid production by a Mill and Bakery in different towns, a Lumber Camp/Sawmill with four private Planks, a Sawmill/Workshop with two private Furniture, or two-town Bakeries with four private Bread. Commerce requires four net Bread, Planks or Flour at the resolved destination, or 100 coins in finite external contract receipts.",
         "Civic choices require a company-commissioned public Mint and one physical Silver issuance; recovery-town food coverage of 80 percent across six recent opportunities plus prosperity 50; Company Value growth of 100 coins with 100 cash; or two funded public-works Planks plus six recent food opportunities at 60 percent. Food uses actual paid consumption against the greater current and initial-population need. Deliveries alone are not meals, and welfare may fall again.",
         "Open Objectives from play, pause or results for compact current/target values, completion bars and Current/Cumulative markers. Cumulative evidence stays earned; current conditions can fall again. Each card's Details & blockers retains the full explanation, actual facility identifiers and reasons. Cash floor and deadline stay visible. Journal inspection pauses playback, and zero-clamped bars never erase a negative net balance.",
         "Mission draft version 2 and its exact four resolved cards are part of run identity. The same seed and configuration keep the same offers regardless of charter, pricing, Ascension or earlier choices, without changing the economic world. Save/Continue restores the current plan and progress exactly; Retry Same World starts that same commission fresh. Explicit reroll returns to a new preview."
@@ -927,12 +3848,12 @@
     },
     {
       "id": "help_liquidity",
-      "name": "Market liquidity",
-      "description": "Stock and money are separate finite limits.",
+      "name": "How much a town will buy",
+      "description": "A town pays immediately for accepted goods. A rival can meet the same need first.",
       "paragraphs": [
-        "A town can have goods to sell but too little cash to buy your cargo. Your company likewise needs actual cash to procure inputs, buy cargo, or construct a facility.",
-        "A blocked automated sale keeps unsold cargo aboard and explains the wait. Lowering a price limit cannot create buyer cash. Nothing silently replenishes stock or funds.",
-        "Households pay exact retail prices from their separate finite cash account; municipal Plank use is unpaid own-use. Extraction creates goods, not money. Wages, retail, construction and trade transfer actual cash between named accounts."
+        "New games look ten days ahead for recurring needs. Expected local income helps predict demand. Households can spend only money already received, and they share their budget across substitutes. Bread can reduce demand for Fish. Working industries and local bills can create separate needs. Stock already available reduces what the town wants. A full market has no room for more.",
+        "Ships deliver whole crates. A town that still needs a fraction can accept one final crate if it fits. The entire crate counts against future demand for competing goods. A store can sell the exact fraction. Reloading, splitting an order or changing ships cannot reopen a filled need.",
+        "Select a smaller quantity to make a manual sale. Routes can sell a partial load at or above the minimum and leave the rest aboard. A bid or a planned voyage reserves nothing. In a legacy run, the market still needs enough money to pay the whole bill."
       ],
       "relatedIds": [
         "help_city_accounts",
@@ -948,10 +3869,10 @@
       "description": "Read local production, input needs and possible trade destinations without forecasting stock.",
       "paragraphs": [
         "Harbor commodity buttons show compact signed output/use and open details for Produces, Uses, Makes + uses or Trade only. Town market information covers public facilities and household/municipal needs; Company warehouse information covers your local industrial recipes. Market quotes remain public. This information scope is independent of the paired physical inventories and never changes where an order moves goods.",
-        "Signed production and use in the rows, and net in the selected-good breakdown, share the next 12 economic days: tomorrow through day +12 inclusive. Output and input totals assume each scheduled enabled operational batch succeeds. Overdue work gets one next-day opportunity followed by its usual interval, with no catch-up output. Disabled and pending sites remain visible as installed capability in the breakdown but do not contribute to enabled totals.",
+        "Compare potential production with actual paid demand and local stock. A scheduled daily rate assumes people, materials, cash and room. Residents can substitute other goods in the same category.",
         "Blocked marks current input, payroll, storage or output limits; the row still shows conditional enabled potential. Even Ready from current state does not reserve materials or wages. Another local facility can consume shared inputs first. Net is potential enabled output minus recipe inputs and consumption needs, not a promised future inventory. No trade, procurement, automatic sale, ship transfer, voyage, contract or Mint flow is counted as passive production.",
         "Household needs hold current population and luxury eligibility fixed, using the saved exact fractional demand carry. Need is not actual consumption. Select the good and open breakdown for per-facility schedules and blockers, next stock/affordability gaps and Last actual consumption, payment and unmet quantities. Before the first observation, the panel says so. Stock < need compares today's stock with gross window needs; production or imports can still cover the gap.",
-        "Open compare towns for the selected good's real public stock, current marginal bids/asks, finite market buying power and travel time from the selected ship's dock. Choosing a row inspects that town and retains the good. A price spread is a lead to investigate, not guaranteed profit or remote permission to move cargo. Exact bulk pricing, fees, finite cash and physical voyages still govern every order. Eligible construction remains in Industry."
+        "Compare towns shows how much each town will buy by ship, net proceeds for one crate, stock, ask and travel time from the selected dock. A dash replaces the net offer when no crate fits. Select a row to inspect that town. Check bulk totals before sailing. Rivals can fill the order first."
       ],
       "relatedIds": [
         "help_city_needs",
@@ -993,7 +3914,7 @@
         "A public market owns its stock. Buying from it changes ownership and moves cash. A factory's private stock belongs to its company and is separate from the town market, even when they occupy the same port.",
         "Transfers between your ship and your warehouse preserve ownership and historical cost. They are not sales and move no cash or time. Both stores must have the same owner and the ship must be docked at the warehouse's town.",
         "Remote management may buy or sell against a factory's local market. It cannot move goods to another port. Company cash shown beside a ship is the same account, not another balance.",
-        "Storage rules 2 give each company one town stockpile and one FIFO account shared by its local industries. Ships, public markets, other owners and other towns remain separate. Facility reports keep individual labor and production counters. Current schema11 saves require storage rules 2.",
+        "Storage rules 2 give each company one town stockpile and one FIFO account shared by its local industries. Ships, public markets, other owners and other towns remain separate. Facility reports keep individual labor and production counters. Current saves use storage rules 2.",
         "NPC companies have persistent Merchant, Industrial or Diversified specializations. They pay for ships, factories, inputs, wages and market fees from finite company accounts. Select an NPC ship to inspect its company fleet and industries; local Industry lists show competing private factories. NPC assets are read-only. Companies can run short of money or materials and receive no hidden rescue."
       ],
       "relatedIds": [
@@ -1008,11 +3929,11 @@
       "name": "Marginal prices and execution averages",
       "description": "The displayed next price and the cost of a whole order answer different questions.",
       "paragraphs": [
-        "Ask is what you pay to buy; bid is what the market pays when you sell. In the regional scenario each unit changes public stock, so later units in a large order may have different prices.",
+        "Ask shows the next purchase price. The theoretical bid in the commodity tooltip is the next sale price before fees, if the town will buy. Each unit changes public stock, so later units in a large order may have different prices.",
         "The exact total adds the actual prices across the complete order. Average execution price is that total divided by quantity for display. Neither average nor the first marginal price replaces the exact total used for payment.",
         "An automation price limit applies to the worst marginal unit in its selected order. A profitable-looking current quote does not guarantee the same price after a voyage, production, consumption, or another merchant's trade.",
-        "Modern circulation Coverage pricing protects Furniture with a two-good target floor even when luxury purchases are suspended. Actual stock and each town's reference price still determine bid and ask; the target creates neither demand nor goods.",
-        "Harbor's selected-good compare towns panel lists real current marginal bids/asks, public stock, buying power and travel days from the selected ship's dock. Select a town to inspect it without losing the good selection. Price differences do not guarantee a profitable shipment: exact bulk prices, sale fees, finite liquidity and changes during travel still apply."
+        "Reference prices anchor comparisons. Local stock changes quotes. The order preview accounts for the complete range of prices crossed by your quantity.",
+        "A bid is a rate. A town can quote a high rate yet want zero crates today. Check Buys now before choosing a destination. Earlier deliveries reduce the room for yours."
       ],
       "relatedIds": [
         "help_cargo_itineraries",
@@ -1026,8 +3947,8 @@
       "name": "Warehouse buying and selling",
       "description": "One local Buy/Sell policy for each company town warehouse, independent of its factories.",
       "paragraphs": [
-        "Open Warehouse from Industry or Warehouse automation from Harbor. Buy and Sell tabs list all seven commodities, including logistics goods unrelated to local recipes. Each direction has an ON/OFF switch, stock target or retained reserve, and a marginal price limit. Zero price means unrestricted. The Buy cash reserve popup is available from either tab and edits the same purchase reserve; it does not reserve cash for sales, production wages or ship orders.",
-        "Buying runs before private production; selling runs afterward. Each good receives at most one ordinary paid transaction in each phase. Exact marginal pricing, finite market cash and stock, actual warehouse capacity, FIFO material basis and sale fees are the same as manual trades. A proposal explains the current limiting constraint and is not a guarantee about the next day.",
+        "Open Warehouse from Industry or Warehouse automation from Harbor. Buy and Sell tabs list all enabled commodities, including logistics goods unrelated to local recipes. Each direction has an ON/OFF switch, stock target or retained reserve, and a marginal price limit. Zero price means unrestricted. The Buy cash reserve popup is available from either tab and edits the same purchase reserve; it does not reserve cash for sales, production wages or ship orders.",
+        "Buying runs before private production; selling runs afterward. Each good receives at most one ordinary paid transaction in each phase. Exact marginal pricing, finite town demand, company cash and stock, actual warehouse capacity, FIFO material basis and sale fees are the same as manual trades. A proposal explains the current limiting constraint and is not a guarantee about the next day.",
         "When both directions are enabled, the Buy target must be no greater than the Sell reserve. Buying therefore cannot immediately create sellable surplus. Production or delivered cargo may create a real surplus. Retain inputs or shipping stock explicitly; rules never reserve it from production or create missing resources.",
         "Town warehouse trading is independent of factory enabled states and rates. Real paid pending facilities already provide storage which can buy or sell; the factories themselves cannot produce until operational and due. Company storage requires a real local facility or a completed Trading Depot project. New warehouses begin with every automatic rule off.",
         "Valid completed field edits and switches apply automatically to the town warehouse policy. Invalid text or a Buy target above an enabled Sell reserve stays highlighted and leaves the previous applied rule active. Fix it or use Discard invalid drafts. Changing tabs or commodities retains the other settings; pausing a rule retains its limits. There is no separate warehouse Apply step. These changes run no trade or day and do not save a local run slot: save the run separately."
@@ -1044,13 +3965,12 @@
     {
       "id": "help_production",
       "name": "Production and scheduling",
-      "description": "Complete canonical recipes run at explicitly scheduled economic days.",
+      "description": "Each staffed building can produce part of its daily recipe.",
       "paragraphs": [
-        "A recipe lists its actual input and output quantities. Transformation requires every input. Extraction has no tradeable inputs and creates its configured output. Canonical recipe pages describe quantities; the active scenario supplies intervals and limits.",
-        "A private factory consumes and produces only within its actual owned store: the shared company town stockpile. Public market goods never silently supply a private batch. A successful batch schedules the next opportunity one interval later. Missing inputs, disabled production or full output storage keep the batch due without accumulating catch-up batches.",
-        "Daily ship actions precede town warehouse buying, municipal review, public production, private production, warehouse selling, scheduled consumption, welfare and quotes, voyage progress and due construction completion. Fresh output cannot be loaded by an earlier ship action in that same daily operation. Pending factories skip production even on completion day; their real paid warehouse storage can trade during construction.",
-        "A successful public batch pays the configured wage from market cash to local households; a private batch pays from its company. Insufficient payroll blocks the whole batch and keeps it due. Blocked, disabled, input-starved and pending batches pay nothing. After retail, city observations and population reviews occur before voyages and construction completion.",
-        "Economy keeps each facility's recipe, readiness and next eligible day visible. Expand Inputs, payroll & last outcome for current stock, employer funds, wage, capacity, output ceiling and previous attempt. Ready from current state is conditional: earlier operations or another facility can use shared inputs first. Open Industry to manage an owned facility; inspecting the signal never runs a batch."
+        "The reference lists the flow for a full working day. A site with half its workers can run at most half that amount. A shortage of any required input or space for any output can reduce it further. Both ranch products need room.",
+        "Ships act before warehouse purchases. Fiscal review and hiring follow. Town buildings produce before private factories. Local sales follow production. Residents shop before voyages and construction finish.",
+        "Public sites request workers only for feasible work with a local or reachable export use. Private employers can still pay idle workers if required inputs run out. Pause your idle site before hiring to save wages and release labour.",
+        "Only whole crates travel by sea. Fractions stay in the local store and can accumulate across days. Missed work cannot accumulate."
       ],
       "relatedIds": [
         "help_cargo_itineraries",
@@ -1081,13 +4001,13 @@
     {
       "id": "help_royal_economy",
       "name": "External trade and the public Royal Mint",
-      "description": "Finite outside purchases import cash; bounded Silver-backed issuance creates it.",
+      "description": "Compare a limited Silver exchange with ordinary sales and funded contracts.",
       "paragraphs": [
         "The external authority has one visible finite account. A contract specifies goods, whole-unit quantity, harbor, payment and deadline. You must own and physically deliver its cargo there. Delivered goods leave the region; payment moves existing authority cash into the company. Completed quantities and spent funds never refill on expiry.",
-        "A generated harbor hosts the public Royal Mint, separated from Silver-producing towns. Commissioning pays the treasury once and starts its explicit construction delay. The institution belongs to the region and never counts as Company Value. Silver must arrive through real shipping.",
-        "An active ready Mint accepts one physically delivered Silver from the selected docked owned ship. That metal enters the public reserve and cannot be used twice. The authored batch creates 80 coins, paying 60 to the supplier and 20 to the treasury, with four days between batches and at most 24 batches. Silver material basis and Mint receipts remain separate from ordinary sale margin.",
-        "The treasury can buy a bounded real quantity of delivered Planks only while funded. Commission and minted public shares are actual treasury funds, not an unlimited credit line. Regional cash counts markets, households, companies and treasury. All-account cash also counts the outside authority. Only recorded Mint issuance increases all-account money.",
-        "Bread and Furniture purchases move existing household cash to markets and consume actual goods. Neither creates nor destroys coins. Extra money cannot replace missing Grain, Flour, Logs, employers or voyages."
+        "Commission the public Mint for 400 coins. It opens after four days in a town separate from the Silver source. The region owns it. Ship real Silver there to make an exchange.",
+        "The Mint takes one Silver from a docked player ship. Each exchange issues 120 coins, paying 95 to you and 25 to the treasury. Wait four days between exchanges. Sixteen exchanges use the full 1,920 coins. Compare an ordinary sale or making Jewelry first.",
+        "The treasury can buy a limited quantity of delivered Planks while funds last. It receives the commission and its public share of each exchange.",
+        "Public wages, local income and ordinary sales also bring money into circulation. Company purchases from markets and household spending take money out. None of these payments can replace missing materials, workers or ships."
       ],
       "relatedIds": [
         "help_city_accounts",
@@ -1106,8 +4026,8 @@
       "description": "Local explicit saves preserve an economic run; retry starts its identity fresh.",
       "paragraphs": [
         "Save explicitly to one of three local slots. Continue or Load restores a current Expanding Economy v3 Grand Commission or Sandbox run without advancing time. Saves are local; there is no cloud recovery.",
-        "Save files require schema11, circulation1, storage2 and itinerary1. The current format preserves adaptive company portfolios, planned freight and economic observations. A failed load preserves the active run.",
-        "Saves retain exact identity and drafted goals, accounts, fractional stock and demand residuals, FIFO lots, every voyage and route cursor/budget, pending construction, household history, fees, contracts, Mint and public treasury. Terminal outcomes remain frozen. Factory rate/priority and admitted scheduling phase, plus town warehouse Buy/Sell rules and counters, resume exactly.",
+        "New games use schema 13. A supported schema 12 game continues under its original market cash and public payroll rules. Comparison-only saves cannot be played here. Keep separate slots for different runs.",
+        "Saves retain exact identity and drafted goals, accounts, fractional stock and demand residuals, FIFO lots, every voyage and route cursor/budget, pending construction, household history, fees, contracts, Mint and public treasury. Terminal outcomes remain frozen. Factory rate, priority, recipe and fractional work, plus town warehouse Buy/Sell rules and counters, resume exactly.",
         "Complete validation precedes session replacement. Unsupported versions, damage or inconsistent state show an error and preserve the active world, selection and playback. Retry starts the original identity fresh. Text size remains an independent preference."
       ],
       "relatedIds": [
@@ -1145,7 +4065,7 @@
         "Generator4 creates 8–12 towns by default from a canonical validated configuration. Enter an ASCII signed integer from -2147483648 through 2147483647, without spaces or separators. The same seed, configuration, content and generator version reproduce the same world.",
         "Bounded integer placement enforces spacing. A minimum spanning tree connects every town, with additional configured lanes for loops. Navigation follows the fastest physical connected path, including intermediate lanes. Passing a town grants no dock visit or trade.",
         "Public production and permitted private construction share recipe-derived specialization. A producer cannot share a town with another industry consuming its output. Imports and stored goods remain legal. Public/private counts, economic ranges, NPC density, institutions, fleet limit and deadline can be configured in a file.",
-        "Identity includes seed, generator4/content3, full generation configuration, valuation1, pricing, charter, Ascension, objective draft2, storage2, itinerary1 and circulation1. Retry starts the same world; Load resumes the exact saved state. Structural supply paths do not guarantee profitability or victory."
+        "Identity includes seed, generator 4, content 4, daily profile 1, generation configuration, valuation 2, pricing, charter, Ascension, objective draft2, storage2, itinerary1 and circulation1. Retry starts the same world; Load resumes the exact saved state. Structural supply paths do not guarantee profitability or victory."
       ],
       "relatedIds": [
         "help_ascension",
@@ -1178,11 +4098,11 @@
       "name": "Buying and selling",
       "description": "Exchange goods with a town using the company's finite cash account.",
       "paragraphs": [
-        "Buy follows Market → Ship or Market → Warehouse and pays the town. Sell follows Ship → Market or Warehouse → Market; the market pays your company less the sale fee. Ship orders require the actual local dock. Company warehouse trades can be managed remotely, but goods remain at that town.",
-        "Choose Market ↔ Ship, Market ↔ Store or Store ↔ Ship, where Store means your company warehouse. Set the order quantity, then use the commodity row's directional arrow to execute immediately. Paid arrows show current first marginal prices; their tooltip and selected-good details show the exact bulk amount and sale fee. Quantity shortcuts only edit the proposal. A manual order executes its complete quantity or leaves goods and cash unchanged, without advancing the day.",
+        "Buy from the market into your ship or warehouse. Sell to the market for immediate payment after the sale fee. Ship orders require the actual local dock. You can manage warehouse trades remotely, but the goods remain at that town.",
+        "Choose Market ↔ Ship, Market ↔ Store or Store ↔ Ship. Set an order quantity. Buys now shows the town limit. “For” shows an estimate if you bring the goods. “Try” shows the smaller sale available from your stock and the net after fees. Enter the smaller quantity first. A dash and a reason mean there is no executable offer for that order. Arrows execute the exact order or leave everything unchanged. Time stays paused.",
         "Select a town or owned ship, then open Harbor from its right inspector or the left navigation rail. Without a selection, Harbor offers a town chooser. Opening Harbor pauses playback; closing it restores the previous context and stays paused. Pause that ship's automation before manual cargo trades or sailing orders.",
-        "The paired inventories identify the source and destination of each arrow. Store ↔ Ship uses Load: Warehouse → Ship and Unload: Ship → Warehouse, with no cash and only at the real dock. Select the center commodity button for economic details and town comparison. The details' Town market or Company warehouse information scope never redirects the selected order pair. Blocked arrows explain the actual dock, control, stock, capacity or financial constraint.",
-        "New modern v3 circulation runs charge 2% port handling on completed company sales, including NPC sales. Harbor shows the gross market payment, exact fee, net receipts and local market/worker shares. Buying, private transfers and public contracts have no handling fee. Rejected orders and previews charge nothing."
+        "Store ↔ Ship transfers your own goods at the dock without payment. Select the commodity for the exact order, production and a comparison across towns. The Inspect setting changes the information shown without changing who trades.",
+        "Ordinary sales carry a 2% handling fee, subject to earned privileges. Local workers and the civic fund share it. Harbor shows gross proceeds, fee and net receipts. Purchases, private transfers, Mint exchanges and contract deliveries are exempt."
       ],
       "relatedIds": [
         "help_capacity",

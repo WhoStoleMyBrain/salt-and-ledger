@@ -8,7 +8,7 @@ title: "Bread"
 
 ID: `bread`
 
-Finished food baked from flour using logs as fuel\.
+Staple\. Food\. Reference price 39 coins per crate\. Also used for Naval expedition, Famine relief\.
 
 ## Used as input
 
@@ -24,7 +24,7 @@ None defined.
 
 ## Production relationships
 
-- Bake bread \(Bakery\): 1 Flour \+ 1 Logs → 2 Bread\.
+- Bake bread \(Bakery\): 1 Flour \+ 0\.15 Logs → 1 Bread\.
 
 ## Related entries
 

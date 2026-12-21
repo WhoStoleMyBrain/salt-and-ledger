@@ -34,6 +34,7 @@
 .command-economy-heading { flex-direction: row; align-items: center; flex-shrink: 0; margin-bottom: 8px; }
 .command-economy-heading > .unity-label { flex-grow: 1; }
 .command-economy-heading > .unity-base-field { width: 260px; }
+.ui-large-layout .command-economy-heading > .unity-base-field { width: 340px; }
 .command-economy-metrics { flex-direction: row; flex-wrap: wrap; }
 .command-economy-metric { flex-grow: 1; flex-basis: 0; min-width: 180px; padding: 14px; margin: 0 8px 8px 0; white-space: normal; }
 .command-production-card { padding: 12px; margin: 6px 0; }

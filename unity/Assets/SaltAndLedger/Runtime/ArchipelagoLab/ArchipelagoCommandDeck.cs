@@ -264,11 +264,11 @@ namespace SaltAndLedger.UnityHost
         private void RefreshTownDeck(RegionalPortSnapshot port)
         {
             SetText("selectionSubtitle", ShortRole(port.Role));
-            var need = EconomicSignals.NextEssentialNeed(Session.Snapshot, port.Id);
+            var need = new BreadOffer(Session.Snapshot, port.Id);
             SetText("deckFact0", !need.Modeled ? "Households\nNot modeled" : !need.HasNeed ? "Food\nNo scheduled need" :
                 "Bread · due D" + need.NextDueDay + "\n" + Q(need.MarketStock) + " / " + Q(need.DesiredQuantity));
-            Element<Label>("deckFact0").tooltip = "Current public stock / next need at current population and exact carried demand remainder. Imports, production, other purchases and future prices may change availability.";
-            SetText("deckFact1", "Market cash\n" + CompactCoins(port.MarketCash, Session.Snapshot.MoneyScale) + " coins");
+            Element<Label>("deckFact0").tooltip = "Current public stock / Bread requested by the current household basket. Imports, production, other purchases and future prices may change availability.";
+            SetText("deckFact1", TownAccount + "\n" + CompactCoins(port.MarketCash, Session.Snapshot.MoneyScale) + " coins");
             var production = PriorityProduction(port.Id);
             SetText("deckFact2", production == null ? "Production\nNo facility" : ProductionName(production) + "\n" + ReadinessLabel(production));
             SetText("deckReason", TownReason(need, production));

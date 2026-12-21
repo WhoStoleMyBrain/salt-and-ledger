@@ -8,7 +8,7 @@ title: "Flour"
 
 ID: `flour`
 
-Milled grain used with timber fuel to bake bread\.
+Milled food\. No household demand\. Reference price 23 coins per crate\.
 
 ## Used as input
 
@@ -25,8 +25,8 @@ Milled grain used with timber fuel to bake bread\.
 
 ## Production relationships
 
-- Bake bread \(Bakery\): 1 Flour \+ 1 Logs → 2 Bread\.
-- Mill flour \(Mill\): 2 Grain → 1 Flour\.
+- Bake bread \(Bakery\): 1 Flour \+ 0\.15 Logs → 1 Bread\.
+- Mill flour \(Mill\): 1 Grain → 1 Flour\.
 
 ## Related entries
 

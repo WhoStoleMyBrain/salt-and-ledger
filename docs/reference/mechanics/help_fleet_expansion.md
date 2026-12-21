@@ -8,7 +8,7 @@ title: "Commission and direct a fleet"
 
 A configurable fleet of owned ships share cash but keep separate cargo and routes\.
 
-The configured fleet limit defaults to three ships including the starting vessel\. The generated shipyard charges 500 coins and consumes four real local\-market Planks\. Of that payment, 460 goes to the market and 40 to local households for labor\. Construction takes four economic days and creates an empty ten\-unit ship at that harbor\. With default specialization, the shipyard cannot share a town with hull\-material production; it uses imported Planks\.
+The shipwright needs a complete bill and cash\. Select the Small, Large or Full\-only Ocean bill and inspect the missing goods\. Each uses the current ten\-slot commissioned hull\. The price includes labour\. Delivery takes four days\.
 
 Pending orders count toward the configured fleet limit \(three by default\) and retain paid capital in Company Value\. Missing company cash or actual market Planks prevents the order without partial payment or a phantom ship\. Private\-factory Ascension timing is separate from this shipbuilding schedule\.
 

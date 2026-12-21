@@ -28,8 +28,10 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
         [UnityTest]
-        public IEnumerator PairedArrowsExecuteSixExactFlowsAndRetainFractionalStockAndFifoThroughSaveLoad()
+        public IEnumerator LegacyPairedArrowsExecuteSixExactFlowsAndRetainFractionalStockAndFifoThroughSaveLoad()
         {
+            // This witness resells an arbitrary purchase unchanged and checks closed money.
+            controller.BeginRun(new RunIdentity(null, RunScenario.IndustrialCharter, model: SettlementModel.A));
             var portId = controller.Session.Player.DockedPortId;
             Click("port_" + portId); Click("openTradeButton");
             var initial = controller.Session.Snapshot;
@@ -60,6 +62,81 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(controller.Session.SaveText(), Is.EqualTo(saved), "Save/load preserves exact paid lots and all accounts.");
             Assert.That(controller.Session.Snapshot.Day, Is.EqualTo(initial.Day));
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ShipAndWarehouseReadOneDemandWithExactPartialQuoteAndNoStalePayout()
+        {
+            // Four real crates for purchase. Forty residents need 16 Everyday
+            // points over ten days, or 0.4444 Pottery at reference 36.
+            var settings = Newtonsoft.Json.Linq.JObject.Parse(WorldGenerationConfiguration.Default.ToJson());
+            settings["startingInventories"]["pottery"] = new Newtonsoft.Json.Linq.JObject { ["min"] = 4, ["max"] = 4 };
+            settings["population"] = new Newtonsoft.Json.Linq.JObject { ["min"] = 40, ["max"] = 40 };
+            controller.BeginRun(new RunIdentity(null, RunScenario.IndustrialCharter, seed: 42,
+                generationConfiguration: WorldGenerationConfiguration.Parse(settings.ToString())));
+            var session = controller.Session;
+            var dock = session.Player.DockedPortId;
+            controller.OpenTrade(dock);
+            Quantity("4");
+            Submit(Arrow("pottery", true));
+            var stock = RowOffer();
+            var before = session.Snapshot;
+            Assert.That(before.Model, Is.EqualTo(SettlementModel.C));
+            Assert.That(before.PurchaseDemandAt(dock, "pottery").Remaining, Is.EqualTo(4444));
+            var quote = before.QuoteSale(session.Player.OwnerId, dock, "pottery", 40000, true);
+            Assert.That(quote.Accepted, Is.EqualTo(10000));
+            Assert.That(stock.text, Does.Contain("Buys now · 1").And.Contain("Try 1").And.Contain("net " + Money(quote.Net)));
+            Assert.That(Arrow("pottery", false).enabledSelf, Is.False);
+            Assert.That(root.Q<Label>("tradeHeader").text, Does.Not.Contain("Market buying power"));
+            Assert.That(session.Snapshot, Is.SameAs(before));
+
+            Click("pairWarehouseShip"); Quantity("1");
+            Submit(Arrow("pottery", false));
+            Click("pairMarketWarehouse"); Quantity("0.1");
+            var fractional = session.Snapshot.QuoteSale(session.Player.OwnerId, dock, "pottery", 1000, false);
+            Assert.That(RowOffer().text, Does.Contain("Buys now · 0.4444").And.Contain("net " + Money(fractional.Net)));
+            var prior = session.Player.Cash;
+            Submit(Arrow("pottery", false));
+            Assert.That(session.Player.Cash, Is.EqualTo(prior + fractional.Net));
+            Click("pairMarketShip"); Quantity("1");
+            var stale = Arrow("pottery", false);
+            Assert.That(stale.enabledInHierarchy, Is.True);
+            session.WarehouseTrade(RunScenario.StarterBakery, TradeDirection.Sell, "pottery", 100, session.Snapshot);
+            var revised = session.Snapshot;
+            Submit(stale);
+            Assert.That(session.Snapshot, Is.SameAs(revised));
+            Assert.That(root.Q<Label>("tradeStatusLabel").text, Does.Contain("stale"));
+            Quantity("2"); Quantity("1");
+            quote = revised.QuoteSale(session.Player.OwnerId, dock, "pottery", 10000, true);
+            prior = session.Player.Cash;
+            Submit(Arrow("pottery", false));
+            Assert.That(session.Player.Cash, Is.EqualTo(prior + quote.Net));
+            Assert.That(session.Player.Cargo["pottery"], Is.EqualTo(20000));
+            Assert.That(session.Snapshot.TotalCash - revised.TotalCash, Is.EqualTo(new System.Numerics.BigInteger(quote.Gross)));
+            // Basic Everyday consumption can now join Food in unlocking a finite
+            // discretionary purchase. Only its remaining fraction earns a final crate.
+            var extra = session.Snapshot.PurchaseDemandAt(dock, "pottery");
+            Assert.That(extra.Stock, Is.EqualTo(11100));
+            Assert.That(extra.Industry, Is.Zero);
+            Assert.That(extra.Household, Is.EqualTo(12388));
+            Assert.That(extra.Remaining, Is.EqualTo(1288));
+            quote = session.Snapshot.QuoteSale(session.Player.OwnerId, dock, "pottery", 10000, true);
+            Assert.That(quote.Accepted, Is.EqualTo(10000));
+            Assert.That(RowOffer().text, Does.Contain("Buys now · 1").And.Contain("net " + Money(quote.Net)));
+            prior = session.Player.Cash;
+            Submit(Arrow("pottery", false));
+            Assert.That(session.Player.Cash, Is.EqualTo(prior + quote.Net));
+            Assert.That(session.Player.Cargo["pottery"], Is.EqualTo(10000));
+            Assert.That(session.Snapshot.PurchaseDemandAt(dock, "pottery").Stock, Is.EqualTo(21100));
+            Assert.That(RowOffer().text, Does.Contain("Buys now · 0").And.Contain(session.Snapshot.PurchaseDemandAt(dock, "pottery").Reason));
+            Assert.That(Arrow("pottery", false).enabledSelf, Is.False);
+            Assert.That(Arrow("pottery", false).text, Is.EqualTo("—"));
+            Assert.That(RowOffer().text, Does.Contain("—").And.Not.Contain("net "));
+            Assert.That(session.Snapshot.PurchaseDemandAt(dock, "soap").WholeLimit, Is.Zero);
+            Assert.That(session.Snapshot.Day, Is.Zero);
+            yield return null;
+
+            Label RowOffer() => root.Q("tradeGood_pottery").Q<Label>("townOffer");
         }
 
         [UnityTest]
@@ -119,7 +196,7 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(after.GetFacilityStorage(facility.Id).Inventory["grain"], Is.EqualTo(preview.TraderInventoryChange.After));
             Assert.That(controller.Session.Player.Cargo, Is.EquivalentTo(before.Ships[controller.Session.Player.Id].Cargo));
             Assert.That(controller.Session.Player.Cash, Is.EqualTo(preview.TraderCashChange.After));
-            Assert.That(after.TotalCash, Is.EqualTo(before.TotalCash));
+            Assert.That(after.TotalCash, Is.EqualTo(before.TotalCash - preview.TotalAmount));
             Assert.That(after.Day, Is.EqualTo(before.Day));
             yield return null;
         }
@@ -152,7 +229,7 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator BakeryPurchaseCanOpenPlannerAndReturnWithoutAHiddenFactoryModal()
         {
-            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42));
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 42, generationConfiguration: GeneratedWorldFixture.Stocked()));
             var blueprint = controller.Session.Snapshot.IndustryBlueprints.Values.Single(b => b.BuildingId == "bakery");
             var town = blueprint.EligiblePortIds.First();
             Click("port_" + town); Click("openIndustryButton"); Click("construct_" + blueprint.Id);
@@ -337,7 +414,7 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator FleetHarborArrowsTradeOnlyTheSelectedSecondShipsPhysicalHold()
         {
-            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42));
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 42, generationConfiguration: GeneratedWorldFixture.Stocked()));
             controller.Session.SelectPort(controller.Session.Snapshot.Economy.Configuration.ShipwrightPortId);
             Assert.That(controller.Session.CommissionShip().Development.Single().Outcome, Is.EqualTo(DevelopmentOutcome.Started));
             for (var day = 0; day < 4; day++) controller.Session.NextDay();
@@ -355,7 +432,7 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(after.Ships[WorldIds.PlayerShipId].Cargo, Is.EquivalentTo(before.Ships[WorldIds.PlayerShipId].Cargo));
             Assert.That(after.Companies[second.OwnerId].Cash, Is.EqualTo(preview.TraderCashChange.After));
             Assert.That(after.Day, Is.EqualTo(before.Day));
-            Assert.That(after.TotalCash, Is.EqualTo(before.TotalCash));
+            Assert.That(after.TotalCash, Is.EqualTo(before.TotalCash - preview.TotalAmount));
             yield return null;
         }
 
@@ -441,7 +518,9 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(after.Ports[portId].Inventory["grain"], Is.EqualTo(preview.MarketInventoryChange.After));
             Assert.That(warehouse ? after.GetFacilityStorage(facilityId).Inventory["grain"] : controller.Session.Player.Cargo["grain"],
                 Is.EqualTo(preview.TraderInventoryChange.After));
-            Assert.That(after.TotalCash, Is.EqualTo(before.TotalCash));
+            var change = before.Model == SettlementModel.C
+                ? (direction == TradeDirection.Buy ? -preview.TotalAmount : preview.TotalAmount) : 0L;
+            Assert.That(after.TotalCash, Is.EqualTo(before.TotalCash + change));
         }
 
         private void ExecuteTransfer(bool loading, string facilityId)

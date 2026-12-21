@@ -8,29 +8,32 @@ title: "Silver"
 
 ID: `silver`
 
-A physical precious metal extracted in v3 and shipped to the public Royal Mint\. Surrendered Silver is retained in the monetary reserve\.
-
-**Content scope: Expanding Economy v3 only.** Historical worlds retain their original catalog.
+Precious metal\. No household demand\. Reference price 90 coins per crate\. Also used for Royal Mint\.
 
 ## Used as input
 
-None defined.
+- [Set jewelry](../recipes/set_jewelry.md)
 
 ## Produced as output
 
-- [Mine Silver](../recipes/mine_silver.md)
+- [Mine silver](../recipes/mine_silver.md)
 
 ## Related buildings
 
+- [Jeweller](../buildings/jeweller.md)
 - [Silver Mine](../buildings/silver_mine.md)
 
 ## Production relationships
 
-- Mine Silver \(Silver Mine\): No tradeable inputs → 1 Silver\.
+- Mine silver \(Silver Mine\): No tradeable inputs → 0\.21 Silver\.
+- Set jewelry \(Jeweller\): 0\.23 Silver → 0\.16 Jewelry\.
 
 ## Related entries
 
-- [Mine Silver](../recipes/mine_silver.md)
+- [Jeweller](../buildings/jeweller.md)
+- [Jewelry](../goods/jewelry.md)
+- [Mine silver](../recipes/mine_silver.md)
+- [Set jewelry](../recipes/set_jewelry.md)
 - [Silver Mine](../buildings/silver_mine.md)
 
 [Production chains](../chains.md) · [All content](../index.md)

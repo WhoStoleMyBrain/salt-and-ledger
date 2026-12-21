@@ -8,21 +8,21 @@ title: "Lumber Camp"
 
 ID: `lumber_camp`
 
-A resource\-producing building that extracts logs without tradeable inputs\.
+Forest\. Employs 9 workers\. Construction takes 4 Planks \+ 1 Tools and 110 coins\.
 
 ## Recipes
 
-- [Harvest logs](../recipes/harvest_logs.md)
+- [Fell timber](../recipes/harvest_logs.md)
 
 ## Inputs and outputs
 
-- Harvest logs \(Lumber Camp\): No tradeable inputs → 2 Logs\.
+- Fell timber \(Lumber Camp\): No tradeable inputs → 1\.23 Logs\.
 
-Construction payments, eligibility and production intervals belong to the active scenario.
+Check local eligibility, kit stock and cash before building.
 
 ## Related entries
 
-- [Harvest logs](../recipes/harvest_logs.md)
+- [Fell timber](../recipes/harvest_logs.md)
 - [Logs](../goods/logs.md)
 
 [Production chains](../chains.md) · [All content](../index.md)

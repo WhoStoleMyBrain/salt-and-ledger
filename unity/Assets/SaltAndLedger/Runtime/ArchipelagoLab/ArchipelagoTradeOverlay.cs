@@ -86,6 +86,7 @@ namespace SaltAndLedger.UnityHost
                 returnFocusName = returnFocus?.name;
             }
             Element<VisualElement>("tradeBackdrop").EnableInClassList("hidden", backdropId != "tradeBackdrop");
+            Element<VisualElement>("tradeGoodsRows").SetEnabled(backdropId == "tradeBackdrop");
             Element<VisualElement>("industryBackdrop").EnableInClassList("hidden", backdropId != "industryBackdrop");
             Element<VisualElement>("topBar").SetEnabled(false);
             Map.SetEnabled(false);
@@ -101,6 +102,9 @@ namespace SaltAndLedger.UnityHost
             DismissWarehouseReserve();
             var wasOpen = TradeIsOpen || IndustryIsOpen;
             Element<VisualElement>("tradeBackdrop").AddToClassList("hidden");
+            // Hidden rows keep their last quote until the next open. They must
+            // never remain actionable after a modal closes or a ship leaves.
+            Element<VisualElement>("tradeGoodsRows").SetEnabled(false);
             Element<VisualElement>("industryBackdrop").AddToClassList("hidden");
             Element<VisualElement>("topBar").SetEnabled(true);
             Element<VisualElement>("mainLayout").SetEnabled(true);
@@ -165,7 +169,7 @@ namespace SaltAndLedger.UnityHost
             if (preview.Outcome != TradeOutcome.Traded || preview.Direction != TradeDirection.Sell || Session.Snapshot.Circulation == null)
                 return "";
             return "\nService fee " + Money(preview.ServiceFee) + " · net receipts " + Money(preview.TraderCashChange.Delta) +
-                "\nFee to market " + Money(preview.MarketServiceFee) + " · local workers " + Money(preview.HouseholdServiceFee);
+                (Session.Snapshot.Model == SettlementModel.C ? "\nFee to civic fund " : "\nFee to market ") + Money(preview.MarketServiceFee) + " · local workers " + Money(preview.HouseholdServiceFee);
         }
 
         private string DetailedTradeText(TradeAttempt preview, long cash, long units, int capacity)

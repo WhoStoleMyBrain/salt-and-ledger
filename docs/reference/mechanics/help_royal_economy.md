@@ -6,24 +6,24 @@ title: "External trade and the public Royal Mint"
 
 # External trade and the public Royal Mint
 
-Finite outside purchases import cash; bounded Silver\-backed issuance creates it\.
+Compare a limited Silver exchange with ordinary sales and funded contracts\.
 
 The external authority has one visible finite account\. A contract specifies goods, whole\-unit quantity, harbor, payment and deadline\. You must own and physically deliver its cargo there\. Delivered goods leave the region; payment moves existing authority cash into the company\. Completed quantities and spent funds never refill on expiry\.
 
-A generated harbor hosts the public Royal Mint, separated from Silver\-producing towns\. Commissioning pays the treasury once and starts its explicit construction delay\. The institution belongs to the region and never counts as Company Value\. Silver must arrive through real shipping\.
+Commission the public Mint for 400 coins\. It opens after four days in a town separate from the Silver source\. The region owns it\. Ship real Silver there to make an exchange\.
 
-An active ready Mint accepts one physically delivered Silver from the selected docked owned ship\. That metal enters the public reserve and cannot be used twice\. The authored batch creates 80 coins, paying 60 to the supplier and 20 to the treasury, with four days between batches and at most 24 batches\. Silver material basis and Mint receipts remain separate from ordinary sale margin\.
+The Mint takes one Silver from a docked player ship\. Each exchange issues 120 coins, paying 95 to you and 25 to the treasury\. Wait four days between exchanges\. Sixteen exchanges use the full 1,920 coins\. Compare an ordinary sale or making Jewelry first\.
 
-The treasury can buy a bounded real quantity of delivered Planks only while funded\. Commission and minted public shares are actual treasury funds, not an unlimited credit line\. Regional cash counts markets, households, companies and treasury\. All\-account cash also counts the outside authority\. Only recorded Mint issuance increases all\-account money\.
+The treasury can buy a limited quantity of delivered Planks while funds last\. It receives the commission and its public share of each exchange\.
 
-Bread and Furniture purchases move existing household cash to markets and consume actual goods\. Neither creates nor destroys coins\. Extra money cannot replace missing Grain, Flour, Logs, employers or voyages\.
+Public wages, local income and ordinary sales also bring money into circulation\. Company purchases from markets and household spending take money out\. None of these payments can replace missing materials, workers or ships\.
 
 ## Related entries
 
 - [Living city accounts and wages](../mechanics/help_city_accounts.md)
 - [Contracts and development projects](../mechanics/help_contracts_projects.md)
 - [Financial reports and the ledger](../mechanics/help_finances.md)
-- [Mine Silver](../recipes/mine_silver.md)
+- [Mine silver](../recipes/mine_silver.md)
 - [Royal Mint](../buildings/royal_mint.md)
 - [Silver](../goods/silver.md)
 - [Silver Mine](../buildings/silver_mine.md)

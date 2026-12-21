@@ -12,7 +12,7 @@ Select Ascension 0: Normal or Ascension 1: Slow Foundations before starting\. Di
 
 At Ascension 1, ordering a new player facility pays its full cost immediately and creates an under\-construction site without advancing the day\. Two successful AdvanceDay operations complete it\. The factory skips production throughout both days, including completion day\. Its real paid warehouse capacity remains usable by ordinary manual and automatic trading during construction\.
 
-A two\-day bakery ordered on day 0 completes after day 2's voyage phase and has its first scheduled production opportunity on day 4\. Its shared company stock, enabled state, operating\-rate admission and capacity must still permit the batch\. Completion grants no free inputs, does not charge again, and is recorded as a zero\-cash event\.
+An Ascension 1 Bakery ordered on day 0 completes after voyages on day 2\. It can first hire and produce on day 3\.
 
 Manual local warehouse buying/selling, storage and physically docked owned transfers remain legal during construction under the normal cash, stock and capacity rules\. They cannot produce early\. Already\-built starter facilities, including the Industrial Consortium bakery, retain their original schedule and grant provenance; later purchases still wait\. This narrow industrial penalty need not affect every strategy equally\.
 

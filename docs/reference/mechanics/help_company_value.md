@@ -12,7 +12,7 @@ V3 Company Value equals company cash plus reference value of every owned cargo a
 
 Starter goods and operational grants have positive reference value where appropriate but zero historical paid basis\. FIFO paid basis is not added again to Company Value\. Moving goods between owned stores neither creates value nor realizes a sale\.
 
-A ship is valued at 50 coins per whole capacity unit\. Facilities use their authored replacement construction cost\. A paid pending order is replaced by its completed asset at completion, without double counting\. The public Mint, treasury, households and other companies are excluded\.
+Starting ships are valued at 50 coins per slot\. Completed ship orders and facilities use the reference value of their materials plus the construction cash\. A paid pending order is replaced by its completed asset at completion, without double counting\. The public Mint, treasury, households and other companies are excluded\.
 
 Cash pays orders and wages now\. Realized material margin is actual sale revenue less released FIFO material basis; operating surplus after wages also subtracts all paid wages, including wages for held output\. Mint receipts, surrendered Silver basis and public commissions are shown separately\. Company Value change is not realized profit or liquidation proceeds\.
 

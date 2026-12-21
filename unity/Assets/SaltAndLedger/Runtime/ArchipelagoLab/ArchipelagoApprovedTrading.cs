@@ -113,7 +113,9 @@ namespace SaltAndLedger.UnityHost
             {
                 var goodId = id;
                 var row = Panel(rows, "tradeGood_" + id, "ux-trade-row");
-                Text(row, "left", "", "ux-stock");
+                var supply = Panel(row, null, "ux-town-offer");
+                Text(supply, "townOffer", "", "ux-bid-depth");
+                Text(supply, "left", "", "ux-stock");
                 Button(row, "leftArrow", "", () => ExecuteApprovedArrow(goodId, false), "ux-trade-arrow");
                 var good = Button(row, "good", "", () => { SetIndex("goodDropdown", goodIds.IndexOf(goodId));
                     RefreshHarbor();
@@ -130,20 +132,32 @@ namespace SaltAndLedger.UnityHost
             foreach (var id in goodIds)
             {
                 var row = rows.Q("tradeGood_" + id);
-                row.Q<Label>("left").text = TradingPair == HarborPair.WarehouseShip ? stock == null ? "—" : Q(stock.Inventory[id]) : Q(port.Inventory[id]);
+                var displayDemand = tradeSnapshot.Model == SettlementModel.C && TradingPair != HarborPair.WarehouseShip;
+                var left = row.Q<Label>("left");
+                left.EnableInClassList("ux-market-stock", displayDemand);
+                left.text = TradingPair == HarborPair.WarehouseShip ? stock == null ? "—" : Q(stock.Inventory[id]) :
+                    (displayDemand ? "Stock " : "") + Q(port.Inventory[id]);
                 row.Q<Label>("right").text = TradingPair == HarborPair.MarketWarehouse ? stock == null ? "—" : Q(stock.Inventory[id]) : Q(ship.Cargo[id]);
+                var offer = row.Q<Label>("townOffer");
+                offer.EnableInClassList("hidden", !displayDemand);
+                if (displayDemand)
+                {
+                    var fromShip = TradingPair == HarborPair.MarketShip;
+                    var held = fromShip ? (ship.IsPlayer ? ship.Cargo[id] : 0) : stock?.Inventory[id] ?? 0;
+                    var available = valid && (!fromShip || whole) ? Math.Min(amount, held) : 0;
+                    offer.text = DraftOffer(port.Id, id, fromShip, available, amount);
+                }
                 var flow = HarborFlow(port.Id, id);
                 row.Q<Label>("flow").text = SignedQuantity(flow.EnabledProductionQuantity) + " / " + SignedQuantity(-flow.UsageQuantity) + " · 12d";
                 row.Q<Button>("good").tooltip = FlowRole(flow) + " · " + FlowState(flow) + "\n" + FlowSummary(flow) + "\nSelect for economic details and comparison.";
                 row.EnableInClassList("sl-selected", id == SelectedGoodId());
+                var quote = tradeSnapshot.GetMarketQuote(port.Id, id);
+                if (displayDemand) row.Q<Button>("good").tooltip = TheoreticalBid(quote.Bid) + "\n" + row.Q<Button>("good").tooltip;
                 foreach (var right in new[] { false, true })
                 {
                     var button = row.Q<Button>(right ? "rightArrow" : "leftArrow");
                     var enabled = false;
                     var reason = "Enter a positive exact quantity.";
-                    var quote = tradeSnapshot.GetMarketQuote(port.Id, id);
-                    button.text = TradingPair == HarborPair.WarehouseShip ? right ? "Load →" : "← Unload" : right ?
-                        (quote.Ask.HasValue ? Number(quote.Ask.Value) : "—") + " →" : "← " + (quote.Bid.HasValue ? Number(quote.Bid.Value) : "—");
                     if (Session.IsChallengeEnded) reason = "Run concluded · stocks frozen.";
                     else if (TradingPair != HarborPair.MarketWarehouse && (!ship.IsPlayer || ship.Id != Session.Player.Id)) reason = "NPC inspection only. Select your ship.";
                     else if (TradingPair != HarborPair.MarketShip && stock == null) reason = "Complete a depot project or construct local industry for company storage.";
@@ -167,13 +181,18 @@ namespace SaltAndLedger.UnityHost
                                 var preview = TradingPair == HarborPair.MarketWarehouse ? tradeSnapshot.PreviewWarehouseTrade(Session.Player.OwnerId, harborFacilityId, command) :
                                     tradeSnapshot.PreviewTrade(ship.Id, port.Id, command);
                                 enabled = preview.Outcome == TradeOutcome.Traded;
-                                reason = Q(amount) + " " + Session.Content.GetGood(id).Name + " · exact " + (right ? "payment " : "gross ") + Money(preview.TotalAmount) +
+                                reason = !right && displayDemand && !enabled ?
+                                    offer.text + "\n" + TradeRemedy(preview.Outcome, TradingPair == HarborPair.MarketWarehouse) :
+                                    Q(amount) + " " + Session.Content.GetGood(id).Name + " · exact " + (right ? "payment " : "gross ") + Money(preview.TotalAmount) +
                                     (right ? "" : " · fee " + Money(preview.ServiceFee) + " · net " + Money(preview.TraderCashChange.Delta)) +
-                                    (enabled ? "\nClick to execute. Displayed row price is the first marginal price, not the whole order." : "\n" + TradeRemedy(preview.Outcome, TradingPair == HarborPair.MarketWarehouse));
+                                    (enabled ? "\nClick to execute this exact quantity." : "\n" + TradeRemedy(preview.Outcome, TradingPair == HarborPair.MarketWarehouse));
                             }
                         }
                         catch (OverflowException) { reason = "Numeric limit exceeded. Reduce the quantity."; }
                     }
+                    button.text = TradingPair == HarborPair.WarehouseShip ? right ? "Load →" : "← Unload" : right ?
+                        (quote.Ask.HasValue ? Number(quote.Ask.Value) : "—") + " →" :
+                        displayDemand ? enabled ? "← Sell" : "—" : "← " + (quote.Bid.HasValue ? Number(quote.Bid.Value) : "—");
                     button.SetEnabled(TradeIsOpen && enabled);
                     button.tooltip = (right ? TradingPair == HarborPair.WarehouseShip ? "Warehouse → Ship" : TradingPair == HarborPair.MarketWarehouse ? "Market → Warehouse" : "Market → Ship" :
                         TradingPair == HarborPair.WarehouseShip ? "Ship → Warehouse" : TradingPair == HarborPair.MarketWarehouse ? "Warehouse → Market" : "Ship → Market") + "\n" + reason;

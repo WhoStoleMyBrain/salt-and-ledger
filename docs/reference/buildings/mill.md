@@ -8,7 +8,7 @@ title: "Mill"
 
 ID: `mill`
 
-A building that processes grain into flour\.
+Wind or river\. Employs 5 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 280 coins\.
 
 ## Recipes
 
@@ -16,9 +16,9 @@ A building that processes grain into flour\.
 
 ## Inputs and outputs
 
-- Mill flour \(Mill\): 2 Grain → 1 Flour\.
+- Mill flour \(Mill\): 1 Grain → 1 Flour\.
 
-Construction payments, eligibility and production intervals belong to the active scenario.
+Check local eligibility, kit stock and cash before building.
 
 ## Related entries
 

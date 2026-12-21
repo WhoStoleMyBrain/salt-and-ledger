@@ -153,7 +153,7 @@ namespace SaltAndLedger.UnityHost
             var content = Session.CanonicalContent.ForExpandingEconomy();
             string Quantity(long value) => ((decimal)value / commissionPreview.QuantityScale).ToString("0.####", System.Globalization.CultureInfo.InvariantCulture);
             string Coins(long value) => ((decimal)value / commissionPreview.MoneyScale).ToString("0.####", System.Globalization.CultureInfo.InvariantCulture);
-            SetText("commissionMapDetails", "Market cash " + Coins(port.MarketCash) +
+            SetText("commissionMapDetails", "Civic fund " + Coins(port.MarketCash) +
                 (port.City == null ? "" : " · households " + Coins(port.City.HouseholdCash) + "\nPopulation " + port.City.Population + " · prosperity " + port.City.Prosperity + "/100") +
                 "\n\nSTARTING MARKET STOCK\n" + string.Join(" · ", port.Inventory.Select(item => content.GetGood(item.Key).Name + " " + Quantity(item.Value))) +
                 "\n\nPUBLIC PRODUCTION\n" + string.Join(", ", port.Facilities.Select(f => content.GetBuilding(f.Configuration.Instance.BuildingId).Name)) +

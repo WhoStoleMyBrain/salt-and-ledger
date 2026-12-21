@@ -29,23 +29,46 @@ namespace SaltAndLedger.UnityHost.Tests
         {
             Click("sandboxMenuButton");
             Assert.That(controller.SetupIdentity.EconomicRulesVersion, Is.EqualTo(1));
+            Assert.That(controller.SetupIdentity.Model, Is.EqualTo(SettlementModel.C));
             var before = controller.Session.Snapshot;
             Click("previewWorldButton");
             var preview = controller.CommissionPreview;
             Assert.That(preview.Circulation, Is.Not.Null);
+            Assert.That(controller.SetupIdentity.LocalIncomeRate, Is.EqualTo(RunIdentity.DefaultLocalIncomeRate));
+            Assert.That(preview.RunIdentity.LocalIncomeRate, Is.EqualTo(controller.SetupIdentity.LocalIncomeRate));
+            Assert.That(preview.Ports.Values.All(p => p.Flows.LocalIncome == 0), Is.True);
             Assert.That(preview.Ports.Values.All(p => p.Inventory["bread"] > 0), Is.True);
             Assert.That(controller.Session.Snapshot, Is.SameAs(before));
             Click("commissionMapBackButton"); Click("startRunButton");
             Assert.That(controller.Session.Identity.EconomicRulesVersion, Is.EqualTo(1));
+            Assert.That(controller.Session.Identity.LocalIncomeRate, Is.EqualTo(preview.RunIdentity.LocalIncomeRate));
+            Assert.That(controller.Session.Identity.Model, Is.EqualTo(SettlementModel.C));
             foreach (var port in preview.Ports.Values)
                 Assert.That(controller.Session.Snapshot.Ports[port.Id].Inventory["bread"], Is.EqualTo(port.Inventory["bread"]));
             yield return null;
         }
 
         [UnityTest]
-        public IEnumerator HarborShowsExactFeeAndLedgerSeparatesTheExpense()
+        public IEnumerator RetryAfterLoadingAPreIncomeSaveKeepsItsZeroRate()
         {
-            controller.BeginRun(Modern());
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 42, localIncomeRate: 0));
+            Click("nextDayButton");
+            var saved = controller.Session.SaveText();
+            StringAssert.DoesNotContain("LocalIncomeRate", saved);
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 42));
+            controller.Session.LoadSaveText(saved);
+            yield return null;
+            Click("menuButton"); Click("restartRunButton"); Click("confirmAcceptButton");
+            Assert.That(controller.Session.Identity.LocalIncomeRate, Is.Zero);
+            Assert.That(controller.Session.Snapshot.Day, Is.Zero);
+            Click("nextDayButton");
+            Assert.That(controller.Session.SaveText(), Is.EqualTo(saved));
+        }
+
+        [UnityTest]
+        public IEnumerator LegacyHarborShowsExactFeeAndLedgerSeparatesTheExpense()
+        {
+            controller.BeginRun(Modern(SettlementModel.A));
             controller.OpenTrade(controller.Session.Player.DockedPortId);
             root.Q<DropdownField>("harborTradeTarget").value = "Company warehouse";
             root.Q<DropdownField>("goodDropdown").value = controller.Session.Content.GetGood("grain").Name;
@@ -79,9 +102,12 @@ namespace SaltAndLedger.UnityHost.Tests
             controller.Session.LoadSaveText(saved);
             Assert.That(controller.Session.SaveText(), Is.EqualTo(saved));
             yield return null;
-            Click("cityEconomyButton");
+            Click("port_" + controller.Session.SelectedPortId); Click("cityEconomyButton"); Click("economyDetailsButton");
+            Assert.That(controller.Screen, Is.EqualTo(ArchipelagoScreen.CityEconomy));
+            Assert.That(root.Q<Label>("cityCoverageDetail").text, Does.Contain("REFERENCE COVERAGE FOR PRICING")
+                .And.Contain("whole days at reference demand"));
             var text = root.Q<Label>("cityCirculationDetail").text;
-            Assert.That(text, Does.Contain("Last review day 4").And.Contain("Next review day 8").And.Contain("payroll reserve"));
+            Assert.That(text, Does.Contain("Last review day 4").And.Contain("Next review day 8").And.Contain("Food relief").And.Not.Contain("payroll reserve"));
             Assert.That(controller.Session.IsPlaying, Is.False);
             controller.TextScale.Apply(ArchipelagoUiScale.Large, false);
             yield return null;
@@ -90,9 +116,9 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
 
-        private static RunIdentity Modern() => new RunIdentity(null, RunScenario.IndustrialCharter,
+        private static RunIdentity Modern(SettlementModel model = SettlementModel.C) => new RunIdentity(null, RunScenario.IndustrialCharter,
             RunWorldMode.ExpandingEconomy, 42, companyStorageRules: CompanyStorageRules.Pooled,
-            itineraryVersion: 1, economicRulesVersion: 1);
+            itineraryVersion: 1, economicRulesVersion: 1, model: model);
 
         private void Click(string name)
         {

@@ -183,8 +183,8 @@ namespace SaltAndLedger.UnityHost
             Element<Button>("copySeedButton").SetEnabled(valid);
             SetText("seedValidation", valid ? "" : "Enter a signed 32-bit integer using ASCII digits. No spaces, decimals or exponents.");
             SetText("setupDifficulty", difficulty == RunDifficulty.Normal
-                ? "New private facilities operate immediately; their first batch waits one normal production interval."
-                : "Pay once at order. Construction takes two days; first production follows one full recipe interval later. Automatic operations wait through completion day. Granted factories are already operational.");
+                ? "New private facilities open immediately and can produce on the next day."
+                : "Pay once at order. Construction finishes after two days. The first work day follows completion. Automatic operations wait through completion day. Granted factories are already operational.");
             var plan = commission && valid ? SelectedCommission() : null;
             // An unfinished draft uses an ordinary day-zero sandbox preview; it cannot be started as a commission.
             setupIdentity = valid ? new RunIdentity(commission && plan == null ? null : id, charter.Id, mode,
@@ -194,7 +194,7 @@ namespace SaltAndLedger.UnityHost
             SetText("setupCharterDescription", charter.Description);
             SetText("setupAssets", charter.Endowment);
             SetText("setupTradeoff", charter.Tradeoff);
-            SetText("setupEconomyDescription", "Procedural worlds with separate public production and private construction eligibility, up to " + setupConfiguration.FleetLimit + " owned ships, finite outside trade and a public Silver-backed Mint. Local sale fees and the bounded four-day food/payroll review transfer real money. Save explicitly to continue locally.");
+            SetText("setupEconomyDescription", "Procedural worlds with separate public production and private construction eligibility, up to " + setupConfiguration.FleetLimit + " owned ships, finite outside trade and a public Silver-backed Mint. Towns buy only what they can use. Rivals can meet demand first. Public sites hire for useful work. Save explicitly to continue locally.");
             SetText("setupWorldIdentity", valid ? WorldIdentityText(setupIdentity) : "Preview unavailable until the seed is valid.");
             if (!valid) return;
             Element<VisualElement>("setupCityCards").Clear();
@@ -227,7 +227,7 @@ namespace SaltAndLedger.UnityHost
                 var absent = blueprints.Where(b => !b.EligiblePortIds.Contains(port.Id)).ToArray();
                 Text(card, null, port.Name + " · " + port.Role, "run-objective");
                 Text(card, null, "Population " + port.Settlement.InitialPopulation + " · prosperity " + port.Settlement.InitialProsperity +
-                    " / 100\nHousehold cash " + Units(port.Settlement.InitialHouseholdCash) + " · market cash " + Units(port.Market.InitialMarketCash), "run-copy");
+                    " / 100\nHousehold cash " + Units(port.Settlement.InitialHouseholdCash) + " · civic fund " + Units(port.Market.InitialMarketCash), "run-copy");
                 Text(card, "setupCapabilities_" + port.Id, "Public: " + string.Join(", ", port.Facilities.Select(f => content.GetBuilding(f.Instance.BuildingId).Name)) +
                     "\nCan build: " + string.Join(", ", allowed.Select(b => content.GetBuilding(b.BuildingId).Name)) +
                     "\nUnavailable: " + string.Join(", ", absent.Select(b => content.GetBuilding(b.BuildingId).Name)) +
@@ -319,7 +319,8 @@ namespace SaltAndLedger.UnityHost
                 " · " + identity.LivingPricingMode + " pricing · Ascension " + identity.Ascension +
                 (identity.Difficulty == RunDifficulty.SlowFoundations ? ": Slow Foundations" : ": Normal") +
                 " · generator " + identity.GeneratorVersion + " · config " + identity.GenerationConfiguration.Fingerprint.Substring(0, 12) +
-                " · shared town stock · itineraries · circulation revision " + identity.EconomicRulesVersion;
+                " · shared town stock · itineraries · circulation revision " + identity.EconomicRulesVersion +
+                (identity.Model == SettlementModel.C ? " · " + identity.ReplenishmentDays + "-day demand" : " · legacy market cash");
         }
     }
 }

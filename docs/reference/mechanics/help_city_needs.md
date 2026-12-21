@@ -6,17 +6,15 @@ title: "Food, furniture and municipal use"
 
 # Food, furniture and municipal use
 
-Different consumers need different goods on explicit schedules\.
+Residents compare goods within four shared budgets every day\.
 
-Bread is the essential household good, due every four days\. The current economy uses exact proportional quantities: population 10 needs 0\.50, 15 needs 0\.75, 20 needs 1\.00, 21 needs 1\.05 and 30 needs 1\.50 Bread\. Retail buys only actual affordable stock\.
+Residents first seek 0\.16 reference coins of Food and 0\.04 of Everyday goods per person\. They pay local prices\. Missing Food still lets them buy Everyday basics\.
 
-Essentials run before luxuries\. Furniture is an infrequent durable household need: one per 80 residents every 24 days when sustained welfare enables it\. V2 rounds upward; v3 is proportional with exact residual carry\. Luxury spending reserves the exact current price of the next Bread need and cannot spend an unlimited future income\.
+Both basics must be covered before extra spending\. Remaining money is shared in proportion to unmet desires across Food, Everyday, Comfort and Luxury\. Unspent money stays in town savings\. Furniture competes with Beer and Wine for Comfort spending\.
 
-Municipal Planks are a separate public own\-use sink every 12 days\. They move no cash to a fictional buyer\. Grain, Flour and Logs are industrial inputs and traded goods, not household staples in this model\.
+Residents prefer a lower ask relative to the reference price\. The first pass allows up to two thirds of the stage target from one good\. The second can use any remaining stock\. A substitute can cover the entire need\.
 
-Food coverage estimates physical stock divided by scheduled eligible household demand; it is not a guaranteed spending forecast\. Goods without household demand show not applicable\. Stock\-only pricing remains the baseline\. Experimental coverage pricing derives bounded stock targets from a seven\-day need horizon constrained by actual household funds\. Effective pricing parameters stay fixed until the next daily boundary; marginal bid/ask prices still respond to every inventory change\.
-
-The town inspector and Economy show next Bread due day and exact prospective quantity at current population, including the saved fractional demand remainder\. Compare it with current public stock; the separate retail preview uses current quotes and household money\. Awaiting first need means no meal has yet been observed\. These read\-only facts do not promise future stock, funds or prices\.
+Planks used by the town are a separate municipal expense in goods\. Nobody earns a retail payment for this use\.
 
 ## Related entries
 

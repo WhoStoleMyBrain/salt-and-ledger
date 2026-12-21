@@ -46,6 +46,9 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(controller.Screen, Is.EqualTo(ArchipelagoScreen.CommissionMap));
             Assert.That(root.Q<ArchipelagoMap>("commissionPreviewMap").PortMarkerCount, Is.InRange(8, 12));
             Assert.That(controller.CommissionPreview.Day, Is.Zero);
+            Assert.That(controller.SetupIdentity.LocalIncomeRate, Is.EqualTo(RunIdentity.DefaultLocalIncomeRate));
+            Assert.That(controller.CommissionPreview.RunIdentity.LocalIncomeRate, Is.EqualTo(controller.SetupIdentity.LocalIncomeRate));
+            Assert.That(controller.CommissionPreview.Ports.Values.All(p => p.Flows.LocalIncome == 0), Is.True);
             Assert.That(controller.SetupIdentity.Commission, Is.Null);
             Assert.That(root.Q<Button>("commissionBeginButton").enabledSelf, Is.False);
             var geography = RunScenario.PreviewGeography(controller.SetupIdentity);
@@ -130,7 +133,7 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(controller.Session.SaveText(), Is.EqualTo(saved));
             Click("objectivesButton");
             Assert.That(controller.Session.Identity, Is.EqualTo(identity));
-            Assert.That(root.Q<Label>("objectivesDeadline").text, Does.Contain("179 days remaining"));
+            Assert.That(root.Q<Label>("objectivesDeadline").text, Does.Contain("719 days remaining"));
             Click("objectivesBackButton"); Click("menuButton"); Click("restartRunButton"); Click("confirmAcceptButton");
             Assert.That(controller.Session.Identity, Is.EqualTo(identity));
             Assert.That(controller.Session.Snapshot.Day, Is.Zero);
@@ -145,7 +148,7 @@ namespace SaltAndLedger.UnityHost.Tests
             Click("menuButton"); Click("abandonRunButton"); Click("confirmAcceptButton");
             Assert.That(controller.Screen, Is.EqualTo(ArchipelagoScreen.Results));
             Assert.That(root.Q<VisualElement>("resultCommissionGoals").childCount, Is.EqualTo(4));
-            Assert.That(root.Q<Label>("resultIdentity").text, Does.Contain("Mission draft v1"));
+            Assert.That(root.Q<Label>("resultIdentity").text, Does.Contain("Mission draft v" + GrandCommissionDraft.CurrentVersion));
             Click("resultsObjectivesButton");
             var terminal = controller.Session.Snapshot;
             Assert.That(root.Q<Label>("objectivesOverview").text, Does.Contain("Abandoned"));

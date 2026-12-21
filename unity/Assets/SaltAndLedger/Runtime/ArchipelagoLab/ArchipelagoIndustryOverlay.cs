@@ -23,24 +23,24 @@ namespace SaltAndLedger.UnityHost
         {
             var schedule = !facility.IsOperational
                 ? "Ordered day " + facility.OrderedDay + " · completion day " + facility.ConstructionCompletionDay +
-                    "\nFirst eligible batch: day " + facility.FirstProductionDay + ". Factory production waits through completion."
+                    "\nFirst eligible production: day " + facility.FirstProductionDay + ". Factory production waits through completion."
                 : (facility.IsStarterGrant ? "Already-built starter grant; no ascension construction delay.\n" : "Operational since day " + facility.ConstructionCompletionDay + ".\n") +
                     (facility.NextProductionDay <= Session.Snapshot.Day ? "Due since day " + facility.NextProductionDay + "; next day advance retries." :
-                        "Next eligible batch: day " + facility.NextProductionDay + ".");
+                        "Next eligible production: day " + facility.NextProductionDay + ".");
             var opportunity = EconomicSignals.PrivateProduction(Session.Snapshot, Session.Content, facility.Id);
-            return schedule + "\nRate-admitted opportunity: " + (opportunity.NextRateAdmittedDay.HasValue ? "day " + opportunity.NextRateAdmittedDay.Value : "paused") +
-                " · " + facility.OperatingRate + "% · complete batches only" +
-                (facility.Blueprint.WagePerBatch == 0 ? "" : " · payroll " + Money(facility.Blueprint.WagePerBatch) + " / batch");
+            return schedule + "\nNext work: " + (opportunity.NextRateAdmittedDay.HasValue ? "day " + opportunity.NextRateAdmittedDay.Value : "paused") +
+                " · " + facility.OperatingRate + "% · daily rate" +
+                (facility.Blueprint.WagePerBatch == 0 ? "" : " · payroll " + Money(facility.Blueprint.WagePerBatch) + " / full day");
         }
 
         private string InputAvailability(PrivateFacilitySnapshot facility)
         {
-            var recipe = Session.Content.GetRecipe(facility.Blueprint.RecipeId);
+            var recipe = Session.Content.GetRecipe(Session.Snapshot.Sites.TryGetValue(facility.Id, out var work) ? work.NextMode ?? work.Mode : facility.Blueprint.RecipeId);
             var storage = Session.Snapshot.GetFacilityStorage(facility.Id);
             if (recipe.Inputs.Count == 0) return "Extraction · no traded inputs";
-            return "INPUTS FOR ONE BATCH\n" + string.Join("\n", recipe.Inputs.Select(input =>
+            return "INPUTS FOR A FULL DAY\n" + string.Join("\n", recipe.Inputs.Select(input =>
             {
-                var required = checked(input.Quantity * Session.Snapshot.QuantityScale);
+                var required = input.Units(Session.Snapshot.QuantityScale);
                 var missing = Math.Max(0, required - storage.Inventory[input.GoodId]);
                 var market = Session.Snapshot.Ports[facility.PortId];
                 var quote = Session.Snapshot.GetMarketQuote(facility.PortId, input.GoodId);
@@ -65,7 +65,7 @@ namespace SaltAndLedger.UnityHost
         {
             var ship = Session.Player;
             var stop = ship.Itinerary?.Stops.FirstOrDefault(item => item.PortId == facility.PortId);
-            var movesCompanyStock = stop != null && stop.Commands.Any(command => command.Kind == CargoItineraryCommandKind.LoadFromCompanyTownStock ||
+            var movesCompanyStock = stop != null && stop.Commands.Any(command => command.Kind == CargoItineraryCommandKind.LoadFromCompanyTownStock || command.Kind == CargoItineraryCommandKind.LoadWithMarketTopUp ||
                 command.Kind == CargoItineraryCommandKind.UnloadToCompanyTownStock);
             return !movesCompanyStock ? "NO CONFIGURED TOWN-STOCK SHIPPING\n" + ship.Name +
                 " · no warehouse Load/Unload here. Configure in Route planner." :
@@ -134,6 +134,7 @@ namespace SaltAndLedger.UnityHost
                 case IndustryWaitReason.SellPriceLimit: return "bid below limit — review the sale floor or ship elsewhere";
                 case IndustryWaitReason.CashReserve: return "cash reserved — earn funds or review the reserve";
                 case IndustryWaitReason.InsufficientCompanyFunds: return "company cash short — reduce purchases or earn funds";
+                case IndustryWaitReason.Demand: return "local demand limit reached — wait for use or ship elsewhere";
                 case IndustryWaitReason.InsufficientMarketFunds: return "market cash short — use another funded customer";
                 case IndustryWaitReason.TargetSatisfied: return "buy target met";
                 case IndustryWaitReason.ReserveRetained: return "retained stock protected";

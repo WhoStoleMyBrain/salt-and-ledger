@@ -55,7 +55,12 @@ namespace SaltAndLedger.UnityHost.Tests
                 {
                     var marker = root.Q<Button>("ship_" + ship.Id).worldBound;
                     var port = root.Q<Button>("port_" + ship.DockedPortId).worldBound;
-                    Assert.That(marker.yMin - port.yMax, Is.EqualTo(8).Within(1), ship.Id);
+                    // A dense chart can berth the group above or beside its town.
+                    var group = controller.Session.Snapshot.Ships.Values.Where(s => s.DockedPortId == ship.DockedPortId)
+                        .Select(s => root.Q<Button>("ship_" + s.Id).worldBound).ToArray();
+                    var gap = Mathf.Max(group.Min(b => b.xMin) - port.xMax, port.xMin - group.Max(b => b.xMax),
+                        group.Min(b => b.yMin) - port.yMax, port.yMin - group.Max(b => b.yMax));
+                    Assert.That(gap, Is.EqualTo(8).Within(1), ship.Id);
                     Assert.That(marker.Overlaps(port), Is.False, ship.Id);
                     Assert.That(controller.Map.worldBound.Contains(marker.min) &&
                         controller.Map.worldBound.Contains(marker.max), Is.True,
@@ -67,22 +72,31 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator FleetPickerSelectsEveryShipWhenVoyageMarkersOverlap()
         {
+            // Seed 1 has a real same-speed NPC leaving the player's dock on D4.
+            // The overlap relies on the control's historical departure and destination.
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 1, model: SettlementModel.A));
+            Click("port_" + controller.Session.Player.DockedPortId);
             Click("openTradeButton");
             root.Q<TextField>("quantityField").value = "2";
             Arrow("logs", true);
             if (controller.TradeIsOpen) Click("closeTradeButton");
+            for (var day = 0; day < 3; day++) Click("nextDayButton");
             Click("ship_" + controller.Session.Player.Id);
-            Click("port_" + GeneratedWorldFixture.Destination(controller.Session.Snapshot));
+            Click("port_town_003");
             Click("sailButton");
             Click("nextDayButton");
             var snapshot = controller.Session.Snapshot;
+            var player = controller.Session.Player;
+            Assert.That(player.DockedPortId, Is.Null);
+            var overlap = snapshot.Ships.Values.First(s => !s.IsPlayer && s.OriginPortId == player.OriginPortId &&
+                s.DestinationPortId == player.DestinationPortId && s.RemainingTravelDays == player.RemainingTravelDays);
             Assert.That(controller.Map.DisplayedShipPosition(WorldIds.PlayerShipId),
-                Is.EqualTo(controller.Map.DisplayedShipPosition(GeneratedWorldFixture.Npc(controller.Session.Snapshot))));
+                Is.EqualTo(controller.Map.DisplayedShipPosition(overlap.Id)));
             Click("deckInspectButton");
             var picker = root.Q<DropdownField>("shipPicker");
             foreach (var ship in snapshot.Ships.Values)
             {
-                picker.value = ship.Name + (ship.IsPlayer ? " (you)" : " (NPC)");
+                picker.value = ship.Name + (ship.IsPlayer ? " (you)" : " · " + snapshot.Companies[ship.OwnerId].Name);
                 Assert.That(controller.Session.SelectedShipId, Is.EqualTo(ship.Id));
                 Assert.That(root.Q<Label>("selectionTitle").text, Is.EqualTo(ship.Name));
                 Assert.That(controller.Session.Snapshot, Is.SameAs(snapshot));
@@ -96,8 +110,9 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(controller.Map.PortMarkerCount, Is.EqualTo(controller.Session.Snapshot.Ports.Count));
             Assert.That(controller.Map.ShipMarkerCount, Is.EqualTo(controller.Session.Snapshot.Ships.Count));
             var before = controller.Session.Snapshot;
-            Click("port_" + GeneratedWorldFixture.Destination(controller.Session.Snapshot));
-            Assert.That(root.Q<Label>("selectionTitle").text, Is.EqualTo("Westhaven"));
+            var supplier = before.Ports.Values.First(p => p.Facilities.Any(f => f.Configuration.Instance.BuildingId == "lumber_camp"));
+            Click("port_" + supplier.Id);
+            Assert.That(root.Q<Label>("selectionTitle").text, Is.EqualTo(supplier.Name));
             Assert.That(root.Q<Label>("productionLabel").text, Does.Contain("Lumber Camp"));
             Click("ship_" + GeneratedWorldFixture.Npc(controller.Session.Snapshot));
             Assert.That(root.Q<Label>("selectionSubtitle").text, Does.Contain("NPC"));
@@ -110,8 +125,10 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
         [UnityTest]
-        public IEnumerator InstantDocksideControlsUpdatePricesAndRejectInvalidInputs()
+        public IEnumerator LegacyInstantDocksideControlsUpdatePricesAndRejectInvalidInputs()
         {
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, model: SettlementModel.A));
+            Click("port_" + controller.Session.Player.DockedPortId);
             Click("openTradeButton");
             root.Q<TextField>("quantityField").value = "2";
             var oldPreview = Row("logs").Q<Button>("rightArrow").tooltip;
@@ -134,8 +151,16 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
         [UnityTest]
-        public IEnumerator MapVoyageRequiresConfirmationAndMovesOnlyDuringWholeDays()
+        public IEnumerator MapVoyageRequiresConfirmationAndMovesOnlyDuringWholeDays() =>
+            ObserveMapVoyage(SettlementModel.C);
+
+        [UnityTest]
+        public IEnumerator LegacyMapVoyageCanSellAtDestination() => ObserveMapVoyage(SettlementModel.A);
+
+        private IEnumerator ObserveMapVoyage(SettlementModel model)
         {
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, model: model));
+            Click("port_" + controller.Session.Player.DockedPortId);
             Click("openTradeButton");
             Arrow("logs", true);
             var days = controller.Session.Snapshot.TravelDays(WorldIds.PlayerShipId, GeneratedWorldFixture.Destination(controller.Session.Snapshot));
@@ -153,8 +178,21 @@ namespace SaltAndLedger.UnityHost.Tests
             for (var day = 1; day < days; day++) Click("nextDayButton");
             Assert.That(controller.Session.Player.DockedPortId, Is.EqualTo(GeneratedWorldFixture.Destination(controller.Session.Snapshot)));
             Click("openTradeButton");
-            Arrow("logs", false);
-            Assert.That(controller.Session.Player.CargoUnits, Is.Zero);
+            if (model == SettlementModel.A)
+            {
+                Arrow("logs", false);
+                Assert.That(controller.Session.Player.CargoUnits, Is.Zero);
+            }
+            else
+            {
+                var arrived = controller.Session.Snapshot;
+                var demand = arrived.PurchaseDemandAt(controller.Session.Player.DockedPortId, "logs");
+                Assert.That(demand.WholeLimit, Is.Zero);
+                Assert.That(Row("logs").Q<Button>("leftArrow").enabledInHierarchy, Is.False);
+                Assert.That(Row("logs").Q<Label>("townOffer").text, Does.Contain(demand.Reason));
+                Assert.That(controller.Session.Player.Cargo["logs"], Is.Positive);
+                Assert.That(controller.Session.Snapshot, Is.SameAs(arrived));
+            }
             Assert.That(controller.Session.Snapshot.Day, Is.EqualTo(days));
             yield return null;
         }
@@ -191,6 +229,10 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator ScheduledEconomyAndNpcMarkersAreVisible()
         {
+            // The control's first marker leaves immediately. The bounded-demand
+            // witness follows an actual seller through its arrival in the session tests.
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, model: SettlementModel.A));
+            Click("port_" + controller.Session.Player.DockedPortId);
             var initial = controller.Map.DisplayedShipPosition(GeneratedWorldFixture.Npc(controller.Session.Snapshot));
             Click("nextDayButton");
             Assert.That(controller.Map.DisplayedShipPosition(GeneratedWorldFixture.Npc(controller.Session.Snapshot)), Is.Not.EqualTo(initial));
@@ -262,8 +304,16 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
         [UnityTest]
-        public IEnumerator EveryCommodityMaximumAndAverageUseFreshAuthoritativeQuotes()
+        public IEnumerator EveryCommodityMaximumAndAverageUseFreshAuthoritativeQuotes() =>
+            ObserveFreshQuotes(SettlementModel.C);
+
+        [UnityTest]
+        public IEnumerator LegacyFreshQuotesPermitUnrestrictedReturn() => ObserveFreshQuotes(SettlementModel.A);
+
+        private IEnumerator ObserveFreshQuotes(SettlementModel model)
         {
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, model: model));
+            Click("port_" + controller.Session.Player.DockedPortId);
             Click("openTradeButton");
             foreach (var good in controller.Session.Content.Goods)
             {
@@ -285,8 +335,17 @@ namespace SaltAndLedger.UnityHost.Tests
             Click("quantityOne");
             Arrow("logs", true);
             Arrow("logs", true);
-            Arrow("logs", false);
-            Assert.That(controller.Session.Player.Cargo["logs"], Is.EqualTo(10000));
+            if (model == SettlementModel.A)
+            {
+                Arrow("logs", false);
+                Assert.That(controller.Session.Player.Cargo["logs"], Is.EqualTo(10000));
+            }
+            else
+            {
+                Assert.That(controller.Session.Snapshot.PurchaseDemandAt(controller.Session.Player.DockedPortId, "logs").WholeLimit, Is.Zero);
+                Assert.That(Row("logs").Q<Button>("leftArrow").enabledInHierarchy, Is.False);
+                Assert.That(controller.Session.Player.Cargo["logs"], Is.EqualTo(20000));
+            }
             Assert.That(controller.Session.Snapshot.Day, Is.Zero);
             yield return null;
         }
@@ -317,17 +376,26 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator PrivateConstructionPoliciesProductionAndShipTransfersUseTheControls()
         {
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 42,
+                generationConfiguration: GeneratedWorldFixture.Stocked()));
             Click("openTradeButton");
             Set("quantityField", "2"); Arrow("logs", true); Click("closeTradeButton");
-            var processing = ExpandingEconomyGeneration.Generate(42).ProcessingPortId;
+            var processing = controller.Session.Snapshot.IndustryBlueprints.Values.Single(b => b.BuildingId == "sawmill")
+                .EligiblePortIds.First(id => id != controller.Session.Player.DockedPortId);
+            var days = controller.Session.Snapshot.TravelDays(controller.Session.Player.Id, processing);
             Click("ship_" + controller.Session.Player.Id); Click("port_" + processing); Click("sailButton");
-            while (controller.Session.Player.DockedPortId == null) Click("nextDayButton");
+            for (var day = 0; day < days; day++) Click("nextDayButton");
+            Assert.That(controller.Session.Player.DockedPortId, Is.EqualTo(processing));
             var cash = controller.Session.Player.Cash;
             Click("openIndustryButton");
             var blueprint = controller.Session.Snapshot.IndustryBlueprints.Values.Single(value => value.BuildingId == "sawmill");
+            var bill = controller.Session.Snapshot.PreviewBill(controller.Session.Player.OwnerId, processing, blueprint.Id);
+            Assert.That(bill.Available, Is.True);
+            Assert.That(bill.Lines.Sum(line => line.Cost), Is.Positive);
             Click("construct_" + blueprint.Id);
             var facility = controller.Session.Snapshot.PrivateFacilities.Values.Single(f => f.OwnerId == WorldIds.PlayerOwnerId);
-            Assert.That(controller.Session.Player.Cash, Is.EqualTo(cash - facility.ConstructionCost));
+            Assert.That(facility.ConstructionCost, Is.EqualTo(bill.Cash));
+            Assert.That(controller.Session.Player.Cash, Is.EqualTo(cash - bill.Payment));
             Assert.That(facility.StoredUnits, Is.Zero);
             Click("facilityPriorityHigh"); Click("applyIndustryPolicy");
             Assert.That(controller.Session.Snapshot.PrivateFacilities[facility.Id].Priority, Is.EqualTo(ProductionPriority.High));
@@ -340,14 +408,22 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(controller.Session.Snapshot.GetFacilityStorage(facility.Id).Inventory["logs"], Is.EqualTo(20000));
             Assert.That(controller.Session.Snapshot.GetFacilityStorage(facility.Id).Policy.Rules, Is.Empty);
             Click("closeTradeButton");
-            for (var day = 0; day < facility.Blueprint.IntervalDays; day++) Click("nextDayButton");
-            facility = controller.Session.Snapshot.PrivateFacilities[facility.Id];
-            Assert.That(controller.Session.Snapshot.GetFacilityStorage(facility.Id).Inventory["planks"], Is.EqualTo(10000));
-            Assert.That(facility.BatchesProduced, Is.EqualTo(1));
+            var produced = 0;
+            for (var day = 1; day <= 10 && produced < 10000; day++)
+            {
+                Click("nextDayButton");
+                facility = controller.Session.Snapshot.PrivateFacilities[facility.Id];
+                var pool = controller.Session.Snapshot.GetFacilityStorage(facility.Id);
+                produced = pool.Inventory["planks"];
+                Assert.That(produced, Is.EqualTo(facility.ProducedQuantities["planks"]));
+                Assert.That(pool.Inventory["logs"] + facility.ConsumedQuantities["logs"], Is.EqualTo(20000));
+                Assert.That(facility.BatchesProduced, Is.EqualTo(day));
+            }
+            Assert.That(produced, Is.GreaterThanOrEqualTo(10000));
             controller.OpenTrade(processing); Click("pairWarehouseShip"); Set("quantityField", "1");
             Arrow("planks", true);
             Assert.That(controller.Session.Player.Cargo["planks"], Is.EqualTo(10000));
-            Assert.That(controller.Session.Snapshot.GetFacilityStorage(facility.Id).Inventory["planks"], Is.Zero);
+            Assert.That(controller.Session.Snapshot.GetFacilityStorage(facility.Id).Inventory["planks"], Is.EqualTo(produced - 10000));
             yield return null;
         }
 

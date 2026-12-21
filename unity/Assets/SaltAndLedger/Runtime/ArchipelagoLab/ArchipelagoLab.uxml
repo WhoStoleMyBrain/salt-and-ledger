@@ -42,11 +42,11 @@
                     <ui:VisualElement class="commodity-row commodity-header">
                         <ui:Label text="MARKET" class="commodity-name" />
                         <ui:Label text="STOCK" class="commodity-cell" />
-                        <ui:Label text="SELL" class="commodity-cell" />
+                        <ui:Label name="marketSaleHeader" text="SELL" class="commodity-cell" />
                         <ui:Label text="BUY" class="commodity-cell" />
                     </ui:VisualElement>
                     <ui:VisualElement name="marketRows" />
-                    <ui:Label text="Prices are the next marginal unit, from your perspective." class="help" />
+                    <ui:Label name="marketTerms" class="help" />
                     <ui:Label name="dockedLabel" class="compact" />
                     <ui:Label name="economySummaryLabel" class="compact" />
                     <ui:Foldout name="economyFoldout" text="Local industry &amp; consumption" value="false">
@@ -130,7 +130,7 @@
                             <ui:VisualElement name="harborFlowBreakdown" />
                         </ui:Foldout>
                         <ui:Foldout name="harborComparison" text="Compare selected good · all towns" value="false">
-                            <ui:Label text="Current market quotes · finite buying power. Shipping and changing marginal prices affect your return." class="help" />
+                            <ui:Label text="Ship estimates only. A rival delivery can reduce the quantity or price before you arrive." class="help" />
                             <ui:VisualElement name="harborComparisonRows" />
                         </ui:Foldout>
                         <ui:Foldout name="harborProduction" text="Company warehouse &amp; facilities" value="false">

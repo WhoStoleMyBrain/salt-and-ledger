@@ -183,7 +183,9 @@ namespace SaltAndLedger.UnityHost
 
             RefreshPort();
             if (isShip) RefreshShip(snapshot.Ships[Session.SelectedShipId]);
-            RefreshPreviews();
+            // Opening Harbor performs this same refresh against the current
+            // snapshot. Avoid rebuilding 39 hidden rows on every day advance.
+            if (TradeIsOpen) RefreshPreviews();
             RefreshIndustry();
             RefreshChallenge();
             RefreshNavigation();
@@ -226,7 +228,11 @@ namespace SaltAndLedger.UnityHost
             var port = Session.Snapshot.Ports[Session.SelectedPortId];
             SetText("selectionTitle", port.Name);
             SetText("selectionSubtitle", port.Role);
-            SetText("marketCashLabel", "Market cash " + Money(port.MarketCash));
+            SetText("marketCashLabel", TownAccount + " " + Money(port.MarketCash));
+            SetText("marketSaleHeader", UsesLocalDemand ? "NET / 1" : "SELL");
+            SetText("marketTerms", UsesLocalDemand ?
+                "Net for one ship crate after fees. Remote estimates can change before arrival. Buy shows the first marginal ask." :
+                "Prices are the next marginal unit, from your perspective.");
             var rows = Element<VisualElement>("marketRows");
             rows.Clear();
             foreach (var goodId in goodIds)
@@ -238,7 +244,14 @@ namespace SaltAndLedger.UnityHost
                 name.AddToClassList("commodity-name");
                 row.Add(name);
                 AddCell(row, Q(port.Inventory[goodId]));
-                AddCell(row, price.Bid.HasValue ? Number(price.Bid.Value) : "—");
+                if (UsesLocalDemand)
+                {
+                    var sale = UnitOffer(Session.Snapshot, port.Id, goodId);
+                    name.text += "\nBuys now · " + Q(sale.Demand.Value.WholeLimit) + (sale.Accepted == 0 ? "\n" + sale.Reason : "");
+                    name.tooltip = TheoreticalBid(price.Bid) + "\n" + name.tooltip;
+                    AddCell(row, NetOffer(sale));
+                }
+                else AddCell(row, price.Bid.HasValue ? Number(price.Bid.Value) : "—");
                 AddCell(row, price.Ask.HasValue ? Number(price.Ask.Value) : "—");
                 rows.Add(row);
             }
@@ -261,7 +274,7 @@ namespace SaltAndLedger.UnityHost
                         ? "due since day " + facility.NextDueDay + "; retries on the next day when enabled"
                         : "next opportunity day " + facility.NextDueDay) +
                     (configuration.OutputStockLimit.HasValue ? " · output ceiling " + Q(configuration.OutputStockLimit.Value) : "") +
-                    "\n" + (facility.Enabled ? ArchipelagoLabSession.FacilityStatus(facility.LastOutcome) : "Disabled") + availability);
+                    "\n" + (facility.Enabled ? ArchipelagoLabSession.FacilityStatus(facility.LastOutcome) : "Disabled") + LastSiteWork(building.Id) + availability);
             }
             SetText("productionLabel", industries.Count == 0 ? "No production facilities." : string.Join("\n\n", industries));
             var consumption = port.Consumption.Select(rule => Q(rule.Configuration.PreviewDemand(port.City?.Population ?? 0, rule.DemandRemainder).Quantity) + " " +
@@ -270,7 +283,7 @@ namespace SaltAndLedger.UnityHost
                 " · cumulative unmet " + Q(rule.TotalUnmetQuantity)).ToArray();
             SetText("consumptionLabel", consumption.Length == 0 ? "No recurring local consumption." : string.Join("\n\n", consumption) +
                 (port.City == null ? "\nHistorical physical consumption removes stock; household payments are not modeled."
-                    : "\nHousehold Bread/Furniture needs use real retail purchases. Municipal own-use removes market stock without self-payment. Inspect Needs & coverage for exact amounts and causes."));
+                    : "\nHouseholds can substitute goods within each basket. Municipal own-use removes market stock without self-payment. Inspect Needs & coverage for exact amounts and causes."));
             SetText("economySummaryLabel", port.Facilities.Count + " public industries · " +
                 Session.Snapshot.PrivateFacilities.Values.Count(f => f.OwnerId == Session.Player.OwnerId && f.PortId == port.Id) +
                 " private industries · " + port.Consumption.Count +
@@ -336,7 +349,7 @@ namespace SaltAndLedger.UnityHost
                 "\nIndustries: " + (sites.Any() ? string.Join(", ", sites.Select(f => Session.Content.GetBuilding(f.Blueprint.BuildingId).Name +
                     " at " + PortName(f.PortId) + " · " + (f.ConstructionStatus == FacilityConstructionStatus.UnderConstruction
                         ? "completes day " + f.ConstructionCompletionDay : f.Enabled ? "operating rate " + f.OperatingRate + "%" : "suspended") +
-                    " · " + f.BatchesProduced + " batches")) : "none") +
+                    " · " + f.BatchesProduced + " production days")) : "none") +
                 "\nWarehouses: " + world.CompanyStockpiles.Values.Count(w => w.OwnerId == ownerId) +
                 "\nShips under construction: " + (orders.Length == 0 ? "none" : string.Join(", ", orders.Select(o =>
                     PortName(o.PortId) + " · completes day " + o.CompletionDay)));

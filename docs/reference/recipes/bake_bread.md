@@ -8,7 +8,7 @@ title: "Bake bread"
 
 ID: `bake_bread`
 
-Bake one flour into two bread, consuming one log as fuel\.
+Manufacturing\. Rates are per fully staffed day\. Optional Milk uses up to 0\.4 crates for 3/20 extra yield \(Core\)\.
 
 Building: [Bakery](../buildings/bakery.md)
 
@@ -19,13 +19,13 @@ Recipe kind: **transformation**.
 | Good | Quantity |
 | --- | ---: |
 | [Flour](../goods/flour.md) | 1 |
-| [Logs](../goods/logs.md) | 1 |
+| [Logs](../goods/logs.md) | 0.15 |
 
 ## Outputs
 
 | Good | Quantity |
 | --- | ---: |
-| [Bread](../goods/bread.md) | 2 |
+| [Bread](../goods/bread.md) | 1 |
 
 ## Related entries
 

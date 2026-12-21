@@ -8,39 +8,59 @@ title: "Logs"
 
 ID: `logs`
 
-Unprocessed timber used by the sample sawmill recipe\.
+Timber and fuel\. No household demand\. Reference price 15 coins per crate\. Also used for Ocean Ship kit, Agricultural recovery\.
 
 ## Used as input
 
 - [Bake bread](../recipes/bake_bread.md)
+- [Fire bricks](../recipes/fire_bricks.md)
 - [Saw planks](../recipes/saw_planks.md)
+- [Smelt iron](../recipes/smelt_iron.md)
+- [Throw pottery](../recipes/throw_pottery.md)
 
 ## Produced as output
 
-- [Harvest logs](../recipes/harvest_logs.md)
+- [Fell timber](../recipes/harvest_logs.md)
 
 ## Related buildings
 
 - [Bakery](../buildings/bakery.md)
+- [Brickworks](../buildings/brickworks.md)
+- [Ironworks](../buildings/ironworks.md)
 - [Lumber Camp](../buildings/lumber_camp.md)
+- [Pottery Shop](../buildings/pottery_shop.md)
 - [Sawmill](../buildings/sawmill.md)
 
 ## Production relationships
 
-- Bake bread \(Bakery\): 1 Flour \+ 1 Logs → 2 Bread\.
-- Harvest logs \(Lumber Camp\): No tradeable inputs → 2 Logs\.
-- Saw planks \(Sawmill\): 2 Logs → 1 Planks\.
+- Bake bread \(Bakery\): 1 Flour \+ 0\.15 Logs → 1 Bread\.
+- Fire bricks \(Brickworks\): 1\.45 Clay \+ 0\.3 Logs → 1\.25 Bricks\.
+- Fell timber \(Lumber Camp\): No tradeable inputs → 1\.23 Logs\.
+- Saw planks \(Sawmill\): 1\.5 Logs → 1 Planks\.
+- Smelt iron \(Ironworks\): 1\.05 Iron Ore \+ 0\.55 Logs → 0\.8 Iron\.
+- Throw pottery \(Pottery Shop\): 1\.03 Clay \+ 0\.3 Logs → 0\.8 Pottery\.
 
 ## Related entries
 
 - [Bake bread](../recipes/bake_bread.md)
 - [Bakery](../buildings/bakery.md)
 - [Bread](../goods/bread.md)
+- [Bricks](../goods/bricks.md)
+- [Brickworks](../buildings/brickworks.md)
+- [Clay](../goods/clay.md)
+- [Fire bricks](../recipes/fire_bricks.md)
 - [Flour](../goods/flour.md)
-- [Harvest logs](../recipes/harvest_logs.md)
+- [Fell timber](../recipes/harvest_logs.md)
+- [Iron](../goods/iron.md)
+- [Iron Ore](../goods/iron_ore.md)
+- [Ironworks](../buildings/ironworks.md)
 - [Lumber Camp](../buildings/lumber_camp.md)
 - [Planks](../goods/planks.md)
+- [Pottery](../goods/pottery.md)
+- [Pottery Shop](../buildings/pottery_shop.md)
 - [Saw planks](../recipes/saw_planks.md)
 - [Sawmill](../buildings/sawmill.md)
+- [Smelt iron](../recipes/smelt_iron.md)
+- [Throw pottery](../recipes/throw_pottery.md)
 
 [Production chains](../chains.md) · [All content](../index.md)

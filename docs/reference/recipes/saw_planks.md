@@ -8,7 +8,7 @@ title: "Saw planks"
 
 ID: `saw_planks`
 
-Convert logs into planks in one sample production batch\.
+Processing\. Rates are per fully staffed day\.
 
 Building: [Sawmill](../buildings/sawmill.md)
 
@@ -18,7 +18,7 @@ Recipe kind: **transformation**.
 
 | Good | Quantity |
 | --- | ---: |
-| [Logs](../goods/logs.md) | 2 |
+| [Logs](../goods/logs.md) | 1.5 |
 
 ## Outputs
 

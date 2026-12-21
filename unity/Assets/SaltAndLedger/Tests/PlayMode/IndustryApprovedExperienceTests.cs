@@ -29,7 +29,7 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator BakeryShortagePurchaseDraftApplyAndRealProductionFormOneJourney()
         {
-            controller.BeginRun(null, RunScenario.MerchantCharter);
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 42, generationConfiguration: GeneratedWorldFixture.Stocked()));
             Click("openIndustryButton"); Click("construct_" + WorldIds.BakeryBlueprint);
             var bakery = controller.Session.Snapshot.PrivateFacilities.Values.Single(f => f.OwnerId == WorldIds.PlayerOwnerId);
             var bakeryArt = root.Q<MaritimeIllustration>("industryIllustration");
@@ -64,12 +64,17 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(applied.PrivateFacilities[bakery.Id].OperatingRate, Is.EqualTo(50));
             Assert.That(applied.PrivateFacilities[bakery.Id].Priority, Is.EqualTo(ProductionPriority.High));
             Assert.That(applied.Day, Is.EqualTo(ordered.Day));
-            var firstBatch = EconomicSignals.PrivateProduction(applied, controller.Session.Content, bakery.Id).NextRateAdmittedDay.Value;
-            Click("closeIndustryButton");
-            while (controller.Session.Snapshot.Day < firstBatch) Click("nextDayButton");
+            var firstDay = EconomicSignals.PrivateProduction(applied, controller.Session.Content, bakery.Id).NextRateAdmittedDay;
+            Assert.That(firstDay, Is.EqualTo(applied.Day + 1));
+            Click("closeIndustryButton"); Click("nextDayButton");
+            Assert.That(controller.Session.Snapshot.Day, Is.EqualTo(firstDay));
             bakery = controller.Session.Snapshot.PrivateFacilities[bakery.Id];
             Assert.That(bakery.BatchesProduced, Is.EqualTo(1));
-            Assert.That(bakery.WagesPaid, Is.EqualTo(bakery.Blueprint.WagePerBatch));
+            var first = controller.Session.Snapshot.Sites[bakery.Id];
+            Assert.That(first.Requested, Is.EqualTo(3000000));
+            Assert.That(first.BaseTicks, Is.InRange(1, 500000));
+            Assert.That(first.Wage, Is.GreaterThan(0));
+            Assert.That(bakery.WagesPaid, Is.EqualTo(first.Wage));
             Assert.That(controller.Session.Snapshot.GetFacilityStorage(bakery.Id).Inventory["bread"], Is.GreaterThan(0));
             yield return null;
         }

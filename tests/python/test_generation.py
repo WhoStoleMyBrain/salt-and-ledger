@@ -26,12 +26,12 @@ class ReferenceGenerationTests(unittest.TestCase):
         goods = {item["id"]: item for item in encyclopedia["goods"]}
         buildings = {item["id"]: item for item in encyclopedia["buildings"]}
         recipes = {item["id"]: item for item in encyclopedia["recipes"]}
-        self.assertEqual(["bake_bread", "saw_planks"], goods["logs"]["consumedByRecipeIds"])
+        self.assertEqual(["bake_bread", "fire_bricks", "saw_planks", "smelt_iron", "throw_pottery"], goods["logs"]["consumedByRecipeIds"])
         self.assertEqual(["harvest_logs"], goods["logs"]["producedByRecipeIds"])
         self.assertEqual(["saw_planks"], goods["planks"]["producedByRecipeIds"])
         self.assertEqual(["saw_planks"], buildings["sawmill"]["recipeIds"])
         self.assertEqual("sawmill", recipes["saw_planks"]["buildingId"])
-        self.assertEqual(self.content["recipes"][0]["inputs"], recipes["saw_planks"]["inputs"])
+        self.assertEqual([{"goodId": "logs", "quantity": 15000}], recipes["saw_planks"]["inputs"])
         self.assertEqual("transformation", recipes["saw_planks"]["kind"])
         self.assertEqual(["harvest_logs"], buildings["lumber_camp"]["recipeIds"])
         self.assertEqual("extraction", recipes["harvest_logs"]["kind"])
@@ -45,21 +45,22 @@ class ReferenceGenerationTests(unittest.TestCase):
         recipe = outputs[Path("docs/reference/recipes/harvest_logs.md")].decode()
         self.assertIn("Recipe kind: **extraction**.", recipe)
         self.assertIn("No tradeable inputs.", recipe)
-        self.assertIn("| [Logs](../goods/logs.md) | 2 |", recipe)
+        self.assertIn("| [Logs](../goods/logs.md) | 1.23 |", recipe)
         original = copy.deepcopy(self.content)
+        original.pop("daily")
         original.pop("expandingEconomy")
         original["recipes"] = original["recipes"][:1]
         original["buildings"] = original["buildings"][:1]
         legacy = json.loads(render_outputs(validate_content(original))[ENCYCLOPEDIA_PATH])
         self.assertEqual("transformation", legacy["recipes"][0]["kind"])
 
-    def test_v3_scope_is_explicit_in_web_and_offline_reference(self):
+    def test_full_scope_is_explicit_in_web_and_offline_reference(self):
         outputs = render_outputs(self.content, self.help)
         encyclopedia = json.loads(outputs[ENCYCLOPEDIA_PATH])
         silver = next(item for item in encyclopedia["goods"] if item["id"] == "silver")
         self.assertEqual(["mine_silver"], silver["producedByRecipeIds"])
-        self.assertIn("Available only in Expanding Economy ruleset v3.", silver["paragraphs"])
-        self.assertIn("Content scope: Expanding Economy v3 only", outputs[Path("docs/reference/goods/silver.md")].decode())
+        self.assertIn("Available only in the Full profile.", next(i for i in encyclopedia["goods"] if i["id"] == "silk")["paragraphs"])
+        self.assertIn("Full profile only", outputs[Path("docs/reference/goods/silk.md")].decode())
         mint = next(item for item in encyclopedia["buildings"] if item["id"] == "royal_mint")
         self.assertEqual([], mint["recipeIds"])
         self.assertIn("not a private factory", mint["description"])
@@ -87,6 +88,7 @@ class ReferenceGenerationTests(unittest.TestCase):
         for kind in ("goods", "buildings", "recipes", "mechanics"):
             with self.subTest(kind=kind):
                 content = copy.deepcopy(self.content)
+                content.pop("daily")
                 help_data = copy.deepcopy(self.help)
                 entity = {"id": "index", "name": "Index entity", "description": "A valid stable ID."}
                 if kind == "mechanics":
@@ -116,6 +118,7 @@ class ReferenceGenerationTests(unittest.TestCase):
 
     def test_reordered_definitions_and_recipe_sides_have_identical_output(self):
         expanded = copy.deepcopy(self.content)
+        expanded.pop("daily")
         expanded["buildings"].append({"id": "test_building", "name": "Test", "description": "Test only."})
         recipe = copy.deepcopy(expanded["recipes"][0])
         recipe["id"] = "test_recipe"
@@ -135,18 +138,19 @@ class ReferenceGenerationTests(unittest.TestCase):
 
     def test_source_changes_update_machine_reference_and_wiki(self):
         before = render_outputs(self.content, self.help)
-        self.content["recipes"][0]["inputs"][0]["quantity"] = 3
-        self.content["goods"][0]["description"] = "Changed source description."
+        next(r for r in self.content["daily"]["recipes"] if r["id"] == "saw_planks")["inputs"][0]["quantity"] = "3"
+        next(g for g in self.content["daily"]["goods"] if g["id"] == "logs")["role"] = "Changed source description."
         after = render_outputs(validate_content(self.content), self.help)
         recipe_path = Path("docs/reference/recipes/saw_planks.md")
         self.assertNotEqual(before[recipe_path], after[recipe_path])
         self.assertIn(b"| [Logs](../goods/logs.md) | 3 |", after[recipe_path])
         self.assertNotEqual(before[ENCYCLOPEDIA_PATH], after[ENCYCLOPEDIA_PATH])
         recipe = next(item for item in json.loads(after[ENCYCLOPEDIA_PATH])["recipes"] if item["id"] == "saw_planks")
-        self.assertEqual(3, recipe["inputs"][0]["quantity"])
+        self.assertEqual(30000, recipe["inputs"][0]["quantity"])
         self.assertIn(b"Changed source description", after[Path("docs/reference/goods/logs.md")])
 
     def test_changed_relationship_updates_reverse_references(self):
+        self.content.pop("daily")
         self.content["recipes"][0]["inputs"][0]["goodId"] = "planks"
         outputs = render_outputs(validate_content(self.content), self.help)
         encyclopedia = json.loads(outputs[ENCYCLOPEDIA_PATH])
@@ -156,6 +160,7 @@ class ReferenceGenerationTests(unittest.TestCase):
         self.assertNotIn(b"../recipes/saw_planks.md", outputs[Path("docs/reference/goods/logs.md")])
 
     def test_authored_text_cannot_inject_markdown_or_html(self):
+        self.content.pop("daily")
         name = "Logs | [link](evil) <b>bold</b> *star* & stuff"
         self.content["goods"][0]["name"] = name
         self.content["goods"][0]["description"] = "Text\n# injected heading"
@@ -208,6 +213,7 @@ class ReferenceGenerationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             expanded = copy.deepcopy(self.content)
+            expanded.pop("daily")
             expanded["goods"].append({"id": "test_good", "name": "Test good", "description": "Test only."})
             synchronize(render_outputs(validate_content(expanded)), root, check=False)
             obsolete = root / "docs/reference/goods/test_good.md"

@@ -6,19 +6,19 @@ title: "Expanding production chains"
 
 # Expanding production chains
 
-Invest in real capacity and inspect the next finite bottleneck\.
+Inspect potential supply and the cost of starting a business\.
 
-Every default world enables all current production industries\. Town eligibility is generated from canonical recipe inputs and outputs\. Farms cannot share a town with Mills; Mills cannot share with Bakeries; Lumber Camps cannot share with Sawmills or Bakeries; Sawmills cannot share with Furniture Workshops\. These direct restrictions cover public production, allowed private construction and starter grants\. Only direct dependencies are excluded\.
+A source on the map can still lack money, labour or imported inputs\. Check the actual local inventories and ship route before investing\.
 
-Each owned facility has a separate schedule, enabled state, operating rate, priority, scheduling credit and production/payroll counters\. Each company shares one owned stockpile and one local trading policy per town\. Multiple Mills may coexist\. Public and private extraction create only declared complete batch outputs; successful batches pay their full wage from the real employer\.
+Light sites need Planks and Tools\. Many workshops also need Bricks\. A mine requires Rope\. Deliver missing materials before attempting to build\.
 
-An extra Mill expands potential Flour output\. Actual results still require Grain, wages and warehouse space, then a Bakery with Flour and Logs, and actual distribution to households able to pay\. Overbuilding can consume cash without improving food access\. Distinguish a recorded last\-attempt failure from current conditions before changing policy\.
+A new factory and a Trading Depot extend the same town store\. Local transfers preserve material cost\. Warehouse procurement and sales use real cash\.
 
 ## Related entries
 
 - [Bakery](../buildings/bakery.md)
-- [Farm](../buildings/farm.md)
-- [Furniture Workshop](../buildings/furniture_workshop.md)
+- [Grain Farm](../buildings/farm.md)
+- [Furniture Shop](../buildings/furniture_workshop.md)
 - [Owning a factory](../mechanics/help_factories.md)
 - [Lumber Camp](../buildings/lumber_camp.md)
 - [Mill](../buildings/mill.md)

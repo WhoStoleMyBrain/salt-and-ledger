@@ -8,7 +8,7 @@ title: "Furniture"
 
 ID: `furniture`
 
-Finished household goods manufactured from sawn planks\.
+Household good\. Comfort\. Reference price 104 coins per crate\. Also used for Royal coronation, Merchant Guild, Hospital, Customs office, Town administration, Royal Trading House, Governor’s residence\.
 
 ## Used as input
 
@@ -20,15 +20,15 @@ None defined.
 
 ## Related buildings
 
-- [Furniture Workshop](../buildings/furniture_workshop.md)
+- [Furniture Shop](../buildings/furniture_workshop.md)
 
 ## Production relationships
 
-- Make furniture \(Furniture Workshop\): 2 Planks → 1 Furniture\.
+- Make furniture \(Furniture Shop\): 0\.9 Planks → 0\.45 Furniture\.
 
 ## Related entries
 
-- [Furniture Workshop](../buildings/furniture_workshop.md)
+- [Furniture Shop](../buildings/furniture_workshop.md)
 - [Make furniture](../recipes/make_furniture.md)
 - [Planks](../goods/planks.md)
 

@@ -3,6 +3,7 @@
 import argparse
 import html
 import json
+from decimal import Decimal
 import re
 import sys
 from pathlib import Path
@@ -38,6 +39,10 @@ def render_outputs(content: dict, player_help: dict | None = None) -> dict[Path,
     """Render already-validated content; ordering and bytes do not depend on source order."""
     extension_ids = {item["id"] for kind in ("goods", "buildings", "recipes")
                      for item in content.get("expandingEconomy", {}).get(kind, [])}
+    daily = "daily" in content and "expandingEconomy" in content
+    if daily:
+        extension_ids = {row["id"] for key in ("goods", "industries", "recipes")
+                         for row in content["daily"][key] if row["release"] == "Later"}
     content = expanding_content(content)
     groups = {kind: sorted(content[kind], key=lambda item: item["id"]) for kind in ("goods", "buildings", "recipes")}
     goods = {item["id"]: item for item in groups["goods"]}
@@ -69,7 +74,7 @@ def render_outputs(content: dict, player_help: dict | None = None) -> dict[Path,
         "The same canonical definitions and player explanations power these pages and the offline in-game encyclopedia.", "",
         "Browse [production chains](chains.md), [player mechanics](catalog-mechanics.md), or the categories below.",
         "For a first voyage, start with the [player guide](../PLAYER_GUIDE.md).", "",
-        "Recipe quantities are canonical. Construction prices, production intervals, starting assets, and challenge goals come from the active scenario rather than these definitions.", "",
+        "Rates are per fully staffed day. Choose one mode per building. Local prices and actual output vary.", "",
     ]
     chains = ["# Production chains", "",
               "Every relationship below is generated from canonical recipe inputs and outputs. Follow a commodity to see its sources and uses; follow a recipe for exact quantities.", "",
@@ -96,7 +101,7 @@ def render_outputs(content: dict, player_help: dict | None = None) -> dict[Path,
                 _text(item["description"]), "",
             ]
             if entity_id in extension_ids:
-                page.extend(["**Content scope: Expanding Economy v3 only.** Historical worlds retain their original catalog.", ""])
+                page.extend(["**Full profile only.**", ""])
             if kind == "goods":
                 consumed_by = [recipe for recipe in recipes if any(entry["goodId"] == entity_id for entry in recipe["inputs"])]
                 produced_by = [recipe for recipe in recipes if any(entry["goodId"] == entity_id for entry in recipe["outputs"])]
@@ -126,10 +131,10 @@ def render_outputs(content: dict, player_help: dict | None = None) -> dict[Path,
                 reference["outputGoodIds"] = sorted({entry["goodId"] for recipe in building_recipes for entry in recipe["outputs"]})
                 reference["relatedIds"] = sorted(set(reference["recipeIds"] + reference["inputGoodIds"] + reference["outputGoodIds"]))
                 reference["paragraphs"] = [relationship(recipe) for recipe in building_recipes] + [
-                    "Production intervals, construction availability and payments are supplied by the active scenario."]
+                    "Check local eligibility, kit stock and cash before building."]
                 page.extend(["## Recipes", "", *_links(building_recipes, "recipes"), ""])
                 page.extend(["## Inputs and outputs", "", *[f"- {_text(relationship(recipe))}" for recipe in building_recipes], ""])
-                page.extend(["Construction payments, eligibility and production intervals belong to the active scenario.", ""])
+                page.extend(["Check local eligibility, kit stock and cash before building.", ""])
             else:
                 building = buildings[item["buildingId"]]
                 reference["buildingId"] = building["id"]
@@ -141,13 +146,13 @@ def render_outputs(content: dict, player_help: dict | None = None) -> dict[Path,
                     f"Building: {building['name']}. Recipe kind: {recipe_kind}.",
                     flow(item) + ".",
                     "Extraction creates its configured output without tradeable inputs." if recipe_kind == "extraction"
-                    else "A complete batch requires every input; a blocked batch consumes nothing.",
+                    else "Daily work needs every mandatory input. Staff are paid even if production stops.",
                 ]
                 page.extend([f"Building: [{_text(building['name'])}](../buildings/{building['id']}.md)", ""])
                 page.extend([f"Recipe kind: **{recipe_kind}**.", ""])
                 for side, heading in (("inputs", "Inputs"), ("outputs", "Outputs")):
                     ingredients = sorted(item[side], key=lambda entry: entry["goodId"])
-                    reference[side] = [{"goodId": entry["goodId"], "quantity": entry["quantity"]} for entry in ingredients]
+                    reference[side] = [{"goodId": entry["goodId"], "quantity": int(Decimal(entry["quantity"]) * 10000) if daily else entry["quantity"]} for entry in ingredients]
                     if side == "inputs" and recipe_kind == "extraction":
                         page.extend([f"## {heading}", "", "No tradeable inputs. This resource-extraction recipe creates its configured outputs.", ""])
                         continue
@@ -160,8 +165,15 @@ def render_outputs(content: dict, player_help: dict | None = None) -> dict[Path,
                     return " + ".join(f"{ingredient['quantity']} [{_text(goods[ingredient['goodId']]['name'])}](goods/{ingredient['goodId']}.md)"
                                       for ingredient in sorted(item[side], key=lambda ingredient: ingredient["goodId"]))
                 chains.append(f"| [{_text(building['name'])}](buildings/{building['id']}.md) | [{_text(item['name'])}](recipes/{entity_id}.md) | {chain_side('inputs') or 'No tradeable inputs'} → {chain_side('outputs')} |")
+            if daily:
+                # The host verifies the short canonical description byte for byte.
+                # Derived usage and bill explanations live in the detailed text.
+                key = {"goods": "role", "buildings": "site", "recipes": "group"}[kind]
+                if key in item:
+                    reference["description"] = item[key]
+                    reference["paragraphs"].append(item["description"])
             if entity_id in extension_ids:
-                reference["paragraphs"].insert(0, "Available only in Expanding Economy ruleset v3.")
+                reference["paragraphs"].insert(0, "Available only in the Full profile.")
             page.extend(["## Related entries", "", *related_links(reference["relatedIds"]), "",
                          "[Production chains](../chains.md) · [All content](../index.md)", ""])
             outputs[REFERENCE_DIRECTORY / kind / f"{entity_id}.md"] = _page(page, item["name"])

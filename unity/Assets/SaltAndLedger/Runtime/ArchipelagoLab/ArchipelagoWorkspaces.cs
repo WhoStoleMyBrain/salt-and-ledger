@@ -52,12 +52,13 @@ namespace SaltAndLedger.UnityHost
             Text(metrics, "economyFoodFact", "", "sl-metric command-economy-metric");
             Text(metrics, "economyCashFact", "", "sl-metric command-economy-metric");
             Text(metrics, "economyPeopleFact", "", "sl-metric command-economy-metric");
+            Text(economyScroll, "economyHouseholds", "", "command-copy");
             Text(economyScroll, "economyNeedSummary", "", "sl-card command-copy");
             var foodDetails = new Foldout { name = "economyFoodDetails", text = "Food affordability & demand", value = false };
             economyScroll.Add(foodDetails);
             Text(foodDetails, "economyNeedDetail", "", "command-copy");
             Text(economyScroll, null, "Next production opportunities", "sl-section-title");
-            Text(economyScroll, null, "One potential batch at current stock and funds; not reserved output.", "command-muted");
+            Text(economyScroll, null, "Full-day requirements. Actual work also depends on hiring, shared inputs and demand for public output.", "command-muted");
             Panel(economyScroll, "economyProductionRows", "");
             var actions = Panel(economy, null, "row run-actions");
             Button(actions, "economyDetailsButton", "Accounts & pricing", () => OpenSecondary(ArchipelagoScreen.CityEconomy));
@@ -116,9 +117,43 @@ namespace SaltAndLedger.UnityHost
             RefreshEconomyWorkspace(snapshot.Ports[Session.SelectedPortId]);
         }
 
+        // Daily retail chooses among a basket. Use one order for the requested
+        // quantity, available purchase, payment and both shortfalls. A standalone
+        // per-good demand projection can disagree with the actual basket.
+        private readonly struct BreadOffer
+        {
+            private readonly RegionalPortSnapshot port;
+            private readonly ConsumptionSnapshot rule;
+            private readonly RegionalConsumption order;
+            public bool Modeled => port.City != null;
+            public bool HasNeed => rule != null;
+            public bool HasObservation => port.City != null && port.City.FoodWindow.Count != 0;
+            public long? NextDueDay => rule?.NextDueDay;
+            public int Population => port.City?.Population ?? 0;
+            public int MarketStock => port.Inventory["bread"];
+            public int DesiredQuantity => order?.RequestedQuantity ?? 0;
+            public int StockShortfall => order?.UnmetStock ?? 0;
+            public int? AffordableQuantity => order?.ConsumedQuantity;
+            public int? AffordabilityShortfall => order?.UnmetAffordability;
+            public long? CurrentPayment => order?.Payment;
+            public bool PreviewAvailable => order != null;
+            public bool NumericCapacityBlocked => HasNeed && !PreviewAvailable;
+
+            public BreadOffer(RegionalWorldSnapshot world, string portId)
+            {
+                port = world.Ports[portId];
+                rule = port.City == null ? null : port.Consumption.FirstOrDefault(c =>
+                    c.Configuration.Kind == ConsumptionKind.Essential && c.Configuration.GoodId == "bread");
+                order = null;
+                if (rule == null) return;
+                try { order = world.PreviewHouseholdConsumption(portId, rule.Configuration.Id); }
+                catch (OverflowException) { /* Report the numeric limit separately from affordability. */ }
+            }
+        }
+
         private void RefreshEconomyWorkspace(RegionalPortSnapshot port)
         {
-            var need = EconomicSignals.NextEssentialNeed(Session.Snapshot, port.Id);
+            var need = new BreadOffer(Session.Snapshot, port.Id);
             var city = port.City;
             SetText("economyWorkspaceTitle", port.Name + " · " + ShortRole(port.Role));
             var townPicker = Element<DropdownField>("economyTownPicker");
@@ -126,13 +161,14 @@ namespace SaltAndLedger.UnityHost
             townPicker.SetValueWithoutNotify(PortName(port.Id));
             SetText("economyFoodFact", !need.Modeled ? "Essential need\nNot modeled" : !need.HasNeed ? "Essential need\nNone scheduled" :
                 "Bread · due D" + need.NextDueDay + "\n" + Q(need.MarketStock) + " stock / " + Q(need.DesiredQuantity) + " need");
-            SetText("economyCashFact", "Market cash " + Money(port.MarketCash) + "\nHousehold cash " +
+            SetText("economyCashFact", TownAccount + " " + Money(port.MarketCash) + "\nHousehold cash " +
                 (city == null ? "Not modeled" : Money(city.HouseholdCash)));
             SetText("economyPeopleFact", city == null ? "People & prosperity\nNot modeled" : "Population " + city.Population +
                 (city.PopulationDelta == 0 ? " · stable" : city.PopulationDelta > 0 ? " · growing" : " · declining") +
                 "\nProsperity " + city.Prosperity + "/100");
+            SetText("economyHouseholds", city == null ? "" : HouseholdSummary(port));
             SetText("economyNeedSummary", !need.Modeled || !need.HasNeed ? "No household Bread need scheduled." :
-                "Bread shortage: " + Q(need.StockShortfall) + " stock" + (need.PreviewAvailable ?
+                "Bread preview · missing stock " + Q(need.StockShortfall) + (need.PreviewAvailable ?
                 " · " + Q(need.AffordabilityShortfall.Value) + " unaffordable from available stock" : " · retail preview unavailable") +
                 (need.HasObservation ? "" : "\nAwaiting first need"));
             Element<Label>("economyNeedSummary").tooltip = "Current stock and affordability gaps for the next Bread opportunity. Production, trades and later prices can change both.";
@@ -142,7 +178,7 @@ namespace SaltAndLedger.UnityHost
                 (need.PreviewAvailable ? "\nAt current quotes and funds, households could purchase " + Q(need.AffordableQuantity.Value) + " for " + Money(need.CurrentPayment.Value) +
                 " coins. Available-stock affordability shortfall " + Q(need.AffordabilityShortfall.Value) + "." :
                 "\nRetail preview unavailable: receiving account numeric limit. This is not household poverty.") +
-                "\nAt current population " + need.Population + ", demand carry " + need.DemandRemainder + " → " + need.NextDemandRemainder +
+                "\nAt current population " + need.Population + ", the current basket requests " + Q(need.DesiredQuantity) + " Bread" +
                 ". This is a current-state comparison; intervening production, purchases and price changes are not forecast.");
             var rows = Element<VisualElement>("economyProductionRows");
             var expanded = rows.Query<Foldout>().ToList().Where(foldout => foldout.value).Select(foldout => foldout.name).ToArray();
@@ -153,7 +189,7 @@ namespace SaltAndLedger.UnityHost
                 Text(card, null, ProductionName(production) + (production.IsPrivate ? " · Company warehouse" : " · Town market"), "sl-section-title");
                 Text(card, null, ReadinessLabel(production) + " · next eligible attempt D" + production.NextEligibleDay,
                     "sl-problem" + (IsProductionProblem(production) ? " sl-warning" : ""));
-                Text(card, null, ProductionRecipe(production), "command-copy");
+                Text(card, null, ProductionRecipe(production) + LastSiteWork(production.FacilityId), "command-copy");
                 var detailName = "productionDetails_" + production.FacilityId;
                 var details = new Foldout { name = detailName, text = "Inputs, payroll & last outcome", value = expanded.Contains(detailName) };
                 card.Add(details);
@@ -183,20 +219,21 @@ namespace SaltAndLedger.UnityHost
 
         private static bool IsProductionProblem(ProductionOpportunitySignal signal) => signal != null && signal.Enabled &&
             !signal.UnderConstruction && (signal.CurrentReadiness == ScheduledProductionOutcome.InputShortage ||
-            signal.CurrentReadiness == ScheduledProductionOutcome.PayrollShortage || signal.CurrentReadiness == ScheduledProductionOutcome.WarehouseCapacity ||
+            signal.CurrentReadiness == ScheduledProductionOutcome.NoDemand || signal.CurrentReadiness == ScheduledProductionOutcome.PayrollShortage || signal.CurrentReadiness == ScheduledProductionOutcome.WarehouseCapacity ||
             signal.CurrentReadiness == ScheduledProductionOutcome.OutputLimit);
 
         private string ProductionName(ProductionOpportunitySignal signal) => Session.Content.GetBuilding(signal.BuildingId).Name;
 
-        private static string ReadinessLabel(ProductionOpportunitySignal signal)
+        private string ReadinessLabel(ProductionOpportunitySignal signal)
         {
             if (signal.UnderConstruction) return "Under construction";
             if (!signal.Enabled) return "Disabled";
             if (!signal.HasNumericHeadroom) return "Numeric stock limit";
             switch (signal.CurrentReadiness)
             {
-                case ScheduledProductionOutcome.Produced: return "Ready from current state";
+                case ScheduledProductionOutcome.Produced: return !signal.IsPrivate && UsesLocalDemand ? "Inputs ready · hiring follows demand" : "Ready from current state";
                 case ScheduledProductionOutcome.InputShortage: return "Missing inputs";
+                case ScheduledProductionOutcome.NoDemand: return "No more local or export demand";
                 case ScheduledProductionOutcome.PayrollShortage: return "Payroll short";
                 case ScheduledProductionOutcome.OutputLimit: return "Output ceiling";
                 case ScheduledProductionOutcome.WarehouseCapacity: return "Storage full";
@@ -215,14 +252,15 @@ namespace SaltAndLedger.UnityHost
             (signal.Inputs.Count == 0 ? "Extraction" : string.Join(" + ", signal.Inputs.Select(i => Q(i.Quantity) + " " +
                 Session.Content.GetGood(i.GoodId).Name + " (stock " + Q(i.CurrentStock) + ")"))) + " → " +
             string.Join(" + ", signal.Outputs.Select(o => Q(o.Quantity) + " " + Session.Content.GetGood(o.GoodId).Name)) +
-            "\nOne potential batch; employer cash " + Money(signal.EmployerCash) + " / wage " + Money(signal.WagePerBatch) +
+            (signal.IsPrivate || !UsesLocalDemand ? "\nFull day · employer cash " + Money(signal.EmployerCash) :
+                "\nFull day · public jobs require local or reachable export demand") + " / wage " + Money(signal.WagePerBatch) +
             (signal.StorageCapacity.HasValue ? "; storage " + Q(signal.StoredUnits) + "/" + Q(signal.StorageCapacity.Value) : "") +
             (signal.OutputStockLimit.HasValue ? "; output ceiling " + Q(signal.OutputStockLimit.Value) : "") +
             ".\nLast committed outcome: " + ArchipelagoLabSession.FacilityStatus(signal.LastOutcome) + ". " +
             (signal.UsesSharedStock ? "Shared inputs may be used by another local facility. " : "") +
             "Would produce only if enabled, funded and inputs/space remain at the attempt.";
 
-        private string TownReason(EssentialNeedSignal need, ProductionOpportunitySignal production)
+        private string TownReason(BreadOffer need, ProductionOpportunitySignal production)
         {
             if (need.StockShortfall > 0) return "Food stock short by " + Q(need.StockShortfall) + " Bread for D" + need.NextDueDay + " · inspect Harbor";
             if (need.AffordabilityShortfall > 0) return "Household funds short for " + Q(need.AffordabilityShortfall.Value) + " available Bread · inspect Economy";
@@ -279,7 +317,7 @@ namespace SaltAndLedger.UnityHost
             var notices = new List<Tuple<string, Action>>();
             foreach (var port in Session.Snapshot.Ports.Values.OrderBy(p => p.Id, StringComparer.Ordinal))
             {
-                var need = EconomicSignals.NextEssentialNeed(Session.Snapshot, port.Id);
+                var need = new BreadOffer(Session.Snapshot, port.Id);
                 var production = PriorityProduction(port.Id);
                 if (need.StockShortfall <= 0 && !(need.AffordabilityShortfall > 0) && !IsProductionProblem(production)) continue;
                 var id = port.Id;

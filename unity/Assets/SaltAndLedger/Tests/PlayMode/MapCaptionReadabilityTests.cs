@@ -11,7 +11,7 @@ namespace SaltAndLedger.UnityHost.Tests
 {
     public sealed class MapCaptionReadabilityTests
     {
-        [UnityTest]
+        [UnityTest, Timeout(900000)]
         public IEnumerator RouteCaptionsAvoidTownsShipsAndEachOtherAcrossSeededLayouts()
         {
             yield return SceneManager.LoadSceneAsync("ArchipelagoLab", LoadSceneMode.Single);

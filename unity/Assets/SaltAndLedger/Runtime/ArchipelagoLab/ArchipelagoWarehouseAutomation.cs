@@ -287,8 +287,12 @@ namespace SaltAndLedger.UnityHost
                 Text(inspector, "warehouseInspectorPreview", WarehousePreviewText(preview), "industry-v3-metric");
             }
             var quote = Session.Snapshot.GetMarketQuote(pool.PortId, goodId);
-            Text(inspector, null, "Town stock " + Q(Session.Snapshot.Ports[pool.PortId].Inventory[goodId]) + "\nCurrent " + (sell ? "bid " + (quote.Bid.HasValue ? Number(quote.Bid.Value) : "unavailable") : "ask " + (quote.Ask.HasValue ? Number(quote.Ask.Value) : "unavailable")) +
-                " · market cash " + Money(Session.Snapshot.Ports[pool.PortId].MarketCash), "industry-v3-caption");
+            var terms = sell && UsesLocalDemand ?
+                OfferText(UnitOffer(Session.Snapshot, pool.PortId, goodId, false), false) + " · store estimate\n" + TheoreticalBid(quote.Bid) :
+                sell ? "Current bid " + (quote.Bid.HasValue ? Number(quote.Bid.Value) : "unavailable") :
+                "Current ask " + (quote.Ask.HasValue ? Number(quote.Ask.Value) : "unavailable") + " · Company cash " + Money(Session.Player.Cash);
+            Text(inspector, null, terms + "\nTown stock " + Q(Session.Snapshot.Ports[pool.PortId].Inventory[goodId]) +
+                (UsesLocalDemand ? "" : " · market cash " + Money(Session.Snapshot.Ports[pool.PortId].MarketCash)), "industry-v3-caption");
             Button(inspector, "warehouseOppositeRule", sell ? "View buy rule →" : "View sell rule →", () => SelectWarehouseDirection(!sell));
             foreach (var id in flow.Production.Select(p => p.Opportunity.FacilityId).Distinct(StringComparer.Ordinal))
             {

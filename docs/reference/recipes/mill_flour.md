@@ -8,7 +8,7 @@ title: "Mill flour"
 
 ID: `mill_flour`
 
-Mill two grain into one flour\.
+Processing\. Rates are per fully staffed day\. Optional Tools uses up to 0\.022 crates for 1/5 extra throughput \(Core\)\.
 
 Building: [Mill](../buildings/mill.md)
 
@@ -18,7 +18,7 @@ Recipe kind: **transformation**.
 
 | Good | Quantity |
 | --- | ---: |
-| [Grain](../goods/grain.md) | 2 |
+| [Grain](../goods/grain.md) | 1 |
 
 ## Outputs
 

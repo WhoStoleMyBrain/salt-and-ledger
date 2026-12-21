@@ -2,12 +2,46 @@
 
 # Recipes
 
-- [Bake bread](recipes/bake_bread.md) — Bake one flour into two bread, consuming one log as fuel\.
-- [Harvest grain](recipes/harvest_grain.md) — Harvest four grain in one extraction batch\. Scheduling and stock limits belong to the scenario\.
-- [Harvest logs](recipes/harvest_logs.md) — Create two logs in one resource\-extraction batch\. Scheduling and stock limits belong to the scenario\.
-- [Make furniture](recipes/make_furniture.md) — Manufacture one furniture from two planks\.
-- [Mill flour](recipes/mill_flour.md) — Mill two grain into one flour\.
-- [Mine Silver](recipes/mine_silver.md) — Extract one Silver in a complete batch\. The scenario controls real wages, cadence, eligibility and output limits\.
-- [Saw planks](recipes/saw_planks.md) — Convert logs into planks in one sample production batch\.
+- [Bake bread](recipes/bake_bread.md) — Manufacturing\. Rates are per fully staffed day\. Optional Milk uses up to 0\.4 crates for 3/20 extra yield \(Core\)\.
+- [Blend perfume](recipes/blend_perfume.md) — Luxury\. Rates are per fully staffed day\.
+- [Brew beer](recipes/brew_beer.md) — Processing\. Rates are per fully staffed day\.
+- [Catch fish](recipes/catch_fish.md) — Agriculture\. Rates are per fully staffed day\. Optional Rope uses up to 0\.07 crates for 1/4 extra yield \(Core\)\.
+- [Collect milk](recipes/collect_milk.md) — Agriculture\. Rates are per fully staffed day\.
+- [Dig clay](recipes/dig_clay.md) — Extraction\. Rates are per fully staffed day\. Optional Tools uses up to 0\.03 crates for 1/4 extra yield \(Core\)\.
+- [Dye fine garments](recipes/dye_fine_garments.md) — Luxury\. Rates are per fully staffed day\.
+- [Fire bricks](recipes/fire_bricks.md) — Processing\. Rates are per fully staffed day\.
+- [Forge tools](recipes/forge_tools.md) — Manufacturing\. Rates are per fully staffed day\.
+- [Grow dyes](recipes/grow_dyes.md) — Agriculture\. Rates are per fully staffed day\.
+- [Grow grapes](recipes/grow_grapes.md) — Agriculture\. Rates are per fully staffed day\.
+- [Grow hemp](recipes/grow_hemp.md) — Agriculture\. Rates are per fully staffed day\.
+- [Grow olives](recipes/grow_olives.md) — Agriculture\. Rates are per fully staffed day\.
+- [Grow spices](recipes/grow_spices.md) — Agriculture\. Rates are per fully staffed day\.
+- [Grow grain](recipes/harvest_grain.md) — Agriculture\. Rates are per fully staffed day\. Optional Tools uses up to 0\.03 crates for 1/4 extra yield \(Core\)\.
+- [Fell timber](recipes/harvest_logs.md) — Extraction\. Rates are per fully staffed day\. Optional Tools uses up to 0\.045 crates for 3/10 extra yield \(Core\)\.
+- [Harvest salt](recipes/harvest_salt.md) — Extraction\. Rates are per fully staffed day\.
+- [Make cheese](recipes/make_cheese.md) — Processing\. Rates are per fully staffed day\.
+- [Make fish soap](recipes/make_fish_soap.md) — Processing\. Rates are per fully staffed day\.
+- [Make furniture](recipes/make_furniture.md) — Manufacturing\. Rates are per fully staffed day\. Optional Resin uses up to 0\.13 crates for 1/15 extra yield \(Later\)\.
+- [Make olive soap](recipes/make_olive_soap.md) — Processing\. Rates are per fully staffed day\.
+- [Make shoes](recipes/make_shoes.md) — Manufacturing\. Rates are per fully staffed day\.
+- [Make wine](recipes/make_wine.md) — Processing\. Rates are per fully staffed day\.
+- [Mill flour](recipes/mill_flour.md) — Processing\. Rates are per fully staffed day\. Optional Tools uses up to 0\.022 crates for 1/5 extra throughput \(Core\)\.
+- [Mine iron ore](recipes/mine_iron_ore.md) — Extraction\. Rates are per fully staffed day\. Optional Tools uses up to 0\.04 crates for 1/4 extra yield \(Core\)\.
+- [Mine silver](recipes/mine_silver.md) — Extraction\. Rates are per fully staffed day\. Optional Tools uses up to 0\.04 crates for 1/5 extra yield \(Core\)\.
+- [Press oil](recipes/press_oil.md) — Processing\. Rates are per fully staffed day\.
+- [Raise cattle](recipes/raise_cattle.md) — Agriculture\. Rates are per fully staffed day\. Optional Grain uses up to 0\.4 crates for 2/3 extra yield \(Core\)\.
+- [Reel silk](recipes/reel_silk.md) — Agriculture\. Rates are per fully staffed day\.
+- [Saw planks](recipes/saw_planks.md) — Processing\. Rates are per fully staffed day\.
+- [Set jewelry](recipes/set_jewelry.md) — Luxury\. Rates are per fully staffed day\.
+- [Sew clothing](recipes/sew_clothing.md) — Manufacturing\. Rates are per fully staffed day\.
+- [Sew silk garments](recipes/sew_silk_garments.md) — Luxury\. Rates are per fully staffed day\.
+- [Shear sheep](recipes/shear_sheep.md) — Agriculture\. Rates are per fully staffed day\.
+- [Smelt iron](recipes/smelt_iron.md) — Manufacturing\. Rates are per fully staffed day\. Optional Leather uses up to 0\.06 crates for 1/5 extra throughput \(Core\)\.
+- [Tan hides](recipes/tan_hides.md) — Processing\. Rates are per fully staffed day\. Optional Fish uses up to 0\.15 crates for 3/20 extra yield \(Core\)\.
+- [Tap resin](recipes/tap_resin.md) — Extraction\. Rates are per fully staffed day\.
+- [Throw pottery](recipes/throw_pottery.md) — Manufacturing\. Rates are per fully staffed day\.
+- [Twist rope](recipes/twist_rope.md) — Processing\. Rates are per fully staffed day\.
+- [Weave hemp](recipes/weave_hemp.md) — Processing\. Rates are per fully staffed day\.
+- [Weave wool](recipes/weave_wool.md) — Processing\. Rates are per fully staffed day\.
 
 [Production chains](chains.md) · [All content](index.md)

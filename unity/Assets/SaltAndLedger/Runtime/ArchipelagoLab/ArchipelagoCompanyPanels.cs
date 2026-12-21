@@ -86,7 +86,7 @@ namespace SaltAndLedger.UnityHost
                         PortName(f.PortId) + (f.IsStarterGrant ? " · operational starter grant" :
                             " · ordered day " + f.OrderedDay + (f.IsOperational ? " · completed day " + f.ConstructionCompletedDay :
                             " · under construction, completes day " + f.ConstructionCompletionDay)) +
-                        " · first eligible day " + f.FirstProductionDay + " · " + f.BatchesProduced + " batches"))) +
+                        " · first eligible day " + f.FirstProductionDay + " · " + f.BatchesProduced + " production days"))) +
                 "\n\nSTARTER GOODS GRANTED\n" + QuantityTotals(finance.GrantedQuantities);
         }
         private string OperationsText()

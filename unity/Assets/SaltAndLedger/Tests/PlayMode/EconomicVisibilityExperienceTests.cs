@@ -121,9 +121,14 @@ namespace SaltAndLedger.UnityHost.Tests
                 Assert.That(row, Is.Not.Null, port.Id);
                 var quote = before.GetMarketQuote(port.Id, "bread");
                 Assert.That(row.Q<Label>("stock").text, Is.EqualTo(Q(port.Inventory["bread"])));
-                Assert.That(row.Q<Label>("bid").text, Is.EqualTo(Price(quote.Bid)));
+                var sale = before.QuoteSale(controller.Session.Player.OwnerId, port.Id, "bread", before.QuantityScale, true);
+                Assert.That(row.Q<Label>("bidTitle").text, Is.EqualTo("NET FOR 1"));
+                Assert.That(row.Q<Label>("bid").text, Is.EqualTo(sale.Accepted == 0 ? "—" : controller.Session.Coins(sale.Net)));
+                if (sale.Accepted == 0) Assert.That(row.Q<Label>("offerReason").text, Is.EqualTo(sale.Reason));
+                Assert.That(row.tooltip, Does.Contain("Theoretical marginal bid " + Price(quote.Bid)));
                 Assert.That(row.Q<Label>("ask").text, Is.EqualTo(Price(quote.Ask)));
-                Assert.That(row.Q<Label>("cash").text, Is.EqualTo(Money(port.MarketCash)));
+                Assert.That(row.Q<Label>("cashTitle").text, Is.EqualTo("BUYS NOW"));
+                Assert.That(row.Q<Label>("cash").text, Is.EqualTo(Q(before.PurchaseDemandAt(port.Id, "bread").WholeLimit)));
                 foreach (var label in row.Query<Label>().ToList()) AssertReadable(label, row);
             }
 
@@ -224,10 +229,12 @@ namespace SaltAndLedger.UnityHost.Tests
             var quote = controller.Session.Snapshot.GetMarketQuote(signal.PortId, signal.GoodId);
             if (controller.TradingPair != HarborPair.WarehouseShip)
             {
-                Assert.That(row.Q<Button>("leftArrow").text, Is.EqualTo("← " + Price(quote.Bid)));
+                var sell = row.Q<Button>("leftArrow");
+                Assert.That(sell.text, Is.EqualTo(sell.enabledSelf ? "← Sell" : "—"));
+                Assert.That(row.Q<Button>("good").tooltip, Does.Contain("Theoretical marginal bid " + Price(quote.Bid)));
                 Assert.That(row.Q<Button>("rightArrow").text, Is.EqualTo(Price(quote.Ask) + " →"));
                 Assert.That(row.Q<Label>("left").text,
-                    Is.EqualTo(Q(controller.Session.Snapshot.Ports[signal.PortId].Inventory[signal.GoodId])));
+                    Is.EqualTo("Stock " + Q(controller.Session.Snapshot.Ports[signal.PortId].Inventory[signal.GoodId])));
             }
         }
 

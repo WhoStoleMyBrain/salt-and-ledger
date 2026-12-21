@@ -6,15 +6,15 @@ title: "Fractional goods and exact coins"
 
 # Fractional goods and exact coins
 
-V3 households buy proportional quantities while ships carry whole cargo units\.
+Towns trade fractions and ships carry whole crates\.
 
-Expanding Economy v3 stores 10,000 physical subunits per good and 10,000 monetary subunits per coin\. Displays format those integers; they never change balances\. Canonical recipes execute complete batches at this scale\. For example, consuming 0\.75 Bread from a shelf holding 2\.00 leaves exactly 1\.25\.
+Expanding Economy v3 stores 10,000 physical subunits per good and 10,000 monetary subunits per coin\. Displays format those integers; they never change balances\. Each operating day settles the staffed share that fits available stock and storage\. For example, consuming 0\.75 Bread from a shelf holding 2\.00 leaves exactly 1\.25\.
 
 A ship order must be a whole cargo\-unit quantity\. With 2\.75 Bread for sale, a ship can load at most two whole Bread and leaves 0\.75\. Household purchases and local private storage can retain fractional stock\. Capacity counts the actual combined goods once\.
 
 Exact totals sum marginal inventory edges\. Splitting an uninterrupted order across fractional boundaries has the same total as buying the combined quantity, while every debit equals its credit\. The displayed average is informational\. Unrepresentable amounts fail rather than wrap or disappear\.
 
-An authored population fraction finer than one physical subunit carries its exact residual numerator to the next due opportunity\. Food observations retain actual desired, purchased, stock\-short and funds\-short quantities\. Current and initial\-population need have separate carry, so population decline cannot erase the recovery baseline\.
+Tiny unrepresentable satisfaction balances carry over only when the next physical subunit is available and affordable\. A real shortage still blocks extras\.
 
 ## Related entries
 

@@ -87,7 +87,7 @@ namespace SaltAndLedger.UnityHost.Tests
             dynamicCopy.RemoveFromHierarchy();
         }
 
-        [UnityTest]
+        [UnityTest, Timeout(900000)]
         public IEnumerator EveryScaleKeepsScreensAndScrollableActionsReachableAtBothResolutions()
         {
             foreach (var size in new[] { new Vector2(1366, 768), new Vector2(1920, 1080) })

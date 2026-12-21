@@ -2,12 +2,44 @@
 
 # Goods
 
-- [Bread](goods/bread.md) — Finished food baked from flour using logs as fuel\.
-- [Flour](goods/flour.md) — Milled grain used with timber fuel to bake bread\.
-- [Furniture](goods/furniture.md) — Finished household goods manufactured from sawn planks\.
-- [Grain](goods/grain.md) — Harvested grain milled into flour for the food supply chain\.
-- [Logs](goods/logs.md) — Unprocessed timber used by the sample sawmill recipe\.
-- [Planks](goods/planks.md) — Sawn timber produced by the sample sawmill recipe\.
-- [Silver](goods/silver.md) — A physical precious metal extracted in v3 and shipped to the public Royal Mint\. Surrendered Silver is retained in the monetary reserve\.
+- [Beer](goods/beer.md) — Drink\. Comfort\. Reference price 28 coins per crate\.
+- [Bread](goods/bread.md) — Staple\. Food\. Reference price 39 coins per crate\. Also used for Naval expedition, Famine relief\.
+- [Bricks](goods/bricks.md) — Building material\. No household demand\. Reference price 25 coins per crate\. Also used for Workshop kit, Heavy Shop kit, Mine kit, Foundry kit, Fine Shop kit, Warehouse kit, Mining settlement, Merchant Guild, Harbour expansion, Town administration, Governor’s residence\.
+- [Cheese](goods/cheese.md) — Processed food\. Food\. Reference price 52 coins per crate\. Also used for Famine relief, Royal banquet\.
+- [Clay](goods/clay.md) — Mineral\. No household demand\. Reference price 10 coins per crate\.
+- [Cloth](goods/cloth.md) — Textile\. No household demand\. Reference price 42 coins per crate\. Also used for Small Ship kit, Large Ship kit, Ocean Ship kit, Naval expedition, Hospital\.
+- [Clothing](goods/clothing.md) — Household good\. Everyday\. Reference price 85 coins per crate\. Also used for Mining settlement, Equip the guard, Royal uniforms, Customs office\.
+- [Dyes](goods/dyes.md) — Regional specialty\. No household demand\. Reference price 65 coins per crate\. Also used for Royal uniforms, Customs office\.
+- [Fine Garments](goods/fine_garments.md) — Fine textile\. Luxury\. Reference price 180 coins per crate\. Also used for Royal coronation, Overseas mission\.
+- [Fish](goods/fish.md) — Staple\. Food\. Reference price 30 coins per crate\. Also used for Tan hides \(optional\), Naval expedition, Famine relief, Royal banquet\.
+- [Flour](goods/flour.md) — Milled food\. No household demand\. Reference price 23 coins per crate\.
+- [Furniture](goods/furniture.md) — Household good\. Comfort\. Reference price 104 coins per crate\. Also used for Royal coronation, Merchant Guild, Hospital, Customs office, Town administration, Royal Trading House, Governor’s residence\.
+- [Grain](goods/grain.md) — Staple\. Food\. Reference price 12 coins per crate\. Also used for Raise cattle \(optional\), Famine relief, Agricultural recovery\.
+- [Grapes](goods/grapes.md) — Orchard crop\. Food\. Reference price 24 coins per crate\.
+- [Hemp](goods/hemp.md) — Fibre\. No household demand\. Reference price 16 coins per crate\.
+- [Hides](goods/hides.md) — Joint output\. No household demand\. Reference price 24 coins per crate\.
+- [Iron](goods/iron.md) — Metal\. No household demand\. Reference price 60 coins per crate\. Also used for Foundry kit, Large Ship kit, Ocean Ship kit, Equip the guard, Harbour expansion\.
+- [Iron Ore](goods/iron_ore.md) — Mineral\. No household demand\. Reference price 20 coins per crate\.
+- [Jewelry](goods/jewelry.md) — Luxury craft\. Luxury\. Reference price 240 coins per crate\. Also used for Royal coronation, Overseas mission\.
+- [Leather](goods/leather.md) — Material\. No household demand\. Reference price 56 coins per crate\. Also used for Smelt iron \(optional\), Equip the guard\.
+- [Logs](goods/logs.md) — Timber and fuel\. No household demand\. Reference price 15 coins per crate\. Also used for Ocean Ship kit, Agricultural recovery\.
+- [Meat](goods/meat.md) — Joint output\. Food\. Reference price 20 coins per crate\. Also used for Royal banquet\.
+- [Milk](goods/milk.md) — Dairy staple\. Food\. Reference price 14 coins per crate\. Also used for Bake bread \(optional\)\.
+- [Olive Oil](goods/olive_oil.md) — Household good\. Everyday\. Reference price 45 coins per crate\.
+- [Olives](goods/olives.md) — Orchard crop\. Food\. Reference price 18 coins per crate\.
+- [Perfume](goods/perfume.md) — Luxury craft\. Luxury\. Reference price 194 coins per crate\. Also used for Royal coronation\.
+- [Planks](goods/planks.md) — Building material\. No household demand\. Reference price 35 coins per crate\. Also used for Light kit, Workshop kit, Heavy Shop kit, Mine kit, Foundry kit, Fine Shop kit, Warehouse kit, Small Ship kit, Large Ship kit, Ocean Ship kit, Mining settlement, Merchant Guild, Harbour expansion, Town administration, Royal Trading House\.
+- [Pottery](goods/pottery.md) — Household good\. Everyday\. Reference price 36 coins per crate\. Also used for Royal banquet, Merchant Guild, Hospital, Governor’s residence\.
+- [Resin](goods/resin.md) — Forest product\. No household demand\. Reference price 24 coins per crate\. Also used for Make furniture \(optional\), Ocean Ship kit\.
+- [Rope](goods/rope.md) — Rigging\. No household demand\. Reference price 35 coins per crate\. Also used for Catch fish \(optional\), Mine kit, Small Ship kit, Large Ship kit, Ocean Ship kit, Naval expedition, Mining settlement, Harbour expansion\.
+- [Salt](goods/salt.md) — Mineral\. No household demand\. Reference price 15 coins per crate\. Also used for Naval expedition\.
+- [Shoes](goods/shoes.md) — Household good\. Everyday\. Reference price 93 coins per crate\. Also used for Equip the guard, Royal uniforms, Customs office\.
+- [Silk](goods/silk.md) — Regional specialty\. No household demand\. Reference price 110 coins per crate\.
+- [Silver](goods/silver.md) — Precious metal\. No household demand\. Reference price 90 coins per crate\. Also used for Royal Mint\.
+- [Soap](goods/soap.md) — Household good\. Everyday\. Reference price 57 coins per crate\. Also used for Hospital\.
+- [Spices](goods/spices.md) — Regional specialty\. Luxury\. Reference price 135 coins per crate\. Also used for Royal banquet, Overseas mission\.
+- [Tools](goods/tools.md) — Equipment\. No household demand\. Reference price 95 coins per crate\. Also used for Grow grain \(optional\), Mill flour \(optional\), Fell timber \(optional\), Dig clay \(optional\), Mine iron ore \(optional\), Mine silver \(optional\), Light kit, Workshop kit, Heavy Shop kit, Mine kit, Foundry kit, Fine Shop kit, Warehouse kit, Mining settlement, Agricultural recovery, Royal Trading House\.
+- [Wine](goods/wine.md) — Drink\. Comfort\. Reference price 66 coins per crate\. Also used for Royal coronation, Royal banquet\.
+- [Wool](goods/wool.md) — Fibre\. No household demand\. Reference price 24 coins per crate\.
 
 [Production chains](chains.md) · [All content](index.md)

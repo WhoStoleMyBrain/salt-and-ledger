@@ -47,7 +47,7 @@ namespace SaltAndLedger.UnityHost
 
         private string FlowSummary(CommodityFlowSignal flow) => "Days " + flow.FirstDay + "–" + flow.LastDay +
             ": enabled output " + Q(flow.EnabledProductionQuantity) + "; inputs " + Q(flow.InputUsageQuantity) +
-            "; consumption need " + Q(flow.ConsumptionNeedQuantity) + ". Conditional on successful batches and purchases, not future stock.";
+            "; reference consumption need " + Q(flow.ConsumptionNeedQuantity) + ". Estimates assume production and purchases can be funded.";
 
         private void RefreshCommodityIntelligence(RegionalShipSnapshot ship, RegionalPortSnapshot port)
         {
@@ -60,6 +60,19 @@ namespace SaltAndLedger.UnityHost
             SetText("selectedFlowNet", SignedQuantity(flow.NetQuantity) + " net");
             var details = Element<VisualElement>("harborFlowBreakdown");
             details.Clear();
+            if (tradeSnapshot.Model == SettlementModel.C && TradingPair != HarborPair.WarehouseShip)
+            {
+                var demand = tradeSnapshot.PurchaseDemandAt(port.Id, goodId);
+                AddFlowDetail(details, "Buys now · " + Q(demand.WholeLimit) + " by ship / " + Q(demand.Remaining) +
+                    " from your store · " + demand.Reason +
+                    "\n" + TheoreticalBid(tradeSnapshot.GetMarketQuote(port.Id, goodId).Bid) +
+                    "\nCurrent " + tradeSnapshot.RunIdentity.ReplenishmentDays + "-day outlook · households " +
+                    Q(demand.Household) + " · industry " + Q(demand.Industry) + " · municipal use " + Q(demand.Municipal) +
+                    " · local bills " + Q(demand.Construction) + " · committed deliveries " + Q(demand.Inbound) +
+                    " · stock " + Q(demand.Stock) +
+                    "\nRival deliveries and substitutes can meet this need first. A ship can supply the last fraction as a whole crate. " +
+                    "Surplus counts against later demand. Check again on arrival.");
+            }
             AddFlowDetail(details, FlowSummary(flow));
             AddFlowDetail(details, "Installed output " + Q(flow.InstalledProductionQuantity) + " · enabled output " +
                 Q(flow.EnabledProductionQuantity) + ". Disabled / building sites excluded from enabled totals. No trade or transport included.");
@@ -70,26 +83,28 @@ namespace SaltAndLedger.UnityHost
                     ProductionRemedy(signal.CurrentReadiness);
                 var text = Session.Content.GetBuilding(signal.BuildingId).Name + " · " + state +
                     "\n" + SignedQuantity(production.OutputPerBatch) + " output / " + SignedQuantity(-production.InputPerBatch) +
-                    " input per batch · every " + production.IntervalDays + "d · next eligible D" + signal.NextEligibleDay +
-                    "\n" + signal.OperatingRate + "% · " + signal.Priority + " priority · " + production.Opportunities + " rate-admitted batches · " + SignedQuantity(production.OutputQuantity) +
+                    " input per full day · every " + production.IntervalDays + "d · next eligible D" + signal.NextEligibleDay +
+                    "\n" + signal.OperatingRate + "% · " + signal.Priority + " priority · " + production.Opportunities + " whole-day equivalents · " + SignedQuantity(production.OutputQuantity) +
                     " / " + SignedQuantity(-production.InputQuantity) + " in window · wages " + Money(signal.WagePerBatch) +
-                    " · payer cash " + Money(signal.EmployerCash);
+                    (signal.IsPrivate || tradeSnapshot.Model != SettlementModel.C ? " · payer cash " + Money(signal.EmployerCash) :
+                        " · public hiring follows local and export needs");
                 foreach (var input in signal.Inputs)
                     text += "\n" + Session.Content.GetGood(input.GoodId).Name + ": " + Q(input.CurrentStock) + " held / " +
                         Q(input.Quantity) + " required" + (input.Shortfall == 0 ? "" : " · short " + Q(input.Shortfall));
                 if (signal.StorageCapacity.HasValue) text += "\nWarehouse " + Q(signal.StoredUnits) + "/" + Q(signal.StorageCapacity.Value);
                 if (signal.OutputStockLimit.HasValue) text += " · output ceiling " + Q(signal.OutputStockLimit.Value);
-                text += "\nLast outcome: " + ArchipelagoLabSession.FacilityStatus(signal.LastOutcome) + " · " + signal.FacilityId;
+                text += "\nLast outcome: " + ArchipelagoLabSession.FacilityStatus(signal.LastOutcome) + " · " + signal.FacilityId +
+                    LastSiteWork(signal.FacilityId);
                 AddFlowDetail(details, text);
             }
             foreach (var need in flow.Consumption)
             {
                 var municipal = need.Kind == ConsumptionKind.Municipal;
-                var text = need.Kind + " · " + (need.IsEligible ? Q(need.NeedQuantity) + " needed / 12d" : "Currently ineligible") +
+                var text = need.Kind + " · " + (need.IsEligible ? Q(need.NeedQuantity) + " reference need / 12d" : "Currently ineligible") +
                     "\nEvery " + need.IntervalDays + "d · next D" + need.NextDueDay + ": " + Q(need.NextDesiredQuantity) +
-                    " needed · current stock short " + Q(need.NextStockShortfall);
+                    " scheduled · reference stock short " + Q(need.NextStockShortfall);
                 if (need.PreviewAvailable) text += municipal ? " · available for own-use " + Q(need.NextAffordableQuantity.Value) :
-                    " · purchasable now " + Q(need.NextAffordableQuantity.Value) + " · funds short " + Q(need.NextAffordabilityShortfall.Value);
+                    " · basket purchasable now " + Q(need.NextAffordableQuantity.Value) + " · funds short " + Q(need.NextAffordabilityShortfall.Value);
                 if (need.NumericCapacityBlocked) text += " · monetary numeric limit";
                 text += need.HasObservation ? "\nLast actual: " + Q(need.LastConsumedQuantity) + " consumed / " +
                     Q(need.LastDesiredQuantity) + " desired · stock miss " + Q(need.LastUnmetStock) +
@@ -112,6 +127,10 @@ namespace SaltAndLedger.UnityHost
         {
             Element<Foldout>("harborComparison").text = goodName + " · compare towns";
             var rows = Element<VisualElement>("harborComparisonRows");
+            // A new world may have a different town set, even with the same count.
+            if (rows.childCount != tradeSnapshot.Ports.Count ||
+                tradeSnapshot.Ports.Keys.Any(id => rows.Q<Button>("compareTown_" + id) == null))
+                rows.Clear();
             if (rows.childCount == 0)
                 foreach (var port in tradeSnapshot.Ports.Values.OrderBy(p => p.Id, StringComparer.Ordinal))
                 {
@@ -121,13 +140,15 @@ namespace SaltAndLedger.UnityHost
                     var title = new Label { name = "townName", pickingMode = PickingMode.Ignore };
                     title.AddToClassList("comparison-town"); row.Add(title);
                     var values = new VisualElement(); values.AddToClassList("comparison-values");
-                    foreach (var field in new[] { "stock", "bid", "ask", "cash" })
+                    foreach (var field in new[] { "cash", "bid", "stock", "ask" })
                     {
                         var group = new VisualElement(); group.AddToClassList("comparison-group");
-                        group.Add(new Label(field == "stock" ? "STOCK" : field == "cash" ? "BUYING POWER" : field.ToUpperInvariant()) { pickingMode = PickingMode.Ignore });
+                        group.Add(new Label(field == "stock" ? "STOCK" : field.ToUpperInvariant()) { name = field + "Title", pickingMode = PickingMode.Ignore });
                         group.Add(new Label { name = field, pickingMode = PickingMode.Ignore }); values.Add(group);
                     }
-                    row.Add(values); rows.Add(row);
+                    row.Add(values);
+                    Text(row, "offerReason", "", "comparison-town").pickingMode = PickingMode.Ignore;
+                    rows.Add(row);
                 }
             foreach (var port in tradeSnapshot.Ports.Values)
             {
@@ -137,10 +158,17 @@ namespace SaltAndLedger.UnityHost
                     " · " + tradeSnapshot.TravelDays(ship.Id, port.Id) + "d from ship" : " · Cargo remote";
                 row.Q<Label>("townName").text = port.Name + travel;
                 row.Q<Label>("stock").text = Q(port.Inventory[goodId]);
-                row.Q<Label>("bid").text = quote.Bid.HasValue ? Number(quote.Bid.Value) : "—";
                 row.Q<Label>("ask").text = quote.Ask.HasValue ? Number(quote.Ask.Value) : "—";
-                row.Q<Label>("cash").text = Money(port.MarketCash);
-                row.tooltip = "Inspect " + goodName + " at " + port.Name + ". Quotes are current marginal coins per good, not a shipment's execution price. Cargo needs a local dock and whole quantities.";
+                var sale = tradeSnapshot.Model == SettlementModel.C ? UnitOffer(tradeSnapshot, port.Id, goodId) : null;
+                row.Q<Label>("cashTitle").text = sale != null ? "BUYS NOW" : "BUYING POWER";
+                row.Q<Label>("cash").text = sale != null ? Q(sale.Demand.Value.WholeLimit) : Money(port.MarketCash);
+                row.Q<Label>("bidTitle").text = sale != null ? "NET FOR 1" : "BID";
+                row.Q<Label>("bid").text = sale != null ? NetOffer(sale) : quote.Bid.HasValue ? Number(quote.Bid.Value) : "—";
+                var reason = row.Q<Label>("offerReason");
+                reason.text = sale?.Accepted == 0 ? sale.Reason : "";
+                reason.EnableInClassList("hidden", reason.text.Length == 0);
+                row.tooltip = (sale == null ? "" : TheoreticalBid(quote.Bid) + "\n") +
+                    "Inspect " + goodName + " at " + port.Name + ". Remote estimate only. Recheck whole-crate sales at the dock.";
                 row.EnableInClassList("selected-good", port.Id == Session.SelectedPortId);
             }
         }

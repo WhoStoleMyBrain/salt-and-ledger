@@ -11,7 +11,7 @@ namespace SaltAndLedger.UnityHost
         private static readonly CargoItineraryCommandKind[] ItineraryKinds =
         {
             CargoItineraryCommandKind.UnloadToCompanyTownStock, CargoItineraryCommandKind.DeliverContract, CargoItineraryCommandKind.SellToMarket,
-            CargoItineraryCommandKind.LoadFromCompanyTownStock, CargoItineraryCommandKind.BuyFromMarket
+            CargoItineraryCommandKind.LoadFromCompanyTownStock, CargoItineraryCommandKind.LoadWithMarketTopUp, CargoItineraryCommandKind.BuyFromMarket
         };
 
         private static readonly CargoItineraryCommandKind[] RouteGridKinds =
@@ -116,7 +116,7 @@ namespace SaltAndLedger.UnityHost
         }
 
         private bool MissingItineraryWarehouse(ItineraryStopDraft stop) =>
-            stop.Actions.Any(action => action.Kind == CargoItineraryCommandKind.LoadFromCompanyTownStock || action.Kind == CargoItineraryCommandKind.UnloadToCompanyTownStock) &&
+            stop.Actions.Any(action => action.Kind == CargoItineraryCommandKind.LoadFromCompanyTownStock || action.Kind == CargoItineraryCommandKind.LoadWithMarketTopUp || action.Kind == CargoItineraryCommandKind.UnloadToCompanyTownStock) &&
             !Session.Snapshot.CompanyStockpiles.Values.Any(stock => stock.OwnerId == Session.Player.OwnerId && stock.PortId == stop.PortId);
 
         private string ItineraryStopState(int index)
@@ -158,6 +158,7 @@ namespace SaltAndLedger.UnityHost
             {
                 case CargoItineraryCommandKind.BuyFromMarket: return "Market → Ship";
                 case CargoItineraryCommandKind.SellToMarket: return "Ship → Market";
+                case CargoItineraryCommandKind.LoadWithMarketTopUp: return "Warehouse + market to ship";
                 case CargoItineraryCommandKind.LoadFromCompanyTownStock: return "Warehouse → Ship";
                 case CargoItineraryCommandKind.DeliverContract: return "Ship → Contract recipient";
                 default: return "Ship → Warehouse";
@@ -167,6 +168,7 @@ namespace SaltAndLedger.UnityHost
         private static string ItineraryFlowDescription(CargoItineraryCommandKind kind) =>
             ItineraryVerb(kind) + ": " + ItineraryFlow(kind) +
             (kind == CargoItineraryCommandKind.DeliverContract ? " · funded contract terms; accept on the board first" :
+                kind == CargoItineraryCommandKind.LoadWithMarketTopUp ? " - buy only the missing fraction" :
                 kind == CargoItineraryCommandKind.BuyFromMarket || kind == CargoItineraryCommandKind.SellToMarket ? " · paid market trade" : " · no payment");
     }
 }

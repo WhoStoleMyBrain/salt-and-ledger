@@ -99,9 +99,9 @@ class PlayerHelpTests(unittest.TestCase):
         self.assertEqual(["flour", "logs"], bread["relatedGoodIds"])
         self.assertEqual(["flour", "logs"], bakery["inputGoodIds"])
         self.assertEqual(["bread"], bakery["outputGoodIds"])
-        self.assertIn(b"1 [Flour](goods/flour.md) + 1 [Logs](goods/logs.md)", outputs[Path("docs/reference/chains.md")])
-        recipe = next(entry for entry in self.content["recipes"] if entry["id"] == "bake_bread")
-        recipe["outputs"][0]["quantity"] = 3
+        self.assertIn(b"1 [Flour](goods/flour.md) + 0.15 [Logs](goods/logs.md)", outputs[Path("docs/reference/chains.md")])
+        recipe = next(entry for entry in self.content["daily"]["recipes"] if entry["id"] == "bake_bread")
+        recipe["outputs"][0]["quantity"] = "3"
         changed = render_outputs(self.content, self.help)
         self.assertIn(b"3 [Bread](goods/bread.md)", changed[Path("docs/reference/chains.md")])
         changed_bread = next(entry for entry in json.loads(changed[ENCYCLOPEDIA_PATH])["goods"] if entry["id"] == "bread")

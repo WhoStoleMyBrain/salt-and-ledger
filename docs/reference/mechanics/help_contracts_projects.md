@@ -16,9 +16,11 @@ Accept at most the configured active\-contract limit, three by default\. Accepte
 
 Cash, a time\-limited local handling\-fee privilege and infrastructure access are different rewards\. Privileges affect real transactions and expire on their displayed terms\. Access cannot bypass a town’s structural production constraints\. Completed or failed commitments remain inspectable in bounded history; failure forfeits the remaining opportunity, not an undisclosed penalty\.
 
-Public Industry Commissions consume contributed money and construction materials, then add a real public facility with the canonical recipe, production interval, input requirements and market\-funded wages\. Trading Depots create finite company storage without a factory\. Both accept partial contributions; the contribution is a real irreversible investment, and completion creates no free goods or cash\. Choose Start project, then select Selected ship cargo or Local company warehouse, enter material units and coins, review the exact contribution, and choose Contribute\. Money can be invested with material units set to zero\.
+Public Industry Commissions consume contributed money and construction materials, then add a real public facility with the canonical daily recipe, input requirements and public wages for useful work\. Trading Depots create finite company storage without a factory\. Both accept partial contributions; the contribution is a real irreversible investment, and completion creates no free goods or cash\. Choose Start project, then select Selected ship cargo or Local company warehouse, enter material units and coins, review the exact contribution, and choose Contribute\. Money can be invested with material units set to zero\.
 
 A completed depot uses ordinary warehouse buying/selling, FIFO, ship loading/unloading and automation\. Save preserves accepted funding, current recurring windows, evidence, partial investments, completed infrastructure and privileges exactly; loading never repeats a payment or contribution\.
+
+A multi\-good bill requests one line at a time\. Check the outstanding good before each delivery\. A public workshop consumes its actual kit\. A local depot uses the Warehouse bill and extends your pooled store\.
 
 ## Related entries
 

@@ -12,9 +12,9 @@ Open Route planner from Fleet, the selected owned ship's inspector or Harbor\. P
 
 Buy and Sell exchange the named good with the public market for its exact bulk price\. Load and Unload transfer owned stock between the actual docked ship and its company town stock without payment\. Company storage requires an owned facility or a completed Trading Depot, but you can apply the plan before building\. Missing storage skips or waits as configured; later facility or depot construction lets the unchanged route use the real store\. A route never creates goods, storage or buildings\. Different goods can remain aboard together within the combined hold capacity; unmentioned goods are never discarded\.
 
-Every action executes once per visit, choosing the largest whole quantity between its minimum and maximum that current stock, capacity and real funds permit\. Maximum is an order cap, not a hold target\. A partial qualifying order advances once\. Below minimum, Skip continues with no transaction; Wait keeps that exact action and stops\. Earlier completed buys or transfers never repeat because another instruction waits\.
+The ship executes each order once per visit at the largest whole quantity allowed by current stock, space, local demand, price limits and your cash\. A sale above or at the minimum can leave unsold cargo aboard\. Below minimum, Skip advances without a transaction\. Wait keeps that order in place\. Earlier orders stay complete\.
 
-Buy limits include maximum marginal ask, company cash reserve and a per\-order spending cap; Sell uses a minimum marginal bid\. Price zero means unrestricted and a blank spending cap means unrestricted within actual funds\. Loading can preserve a fractional town\-stock reserve\. Maximum and minimum cargo quantities are whole units; coin and warehouse reserves support four decimal places\. Remote quotes describe current conditions, not reserved future prices or permission to move goods\.
+Buy limits include maximum marginal ask, company cash reserve and a per\-order spending cap; Sell uses a minimum marginal bid\. Price zero means unrestricted and a blank spending cap means unrestricted within actual funds\. Loading can preserve a fractional town\-stock reserve\. Maximum and minimum cargo quantities are whole units; coin and warehouse reserves support four decimal places\. A Sell estimate shows what the town would pay now if you arrived with the cargo\. A minimum quantity or price can rule out a sale\. The ship rechecks its actual cargo and the offer when it docks\.
 
 Each ship can use eight itinerary operations per economic day, counting successful orders, intentional skips and departure\. Eight commands can leave departure for tomorrow\. Repeated Run dockside actions, pause and save/load cannot reset this budget\. Ships keep the ordinary priority and ID order, real voyages and shared company cash; a blocked ship does not prevent the other ships from acting\.
 
@@ -24,7 +24,7 @@ Draft Grain–Flour–Bread loop resolves the actual role towns: A unloads two F
 
 The planner shows actual dock or voyage, next stop/action, current hold and authoritative blockers; it does not predict or reserve arrival cargo\. Route tools &amp; details contains Cargo, last outcome &amp; daily budget, the example draft, Reload saved route and Inspect harbor\. Reload saved route restores the applied policy, not a run slot\. The inline editor exposes price, cash and technical limits\. Pass count advances when leaving the last listed stop, so an initial middle\-stop pass is not a completed circuit\. Harbor and Back preserve the originating context\.
 
-Schema8 retains itinerary format1 plans, exact stop/action/cycle, last outcome and daily budget across mid\-stop and mid\-voyage saves\. Load continues the exact next work; Retry starts fresh with the same identity\.
+Load takes only private stock\. Choose Load \+ buy shortfall to buy the exact local balance after using owned stock above reserve\. Set the maximum ask, cash reserve and spending limit\. If a whole minimum shipment cannot be completed, nothing moves or changes hands\.
 
 ## Related entries
 

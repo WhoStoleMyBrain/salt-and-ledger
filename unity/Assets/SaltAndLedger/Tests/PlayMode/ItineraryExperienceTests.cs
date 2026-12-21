@@ -185,6 +185,16 @@ namespace SaltAndLedger.UnityHost.Tests
         public IEnumerator InvalidInlineValuesAndRemoteQuotesArePassive()
         {
             OpenTwoStopDraft();
+            var opening = controller.Session.Snapshot;
+            Select(1); Click(Cell(1, "grain", CargoItineraryCommandKind.SellToMarket));
+            Assert.That(root.Q<Label>("routeInlineValidation").text, Does.Contain("Buys now").And.Contain("Rivals"),
+                "Show today's limit before the departure stop is complete.");
+            Inline("itineraryMax").value = "999";
+            root.Q<Toggle>("routeRequireMinimum").value = true;
+            Inline("itineraryMin").value = "999";
+            Assert.That(root.Q<Label>("routeInlineValidation").text, Does.Contain("— Minimum exceeds ship capacity.").And.Not.Contain("net "));
+            Click("routeCancelOrder");
+            Assert.That(controller.Session.Snapshot, Is.SameAs(opening));
             AddOrder(0, "grain", CargoItineraryCommandKind.BuyFromMarket, "1");
             AddOrder(1, "grain", CargoItineraryCommandKind.SellToMarket, "1");
             var before = controller.Session.Snapshot; var saved = controller.Session.SaveText();
@@ -203,7 +213,7 @@ namespace SaltAndLedger.UnityHost.Tests
             Inline("itineraryCashReserve").value = "10.0001"; Click("routeSaveOrder");
             Select(1); Click(Cell(1, "grain", CargoItineraryCommandKind.SellToMarket));
             root.Q<Foldout>("routeTechnicalLimits").value = true;
-            Assert.That(root.Q<Label>("routeCurrentQuote").text, Does.Contain("REMOTE / HYPOTHETICAL").And.Contain("Town buying power"));
+            Assert.That(root.Q<Label>("routeCurrentQuote").text, Does.Contain("REMOTE / HYPOTHETICAL").And.Contain("Buys now").And.Contain("Rivals"));
             Click("routeCancelOrder");
             Assert.That(controller.Session.Snapshot, Is.SameAs(before));
             Assert.That(controller.Session.SaveText(), Is.EqualTo(saved));
@@ -248,6 +258,8 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator FutureWarehouseWaitSurvivesLoadThenConstructionEnablesSameRoute()
         {
+            controller.BeginRun(new RunIdentity(null, RunScenario.IndependentCharter, seed: 42,
+                generationConfiguration: GeneratedWorldFixture.Stocked()));
             OpenTwoStopDraft(); var session = controller.Session; var dock = session.Player.DockedPortId;
             AddOrder(0, "grain", CargoItineraryCommandKind.UnloadToCompanyTownStock, "2", wait: true);
             AddOrder(1, "grain", CargoItineraryCommandKind.SellToMarket, "1");

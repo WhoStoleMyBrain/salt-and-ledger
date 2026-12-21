@@ -14,6 +14,14 @@ namespace SaltAndLedger.UnityHost
         private LocalRunSaveStore saveStore;
         private readonly List<string> royalContractIds = new List<string>();
         private int developmentTab;
+        private string selectedHull = "kit_small_ship";
+        private RegionalWorldSnapshot yardSnapshot;
+
+        private string BillText(BuildBill bill) => "Cash " + Money(bill.Cash) + " + materials\n" +
+            string.Join("\n", bill.Lines.Select(line => Session.Content.GetGood(line.Good).Name +
+                "  " + Q(line.Owned) + " owned / " + Q(line.Bought) + " to buy for " + Money(line.Cost) +
+                (line.Missing == 0 ? "" : " / missing " + Q(line.Missing)))) +
+            (bill.Available ? "\nTotal payment " + Money(bill.Payment) : "\nMissing materials prevent the order.");
 
         private void RefreshRunChoices()
         {
@@ -57,11 +65,18 @@ namespace SaltAndLedger.UnityHost
             for (var i = 0; i < names.Length; i++) Panel(scroll, "developmentPane" + i, "run-card");
             var fleet = Element<VisualElement>("developmentPane0");
             Panel(fleet, "ownedFleetRows", "run-columns");
+            Button(fleet, "shipHullChoice", "Small ship", () =>
+            {
+                var hulls = Session.Content.Daily.Bills.Keys.Where(k => k.EndsWith("_ship", StringComparison.Ordinal))
+                    .OrderBy(k => Session.Content.Daily.Bills[k].Cash).ToArray();
+                selectedHull = hulls[(Array.IndexOf(hulls, selectedHull) + 1) % hulls.Length];
+                RefreshDevelopment();
+            });
             Text(fleet, "shipwrightQuote", "", "run-copy");
             Button(fleet, "commissionShipButton", "Commission ship", () => Run(() =>
             {
                 Session.SelectPort(Session.Snapshot.Economy.Configuration.ShipwrightPortId);
-                Session.CommissionShip();
+                Session.CommissionShip(selectedHull, yardSnapshot);
             }), "primary");
             Text(fleet, "shipOrders", "", "run-copy");
             var mint = Element<VisualElement>("developmentPane1");
@@ -131,10 +146,14 @@ namespace SaltAndLedger.UnityHost
                 Button(buttons, "routeOwned_" + id, "Route planner", () => OpenRoutePlanner(id));
             }
             var config = economy.Configuration;
-            var shipQuote = world.PreviewShipCommission(Session.Player.OwnerId, config.ShipwrightPortId);
-            SetText("shipwrightQuote", "Shipwright: " + PortName(config.ShipwrightPortId) + " · " + Money(shipQuote.Payment) +
-                " coins · " + Q(shipQuote.Quantity) + " market Planks · household labor " + Money(shipQuote.HouseholdAmount) +
-                "\nEmpty ship due day " + shipQuote.CompletionDay + " · capacity " + Q(config.ShipCapacity) + " · cap " + config.MaximumPlayerShips + " including orders.\n" + shipQuote.Reason);
+            if (!Session.Content.Daily.Bills.ContainsKey(selectedHull)) selectedHull = "kit_small_ship";
+            yardSnapshot = world;
+            Element<Button>("shipHullChoice").text = selectedHull.Substring(4).Replace('_', ' ') + " / change bill";
+            var shipQuote = world.PreviewShipCommission(Session.Player.OwnerId, config.ShipwrightPortId, selectedHull);
+            var bill = world.PreviewBill(Session.Player.OwnerId, config.ShipwrightPortId, selectedHull);
+            SetText("shipwrightQuote", PortName(config.ShipwrightPortId) + "\n" + BillText(bill) +
+                "\nLabour included " + Money(shipQuote.HouseholdAmount) + " / ready D" + shipQuote.CompletionDay +
+                " / " + Q(config.ShipCapacity) + " slots / fleet limit " + config.MaximumPlayerShips + " including orders.\n" + shipQuote.Reason);
             Element<Button>("commissionShipButton").SetEnabled(!Session.IsChallengeEnded && shipQuote.Outcome == DevelopmentOutcome.Started);
             SetText("shipOrders", economy.ShipOrders.Count == 0 ? "No pending ships." : string.Join("\n", economy.ShipOrders.Select(o =>
                 o.ShipId + " · paid " + Money(o.PaidCapital) + " · completes day " + o.CompletionDay)));
@@ -143,6 +162,9 @@ namespace SaltAndLedger.UnityHost
                 "\nCommission " + Money(config.MintCommissionCost) + " coins into the treasury · " + config.MintConstructionDays + " days" +
                 (economy.MintCompletionDay.HasValue ? " · completion day " + economy.MintCompletionDay : "") +
                 "\nSilver source: " + PortName(config.SilverPortId) + ". Physically mine and transport it here." +
+                "\nEach " + Q(config.SilverPerBatch) + " Silver pays you " + Money(config.SupplierSharePerBatch) +
+                " and adds " + Money(config.TreasurySharePerBatch) + " to the treasury. Wait " + config.MintIntervalDays +
+                " days between exchanges. Compare the net price from other buyers." +
                 "\nReserve " + Q(economy.SilverReserve) + " Silver · batches " + economy.MintBatches + "/" + config.MaximumMintBatches +
                 "\nIssued " + Money(economy.MintedCurrency) + " coins = suppliers " + Money(economy.SupplierIssuance) +
                 " + treasury " + Money(economy.TreasuryIssuance) +

@@ -6,25 +6,27 @@ title: "Living city accounts and wages"
 
 # Living city accounts and wages
 
-Household money, market liquidity and company cash have separate owners\.
+Household savings, civic funds and company cash serve different purposes\.
 
-Each living town has a public market account and an aggregate household account\. Every company has one cash account\. The current economy also has a public treasury and finite external authority: external commerce transfers existing money across the regional boundary, and only an explicit Silver\-backed Mint exchange creates new currency\. There is no daily allowance or hidden stock repair\.
+Standard new games use zero local income\. In the separate development trial, each resident present at the start of the day receives 0\.16 coins before shopping, even if they also earn wages\. No industrial jobs are created by this income\. New arrivals first earn it here tomorrow\. A save from before local income keeps its zero rate\.
 
-A successful public production batch moves its wage from market to households\. Private production moves its wage from the owning company to households\. For example, a wage of 10 moves market 40 to 30 and household 20 to 30; no money is created\.
+Households shop with savings and actual receipts\. Each company pays for inputs, construction and private staff from its own cash\. The public treasury and the outside trading authority also have limited funds\.
 
-If households then buy Bread for an exact order total of 18, household cash becomes 12 and market cash 48\. Only the purchased Bread is consumed\. Actual quantities use marginal price totals, stock and affordability; a first\-unit quote multiplied by quantity is not the bill\.
+Public sites hire for useful work with available inputs and room for every output\. Their wages reach households before shopping, independently of civic funds\. Public and private employers compete for the same workers\. Everyone hired earns their wage, even if work is later blocked\.
 
-Market insolvency can block your sale even when households still have money\. Retail may later fund the market only if food exists, households can afford it and a need is due\. Buying locally, exports and private employment can move real funds; none guarantees a recovery day\.
+Households pay the current ask and consume the purchased stock\. A paid job can support more spending\. A missing basic good can stop spending on extras\.
 
-Select the town and open Economy for current food shortfalls, production and separate market/household funds\. Food affordability &amp; demand reveals exact next\-need calculations\. Accounts &amp; pricing opens actual wage/retail payments, observed food and fiscal detail\. Back retains the town and prior workspace\. Missing stock and unaffordable available stock are different constraints\.
+A town pays immediately for the goods it accepts\. Its civic fund can help residents afford available food\. An empty civic fund cannot veto an ordinary sale or a public job\.
 
-Modern circulation towns review accounts every four days before public production\. Only ready public work can trigger a payroll levy, and households keep twice their next essential food budget\. Otherwise food relief requires actual food on the shelf and protects upcoming public payroll\. Each direction is limited to the shortfall, 12 coins and 10% of the payer's unreserved cash\. The town screen shows recorded reserves, reason, totals and next review\. No money or food is created\.
+Open Economy for local income, earned wages, actual spending, savings and industrial employment\. People &amp; money shows the rate per resident and food relief\. Needs &amp; coverage separates missing goods from goods residents cannot afford\.
+
+Every four days the town reviews the cost of available food and can offer limited relief\. No available food means no food relief\. In legacy saves the market still funds public wages\.
 
 ## Related entries
 
 - [Food, furniture and municipal use](../mechanics/help_city_needs.md)
 - [Population, prosperity and recovery](../mechanics/help_city_welfare.md)
 - [Financial reports and the ledger](../mechanics/help_finances.md)
-- [Market liquidity](../mechanics/help_liquidity.md)
+- [How much a town will buy](../mechanics/help_liquidity.md)
 
 [All player mechanics](../catalog-mechanics.md) · [All content](../index.md)

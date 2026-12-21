@@ -156,7 +156,7 @@ namespace SaltAndLedger.UnityHost
             foreach (var facility in snapshot.PrivateFacilities.Values.Where(f => f.OwnerId != Session.Player.OwnerId && f.PortId == port.Id)
                 .OrderBy(f => f.OwnerId, StringComparer.Ordinal).ThenBy(f => f.Id, StringComparer.Ordinal))
                 Text(rows, null, snapshot.Companies[facility.OwnerId].Name + " · " + Session.Content.GetBuilding(facility.Blueprint.BuildingId).Name +
-                    " · " + facility.ConstructionStatus + " · " + facility.BatchesProduced + " batches · inspection only", "industry-v3-caption");
+                    " · " + facility.ConstructionStatus + " · " + facility.BatchesProduced + " production days · inspection only", "industry-v3-caption");
             if (rows.childCount == 0) Text(rows, null, "No industries here yet.", "industry-v3-caption");
             var buildRows = Element<VisualElement>("industryBuildRows"); buildRows.Clear();
             foreach (var blueprint in snapshot.IndustryBlueprints.Values.Where(b => b.EligiblePortIds.Contains(port.Id))
@@ -168,18 +168,20 @@ namespace SaltAndLedger.UnityHost
                 Text(heading, null, Session.Content.GetBuilding(blueprint.BuildingId).Name, "industry-v3-metric industry-v3-factory-copy");
                 AddCompactRecipe(card, Session.Content.GetRecipe(blueprint.RecipeId));
                 var schedule = snapshot.PreviewConstructionSchedule(Session.Player.OwnerId, blueprint.Id);
-                Text(card, "construction_" + blueprint.Id, Money(blueprint.ConstructionCost) + " coins · +" + Q(blueprint.WarehouseCapacity) + " storage", "industry-v3-build-cost");
+                var bill = snapshot.PreviewBill(Session.Player.OwnerId, port.Id, blueprint.Id);
+                Text(card, null, BillText(bill) + "\nBase payroll " + Money(blueprint.WagePerBatch) + " / full day", "industry-v3-caption");
+                Text(card, "construction_" + blueprint.Id, Money(bill.Payment) + " coins · +" + Q(blueprint.WarehouseCapacity) + " storage", "industry-v3-build-cost");
                 Text(card, null, (schedule.DelayDays == 0 ? "Operational now" : "Ready D" + schedule.CompletionDay) +
-                    " · first batch D" + schedule.FirstProductionDay, "industry-v3-caption").tooltip =
-                    "Pays construction once. Production waits through completion day and then a full recipe interval. First batch still requires inputs, wages and space.";
-                var button = Button(card, "construct_" + blueprint.Id, Session.Player.Cash >= blueprint.ConstructionCost ? "Build " +
-                    Session.Content.GetBuilding(blueprint.BuildingId).Name : "Needs " + Money(blueprint.ConstructionCost) + " coins", () => Run(() =>
+                    " · first work D" + schedule.FirstProductionDay, "industry-v3-caption").tooltip =
+                    "Pays construction once. Production starts after completion. Hired workers are paid even if missing materials or storage block output.";
+                var button = Button(card, "construct_" + blueprint.Id, bill.Available && Session.Player.Cash >= bill.Payment ? "Build " +
+                    Session.Content.GetBuilding(blueprint.BuildingId).Name : bill.Available ? "Needs " + Money(bill.Payment) + " coins" : "Missing materials", () => Run(() =>
                     {
-                        var result = Session.Construct(blueprint.Id);
+                        var result = Session.Construct(blueprint.Id, snapshot);
                         var added = result.After.PrivateFacilities.Keys.Except(result.Before.PrivateFacilities.Keys).FirstOrDefault();
                         if (added != null) OpenApprovedFactory(added);
                     }), "industry-v3-primary");
-                button.SetEnabled(!Session.IsChallengeEnded && Session.Player.Cash >= blueprint.ConstructionCost);
+                button.SetEnabled(!Session.IsChallengeEnded && bill.Available && Session.Player.Cash >= bill.Payment);
             }
             if (buildRows.childCount == 0) Text(buildRows, null, "No eligible construction in this town.", "industry-v3-caption");
         }
@@ -191,7 +193,7 @@ namespace SaltAndLedger.UnityHost
             var copy = Panel(card, null, "industry-v3-factory-copy");
             Text(copy, null, Session.Content.GetBuilding(signal.BuildingId).Name + (signal.IsPrivate ? " · OWNED" : " · TOWN"), "industry-v3-metric");
             AddCompactRecipe(copy, Session.Content.GetRecipe(signal.RecipeId));
-            Text(copy, null, FactoryPotential(signal) + " / 12d", "industry-v3-caption").tooltip = "Enabled scheduled potential; requires fresh inputs, payroll and storage at each attempt.";
+            Text(copy, null, FactoryPotential(signal) + " / 12d potential", "industry-v3-caption").tooltip = "Scheduled capacity in whole-day equivalents. Actual daily work can be fractional and requires inputs, payroll and storage.";
             Text(copy, null, signal.UnderConstruction ? "Under construction" : signal.ReadyFromCurrentState ? "Ready" : ProductionRemedy(signal.CurrentReadiness), "industry-v3-caption");
             Button(card, "manageFactory_" + signal.FacilityId, signal.IsPrivate ? "Manage →" : "Inspect →", inspect, "industry-v3-secondary").tooltip = signal.FacilityId;
         }
@@ -200,9 +202,9 @@ namespace SaltAndLedger.UnityHost
         {
             var row = Panel(parent, null, "industry-v3-build-recipe");
             if (recipe.Inputs.Count == 0) Text(row, null, "Extract", "industry-v3-caption");
-            foreach (var input in recipe.Inputs) AddCompactGood(row, input.GoodId, input.Quantity.ToString());
+            foreach (var input in recipe.Inputs) AddCompactGood(row, input.GoodId, Q(input.Quantity));
             Text(row, null, "→", "industry-v3-caption");
-            foreach (var output in recipe.Outputs) AddCompactGood(row, output.GoodId, output.Quantity.ToString());
+            foreach (var output in recipe.Outputs) AddCompactGood(row, output.GoodId, Q(output.Quantity));
         }
 
         private static string IndustryGlyph(string buildingId) => ApprovedMaritimeAssets.Industry(buildingId) != null ? buildingId :
@@ -232,7 +234,7 @@ namespace SaltAndLedger.UnityHost
             SetText("industryTitle", Session.Content.GetBuilding(signal.BuildingId).Name);
             Root.Q<MaritimeIllustration>("industryIllustration").EnableInClassList("hidden", signal.BuildingId != "bakery");
             SetText("facilityOwnership", facility == null ? "TOWN · READ ONLY" : "OWNED");
-            SetText("facilityRecipeLabel", "NEXT BATCH / " + (signal.Inputs.Count == 0 ? "EXTRACTION" : string.Join(" + ", signal.Inputs.Select(i => Q(i.Quantity) + " " + Session.Content.GetGood(i.GoodId).Name))) +
+            SetText("facilityRecipeLabel", "FULL DAY / " + (signal.Inputs.Count == 0 ? "EXTRACTION" : string.Join(" + ", signal.Inputs.Select(i => Q(i.Quantity) + " " + Session.Content.GetGood(i.GoodId).Name))) +
                 " → " + string.Join(" + ", signal.Outputs.Select(o => Q(o.Quantity) + " " + Session.Content.GetGood(o.GoodId).Name)));
             Element<VisualElement>("factorySettings").EnableInClassList("hidden", facility == null);
             Element<VisualElement>("factoryRateControls").EnableInClassList("hidden", facility == null);
@@ -241,18 +243,19 @@ namespace SaltAndLedger.UnityHost
             Element<Button>("factoryShortagePurchase").EnableInClassList("hidden", facility == null || signal.Inputs.All(i => i.Shortfall == 0));
             SetText("factoryStockTitle", facility == null ? "TOWN MARKET INPUTS" : "COMPANY WAREHOUSE");
             SetText("facilityStateLabel", signal.UnderConstruction ? "Under construction · " + facility.ConstructionDaysRemaining + " days remaining" :
-                signal.ReadyFromCurrentState ? "Ready with current inputs, cash and space" : ArchipelagoLabSession.FacilityStatus(signal.CurrentReadiness));
+                signal.ReadyFromCurrentState ? facility == null && UsesLocalDemand ? "Inputs ready · hiring follows demand" :
+                    "Ready with current inputs, cash and space" : ArchipelagoLabSession.FacilityStatus(signal.CurrentReadiness));
             Element<Label>("facilityStateLabel").tooltip = "Current state, not a forecast. " + ProductionRemedy(signal.CurrentReadiness) + "\nLast attempt: " + ArchipelagoLabSession.FacilityStatus(signal.LastOutcome);
             BuildFactoryRecipe(signal);
-            SetText("factoryPayroll", "Wages " + Money(signal.WagePerBatch) + " / completed batch");
-            SetText("factoryFunds", (facility == null ? "Town cash " : "Cash ") + Money(signal.EmployerCash) +
+            SetText("factoryPayroll", "Wages " + Money(signal.WagePerBatch) + " / full day");
+            SetText("factoryFunds", facility == null && UsesLocalDemand ? "Public wages · paid on hire" : (facility == null ? "Town cash " : "Cash ") + Money(signal.EmployerCash) +
                 (signal.EmployerCash >= signal.WagePerBatch ? " · funded" : " · payroll short"));
-            SetText("facilityFlowLabel", FactoryPotential(signal) + " / 12d");
+            SetText("facilityFlowLabel", FactoryPotential(signal) + " / 12d potential");
             Element<Label>("facilityFlowLabel").tooltip = "Conditional scheduled output at the applied operating rate. Requires inputs, wages and space at every attempt; no stock is reserved.";
             SetText("facilityScheduleLabel", facility != null && !facility.IsOperational ? "First eligible D" + facility.FirstProductionDay :
                 signal.NextRateAdmittedDay.HasValue ? "Next eligible attempt D" + signal.NextRateAdmittedDay.Value : "Production paused");
             SetText("factoryStorageSpace", signal.StorageCapacity.HasValue ? "Free shared storage " + Q(signal.StorageCapacity.Value - signal.StoredUnits) : "Output joins the town market");
-            SetText("facilityInputsSummary", "Stock / batch: " + string.Join(" · ", signal.Inputs.Select(i => Session.Content.GetGood(i.GoodId).Name + " " + Q(i.CurrentStock) + "/" + Q(i.Quantity))));
+            SetText("facilityInputsSummary", "Stock / day " + string.Join(" · ", signal.Inputs.Select(i => Session.Content.GetGood(i.GoodId).Name + " " + Q(i.CurrentStock) + "/" + Q(i.Quantity))));
             var stocks = Element<VisualElement>("factoryWarehouseStock"); stocks.Clear();
             foreach (var item in signal.Inputs.Concat(signal.Outputs).GroupBy(g => g.GoodId).Select(group => group.First()))
             {
@@ -261,11 +264,12 @@ namespace SaltAndLedger.UnityHost
                 Text(row, null, Session.Content.GetGood(item.GoodId).Name, "industry-v3-caption");
                 Text(row, null, Q(item.CurrentStock), "industry-v3-stock-value");
             }
+            ShowDailyWork(stocks, signal, facility);
             if (facility != null)
             {
                 SetText("facilityInputStatusLabel", InputAvailability(facility));
                 SetText("facilityScheduleDetail", FacilitySchedule(facility));
-                SetText("facilityStatsLabel", "Age " + (snapshot.Day - facility.CreatedDay) + " days · " + facility.BatchesProduced + " batches\nCapital paid " +
+                SetText("facilityStatsLabel", "Age " + (snapshot.Day - facility.CreatedDay) + " days · " + facility.BatchesProduced + " days with output\nCapital paid " +
                     Money(facility.IsStarterGrant ? 0 : facility.ConstructionCost) + (facility.IsStarterGrant ? " · starter grant" : " · paid once") +
                     " · paid wages " + Money(facility.WagesPaid) + "\nConsumed: " + QuantityTotals(facility.ConsumedQuantities) +
                     "\nProduced: " + QuantityTotals(facility.ProducedQuantities) + "\nShared town stock basis " +
@@ -279,12 +283,60 @@ namespace SaltAndLedger.UnityHost
             }
             else
             {
-                SetText("facilityInputStatusLabel", "Public production takes inputs from, and returns outputs to, the town market. The town pays its wages.");
+                SetText("facilityInputStatusLabel", UsesLocalDemand ? "Public sites hire for work with available inputs, space and a local or export use. Every hired worker is paid." : "Public production takes inputs from, and returns outputs to, the town market. The town pays its wages.");
                 SetText("facilityScheduleDetail", "Next scheduled opportunity D" + signal.ScheduledDueDay + " · last outcome " + ArchipelagoLabSession.FacilityStatus(signal.LastOutcome));
                 SetText("facilityStatsLabel", "Public facility " + signal.FacilityId + ". It is not a company asset.");
                 SetText("industryShippingLabel", "Trade with the town market to supply this public facility.");
             }
             Element<Button>("industryShippingButton").SetEnabled(facility != null);
+        }
+
+        private void ShowDailyWork(VisualElement parent, ProductionOpportunitySignal signal, PrivateFacilitySnapshot facility)
+        {
+            var view = Session.Snapshot;
+            view.Sites.TryGetValue(signal.FacilityId, out var today);
+            var mode = today?.NextMode ?? today?.Mode ?? signal.RecipeId;
+            var recipe = Session.Content.GetRecipe(mode);
+            var policy = today?.Policy ?? BoostPolicy.Auto;
+            var premium = today?.PremiumPercent ?? 0;
+            Text(parent, null, "Next work / " + recipe.Name, "industry-v3-metric");
+            if (today != null)
+            {
+                Text(parent, null, "Last day / " + Session.Content.GetRecipe(today.Mode).Name +
+                    "\nPaid " + Money(today.Wage) + " for " + (today.Hired / 1000000m).ToString("0.##") +
+                    " of " + (today.Requested / 1000000m).ToString("0.##") + " jobs" +
+                    "\nVacant " + ((today.Funded - today.Hired) / 1000000m).ToString("0.##") +
+                    " · unfunded " + ((today.Requested - today.Funded) / 1000000m).ToString("0.##") +
+                    "\nBase work " + (today.BaseTicks / 10000m).ToString("0.##") + "% / " + today.Limit,
+                    "industry-v3-caption");
+                // Keep readiness and full-day payroll visible alongside the last settlement.
+                // A just-funded input or a pending build can change readiness between days.
+            }
+            if (recipe.Optional != null)
+            {
+                var item = recipe.Optional;
+                var stock = facility == null ? view.Ports[signal.PortId].Inventory : view.GetFacilityStorage(facility.Id).Inventory;
+                Text(parent, null, Session.Content.GetGood(item.GoodId).Name + " optional / " + Q(stock[item.GoodId]) +
+                    " held, " + Q(item.Maximum) + " per full day\n+" + item.Numerator + "/" + item.Denominator +
+                    (item.Throughput ? " throughput" : " yield") +
+                    "\nBreak-even at reference prices " + Session.Content.ReferenceBreakEven(recipe.Id).Value.ToString("0.####") +
+                    " coins per input crate before fees or freight." +
+                    (today == null || today.Mode != mode ? "" : "\nUsed " + Q(today.BoostUsed) + " / " + today.BoostReason +
+                    " / estimated gain " + Money(today.BoostValue)), "industry-v3-caption");
+            }
+            if (facility == null) return;
+            var modes = Session.Content.Recipes.Where(r => r.BuildingId == signal.BuildingId).ToArray();
+            void Apply(string next, BoostPolicy boost, int bid) =>
+                Run(() => Session.ConfigureDailyMode(facility.Id, next, boost, bid, view));
+            if (modes.Length > 1)
+                Button(parent, "dailyMode", "Change recipe", () =>
+                    Apply(modes[(Array.IndexOf(modes, recipe) + 1) % modes.Length].Id, policy, premium));
+            if (recipe.Optional != null)
+                Button(parent, "dailyBoost", "Optional input / " + policy, () =>
+                    Apply(mode, (BoostPolicy)(((int)policy + 1) % 3), premium));
+            var maximumBid = (int)(100 * Session.Content.Daily.Labour["hiring_premium"]);
+            Button(parent, "dailyPremium", "Hiring premium / " + premium + "%", () =>
+                Apply(mode, policy, premium >= maximumBid ? 0 : Math.Min(maximumBid, premium + 5)));
         }
 
         private void BuildFactoryRecipe(ProductionOpportunitySignal signal)
@@ -306,7 +358,7 @@ namespace SaltAndLedger.UnityHost
             var rateCopy = Panel(rateTile, null, "industry-v3-grow");
             Text(rateCopy, null, Session.Content.GetBuilding(signal.BuildingId).Name.ToUpperInvariant(), "industry-v3-caption");
             Text(rateCopy, "factoryRecipeRate", signal.OperatingRate + "%", "industry-v3-metric");
-            Text(rateCopy, "factoryRecipeRateState", "FULL BATCHES", "industry-v3-caption");
+            Text(rateCopy, "factoryRecipeRateState", "DAILY RATE", "industry-v3-caption");
             Text(row, null, "→", "industry-v3-recipe-arrow");
             foreach (var output in signal.Outputs)
             {
@@ -315,7 +367,7 @@ namespace SaltAndLedger.UnityHost
                 var copy = Panel(tile, null, "industry-v3-grow");
                 Text(copy, null, Session.Content.GetGood(output.GoodId).Name.ToUpperInvariant(), "industry-v3-caption");
                 Text(copy, null, "+" + Q(output.Quantity), "industry-v3-metric");
-                Text(copy, null, "PER FULL BATCH", "industry-v3-caption");
+                Text(copy, null, "PER FULL DAY", "industry-v3-caption");
             }
         }
 
@@ -365,9 +417,9 @@ namespace SaltAndLedger.UnityHost
                 SetText("factoryRecipeRate", rate + "%");
                 var changed = Session.Snapshot.PrivateFacilities.TryGetValue(selectedFacilityId, out var current) &&
                     (rate != current.OperatingRate || enabled != current.Enabled || industryDraftPriority != current.Priority);
-                SetText("factoryRecipeRateState", changed ? "DRAFT · NOT APPLIED" : "FULL BATCHES");
+                SetText("factoryRecipeRateState", changed ? "DRAFT · NOT APPLIED" : "DAILY RATE");
                 SetText("industryPolicyPreviewLabel", !enabled || rate == 0 ? "Production paused; warehouse rules remain active." :
-                    "Full inputs and wages per batch. Apply to use " + rate + "% / " + industryDraftPriority + ".");
+                    "Hired workers earn wages daily. Apply to use " + rate + "% / " + industryDraftPriority + ".");
                 valid = true;
             }
             catch (Exception exception) when (exception is ArgumentException || exception is OverflowException)

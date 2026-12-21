@@ -8,20 +8,20 @@ title: "Buying and selling"
 
 Exchange goods with a town using the company's finite cash account\.
 
-Buy follows Market → Ship or Market → Warehouse and pays the town\. Sell follows Ship → Market or Warehouse → Market; the market pays your company less the sale fee\. Ship orders require the actual local dock\. Company warehouse trades can be managed remotely, but goods remain at that town\.
+Buy from the market into your ship or warehouse\. Sell to the market for immediate payment after the sale fee\. Ship orders require the actual local dock\. You can manage warehouse trades remotely, but the goods remain at that town\.
 
-Choose Market ↔ Ship, Market ↔ Store or Store ↔ Ship, where Store means your company warehouse\. Set the order quantity, then use the commodity row's directional arrow to execute immediately\. Paid arrows show current first marginal prices; their tooltip and selected\-good details show the exact bulk amount and sale fee\. Quantity shortcuts only edit the proposal\. A manual order executes its complete quantity or leaves goods and cash unchanged, without advancing the day\.
+Choose Market ↔ Ship, Market ↔ Store or Store ↔ Ship\. Set an order quantity\. Buys now shows the town limit\. “For” shows an estimate if you bring the goods\. “Try” shows the smaller sale available from your stock and the net after fees\. Enter the smaller quantity first\. A dash and a reason mean there is no executable offer for that order\. Arrows execute the exact order or leave everything unchanged\. Time stays paused\.
 
 Select a town or owned ship, then open Harbor from its right inspector or the left navigation rail\. Without a selection, Harbor offers a town chooser\. Opening Harbor pauses playback; closing it restores the previous context and stays paused\. Pause that ship's automation before manual cargo trades or sailing orders\.
 
-The paired inventories identify the source and destination of each arrow\. Store ↔ Ship uses Load: Warehouse → Ship and Unload: Ship → Warehouse, with no cash and only at the real dock\. Select the center commodity button for economic details and town comparison\. The details' Town market or Company warehouse information scope never redirects the selected order pair\. Blocked arrows explain the actual dock, control, stock, capacity or financial constraint\.
+Store ↔ Ship transfers your own goods at the dock without payment\. Select the commodity for the exact order, production and a comparison across towns\. The Inspect setting changes the information shown without changing who trades\.
 
-New modern v3 circulation runs charge 2% port handling on completed company sales, including NPC sales\. Harbor shows the gross market payment, exact fee, net receipts and local market/worker shares\. Buying, private transfers and public contracts have no handling fee\. Rejected orders and previews charge nothing\.
+Ordinary sales carry a 2% handling fee, subject to earned privileges\. Local workers and the civic fund share it\. Harbor shows gross proceeds, fee and net receipts\. Purchases, private transfers, Mint exchanges and contract deliveries are exempt\.
 
 ## Related entries
 
 - [Cargo and storage capacity](../mechanics/help_capacity.md)
-- [Market liquidity](../mechanics/help_liquidity.md)
+- [How much a town will buy](../mechanics/help_liquidity.md)
 - [Commodity roles and twelve\-day signals](../mechanics/help_market_signals.md)
 - [Company, market, and private ownership](../mechanics/help_ownership.md)
 - [Marginal prices and execution averages](../mechanics/help_prices.md)

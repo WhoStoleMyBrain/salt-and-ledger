@@ -348,7 +348,7 @@ namespace SaltAndLedger.UnityHost
             var form = Panel(parent, "routeInlineEditor", "route-v3-inline-editor");
             Text(form, null, routeEditingIndex < 0 ? "NEW INSTRUCTION" : "EDIT INSTRUCTION", "route-v3-eyebrow");
             var primary = Panel(form, null, "route-v3-inline-fields");
-            Dropdown(primary, "itineraryKind" + key, "Action", new List<string> { "Buy", "Sell", "Load", "Unload", "Deliver contract" });
+            Dropdown(primary, "itineraryKind" + key, "Action", new List<string> { "Buy", "Sell", "Load", "Unload", "Deliver contract", "Load + buy shortfall" });
             var kind = Element<DropdownField>("itineraryKind" + key); kind.SetValueWithoutNotify(kind.choices[(int)action.Kind]);
             Dropdown(primary, "itineraryGood" + key, "Good", goodIds.Select(id => Session.Content.GetGood(id).Name).ToList());
             var good = Element<DropdownField>("itineraryGood" + key); good.SetValueWithoutNotify(Session.Content.GetGood(action.GoodId).Name);
@@ -455,16 +455,34 @@ namespace SaltAndLedger.UnityHost
             if (routeEditingAction == null || Root.Q<Button>("routeSaveOrder") == null) return;
             try
             {
-                ReadItineraryAction(routeEditingAction);
+                var command = ReadItineraryAction(routeEditingAction);
                 Element<Button>("routeSaveOrder").SetEnabled(true);
-                SetText("routeInlineValidation", "Draft only · Apply route saves the full sailing order.");
-                RefreshApprovedInlineQuote();
+                // The town limit is already known while the other stops are empty.
+                // Keep it visible even before the full itinerary can be priced.
+                var offer = "";
+                if (UsesLocalDemand && command.Kind == CargoItineraryCommandKind.SellToMarket)
+                {
+                    var port = ActiveItineraryDraft.Stops[selectedItineraryStop].PortId;
+                    var load = Math.Min(command.MaximumQuantity, Session.Player.CargoCapacity);
+                    var sale = Session.Snapshot.QuoteSale(Session.Player.OwnerId, port, command.GoodId, load, true,
+                        minimumBid: command.MarginalPriceLimit, minimumQuantity: command.MinimumQuantity);
+                    var text = load < command.MinimumQuantity ?
+                        "Buys now · " + Q(sale.Demand.Value.WholeLimit) + "\n— Minimum exceeds ship capacity." :
+                        OfferText(sale, true);
+                    offer = text + " · estimate with cargo. Rivals can fill demand before arrival.\n";
+                }
+                SetText("routeInlineValidation", offer + "Draft only · Apply route saves the full sailing order.");
+                RefreshApprovedInlineQuote(offer);
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidOperationException || exception is OverflowException)
-            { Element<Button>("routeSaveOrder").SetEnabled(false); SetText("routeInlineValidation", exception.Message); }
+            {
+                Element<Button>("routeSaveOrder").SetEnabled(false);
+                SetText("routeInlineValidation", exception.Message);
+                SetText("routeCurrentQuote", "");
+            }
         }
 
-        private void RefreshApprovedInlineQuote()
+        private void RefreshApprovedInlineQuote(string offer)
         {
             var label = Root.Q<Label>("routeCurrentQuote");
             if (label == null) return;
@@ -488,11 +506,12 @@ namespace SaltAndLedger.UnityHost
                 var port = Session.Snapshot.Ports[stops[selectedItineraryStop].PortId];
                 var stock = Session.Snapshot.CompanyStockpiles.Values.FirstOrDefault(value => value.OwnerId == Session.Player.OwnerId && value.PortId == port.Id);
                 var good = routeEditingAction.GoodId;
-                label.text = (Session.Player.DockedPortId == port.Id ? "CURRENT DOCK QUOTE" : "REMOTE / HYPOTHETICAL · actual arrival required") +
+                label.text = offer + (Session.Player.DockedPortId == port.Id ? "CURRENT DOCK QUOTE" : "REMOTE / HYPOTHETICAL · actual arrival required") +
                     "\nMarket " + Q(port.Inventory[good]) + " · hold " + Q(Session.Player.Cargo[good]) + " · warehouse " + (stock == null ? "not built" : Q(stock.Inventory[good])) +
-                    "\nTown buying power " + Money(port.MarketCash) + " coins · company " + Money(Session.Player.Cash) + "\n" + decision.Reason +
+                    (UsesLocalDemand ? "" : "\nTown buying power " + Money(port.MarketCash) + " coins") +
+                    "\nCompany cash " + Money(Session.Player.Cash) + "\n" + decision.Reason +
                     (decision.Preview == null ? "" : "\nExact total " + Money(decision.Preview.TotalAmount) + " coins" + ServiceFeeText(decision.Preview)) +
-                    "\nCurrent holdings only; earlier draft orders are not simulated. Prices and availability can change.";
+                    "\nCurrent holdings only. Earlier draft orders are not simulated. Rivals can fill demand before arrival.";
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidOperationException || exception is OverflowException)
             { label.text = "Add valid orders at every stop to inspect an authoritative current quote. " + exception.Message; }

@@ -29,6 +29,33 @@ namespace SaltAndLedger.UnityHost
             Click("industryHarborButton", () => { var port = Session.SelectedPortId; CloseModals(); OpenTrade(port); SelectTradingPair(HarborPair.MarketWarehouse); });
         }
 
+        // The market can quote a hypothetical load before it is in the hold. A
+        // manual draft still needs its own exact dock, cargo and settlement preview.
+        private SaleQuote UnitOffer(RegionalWorldSnapshot snapshot, string portId, string goodId, bool whole = true) =>
+            snapshot.QuoteSale(Session.Player.OwnerId, portId, goodId, snapshot.QuantityScale, whole);
+
+        private string NetOffer(SaleQuote sale) => sale.Accepted == 0 ? "—" : Money(sale.Net);
+
+        private string TheoreticalBid(long? bid) =>
+            "Theoretical marginal bid " + (bid.HasValue ? Number(bid.Value) : "—") + " before fees.";
+
+        private string OfferText(SaleQuote sale, bool whole, int requested = 0)
+        {
+            var demand = sale.Demand.Value;
+            var limit = whole ? demand.WholeLimit : demand.Remaining;
+            var text = "Buys now · " + Q(limit);
+            if (sale.Accepted == 0) return text + "\n— " + sale.Reason;
+            var prefix = requested == 0 ? "For " : sale.Accepted < requested ? "Try " : "";
+            return text + "\n" + prefix + Q(sale.Accepted) + " · net " + NetOffer(sale);
+        }
+
+        private string DraftOffer(string portId, string goodId, bool whole, int available, int amount)
+        {
+            if (available == 0) return OfferText(UnitOffer(tradeSnapshot, portId, goodId, whole), whole);
+            var sale = tradeSnapshot.QuoteSale(Session.Player.OwnerId, portId, goodId, available, whole);
+            return OfferText(sale, whole, amount);
+        }
+
         private bool HarborShipIsLocal() => tradeShipId != null && Session.Snapshot.Ships.TryGetValue(tradeShipId, out var ship) &&
             ship.DockedPortId == Session.SelectedPortId;
 
@@ -72,13 +99,15 @@ namespace SaltAndLedger.UnityHost
             var stock = harborFacilityId == null ? null : tradeSnapshot.GetFacilityStorage(harborFacilityId);
             SetText("tradeTitle", port.Name + " · Harbor");
             SetText("tradeDay", "DAY " + Number(tradeSnapshot.Day));
-            SetText("tradeHeader", "Company " + Money(Session.Player.Cash) + " · Market buying power " + Money(port.MarketCash) +
-                " · " + ship.Name + (local ? " · Docked · cargo " + Q(ship.CargoUnits) + "/" + Q(ship.CargoCapacity) : " · Cargo remote") +
+            SetText("tradeHeader", "Company " + Money(Session.Player.Cash) + (tradeSnapshot.Model == SettlementModel.C ? "" : " · Market buying power " + Money(port.MarketCash)) +
+                " · " + ship.Name + (local ? " · Docked · cargo " + Q(ship.CargoUnits) + "/" + Q(ship.CargoCapacity) : " · Cargo remote · estimates can change before arrival") +
                 " · Warehouse " + (stock == null ? "none" : Q(stock.StoredUnits) + "/" + Q(stock.Capacity)));
             SetText("tradeAvailabilityLabel", !ownedShip ? "NPC inspection only" :
                 Session.IsChallengeEnded ? "Run concluded · stocks frozen" :
                 ship.AutomationEnabled ? "Pause ship automation for cargo orders. Warehouse trades remain available." :
-                !local ? "Cargo remote · dock here to load or trade ship goods" : "Docked · instant orders · no day advance");
+                !local ? "Cargo remote · another delivery may fill demand before arrival" :
+                tradeSnapshot.Model == SettlementModel.C && TradingPair != HarborPair.WarehouseShip ?
+                    "Sell the exact amount · lower your order to the town’s limit" : "Docked · instant orders · no day advance");
             var sail = Element<Button>("tradeSailButton");
             sail.EnableInClassList("hidden", local || !ownedShip);
             sail.SetEnabled(manual && ship.DockedPortId != null && Session.HasRoute(ship.DockedPortId, port.Id));
@@ -90,13 +119,17 @@ namespace SaltAndLedger.UnityHost
             RefreshCommodityIntelligence(ship, port);
             SetText("harborSelectedHoldings", "Ship " + (local ? Q(ship.Cargo[SelectedGoodId()]) : "remote") + " · Warehouse " +
                 (stock == null ? "none" : Q(stock.Inventory[SelectedGoodId()])));
-            SetText("tradeGoodDescription", Session.Content.GetGood(SelectedGoodId()).Description);
+            var selected = Session.Content.GetGood(SelectedGoodId());
+            var detail = selected.Household == "None" ? selected.Description : selected.Household;
+            SetText("tradeGoodDescription", detail + " / reference " + selected.Price + " coins per crate" +
+                (stock == null ? "" : " / " + stock.Inventory[selected.Id] / EconomicUnits.QuantityScale + " whole crates in store"));
+            Element<Label>("tradeGoodDescription").tooltip = string.Join("\n", Session.Content.Daily.Uses[selected.Id]);
             SetText("harborStockExplanation", stock == null ? "Complete a Trading Depot project or construct an eligible facility to gain finite company storage." :
                 "One town stockpile. Facilities and completed depots provide finite capacity; warehouse trading also works without a factory.");
             SetText("harborProductionLabel", string.Join("\n", tradeSnapshot.PrivateFacilities.Values.Where(f => f.OwnerId == Session.Player.OwnerId && f.PortId == port.Id)
                 .OrderBy(f => f.Id, StringComparer.Ordinal).Select(f => Session.Content.GetBuilding(f.Blueprint.BuildingId).Name + " [" + f.Id + "] · " +
                     (f.IsOperational ? f.Enabled ? ProductionRemedy(tradeSnapshot.PreviewFacilityProduction(f.Id, Session.Content)) : "Disabled — enable its operating policy." :
-                    "Construction — ready day " + f.ConstructionCompletionDay + ", first batch day " + f.FirstProductionDay) + " · " + f.BatchesProduced + " batches")));
+                    "Construction — ready day " + f.ConstructionCompletionDay + ", first work day " + f.FirstProductionDay) + " · " + f.BatchesProduced + " production days")));
             var valid = TryIndustryQuantity("quantityField", out var amount);
             var whole = valid && amount % tradeSnapshot.QuantityScale == 0;
             var canTrade = !Session.IsChallengeEnded && (HarborUsesLocalStock ? stock != null : ownedShip && manual && local);
@@ -113,10 +146,15 @@ namespace SaltAndLedger.UnityHost
                             new TradeCommand(direction, SelectedGoodId(), amount)) : tradeSnapshot.PreviewTrade(ship.Id, port.Id,
                             new TradeCommand(direction, SelectedGoodId(), amount));
                         text = preview == null ? "No company warehouse" :
+                            tradeSnapshot.Model == SettlementModel.C && direction == TradeDirection.Sell && preview.Outcome != TradeOutcome.Traded ?
+                                DraftOffer(port.Id, SelectedGoodId(), !HarborUsesLocalStock, Math.Min(amount,
+                                    HarborUsesLocalStock ? stock.Inventory[SelectedGoodId()] : ship.Cargo[SelectedGoodId()]), amount) +
+                                "\n" + TradeRemedy(preview.Outcome, HarborUsesLocalStock) :
+                            direction == TradeDirection.Sell && preview.Outcome == TradeOutcome.Traded ?
+                                "Net " + Money(preview.TraderCashChange.Delta) + "\nGross " + Money(preview.TotalAmount) +
+                                " · Fee " + Money(preview.ServiceFee) :
                             (direction == TradeDirection.Buy ? "Pay " : "Gross ") + Money(preview.TotalAmount) +
-                            (preview.Outcome == TradeOutcome.Traded ? direction == TradeDirection.Sell ?
-                                "\nFee " + Money(preview.ServiceFee) + " · Net " + Money(preview.TraderCashChange.Delta) : "" :
-                                "\n" + TradeRemedy(preview.Outcome, HarborUsesLocalStock));
+                                (preview.Outcome == TradeOutcome.Traded ? "" : "\n" + TradeRemedy(preview.Outcome, HarborUsesLocalStock));
                     }
                     else if (valid) text = "Whole cargo only · use Warehouse for fractional trades.";
                 }
@@ -184,6 +222,7 @@ namespace SaltAndLedger.UnityHost
                 case TradeOutcome.InsufficientMarketInventory: return "Market stock is short. Lower the quantity or deliver/produce this good.";
                 case TradeOutcome.InsufficientTraderInventory: return (localStock ? "Local company stock" : "Ship cargo") + " is short. Buy, load or produce this good first.";
                 case TradeOutcome.InsufficientTraderFunds: return "Company cash is too low. Reduce the order or earn cash from a funded sale.";
+                case TradeOutcome.InsufficientDemand: return "Order exceeds local demand. Try Max sell or compare towns.";
                 case TradeOutcome.InsufficientMarketFunds: return "Market does not have enough cash. Reduce the sale or choose another funded customer.";
                 case TradeOutcome.InsufficientCargoCapacity: return "Storage is full. Sell/unload goods or add real storage capacity.";
                 default: return EconomicText.Outcome(outcome) + ". Adjust the good or order quantity.";
@@ -196,7 +235,8 @@ namespace SaltAndLedger.UnityHost
             {
                 case ScheduledProductionOutcome.Produced: return "Ready with current stock and payroll";
                 case ScheduledProductionOutcome.InputShortage: return "Inputs short — buy or unload recipe inputs";
-                case ScheduledProductionOutcome.PayrollShortage: return "Wages unfunded — earn company cash before the next batch";
+                case ScheduledProductionOutcome.NoDemand: return "No current use for more output. Check regional demand.";
+                case ScheduledProductionOutcome.PayrollShortage: return "Wages unfunded — earn company cash before the next work day";
                 case ScheduledProductionOutcome.OutputLimit: return "Output ceiling — sell or ship output";
                 case ScheduledProductionOutcome.WarehouseCapacity: return "Storage full — move goods or build capacity";
                 case ScheduledProductionOutcome.Disabled: return "Disabled — enable the operating policy";

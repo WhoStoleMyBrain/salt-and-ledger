@@ -49,6 +49,30 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
         [UnityTest]
+        public IEnumerator ComparisonAndPricesRebindAfterAPassiveWorldReplacement()
+        {
+            foreach (var seed in new[] { -42, 42, 99 })
+            {
+                controller.BeginRun(new RunIdentity(null, RunScenario.IndustrialCharter, seed: seed));
+                Click("nextDayButton");
+                var before = controller.Session.Snapshot;
+                var dock = controller.Session.Player.DockedPortId;
+                controller.OpenTrade(dock);
+                foreach (var town in before.Ports.Values)
+                {
+                    var row = root.Q<Button>("compareTown_" + town.Id);
+                    Assert.That(row, Is.Not.Null, town.Id);
+                    Assert.That(row.Q<Label>("townName").text, Does.Contain(town.Name));
+                }
+                Assert.That(root.Q("harborComparisonRows").childCount, Is.EqualTo(before.Ports.Count));
+                Assert.That(Row("grain").Q<Label>("left").text, Is.EqualTo("Stock " + controller.Session.Quantity(before.Ports[dock].Inventory["grain"])));
+                Click("closeTradeButton");
+                Assert.That(controller.Session.Snapshot, Is.SameAs(before));
+                yield return null;
+            }
+        }
+
+        [UnityTest]
         public IEnumerator HarborUsesOnePoolForFractionalPaidTradesAndWholeDockedTransfers()
         {
             BeginIndustrial(CompanyStorageRules.Pooled);
@@ -81,21 +105,39 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
         [UnityTest]
-        public IEnumerator MillAndBakeryConsumeTheTownPoolThroughRealFundedDays()
+        public IEnumerator SawmillAndBakeryConsumeTheTownPoolThroughRealFundedDays() =>
+            TrackFundedSawmill(SettlementModel.C);
+
+        [UnityTest]
+        public IEnumerator LegacyTrackFundedSawmill() => TrackFundedSawmill(SettlementModel.A);
+
+        private IEnumerator TrackFundedSawmill(SettlementModel model)
         {
-            BeginIndustrial(CompanyStorageRules.Pooled);
+            // Direct dependency separation excludes a Mill next to this Bakery.
+            // A legal Sawmill draws on exactly the same paid Logs as the Bakery.
+            controller.BeginRun(new RunIdentity(null, RunScenario.IndustrialCharter, seed: 42,
+                generationConfiguration: GeneratedWorldFixture.Stocked(), model: model));
             Click("port_" + controller.Session.Player.DockedPortId);
             Click("openIndustryButton");
-            var blueprint = controller.Session.Snapshot.IndustryBlueprints.Values.Single(b => b.BuildingId == "mill");
+            var blueprint = controller.Session.Snapshot.IndustryBlueprints.Values.Single(b => b.BuildingId == "sawmill");
             Click("construct_" + blueprint.Id);
-            Click("industryHarborButton"); LocalStock(); Quantity("2"); Arrow("grain", true);
+            Click("industryHarborButton"); LocalStock(); Quantity("2"); Arrow("logs", true);
             Click("closeTradeButton");
             for (var day = 0; day < 4; day++) Click("nextDayButton");
             var snapshot = controller.Session.Snapshot;
-            var mill = snapshot.PrivateFacilities.Values.Single(f => f.OwnerId == WorldIds.PlayerOwnerId && f.Blueprint.BuildingId == "mill");
+            var mill = snapshot.PrivateFacilities.Values.Single(f => f.OwnerId == WorldIds.PlayerOwnerId && f.Blueprint.BuildingId == "sawmill");
             var bakery = snapshot.PrivateFacilities.Values.Single(f => f.OwnerId == WorldIds.PlayerOwnerId && f.Blueprint.BuildingId == "bakery");
-            Assert.That(mill.BatchesProduced, Is.EqualTo(1));
-            Assert.That(bakery.BatchesProduced, Is.EqualTo(2));
+            Assert.That(mill.BatchesProduced, Is.EqualTo(model == SettlementModel.C ? 3 : 4));
+            Assert.That(bakery.BatchesProduced, Is.EqualTo(model == SettlementModel.C ? 2 : 4));
+            if (model == SettlementModel.C)
+            {
+                Assert.That(snapshot.Sites[mill.Id].Limit, Is.EqualTo("Input logs"));
+                Assert.That(snapshot.Sites[bakery.Id].Limit, Is.EqualTo("Input flour"));
+            }
+            Assert.That(mill.ConsumedQuantities["logs"], Is.Positive);
+            Assert.That(bakery.ConsumedQuantities["logs"], Is.Positive);
+            Assert.That(snapshot.GetFacilityStorage(mill.Id).Inventory["logs"] +
+                mill.ConsumedQuantities["logs"] + bakery.ConsumedQuantities["logs"], Is.EqualTo(40000));
             Assert.That(mill.WagesPaid, Is.GreaterThan(0)); Assert.That(bakery.WagesPaid, Is.GreaterThan(0));
             Assert.That(snapshot.CompanyStockpiles.Count, Is.EqualTo(1));
             Assert.That(snapshot.GetFacilityStorage(mill.Id), Is.SameAs(snapshot.GetFacilityStorage(bakery.Id)));
@@ -105,7 +147,7 @@ namespace SaltAndLedger.UnityHost.Tests
             Good("grain");
             root.Q<Foldout>("harborProduction").value = true;
             Assert.That(root.Q<Label>("harborStockExplanation").text, Does.Contain("One town stockpile"));
-            Assert.That(root.Q<Label>("harborProductionLabel").text, Does.Contain("Mill").And.Contain("Bakery"));
+            Assert.That(root.Q<Label>("harborProductionLabel").text, Does.Contain("Sawmill").And.Contain("Bakery"));
             yield return null;
         }
 

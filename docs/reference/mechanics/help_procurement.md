@@ -8,9 +8,9 @@ title: "Warehouse buying and selling"
 
 One local Buy/Sell policy for each company town warehouse, independent of its factories\.
 
-Open Warehouse from Industry or Warehouse automation from Harbor\. Buy and Sell tabs list all seven commodities, including logistics goods unrelated to local recipes\. Each direction has an ON/OFF switch, stock target or retained reserve, and a marginal price limit\. Zero price means unrestricted\. The Buy cash reserve popup is available from either tab and edits the same purchase reserve; it does not reserve cash for sales, production wages or ship orders\.
+Open Warehouse from Industry or Warehouse automation from Harbor\. Buy and Sell tabs list all enabled commodities, including logistics goods unrelated to local recipes\. Each direction has an ON/OFF switch, stock target or retained reserve, and a marginal price limit\. Zero price means unrestricted\. The Buy cash reserve popup is available from either tab and edits the same purchase reserve; it does not reserve cash for sales, production wages or ship orders\.
 
-Buying runs before private production; selling runs afterward\. Each good receives at most one ordinary paid transaction in each phase\. Exact marginal pricing, finite market cash and stock, actual warehouse capacity, FIFO material basis and sale fees are the same as manual trades\. A proposal explains the current limiting constraint and is not a guarantee about the next day\.
+Buying runs before private production; selling runs afterward\. Each good receives at most one ordinary paid transaction in each phase\. Exact marginal pricing, finite town demand, company cash and stock, actual warehouse capacity, FIFO material basis and sale fees are the same as manual trades\. A proposal explains the current limiting constraint and is not a guarantee about the next day\.
 
 When both directions are enabled, the Buy target must be no greater than the Sell reserve\. Buying therefore cannot immediately create sellable surplus\. Production or delivered cargo may create a real surplus\. Retain inputs or shipping stock explicitly; rules never reserve it from production or create missing resources\.
 
@@ -23,7 +23,7 @@ Valid completed field edits and switches apply automatically to the town warehou
 - [Ordered cargo itineraries](../mechanics/help_cargo_itineraries.md)
 - [Contracts and development projects](../mechanics/help_contracts_projects.md)
 - [Owning a factory](../mechanics/help_factories.md)
-- [Market liquidity](../mechanics/help_liquidity.md)
+- [How much a town will buy](../mechanics/help_liquidity.md)
 - [Marginal prices and execution averages](../mechanics/help_prices.md)
 
 [All player mechanics](../catalog-mechanics.md) · [All content](../index.md)

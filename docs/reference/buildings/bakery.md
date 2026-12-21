@@ -8,7 +8,7 @@ title: "Bakery"
 
 ID: `bakery`
 
-A building that bakes flour into bread using logs as fuel\.
+Market town\. Employs 6 workers\. Construction takes 4 Planks \+ 3 Bricks \+ 1 Tools and 425 coins\.
 
 ## Recipes
 
@@ -16,9 +16,9 @@ A building that bakes flour into bread using logs as fuel\.
 
 ## Inputs and outputs
 
-- Bake bread \(Bakery\): 1 Flour \+ 1 Logs → 2 Bread\.
+- Bake bread \(Bakery\): 1 Flour \+ 0\.15 Logs → 1 Bread\.
 
-Construction payments, eligibility and production intervals belong to the active scenario.
+Check local eligibility, kit stock and cash before building.
 
 ## Related entries
 

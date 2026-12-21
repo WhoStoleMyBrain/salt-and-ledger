@@ -73,7 +73,8 @@ namespace SaltAndLedger.UnityHost.Tests
             root.Q<Toggle>("mapRoutesToggle").value = true;
             Assert.That(controller.Map.VisibleRouteCount, Is.EqualTo(controller.Session.Snapshot.Routes.Count));
             root.Q<Toggle>("mapRoutesToggle").value = false;
-            Assert.That(controller.Map.VisibleRouteCount, Is.EqualTo(3));
+            Assert.That(controller.Map.VisibleRouteCount, Is.EqualTo(before.Routes.Count(r =>
+                r.OriginPortId == port.Id || r.DestinationPortId == port.Id)));
             AssertUnchanged(before, saved);
         }
 
@@ -86,16 +87,18 @@ namespace SaltAndLedger.UnityHost.Tests
             var before = controller.Session.Snapshot;
             var saved = controller.Session.SaveText();
             var need = EconomicSignals.NextEssentialNeed(before, portId);
+            var order = before.PreviewHouseholdConsumption(portId, need.RuleId);
+            Assert.That(order.RequestedQuantity, Is.EqualTo(order.ConsumedQuantity + order.UnmetStock + order.UnmetAffordability));
             Assert.That(root.Q<Label>("deckFact0").text, Does.Contain("D" + need.NextDueDay)
-                .And.Contain(Q(need.MarketStock)).And.Contain(Q(need.DesiredQuantity)));
+                .And.Contain(Q(need.MarketStock)).And.Contain(Q(order.RequestedQuantity)));
             Click("cityEconomyButton");
             Assert.That(controller.Presentation.Mode, Is.EqualTo(CommandMode.Economy));
-            Assert.That(root.Q<Label>("economyFoodFact").text, Does.Contain(Q(need.MarketStock) + " stock / " + Q(need.DesiredQuantity) + " need"));
+            Assert.That(root.Q<Label>("economyFoodFact").text, Does.Contain(Q(need.MarketStock) + " stock / " + Q(order.RequestedQuantity) + " need"));
             Assert.That(root.Q<Label>("economyCashFact").text, Does.Contain(Money(before.Ports[portId].MarketCash))
                 .And.Contain(Money(before.Ports[portId].City.HouseholdCash)));
             Assert.That(root.Q<Label>("economyNeedDetail").text, Does.Contain("Awaiting first need")
-                .And.Contain(Q(need.AffordableQuantity.Value)).And.Contain(Money(need.CurrentPayment.Value))
-                .And.Contain(need.DemandRemainder + " → " + need.NextDemandRemainder));
+                .And.Contain(Q(order.ConsumedQuantity)).And.Contain(Money(order.Payment))
+                .And.Contain("current basket requests " + Q(order.RequestedQuantity) + " Bread"));
             foreach (var facility in before.Ports[portId].Facilities)
                 AssertProductionCard(EconomicSignals.PublicProduction(before, controller.Session.Content, portId, facility.Configuration.Instance.Id));
             foreach (var facility in before.PrivateFacilities.Values.Where(f => f.PortId == portId && f.OwnerId == controller.Session.Player.OwnerId))
@@ -190,10 +193,17 @@ namespace SaltAndLedger.UnityHost.Tests
         }
 
         [UnityTest]
-        public IEnumerator RealHarborPurchaseFundsPooledMillAndProductionSignalsTrackCommittedBatches()
+        public IEnumerator RealHarborPurchaseFundsPooledMillAndProductionSignalsTrackCommittedBatches() =>
+            TrackFundedMill(SettlementModel.C);
+
+        [UnityTest]
+        public IEnumerator LegacyTrackFundedMill() => TrackFundedMill(SettlementModel.A);
+
+        private IEnumerator TrackFundedMill(SettlementModel model)
         {
-            controller.BeginRun(Modern(RunScenario.IndustrialCharter));
-            var portId = controller.Session.Player.DockedPortId;
+            controller.BeginRun(new RunIdentity(null, RunScenario.IndustrialCharter, seed: 42,
+                generationConfiguration: GeneratedWorldFixture.Stocked(), model: model));
+            var portId = controller.Session.Snapshot.IndustryBlueprints.Values.Single(b => b.BuildingId == "mill").EligiblePortIds.First();
             Click("port_" + portId); Click("modeIndustry");
             BuildMill();
             var mill = controller.Session.Snapshot.PrivateFacilities.Values.Single(f => f.OwnerId == WorldIds.PlayerOwnerId && f.Blueprint.BuildingId == "mill");
@@ -216,30 +226,56 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(AllText(root.Q("productionSignal_" + mill.Id)), Does.Contain("Ready from current state")
                 .And.Contain("Shared inputs may be used by another local facility"));
             Click("modeMap");
-            for (var day = 0; day < 4; day++) Click("nextDayButton");
+            Click("nextDayButton");
             var after = controller.Session.Snapshot;
             Assert.That(after.PrivateFacilities[mill.Id].BatchesProduced, Is.EqualTo(1));
             var bakery = after.PrivateFacilities.Values.Single(f => f.OwnerId == WorldIds.PlayerOwnerId && f.Blueprint.BuildingId == "bakery");
-            Assert.That(bakery.BatchesProduced, Is.EqualTo(2));
+            Assert.That(bakery.BatchesProduced, Is.EqualTo(1));
+            Assert.That(after.GetFacilityStorage(mill.Id).Inventory["grain"] +
+                after.PrivateFacilities[mill.Id].ConsumedQuantities["grain"], Is.EqualTo(20000));
             Assert.That(after.PrivateFacilities[mill.Id].WagesPaid, Is.GreaterThan(0));
-            Assert.That(after.GetFacilityStorage(mill.Id), Is.SameAs(after.GetFacilityStorage(bakery.Id)));
+            Assert.That(mill.PortId, Is.Not.EqualTo(bakery.PortId));
+            Assert.That(after.GetFacilityStorage(mill.Id), Is.Not.SameAs(after.GetFacilityStorage(bakery.Id)),
+                "Specialization keeps the Mill and starter Bakery in separate towns. Stock cannot cross the sea by itself.");
+            // In C the fully staffed Mill consumes both crates by D2, while
+            // the control needs D3. Blocked sites still owe private wages.
+            for (var day = 2; day <= 4; day++)
+            {
+                var previous = after.PrivateFacilities[mill.Id];
+                Click("nextDayButton");
+                after = controller.Session.Snapshot;
+                var current = after.PrivateFacilities[mill.Id];
+                Assert.That(current.BatchesProduced, Is.EqualTo(Math.Min(day, model == SettlementModel.C ? 2 : 3)));
+                Assert.That(current.WagesPaid, Is.GreaterThan(previous.WagesPaid));
+                Assert.That(after.PrivateFacilities[bakery.Id].BatchesProduced,
+                    Is.EqualTo(model == SettlementModel.C ? Math.Min(day, 2) : day));
+                if (model == SettlementModel.C && day > 2)
+                {
+                    Assert.That(after.Sites[mill.Id].Limit, Is.EqualTo("Input grain"));
+                    Assert.That(after.Sites[bakery.Id].Limit, Is.EqualTo("Input flour"));
+                }
+                Assert.That(after.GetFacilityStorage(mill.Id).Inventory["grain"] +
+                    current.ConsumedQuantities["grain"], Is.EqualTo(20000));
+            }
+            Assert.That(after.GetFacilityStorage(mill.Id).Inventory["grain"], Is.Zero);
             Click("modeEconomy");
             AssertProductionCard(EconomicSignals.PrivateProduction(after, controller.Session.Content, mill.Id));
             yield return null;
         }
 
         [UnityTest]
-        public IEnumerator ModernLocalStockHarborKeepsBothOrdersAndExactFeePreviewInTheInitialDefaultViewport()
+        public IEnumerator LegacyLocalStockHarborKeepsBothOrdersAndExactFeePreviewInTheInitialDefaultViewport()
         {
             root.style.flexGrow = 0; root.style.flexShrink = 0;
             root.style.width = 1366; root.style.height = 768;
             controller.TextScale.Apply(ArchipelagoUiScale.Default, false);
-            var draft = GrandCommissionDraft.Generate(99);
+            var stocked = GeneratedWorldFixture.Stocked();
+            var draft = GrandCommissionDraft.Generate(99, configuration: stocked);
             var commission = draft.Resolve(draft.Rounds.Select(round => round.Offers[0].TemplateId));
             controller.BeginRun(new RunIdentity(GrandCommission.ChallengeId, RunScenario.MerchantCharter,
                 RunWorldMode.ExpandingEconomy, 99, commission: commission, companyStorageRules: CompanyStorageRules.Pooled,
-                itineraryVersion: 1, economicRulesVersion: 1));
-            var portId = LivingCityGeneration.Generate(99).ProcessingPortId;
+                itineraryVersion: 1, economicRulesVersion: 1, generationConfiguration: stocked, model: SettlementModel.A));
+            var portId = controller.Session.Snapshot.IndustryBlueprints.Values.Single(b => b.BuildingId == "mill").EligiblePortIds.First();
             Click("port_" + portId); Click("modeIndustry");
             BuildMill();
             var facility = controller.Session.Snapshot.PrivateFacilities.Values.Single(f => f.OwnerId == WorldIds.PlayerOwnerId && f.Blueprint.BuildingId == "mill");
@@ -256,7 +292,7 @@ namespace SaltAndLedger.UnityHost.Tests
 
             var before = controller.Session.Snapshot;
             var saved = controller.Session.SaveText();
-            Assert.That(saved, Does.Contain("\"SchemaVersion\":6"));
+            Assert.That(saved, Does.Contain("\"SchemaVersion\":12"));
             var buy = before.PreviewWarehouseTrade(facility.OwnerId, facility.Id, new TradeCommand(TradeDirection.Buy, "grain", 10000));
             var sell = before.PreviewWarehouseTrade(facility.OwnerId, facility.Id, new TradeCommand(TradeDirection.Sell, "grain", 10000));
             Assert.That(buy.Outcome, Is.EqualTo(TradeOutcome.Traded));
@@ -303,7 +339,8 @@ namespace SaltAndLedger.UnityHost.Tests
         [UnityTest]
         public IEnumerator FleetPreservesTheChosenSecondShipThroughPlannerHarborAndMapAndNpcIsReadOnly()
         {
-            controller.BeginRun(Modern());
+            controller.BeginRun(new RunIdentity(null, RunScenario.MerchantCharter, seed: 42,
+                generationConfiguration: GeneratedWorldFixture.Stocked()));
             controller.Session.SelectPort(controller.Session.Snapshot.Economy.Configuration.ShipwrightPortId);
             Assert.That(controller.Session.CommissionShip().Development.Single().Outcome, Is.EqualTo(DevelopmentOutcome.Started));
             for (var day = 0; day < 4; day++) controller.Session.NextDay();
@@ -442,7 +479,12 @@ namespace SaltAndLedger.UnityHost.Tests
             Assert.That(card, Is.Not.Null, signal.FacilityId);
             var text = AllText(card);
             Assert.That(text, Does.Contain(controller.Session.Content.GetBuilding(signal.BuildingId).Name)
-                .And.Contain("D" + signal.NextEligibleDay).And.Contain(Money(signal.EmployerCash)).And.Contain(Money(signal.WagePerBatch)));
+                .And.Contain("D" + signal.NextEligibleDay).And.Contain(Money(signal.WagePerBatch)));
+            if (signal.IsPrivate || controller.Session.Snapshot.Model == SettlementModel.A)
+                Assert.That(text, Does.Contain("employer cash " + Money(signal.EmployerCash)));
+            else
+                Assert.That(text, Does.Contain("public jobs require local or reachable export demand")
+                    .And.Not.Contain("employer cash"));
             foreach (var input in signal.Inputs)
                 Assert.That(text, Does.Contain(Q(input.Quantity) + " " + controller.Session.Content.GetGood(input.GoodId).Name)
                     .And.Contain("stock " + Q(input.CurrentStock)));
