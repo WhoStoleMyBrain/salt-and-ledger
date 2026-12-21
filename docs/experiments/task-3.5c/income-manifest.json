@@ -1,0 +1,594 @@
+{
+  "arms": {
+    "C0": {
+      "contract": {
+        "Version": 4,
+        "suite": "income",
+        "model": "C",
+        "horizon": 10,
+        "income": 0,
+        "IncomeVersion": 0,
+        "schema": 13,
+        "research": true,
+        "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+        "binaries": [
+          "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+          "3B9A61E95F81B4BECC45DB37948A5F476FA7A871D737793118C0C7955A89A56F"
+        ],
+        "charter": "merchant_company",
+        "difficulty": 0,
+        "pricing": 0,
+        "days": 720,
+        "Trace": -1,
+        "Replay": false,
+        "Shards": 1,
+        "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+        "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+        "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+        "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+        "Checkpoints": [
+          7,
+          30,
+          60,
+          90,
+          140,
+          180,
+          360,
+          365,
+          500,
+          540,
+          660,
+          720
+        ]
+      },
+      "key": "81A382CCFC71A2A69AA3003CF96A8C1C9924A514608AD0A1848BB74228411F55",
+      "Command": [
+        "--suite",
+        "income",
+        "--income",
+        "C0",
+        "--workers",
+        "4",
+        "--out",
+        "work/35c/panel/income/C0"
+      ],
+      "SDK": "10.0.402",
+      "Platform": "Microsoft Windows NT 10.0.26300.0",
+      "Runtime": "10.0.13",
+      "Cases": [
+        {
+          "Seed": -734282136,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": -42,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 42,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 99,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 1,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 2,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 3,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 4,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 5,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 6,
+          "Profile": "full",
+          "Policy": "neutral"
+        }
+      ],
+      "source_changes": {},
+      "performance": {
+        "completed": 10,
+        "failures": 0,
+        "degree": 4,
+        "Seconds": 124.3772587,
+        "CpuSeconds": 285.8125,
+        "PeakWorkingSet64": 299696128
+      }
+    },
+    "C1": {
+      "contract": {
+        "Version": 4,
+        "suite": "income",
+        "model": "C",
+        "horizon": 10,
+        "income": 800,
+        "IncomeVersion": 1,
+        "schema": 13,
+        "research": true,
+        "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+        "binaries": [
+          "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+          "3B9A61E95F81B4BECC45DB37948A5F476FA7A871D737793118C0C7955A89A56F"
+        ],
+        "charter": "merchant_company",
+        "difficulty": 0,
+        "pricing": 0,
+        "days": 720,
+        "Trace": -1,
+        "Replay": false,
+        "Shards": 1,
+        "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+        "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+        "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+        "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+        "Checkpoints": [
+          7,
+          30,
+          60,
+          90,
+          140,
+          180,
+          360,
+          365,
+          500,
+          540,
+          660,
+          720
+        ]
+      },
+      "key": "8B3CE371C74EBC691A5B1672C467DC71D8C9294853B67895AC81AD90C8C72044",
+      "Command": [
+        "--suite",
+        "income",
+        "--income",
+        "C1",
+        "--workers",
+        "4",
+        "--out",
+        "work/35c/panel/income/C1"
+      ],
+      "SDK": "10.0.402",
+      "Platform": "Microsoft Windows NT 10.0.26300.0",
+      "Runtime": "10.0.13",
+      "Cases": [
+        {
+          "Seed": -734282136,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": -42,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 42,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 99,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 1,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 2,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 3,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 4,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 5,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 6,
+          "Profile": "full",
+          "Policy": "neutral"
+        }
+      ],
+      "source_changes": {},
+      "performance": {
+        "completed": 10,
+        "failures": 0,
+        "degree": 4,
+        "Seconds": 113.7427754,
+        "CpuSeconds": 262.1875,
+        "PeakWorkingSet64": 289214464
+      }
+    },
+    "C2": {
+      "contract": {
+        "Version": 4,
+        "suite": "income",
+        "model": "C",
+        "horizon": 10,
+        "income": 1200,
+        "IncomeVersion": 1,
+        "schema": 13,
+        "research": true,
+        "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+        "binaries": [
+          "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+          "3B9A61E95F81B4BECC45DB37948A5F476FA7A871D737793118C0C7955A89A56F"
+        ],
+        "charter": "merchant_company",
+        "difficulty": 0,
+        "pricing": 0,
+        "days": 720,
+        "Trace": -1,
+        "Replay": false,
+        "Shards": 1,
+        "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+        "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+        "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+        "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+        "Checkpoints": [
+          7,
+          30,
+          60,
+          90,
+          140,
+          180,
+          360,
+          365,
+          500,
+          540,
+          660,
+          720
+        ]
+      },
+      "key": "E8F86E82768818E200853D4F6CA387134ECA02656CFBC6385237E474CD62D4B9",
+      "Command": [
+        "--suite",
+        "income",
+        "--income",
+        "C2",
+        "--workers",
+        "4",
+        "--out",
+        "work/35c/panel/income/C2"
+      ],
+      "SDK": "10.0.402",
+      "Platform": "Microsoft Windows NT 10.0.26300.0",
+      "Runtime": "10.0.13",
+      "Cases": [
+        {
+          "Seed": -734282136,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": -42,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 42,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 99,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 1,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 2,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 3,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 4,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 5,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 6,
+          "Profile": "full",
+          "Policy": "neutral"
+        }
+      ],
+      "source_changes": {},
+      "performance": {
+        "completed": 10,
+        "failures": 0,
+        "degree": 4,
+        "Seconds": 107.510258,
+        "CpuSeconds": 249.640625,
+        "PeakWorkingSet64": 285646848
+      }
+    },
+    "C3": {
+      "contract": {
+        "Version": 4,
+        "suite": "income",
+        "model": "C",
+        "horizon": 10,
+        "income": 1600,
+        "IncomeVersion": 1,
+        "schema": 13,
+        "research": true,
+        "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+        "binaries": [
+          "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+          "3B9A61E95F81B4BECC45DB37948A5F476FA7A871D737793118C0C7955A89A56F"
+        ],
+        "charter": "merchant_company",
+        "difficulty": 0,
+        "pricing": 0,
+        "days": 720,
+        "Trace": -1,
+        "Replay": false,
+        "Shards": 1,
+        "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+        "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+        "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+        "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+        "Checkpoints": [
+          7,
+          30,
+          60,
+          90,
+          140,
+          180,
+          360,
+          365,
+          500,
+          540,
+          660,
+          720
+        ]
+      },
+      "key": "C343F7C39AB040CCEBA5F89BC499B74F8CF032950113BAC6CBBCE0AF8C578987",
+      "Command": [
+        "--suite",
+        "income",
+        "--income",
+        "C3",
+        "--workers",
+        "4",
+        "--out",
+        "work/35c/panel/income/C3"
+      ],
+      "SDK": "10.0.402",
+      "Platform": "Microsoft Windows NT 10.0.26300.0",
+      "Runtime": "10.0.13",
+      "Cases": [
+        {
+          "Seed": -734282136,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": -42,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 42,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 99,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 1,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 2,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 3,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 4,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 5,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 6,
+          "Profile": "full",
+          "Policy": "neutral"
+        }
+      ],
+      "source_changes": {
+        "data/player-help.json": "CD52A2CE225A43D5DD406BDB1F1D1B84B64E229904AFC804160FFE6DBAF80D72"
+      },
+      "performance": {
+        "completed": 10,
+        "failures": 0,
+        "degree": 4,
+        "Seconds": 150.035892,
+        "CpuSeconds": 281.125,
+        "PeakWorkingSet64": 309739520
+      }
+    },
+    "C4": {
+      "contract": {
+        "Version": 4,
+        "suite": "income",
+        "model": "C",
+        "horizon": 10,
+        "income": 2000,
+        "IncomeVersion": 1,
+        "schema": 13,
+        "research": true,
+        "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+        "binaries": [
+          "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+          "3B9A61E95F81B4BECC45DB37948A5F476FA7A871D737793118C0C7955A89A56F"
+        ],
+        "charter": "merchant_company",
+        "difficulty": 0,
+        "pricing": 0,
+        "days": 720,
+        "Trace": -1,
+        "Replay": false,
+        "Shards": 1,
+        "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+        "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+        "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+        "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+        "Checkpoints": [
+          7,
+          30,
+          60,
+          90,
+          140,
+          180,
+          360,
+          365,
+          500,
+          540,
+          660,
+          720
+        ]
+      },
+      "key": "0198D8C9D0C04A8841D5C1092135A28242FCA35D63D985427B8413EB64D86D88",
+      "Command": [
+        "--suite",
+        "income",
+        "--income",
+        "C4",
+        "--workers",
+        "4",
+        "--out",
+        "work/35c/panel/income/C4"
+      ],
+      "SDK": "10.0.402",
+      "Platform": "Microsoft Windows NT 10.0.26300.0",
+      "Runtime": "10.0.13",
+      "Cases": [
+        {
+          "Seed": -734282136,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": -42,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 42,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 99,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 1,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 2,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 3,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 4,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 5,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 6,
+          "Profile": "full",
+          "Policy": "neutral"
+        }
+      ],
+      "source_changes": {
+        "data/player-help.json": "CD52A2CE225A43D5DD406BDB1F1D1B84B64E229904AFC804160FFE6DBAF80D72"
+      },
+      "performance": {
+        "completed": 10,
+        "failures": 0,
+        "degree": 4,
+        "Seconds": 195.5325835,
+        "CpuSeconds": 340.59375,
+        "PeakWorkingSet64": 288030720
+      }
+    }
+  },
+  "sha256": "812a22a07f4d0e19d9ae1e2aa7a0b5743dd09947c9d1c1d8777bf8ce17bd4015"
+}

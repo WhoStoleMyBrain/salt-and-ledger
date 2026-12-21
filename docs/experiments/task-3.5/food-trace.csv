@@ -1,0 +1,29 @@
+seed,day,town,bought,payment,satisfaction,stock_blocked,cash_blocked,public_food_output_at_reference
+42,54,town_004,bread=793 fish=2062,30610,92787,False,False,165000
+42,54,town_005,bread=1302,61194,50778,True,False,0
+42,55,town_004,bread=794 fish=2062,30646,92826,False,False,165000
+42,55,town_005,,0,0,True,False,0
+42,56,town_004,bread=793 fish=2062,30610,92787,False,False,165000
+42,56,town_005,,0,0,True,False,0
+42,57,town_004,bread=793 fish=2062,31377,92787,False,False,165000
+42,57,town_005,,0,0,True,False,0
+42,58,town_004,bread=794 fish=2062,31440,92826,False,False,165000
+42,58,town_005,,0,0,True,False,0
+42,59,town_004,bread=793 fish=2062,31403,92787,False,False,165000
+42,59,town_005,,0,0,True,False,0
+42,60,town_004,bread=793 fish=2062,31403,92787,False,False,165000
+42,60,town_005,,0,0,True,False,0
+42,61,town_004,bread=794 fish=2062,31440,92826,False,False,165000
+42,61,town_005,,0,0,True,False,0
+42,62,town_004,bread=793 fish=2062,31403,92787,False,False,165000
+42,62,town_005,,0,0,True,False,0
+42,63,town_004,bread=793 fish=2062,31403,92787,False,False,165000
+42,63,town_005,,0,0,True,False,0
+42,64,town_004,bread=794 fish=2062,31440,92826,False,False,165000
+42,64,town_005,,0,0,True,False,0
+42,65,town_004,bread=793 fish=2062,31403,92787,False,False,165000
+42,65,town_005,,0,0,True,False,0
+42,66,town_004,bread=793 fish=2062,31403,92787,False,False,165000
+42,66,town_005,,0,0,True,False,0
+42,67,town_004,bread=794 fish=2062,31440,92826,False,False,165000
+42,67,town_005,,0,0,True,False,0

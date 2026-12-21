@@ -1,0 +1,873 @@
+{
+  "contract": {
+    "Version": 3,
+    "model": "C",
+    "horizon": 10,
+    "schema": 13,
+    "research": true,
+    "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+    "binaries": [
+      "E58ABA39258A545F3D7B08491D63A414E8B32288F52F74D655E658E375E902FE",
+      "DE21B8652AB4C8A437C77988595D970F45DE604053668220AE7A46583418E5B1"
+    ],
+    "charter": "merchant_company",
+    "difficulty": 0,
+    "pricing": 0,
+    "days": 540,
+    "Trace": 517,
+    "Replay": false,
+    "Shards": 1,
+    "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+    "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+    "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+    "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+    "Checkpoints": [
+      7,
+      30,
+      60,
+      90,
+      140,
+      180,
+      360,
+      365,
+      500,
+      540,
+      660,
+      720
+    ]
+  },
+  "cost": {
+    "completed": 1,
+    "failures": 0,
+    "degree": 4,
+    "Seconds": 52.2933825,
+    "CpuSeconds": 48.71875,
+    "PeakWorkingSet64": 162402304
+  },
+  "key": "10802CFE357249B742A4A95146ECEA8A3D381B368B1B075B47869C3AB0BCD408",
+  "physical": "BD3F28685B229CE2E7975C8F49648E8BEF490A0D56E213034C08E1F6DFF19A32",
+  "final540": "F0F270C631457DF15FFC18BA160033485F22C4E6FE3B75835F161F2FE24AC97B",
+  "final720": "24E53A47EDA04D0BABA1441875A49421B99499F238C4A772274062A2E989BE82",
+  "command": [
+    "--suite",
+    "baseline",
+    "--model",
+    "C",
+    "--policy",
+    "integrated",
+    "--research",
+    "--seed",
+    "2",
+    "--days",
+    "540",
+    "--trace",
+    "517",
+    "--out",
+    "work/35b/panel/final/resale-C"
+  ],
+  "good": "tools",
+  "through720": [
+    {
+      "day": 0,
+      "Opening": 0,
+      "Market": 0,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 0,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 0,
+      "HouseholdPaid": 0,
+      "Bought": 0,
+      "Sold": 0,
+      "BuyCash": 0,
+      "SellCash": 0,
+      "EmptyPortDays": 0,
+      "BidSum": 0,
+      "BidCount": 0,
+      "BidSpread": 0
+    },
+    {
+      "day": 7,
+      "Opening": 0,
+      "Market": 0,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 0,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 0,
+      "HouseholdPaid": 0,
+      "Bought": 0,
+      "Sold": 0,
+      "BuyCash": 0,
+      "SellCash": 0,
+      "EmptyPortDays": 84,
+      "BidSum": 9478,
+      "BidCount": 84,
+      "BidSpread": 133
+    },
+    {
+      "day": 30,
+      "Opening": 0,
+      "Market": 5500,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 5500,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 0,
+      "HouseholdPaid": 0,
+      "Bought": 0,
+      "Sold": 0,
+      "BuyCash": 0,
+      "SellCash": 0,
+      "EmptyPortDays": 359,
+      "BidSum": 40617,
+      "BidCount": 360,
+      "BidSpread": 573
+    },
+    {
+      "day": 60,
+      "Opening": 0,
+      "Market": 40000,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 40000,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 0,
+      "HouseholdPaid": 0,
+      "Bought": 0,
+      "Sold": 0,
+      "BuyCash": 0,
+      "SellCash": 0,
+      "EmptyPortDays": 689,
+      "BidSum": 80787,
+      "BidCount": 720,
+      "BidSpread": 1593
+    },
+    {
+      "day": 90,
+      "Opening": 0,
+      "Market": 45081,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 45081,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 0,
+      "HouseholdPaid": 0,
+      "Bought": 10000,
+      "Sold": 10000,
+      "BuyCash": 793910,
+      "SellCash": 946085,
+      "EmptyPortDays": 1000,
+      "BidSum": 120685,
+      "BidCount": 1080,
+      "BidSpread": 2790
+    },
+    {
+      "day": 140,
+      "Opening": 0,
+      "Market": 45081,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 45081,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 0,
+      "HouseholdPaid": 0,
+      "Bought": 20000,
+      "Sold": 20000,
+      "BuyCash": 1759995,
+      "SellCash": 2082170,
+      "EmptyPortDays": 1503,
+      "BidSum": 187150,
+      "BidCount": 1680,
+      "BidSpread": 4740
+    },
+    {
+      "day": 180,
+      "Opening": 0,
+      "Market": 50000,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 50000,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 0,
+      "HouseholdPaid": 0,
+      "Bought": 30000,
+      "Sold": 30000,
+      "BuyCash": 2582115,
+      "SellCash": 3218255,
+      "EmptyPortDays": 1870,
+      "BidSum": 240259,
+      "BidCount": 2160,
+      "BidSpread": 6186
+    },
+    {
+      "day": 360,
+      "Opening": 0,
+      "Market": 44098,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 54098,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 10000,
+      "HouseholdPaid": 0,
+      "Bought": 70000,
+      "Sold": 70000,
+      "BuyCash": 6250994,
+      "SellCash": 7382595,
+      "EmptyPortDays": 3250,
+      "BidSum": 479344,
+      "BidCount": 4320,
+      "BidSpread": 11394
+    },
+    {
+      "day": 365,
+      "Opening": 0,
+      "Market": 44098,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 54098,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 10000,
+      "HouseholdPaid": 0,
+      "Bought": 70000,
+      "Sold": 70000,
+      "BuyCash": 6250994,
+      "SellCash": 7382595,
+      "EmptyPortDays": 3285,
+      "BidSum": 486004,
+      "BidCount": 4380,
+      "BidSpread": 11514
+    },
+    {
+      "day": 500,
+      "Opening": 0,
+      "Market": 44098,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 54098,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 10000,
+      "HouseholdPaid": 0,
+      "Bought": 80000,
+      "Sold": 80000,
+      "BuyCash": 7217079,
+      "SellCash": 8518680,
+      "EmptyPortDays": 4236,
+      "BidSum": 665854,
+      "BidCount": 6000,
+      "BidSpread": 14577
+    },
+    {
+      "day": 540,
+      "Opening": 0,
+      "Market": 44098,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 54098,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 10000,
+      "HouseholdPaid": 0,
+      "Bought": 120000,
+      "Sold": 120000,
+      "BuyCash": 11461419,
+      "SellCash": 12683020,
+      "EmptyPortDays": 4528,
+      "BidSum": 719194,
+      "BidCount": 6480,
+      "BidSpread": 15423
+    },
+    {
+      "day": 660,
+      "Opening": 0,
+      "Market": 34098,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 54098,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 20000,
+      "HouseholdPaid": 0,
+      "Bought": 170000,
+      "Sold": 170000,
+      "BuyCash": 16861844,
+      "SellCash": 17793445,
+      "EmptyPortDays": 5509,
+      "BidSum": 879739,
+      "BidCount": 7920,
+      "BidSpread": 17985
+    },
+    {
+      "day": 720,
+      "Opening": 0,
+      "Market": 34098,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 54098,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 20000,
+      "HouseholdPaid": 0,
+      "Bought": 170000,
+      "Sold": 170000,
+      "BuyCash": 16861844,
+      "SellCash": 17793445,
+      "EmptyPortDays": 5989,
+      "BidSum": 959959,
+      "BidCount": 8640,
+      "BidSpread": 19425
+    }
+  ],
+  "procurement": [
+    {
+      "day": 517,
+      "action": "dispatch",
+      "detail": {
+        "dock": "town_005",
+        "Destination": "town_008",
+        "GoodId": "tools",
+        "qty": 10000,
+        "ExecutedAmount": 1156085,
+        "gross": 946085
+      }
+    },
+    {
+      "day": 520,
+      "action": "deliver",
+      "detail": {
+        "dock": "town_008",
+        "good": "tools",
+        "quantity": 10000,
+        "NetProceeds": 927163,
+        "ServiceFee": 18922
+      }
+    },
+    {
+      "day": 528,
+      "action": "dispatch",
+      "detail": {
+        "dock": "town_005",
+        "Destination": "town_008",
+        "GoodId": "tools",
+        "qty": 10000,
+        "ExecutedAmount": 1156085,
+        "gross": 946085
+      }
+    },
+    {
+      "day": 531,
+      "action": "deliver",
+      "detail": {
+        "dock": "town_008",
+        "good": "tools",
+        "quantity": 10000,
+        "NetProceeds": 927163,
+        "ServiceFee": 18922
+      }
+    },
+    {
+      "day": 544,
+      "action": "dispatch",
+      "detail": {
+        "dock": "town_005",
+        "Destination": "town_008",
+        "GoodId": "tools",
+        "qty": 10000,
+        "ExecutedAmount": 1156085,
+        "gross": 946085
+      }
+    },
+    {
+      "day": 547,
+      "action": "deliver",
+      "detail": {
+        "dock": "town_008",
+        "good": "tools",
+        "quantity": 10000,
+        "NetProceeds": 927164,
+        "ServiceFee": 18921
+      }
+    },
+    {
+      "day": 592,
+      "action": "dispatch",
+      "detail": {
+        "dock": "town_004",
+        "Destination": "town_008",
+        "GoodId": "tools",
+        "qty": 10000,
+        "ExecutedAmount": 1156085,
+        "gross": 946085
+      }
+    },
+    {
+      "day": 596,
+      "action": "deliver",
+      "detail": {
+        "dock": "town_008",
+        "good": "tools",
+        "quantity": 10000,
+        "NetProceeds": 927163,
+        "ServiceFee": 18922
+      }
+    },
+    {
+      "day": 642,
+      "action": "dispatch",
+      "detail": {
+        "dock": "town_011",
+        "Destination": "town_008",
+        "GoodId": "tools",
+        "qty": 10000,
+        "ExecutedAmount": 1156085,
+        "gross": 946085
+      }
+    },
+    {
+      "day": 648,
+      "action": "deliver",
+      "detail": {
+        "dock": "town_008",
+        "good": "tools",
+        "quantity": 10000,
+        "NetProceeds": 927163,
+        "ServiceFee": 18922
+      }
+    }
+  ],
+  "morning_snapshots": [
+    {
+      "day": 517,
+      "cash": 28051769,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 10000,
+          "payout": 4146385,
+          "purchases": 2232986
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 25737331,
+          "purchases": 9177143
+        }
+      ]
+    },
+    {
+      "day": 518,
+      "cash": 26895684,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 0,
+          "payout": 4146385,
+          "purchases": 3389071
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 25737331,
+          "purchases": 9177143
+        }
+      ]
+    },
+    {
+      "day": 519,
+      "cash": 26895684,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 0,
+          "payout": 4146385,
+          "purchases": 3389071
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 25737331,
+          "purchases": 9177143
+        }
+      ]
+    },
+    {
+      "day": 520,
+      "cash": 26895684,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 0,
+          "payout": 4146385,
+          "purchases": 3389071
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 25737331,
+          "purchases": 9177143
+        }
+      ]
+    },
+    {
+      "day": 521,
+      "cash": 27822847,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 0,
+          "payout": 4146385,
+          "purchases": 3389071
+        },
+        {
+          "id": "town_008",
+          "stock": 10000,
+          "payout": 26683416,
+          "purchases": 9177143
+        }
+      ]
+    },
+    {
+      "day": 522,
+      "cash": 26856762,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 0,
+          "payout": 4146385,
+          "purchases": 3389071
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 26683416,
+          "purchases": 10143228
+        }
+      ]
+    },
+    {
+      "day": 523,
+      "cash": 26856762,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 0,
+          "payout": 4146385,
+          "purchases": 3389071
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 27613416,
+          "purchases": 10143228
+        }
+      ]
+    },
+    {
+      "day": 524,
+      "cash": 26856762,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 0,
+          "payout": 4146385,
+          "purchases": 3389071
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 27613416,
+          "purchases": 10143228
+        }
+      ]
+    },
+    {
+      "day": 525,
+      "cash": 27970125,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 10000,
+          "payout": 5282470,
+          "purchases": 3389071
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 27613416,
+          "purchases": 10143228
+        }
+      ]
+    },
+    {
+      "day": 526,
+      "cash": 27970125,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 10000,
+          "payout": 5282470,
+          "purchases": 3389071
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 27613416,
+          "purchases": 10143228
+        }
+      ]
+    },
+    {
+      "day": 527,
+      "cash": 27970125,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 10000,
+          "payout": 5282470,
+          "purchases": 3389071
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 27613416,
+          "purchases": 10143228
+        }
+      ]
+    },
+    {
+      "day": 528,
+      "cash": 27970125,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 10000,
+          "payout": 5282470,
+          "purchases": 3389071
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 28503416,
+          "purchases": 10263228
+        }
+      ]
+    },
+    {
+      "day": 529,
+      "cash": 26814040,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 0,
+          "payout": 5282470,
+          "purchases": 4545156
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 28503416,
+          "purchases": 10263228
+        }
+      ]
+    },
+    {
+      "day": 530,
+      "cash": 26814040,
+      "ports": [
+        {
+          "id": "town_005",
+          "stock": 0,
+          "payout": 5282470,
+          "purchases": 4545156
+        },
+        {
+          "id": "town_008",
+          "stock": 0,
+          "payout": 28503416,
+          "purchases": 10263228
+        }
+      ]
+    }
+  ],
+  "review_details": [
+    {
+      "day": 512,
+      "action": "review",
+      "detail": {
+        "target": "town_008",
+        "blueprint": "private_farm",
+        "missing": [
+          {
+            "Good": "planks",
+            "Missing": 20000
+          },
+          {
+            "Good": "tools",
+            "Missing": 10000
+          }
+        ],
+        "Blocker": "Destination cannot buy a whole planks at town_008",
+        "RequiredCash": 4554562,
+        "Cash": 28051769,
+        "reserve": 24000,
+        "Days": 20,
+        "next": {
+          "Source": "town_005",
+          "Destination": "town_008",
+          "GoodId": "tools",
+          "Quantity": 10000,
+          "Cost": 1156085,
+          "Net": 927163,
+          "Days": 8,
+          "WaitDays": 0
+        }
+      }
+    },
+    {
+      "day": 512,
+      "action": "exploratory",
+      "detail": "Destination cannot buy a whole planks at town_008"
+    },
+    {
+      "day": 517,
+      "action": "dispatch",
+      "detail": {
+        "dock": "town_005",
+        "Destination": "town_008",
+        "GoodId": "tools",
+        "qty": 10000,
+        "ExecutedAmount": 1156085,
+        "gross": 946085
+      }
+    },
+    {
+      "day": 520,
+      "action": "deliver",
+      "detail": {
+        "dock": "town_008",
+        "good": "tools",
+        "quantity": 10000,
+        "NetProceeds": 927163,
+        "ServiceFee": 18922
+      }
+    },
+    {
+      "day": 528,
+      "action": "review",
+      "detail": {
+        "target": "town_008",
+        "blueprint": "private_farm",
+        "missing": [
+          {
+            "Good": "planks",
+            "Missing": 0
+          },
+          {
+            "Good": "tools",
+            "Missing": 10000
+          }
+        ],
+        "Blocker": null,
+        "RequiredCash": 6812170,
+        "Cash": 27970125,
+        "reserve": 24000,
+        "Days": 3,
+        "next": {
+          "Source": "town_005",
+          "Destination": "town_008",
+          "GoodId": "tools",
+          "Quantity": 10000,
+          "Cost": 1156085,
+          "Net": 927163,
+          "Days": 3,
+          "WaitDays": 0
+        }
+      }
+    },
+    {
+      "day": 528,
+      "action": "dispatch",
+      "detail": {
+        "dock": "town_005",
+        "Destination": "town_008",
+        "GoodId": "tools",
+        "qty": 10000,
+        "ExecutedAmount": 1156085,
+        "gross": 946085
+      }
+    },
+    {
+      "day": 531,
+      "action": "deliver",
+      "detail": {
+        "dock": "town_008",
+        "good": "tools",
+        "quantity": 10000,
+        "NetProceeds": 927163,
+        "ServiceFee": 18922
+      }
+    }
+  ]
+}

@@ -1,0 +1,1266 @@
+{
+  "key": "B7F849C3400089EC97C185085832952CC4BAC986FE9999CEEF2407DBC7B5BB85",
+  "binaries": [
+    "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+    "40069B6A9CF810E8171558DB6E5F242F504F2154A9E967C2C2D906CC96BA75D5"
+  ],
+  "pairs": [
+    {
+      "seed": -734282136,
+      "matchingInitial": "68364EE9E64DAB236ABE3B12AB5DA33A57FEBE5E93DE39107DAFDCA1BCAD977B",
+      "matchingFinal": "CFD144818B5F601A94BE2126EFA854E275A24DBDB69046F372BF73BB68DCA4A0",
+      "sameCheckpoints": 13,
+      "changedReviewDays": [
+        32,
+        48,
+        96
+      ],
+      "deficitEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 7,
+        "deliver": 7
+      },
+      "fullBillEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 7,
+        "deliver": 7,
+        "exploratory": 1
+      },
+      "matchingShipEvents": 14,
+      "finalBlockers": [
+        "Destination cannot buy a whole logs at town_011",
+        "Destination cannot buy a whole logs at town_011"
+      ],
+      "closingCash": 18458209,
+      "heldCost": 0
+    },
+    {
+      "seed": -42,
+      "matchingInitial": "B03FFF8E0FBA687B6B71F07EF779290FD5244A6D5A5A7410064D9397E066D0AE",
+      "matchingFinal": "8E97479CF1B96A06A446392FACACDFABDC1826C04754A7F261BBAB9817BD884C",
+      "sameCheckpoints": 13,
+      "changedReviewDays": [
+        64,
+        80,
+        96
+      ],
+      "deficitEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 4,
+        "deliver": 4,
+        "exploratory": 3
+      },
+      "fullBillEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 4,
+        "deliver": 4,
+        "exploratory": 3
+      },
+      "matchingShipEvents": 8,
+      "finalBlockers": [
+        "Destination cannot buy a whole logs at town_001",
+        "Destination cannot buy a whole logs at town_001"
+      ],
+      "closingCash": 18851009,
+      "heldCost": 0
+    },
+    {
+      "seed": 42,
+      "matchingInitial": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+      "matchingFinal": "E2BCBFCC39B9455966FA379834A8AA672021E7B17E3D2278DBDD1D131AE6643D",
+      "sameCheckpoints": 13,
+      "changedReviewDays": [
+        32,
+        64
+      ],
+      "deficitEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 4,
+        "deliver": 4
+      },
+      "fullBillEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 4,
+        "deliver": 4
+      },
+      "matchingShipEvents": 8,
+      "finalBlockers": [
+        "Destination cannot buy a whole logs at town_006",
+        "Destination cannot buy a whole logs at town_006"
+      ],
+      "closingCash": 18726426,
+      "heldCost": 0
+    },
+    {
+      "seed": 99,
+      "matchingInitial": "D92A013D2DBA8AEE9384680EC313614FFBF34B5CF7F66DDACBA5CF62575A8080",
+      "matchingFinal": "E58F3A317560AFAB97A9A48F25ED606029D11224B2DF3D4AFBC171964D50890B",
+      "sameCheckpoints": 13,
+      "changedReviewDays": [],
+      "deficitEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 3,
+        "deliver": 3
+      },
+      "fullBillEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 3,
+        "deliver": 3
+      },
+      "matchingShipEvents": 6,
+      "finalBlockers": [
+        "Destination cannot buy a whole logs at town_007",
+        "Destination cannot buy a whole logs at town_007"
+      ],
+      "closingCash": 18678481,
+      "heldCost": 0
+    },
+    {
+      "seed": 1,
+      "matchingInitial": "7AA6CC759E6DCDB768EA0DE309325D294E0889D5EEFB773030676B8336322462",
+      "matchingFinal": "1F13009FB3D2F70C738BE0D91EA11DB34AE38191E0C933D41B382B5665407AFC",
+      "sameCheckpoints": 13,
+      "changedReviewDays": [],
+      "deficitEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 3,
+        "deliver": 1,
+        "stranded": 2,
+        "unwind": 2,
+        "exploratory": 1
+      },
+      "fullBillEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 3,
+        "deliver": 1,
+        "stranded": 2,
+        "unwind": 2,
+        "exploratory": 1
+      },
+      "matchingShipEvents": 8,
+      "finalBlockers": [
+        "Destination cannot buy a whole logs at town_002",
+        "Destination cannot buy a whole logs at town_002"
+      ],
+      "closingCash": 18581347,
+      "heldCost": 0
+    },
+    {
+      "seed": 2,
+      "matchingInitial": "4D02B8F5EED1E56907A5996496B609605CA1C69ACDFBB14C1546E8FABBDA5FDC",
+      "matchingFinal": "FC3D3304C81EE7EB0E8B35DA61FE680FF79408BAC9E2951E3B29A180570C0654",
+      "sameCheckpoints": 13,
+      "changedReviewDays": [
+        48
+      ],
+      "deficitEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 4,
+        "deliver": 3,
+        "stranded": 1,
+        "unwind": 2
+      },
+      "fullBillEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 4,
+        "deliver": 3,
+        "stranded": 1,
+        "unwind": 2
+      },
+      "matchingShipEvents": 10,
+      "finalBlockers": [
+        "Destination cannot buy a whole logs at town_011",
+        "Destination cannot buy a whole logs at town_011"
+      ],
+      "closingCash": 18643637,
+      "heldCost": 0
+    },
+    {
+      "seed": 3,
+      "matchingInitial": "EDCEAAF899FC13F76308869AF343FC3AFD1FF4CA1CA9B8E3229B7B34AFA05A42",
+      "matchingFinal": "5C01E85A46DB12671A188AFF9C0FE7AD499046F87FD96477EB6B9163E1CE0F3A",
+      "sameCheckpoints": 13,
+      "changedReviewDays": [],
+      "deficitEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 3,
+        "deliver": 3
+      },
+      "fullBillEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 3,
+        "deliver": 3
+      },
+      "matchingShipEvents": 6,
+      "finalBlockers": [
+        "Destination cannot buy a whole logs at town_008",
+        "Destination cannot buy a whole logs at town_008"
+      ],
+      "closingCash": 18756884,
+      "heldCost": 0
+    },
+    {
+      "seed": 4,
+      "matchingInitial": "9F662EB6F0382811FFD7DA48577DE93D73B16E68655E4003942A1F872857CCD8",
+      "matchingFinal": "E1717A646B3D42EA06AE12C754783CE8B0B6C90D0672CCA49BD67D81F2E90516",
+      "sameCheckpoints": 13,
+      "changedReviewDays": [],
+      "deficitEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 3,
+        "deliver": 3,
+        "exploratory": 1
+      },
+      "fullBillEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 3,
+        "deliver": 3,
+        "exploratory": 1
+      },
+      "matchingShipEvents": 6,
+      "finalBlockers": [
+        "Destination cannot buy a whole logs at town_001",
+        "Destination cannot buy a whole logs at town_001"
+      ],
+      "closingCash": 18610862,
+      "heldCost": 0
+    },
+    {
+      "seed": 5,
+      "matchingInitial": "8E812F67D00591ED5382C27004E460121F17A30CA126C79C76A721A7F32A58F3",
+      "matchingFinal": "94DC432809BD77C0920B93A2E54EA3C198611D725ACF9B517DB3408F387D8D64",
+      "sameCheckpoints": 13,
+      "changedReviewDays": [],
+      "deficitEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 4,
+        "deliver": 3,
+        "exploratory": 1,
+        "stranded": 1
+      },
+      "fullBillEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 4,
+        "deliver": 3,
+        "exploratory": 1,
+        "stranded": 1
+      },
+      "matchingShipEvents": 8,
+      "finalBlockers": [
+        "Vessel already committed",
+        "Vessel already committed"
+      ],
+      "closingCash": 18179354,
+      "heldCost": 965320
+    },
+    {
+      "seed": 6,
+      "matchingInitial": "21F98E9ADFCEED83491700E2DCFC56B8C9F07205DB79BDB50B199A2AB197582C",
+      "matchingFinal": "99A8746E18C6771BC95431CCC3B337132594A04B910B3E9305D8F37B3DD97799",
+      "sameCheckpoints": 13,
+      "changedReviewDays": [
+        16
+      ],
+      "deficitEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 4,
+        "deliver": 3,
+        "exploratory": 2,
+        "stranded": 1,
+        "unwind": 1
+      },
+      "fullBillEvents": {
+        "target": 1,
+        "review": 45,
+        "dispatch": 4,
+        "deliver": 3,
+        "exploratory": 2,
+        "stranded": 1,
+        "unwind": 1
+      },
+      "matchingShipEvents": 9,
+      "finalBlockers": [
+        "Destination cannot buy a whole logs at town_001",
+        "Destination cannot buy a whole logs at town_001"
+      ],
+      "closingCash": 18621482,
+      "heldCost": 0
+    }
+  ],
+  "differentReviews": [
+    {
+      "seed": -734282136,
+      "day": 32,
+      "fields": [
+        "RequiredCash"
+      ],
+      "deficit": {
+        "RequiredCash": 5604503
+      },
+      "fullbill": {
+        "RequiredCash": 6403505
+      }
+    },
+    {
+      "seed": -734282136,
+      "day": 48,
+      "fields": [
+        "RequiredCash"
+      ],
+      "deficit": {
+        "RequiredCash": 6246600
+      },
+      "fullbill": {
+        "RequiredCash": 6542934
+      }
+    },
+    {
+      "seed": -734282136,
+      "day": 96,
+      "fields": [
+        "Blocker",
+        "RequiredCash"
+      ],
+      "deficit": {
+        "Blocker": null,
+        "RequiredCash": 4716085
+      },
+      "fullbill": {
+        "Blocker": "Destination cannot buy a whole logs at town_011",
+        "RequiredCash": 2090000
+      }
+    },
+    {
+      "seed": -42,
+      "day": 64,
+      "fields": [
+        "Blocker"
+      ],
+      "deficit": {
+        "Blocker": "Destination cannot buy a whole logs at town_001"
+      },
+      "fullbill": {
+        "Blocker": "Destination cannot buy a whole iron_ore at town_001"
+      }
+    },
+    {
+      "seed": -42,
+      "day": 80,
+      "fields": [
+        "Blocker"
+      ],
+      "deficit": {
+        "Blocker": "Destination cannot buy a whole logs at town_001"
+      },
+      "fullbill": {
+        "Blocker": "Destination cannot buy a whole iron_ore at town_001"
+      }
+    },
+    {
+      "seed": -42,
+      "day": 96,
+      "fields": [
+        "Blocker"
+      ],
+      "deficit": {
+        "Blocker": "Destination cannot buy a whole logs at town_001"
+      },
+      "fullbill": {
+        "Blocker": "Destination cannot buy a whole iron_ore at town_001"
+      }
+    },
+    {
+      "seed": 42,
+      "day": 32,
+      "fields": [
+        "Days",
+        "RequiredCash"
+      ],
+      "deficit": {
+        "Days": 21,
+        "RequiredCash": 4331513
+      },
+      "fullbill": {
+        "Days": 68,
+        "RequiredCash": 5109912
+      }
+    },
+    {
+      "seed": 42,
+      "day": 64,
+      "fields": [
+        "RequiredCash",
+        "next"
+      ],
+      "deficit": {
+        "RequiredCash": 4687424,
+        "next": {
+          "Source": "town_001",
+          "Destination": "town_004",
+          "GoodId": "planks",
+          "Quantity": 30000,
+          "Cost": 1007358,
+          "Net": 1146600,
+          "Days": 26,
+          "WaitDays": 0
+        }
+      },
+      "fullbill": {
+        "RequiredCash": 5003210,
+        "next": {
+          "Source": "town_001",
+          "Destination": "town_004",
+          "GoodId": "planks",
+          "Quantity": 40000,
+          "Cost": 1363144,
+          "Net": 1509200,
+          "Days": 26,
+          "WaitDays": 0
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "day": 48,
+      "fields": [
+        "RequiredCash"
+      ],
+      "deficit": {
+        "RequiredCash": 5455485
+      },
+      "fullbill": {
+        "RequiredCash": 6034819
+      }
+    },
+    {
+      "seed": 6,
+      "day": 16,
+      "fields": [
+        "RequiredCash"
+      ],
+      "deficit": {
+        "RequiredCash": 6694168
+      },
+      "fullbill": {
+        "RequiredCash": 7454170
+      }
+    }
+  ],
+  "reviewTotals": {
+    "deficit": {
+      "Complete projection": 31,
+      "Vessel already committed": 49,
+      "Destination cannot buy a whole logs": 328,
+      "Insufficient staffed output within horizon for iron": 3,
+      "Destination cannot buy a whole tools": 24,
+      "Destination cannot buy a whole planks": 6,
+      "Destination cannot buy a whole iron_ore": 5,
+      "Insufficient staffed output within horizon for tools": 1,
+      "Destination cannot buy a whole iron": 3
+    },
+    "fullbill": {
+      "Complete projection": 30,
+      "Destination cannot buy a whole logs": 326,
+      "Vessel already committed": 49,
+      "Insufficient staffed output within horizon for iron": 3,
+      "Destination cannot buy a whole iron_ore": 8,
+      "Destination cannot buy a whole tools": 24,
+      "Destination cannot buy a whole planks": 6,
+      "Insufficient staffed output within horizon for tools": 1,
+      "Destination cannot buy a whole iron": 3
+    }
+  },
+  "seed42Both": {
+    "initial": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+    "final": "E2BCBFCC39B9455966FA379834A8AA672021E7B17E3D2278DBDD1D131AE6643D",
+    "equalHistoryCount": 54,
+    "checks": [
+      {
+        "day": 90,
+        "market": 6666,
+        "held": 30000,
+        "cash": 17550426
+      },
+      {
+        "day": 180,
+        "market": 0,
+        "held": 0,
+        "cash": 18726426
+      }
+    ],
+    "shipTime": 13,
+    "nextStock": {},
+    "peakAfter90": 30000,
+    "views": [
+      {
+        "Day": 64,
+        "DockedPortId": "town_004",
+        "DestinationPortId": null,
+        "RemainingTravelDays": 0,
+        "Cash": 18587784,
+        "CargoUnits": 0,
+        "free": 100000,
+        "maximum": 40000,
+        "sourceStock": 44214,
+        "sourceMoney": 283535,
+        "targetStock": 10000,
+        "targetMoney": 7374576,
+        "tools": 18032,
+        "reserve": 2488239,
+        "Available": false,
+        "askThree": 1007358,
+        "askFour": 1363144,
+        "grossThree": 1170000,
+        "grossFour": 1540000,
+        "buyerCratesThroughFour": 4,
+        "millCash": 63261,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 44214,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 10000,
+          "town_005": 0,
+          "town_006": 26666,
+          "town_007": 0,
+          "town_008": 20000
+        }
+      },
+      {
+        "Day": 77,
+        "DockedPortId": "town_001",
+        "DestinationPortId": null,
+        "RemainingTravelDays": 0,
+        "Cash": 18587784,
+        "CargoUnits": 0,
+        "free": 100000,
+        "maximum": 30000,
+        "sourceStock": 34214,
+        "sourceMoney": 64118,
+        "targetStock": 0,
+        "targetMoney": 6203126,
+        "tools": 18032,
+        "reserve": 2058239,
+        "Available": false,
+        "askThree": 1037358,
+        "askFour": null,
+        "grossThree": 1200000,
+        "grossFour": 1580000,
+        "buyerCratesThroughFour": 4,
+        "millCash": 54401,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 34214,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 0,
+          "town_005": 0,
+          "town_006": 16666,
+          "town_007": 0,
+          "town_008": 10000
+        }
+      },
+      {
+        "Day": 77,
+        "DockedPortId": null,
+        "DestinationPortId": "town_004",
+        "RemainingTravelDays": 13,
+        "Cash": 17550426,
+        "CargoUnits": 30000,
+        "free": 70000,
+        "maximum": 0,
+        "sourceStock": 4214,
+        "sourceMoney": 1101476,
+        "targetStock": 0,
+        "targetMoney": 6203126,
+        "tools": 18032,
+        "reserve": 2058239,
+        "Available": false,
+        "askThree": null,
+        "askFour": null,
+        "grossThree": 1200000,
+        "grossFour": 1580000,
+        "buyerCratesThroughFour": 4,
+        "millCash": 54401,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 4214,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 0,
+          "town_005": 0,
+          "town_006": 16666,
+          "town_007": 0,
+          "town_008": 10000
+        }
+      },
+      {
+        "Day": 80,
+        "DockedPortId": null,
+        "DestinationPortId": "town_004",
+        "RemainingTravelDays": 10,
+        "Cash": 17550426,
+        "CargoUnits": 30000,
+        "free": 70000,
+        "maximum": 0,
+        "sourceStock": 4214,
+        "sourceMoney": 724917,
+        "targetStock": 0,
+        "targetMoney": 6070720,
+        "tools": 18032,
+        "reserve": 2058239,
+        "Available": false,
+        "askThree": null,
+        "askFour": null,
+        "grossThree": 1200000,
+        "grossFour": 1580000,
+        "buyerCratesThroughFour": 4,
+        "millCash": 54401,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 4214,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 0,
+          "town_005": 0,
+          "town_006": 16666,
+          "town_007": 0,
+          "town_008": 10000
+        }
+      },
+      {
+        "Day": 90,
+        "DockedPortId": "town_004",
+        "DestinationPortId": null,
+        "RemainingTravelDays": 0,
+        "Cash": 17550426,
+        "CargoUnits": 30000,
+        "free": 70000,
+        "maximum": 0,
+        "sourceStock": 0,
+        "sourceMoney": 66283,
+        "targetStock": 0,
+        "targetMoney": 5180901,
+        "tools": 18032,
+        "reserve": 2058239,
+        "Available": false,
+        "askThree": null,
+        "askFour": null,
+        "grossThree": 1200000,
+        "grossFour": 1580000,
+        "buyerCratesThroughFour": 4,
+        "millCash": 57601,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 0,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 0,
+          "town_005": 0,
+          "town_006": 6666,
+          "town_007": 0,
+          "town_008": 0
+        }
+      },
+      {
+        "Day": 90,
+        "DockedPortId": "town_004",
+        "DestinationPortId": null,
+        "RemainingTravelDays": 0,
+        "Cash": 18726426,
+        "CargoUnits": 0,
+        "free": 100000,
+        "maximum": 0,
+        "sourceStock": 0,
+        "sourceMoney": 66283,
+        "targetStock": 30000,
+        "targetMoney": 3992901,
+        "tools": 18032,
+        "reserve": 3318239,
+        "Available": false,
+        "askThree": null,
+        "askFour": null,
+        "grossThree": 1110000,
+        "grossFour": 1460000,
+        "buyerCratesThroughFour": 4,
+        "millCash": 57601,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 0,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 30000,
+          "town_005": 0,
+          "town_006": 6666,
+          "town_007": 0,
+          "town_008": 0
+        }
+      },
+      {
+        "Day": 96,
+        "DockedPortId": "town_004",
+        "DestinationPortId": null,
+        "RemainingTravelDays": 0,
+        "Cash": 18726426,
+        "CargoUnits": 0,
+        "free": 100000,
+        "maximum": 0,
+        "sourceStock": 0,
+        "sourceMoney": 66571,
+        "targetStock": 20000,
+        "targetMoney": 601364,
+        "tools": 18032,
+        "reserve": 2908239,
+        "Available": false,
+        "askThree": null,
+        "askFour": null,
+        "grossThree": 1140000,
+        "grossFour": 1500000,
+        "buyerCratesThroughFour": 1,
+        "millCash": 59201,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 0,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 20000,
+          "town_005": 0,
+          "town_006": 0,
+          "town_007": 0,
+          "town_008": 0
+        }
+      },
+      {
+        "Day": 103,
+        "DockedPortId": "town_004",
+        "DestinationPortId": null,
+        "RemainingTravelDays": 0,
+        "Cash": 18726426,
+        "CargoUnits": 0,
+        "free": 100000,
+        "maximum": 0,
+        "sourceStock": 0,
+        "sourceMoney": 66990,
+        "targetStock": 20000,
+        "targetMoney": 33823,
+        "tools": 18032,
+        "reserve": 2902577,
+        "Available": false,
+        "askThree": null,
+        "askFour": null,
+        "grossThree": 1140000,
+        "grossFour": 1500000,
+        "buyerCratesThroughFour": 0,
+        "millCash": 60801,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 0,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 20000,
+          "town_005": 0,
+          "town_006": 0,
+          "town_007": 0,
+          "town_008": 0
+        }
+      },
+      {
+        "Day": 109,
+        "DockedPortId": "town_004",
+        "DestinationPortId": null,
+        "RemainingTravelDays": 0,
+        "Cash": 18726426,
+        "CargoUnits": 0,
+        "free": 100000,
+        "maximum": 0,
+        "sourceStock": 0,
+        "sourceMoney": 67847,
+        "targetStock": 10000,
+        "targetMoney": 34617,
+        "tools": 18032,
+        "reserve": 2482949,
+        "Available": false,
+        "askThree": null,
+        "askFour": null,
+        "grossThree": 1170000,
+        "grossFour": 1540000,
+        "buyerCratesThroughFour": 0,
+        "millCash": 62401,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 0,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 10000,
+          "town_005": 0,
+          "town_006": 0,
+          "town_007": 0,
+          "town_008": 0
+        }
+      },
+      {
+        "Day": 112,
+        "DockedPortId": "town_004",
+        "DestinationPortId": null,
+        "RemainingTravelDays": 0,
+        "Cash": 18726426,
+        "CargoUnits": 0,
+        "free": 100000,
+        "maximum": 0,
+        "sourceStock": 0,
+        "sourceMoney": 71926,
+        "targetStock": 10000,
+        "targetMoney": 34617,
+        "tools": 18032,
+        "reserve": 2482942,
+        "Available": false,
+        "askThree": null,
+        "askFour": null,
+        "grossThree": 1170000,
+        "grossFour": 1540000,
+        "buyerCratesThroughFour": 0,
+        "millCash": 62401,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 0,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 10000,
+          "town_005": 0,
+          "town_006": 0,
+          "town_007": 0,
+          "town_008": 0
+        }
+      },
+      {
+        "Day": 116,
+        "DockedPortId": "town_004",
+        "DestinationPortId": null,
+        "RemainingTravelDays": 0,
+        "Cash": 18726426,
+        "CargoUnits": 0,
+        "free": 100000,
+        "maximum": 0,
+        "sourceStock": 0,
+        "sourceMoney": 72866,
+        "targetStock": 10000,
+        "targetMoney": 34576,
+        "tools": 18032,
+        "reserve": 2482949,
+        "Available": false,
+        "askThree": null,
+        "askFour": null,
+        "grossThree": 1170000,
+        "grossFour": 1540000,
+        "buyerCratesThroughFour": 0,
+        "millCash": 1,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 0,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 10000,
+          "town_005": 0,
+          "town_006": 0,
+          "town_007": 0,
+          "town_008": 0
+        }
+      },
+      {
+        "Day": 122,
+        "DockedPortId": "town_004",
+        "DestinationPortId": null,
+        "RemainingTravelDays": 0,
+        "Cash": 18726426,
+        "CargoUnits": 0,
+        "free": 100000,
+        "maximum": 0,
+        "sourceStock": 0,
+        "sourceMoney": 72931,
+        "targetStock": 0,
+        "targetMoney": 35369,
+        "tools": 18032,
+        "reserve": 2053060,
+        "Available": false,
+        "askThree": null,
+        "askFour": null,
+        "grossThree": 1200000,
+        "grossFour": 1580000,
+        "buyerCratesThroughFour": 0,
+        "millCash": 1,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 0,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 0,
+          "town_005": 0,
+          "town_006": 0,
+          "town_007": 0,
+          "town_008": 0
+        }
+      },
+      {
+        "Day": 128,
+        "DockedPortId": "town_004",
+        "DestinationPortId": null,
+        "RemainingTravelDays": 0,
+        "Cash": 18726426,
+        "CargoUnits": 0,
+        "free": 100000,
+        "maximum": 0,
+        "sourceStock": 0,
+        "sourceMoney": 73707,
+        "targetStock": 0,
+        "targetMoney": 35369,
+        "tools": 18032,
+        "reserve": 2053063,
+        "Available": false,
+        "askThree": null,
+        "askFour": null,
+        "grossThree": 1200000,
+        "grossFour": 1580000,
+        "buyerCratesThroughFour": 0,
+        "millCash": 1,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 0,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 0,
+          "town_005": 0,
+          "town_006": 0,
+          "town_007": 0,
+          "town_008": 0
+        }
+      },
+      {
+        "Day": 180,
+        "DockedPortId": "town_004",
+        "DestinationPortId": null,
+        "RemainingTravelDays": 0,
+        "Cash": 18726426,
+        "CargoUnits": 0,
+        "free": 100000,
+        "maximum": 0,
+        "sourceStock": 0,
+        "sourceMoney": 81615,
+        "targetStock": 0,
+        "targetMoney": 38541,
+        "tools": 18032,
+        "reserve": 2053504,
+        "Available": false,
+        "askThree": null,
+        "askFour": null,
+        "grossThree": 1200000,
+        "grossFour": 1580000,
+        "buyerCratesThroughFour": 0,
+        "millCash": 1,
+        "millLogs": 0,
+        "grossOneLog": 220000,
+        "PlanksByPort": {
+          "town_001": 0,
+          "town_002": 0,
+          "town_003": 0,
+          "town_004": 0,
+          "town_005": 0,
+          "town_006": 0,
+          "town_007": 0,
+          "town_008": 0
+        }
+      }
+    ],
+    "changes": [
+      {
+        "fromDay": 71,
+        "toDay": 72,
+        "p": "town_001",
+        "from": 44214,
+        "to": 34214,
+        "actors": [],
+        "publicWork": [],
+        "local": [
+          {
+            "kind": "Municipal",
+            "ConsumedQuantity": 10000,
+            "Payment": 0
+          }
+        ]
+      },
+      {
+        "fromDay": 71,
+        "toDay": 72,
+        "p": "town_004",
+        "from": 10000,
+        "to": 0,
+        "actors": [],
+        "publicWork": [],
+        "local": [
+          {
+            "kind": "Municipal",
+            "ConsumedQuantity": 10000,
+            "Payment": 0
+          }
+        ]
+      },
+      {
+        "fromDay": 71,
+        "toDay": 72,
+        "p": "town_006",
+        "from": 26666,
+        "to": 16666,
+        "actors": [],
+        "publicWork": [],
+        "local": [
+          {
+            "kind": "Municipal",
+            "ConsumedQuantity": 10000,
+            "Payment": 0
+          }
+        ]
+      },
+      {
+        "fromDay": 71,
+        "toDay": 72,
+        "p": "town_008",
+        "from": 20000,
+        "to": 10000,
+        "actors": [],
+        "publicWork": [],
+        "local": [
+          {
+            "kind": "Municipal",
+            "ConsumedQuantity": 10000,
+            "Payment": 0
+          }
+        ]
+      },
+      {
+        "fromDay": 83,
+        "toDay": 84,
+        "p": "town_001",
+        "from": 4214,
+        "to": 0,
+        "actors": [],
+        "publicWork": [],
+        "local": [
+          {
+            "kind": "Municipal",
+            "ConsumedQuantity": 4214,
+            "Payment": 0
+          }
+        ]
+      },
+      {
+        "fromDay": 83,
+        "toDay": 84,
+        "p": "town_006",
+        "from": 16666,
+        "to": 6666,
+        "actors": [],
+        "publicWork": [],
+        "local": [
+          {
+            "kind": "Municipal",
+            "ConsumedQuantity": 10000,
+            "Payment": 0
+          }
+        ]
+      },
+      {
+        "fromDay": 83,
+        "toDay": 84,
+        "p": "town_008",
+        "from": 10000,
+        "to": 0,
+        "actors": [],
+        "publicWork": [],
+        "local": [
+          {
+            "kind": "Municipal",
+            "ConsumedQuantity": 10000,
+            "Payment": 0
+          }
+        ]
+      },
+      {
+        "fromDay": 95,
+        "toDay": 96,
+        "p": "town_004",
+        "from": 30000,
+        "to": 20000,
+        "actors": [],
+        "publicWork": [],
+        "local": [
+          {
+            "kind": "Municipal",
+            "ConsumedQuantity": 10000,
+            "Payment": 0
+          }
+        ]
+      },
+      {
+        "fromDay": 95,
+        "toDay": 96,
+        "p": "town_006",
+        "from": 6666,
+        "to": 0,
+        "actors": [],
+        "publicWork": [],
+        "local": [
+          {
+            "kind": "Municipal",
+            "ConsumedQuantity": 6666,
+            "Payment": 0
+          }
+        ]
+      },
+      {
+        "fromDay": 107,
+        "toDay": 108,
+        "p": "town_004",
+        "from": 20000,
+        "to": 10000,
+        "actors": [],
+        "publicWork": [],
+        "local": [
+          {
+            "kind": "Municipal",
+            "ConsumedQuantity": 10000,
+            "Payment": 0
+          }
+        ]
+      },
+      {
+        "fromDay": 119,
+        "toDay": 120,
+        "p": "town_004",
+        "from": 10000,
+        "to": 0,
+        "actors": [],
+        "publicWork": [],
+        "local": [
+          {
+            "kind": "Municipal",
+            "ConsumedQuantity": 10000,
+            "Payment": 0
+          }
+        ]
+      }
+    ],
+    "detours": [
+      {
+        "port": "town_006",
+        "legs": [
+          {
+            "Day": 77,
+            "destination": "town_006",
+            "arrival": 85
+          },
+          {
+            "Day": 85,
+            "destination": "town_004",
+            "arrival": 95
+          }
+        ],
+        "purchases": [
+          {
+            "Day": 77,
+            "where": "town_001",
+            "available": 34214,
+            "amount": 30000,
+            "cost": 1037358
+          },
+          {
+            "Day": 85,
+            "where": "town_006",
+            "available": 6666,
+            "amount": 0,
+            "cost": 0
+          }
+        ],
+        "cashBeforeSale": 387730,
+        "requestedGross": 1200000,
+        "cargo": 30000,
+        "sold": 0,
+        "net": 0,
+        "planks": 0,
+        "Available": false,
+        "Payment": 2020066,
+        "canPay": false
+      },
+      {
+        "port": "town_008",
+        "legs": [
+          {
+            "Day": 77,
+            "destination": "town_008",
+            "arrival": 86
+          },
+          {
+            "Day": 86,
+            "destination": "town_004",
+            "arrival": 90
+          }
+        ],
+        "purchases": [
+          {
+            "Day": 77,
+            "where": "town_001",
+            "available": 34214,
+            "amount": 30000,
+            "cost": 1037358
+          },
+          {
+            "Day": 86,
+            "where": "town_008",
+            "available": 0,
+            "amount": 0,
+            "cost": 0
+          }
+        ],
+        "cashBeforeSale": 5180901,
+        "requestedGross": 1200000,
+        "cargo": 30000,
+        "sold": 30000,
+        "net": 1176000,
+        "planks": 30000,
+        "Available": false,
+        "Payment": 3280066,
+        "canPay": false
+      }
+    ]
+  }
+}

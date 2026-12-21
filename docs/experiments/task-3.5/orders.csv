@@ -1,0 +1,17 @@
+id,crates,reference,bid,fixture_remaining,within_opening_authority,days
+order_naval_expedition,19,651,749,126,True,14
+order_mining_settlement,21,1015,1168,207,True,35
+order_royal_coronation,12,1800,2070,380,False,60
+order_famine_relief,24,660,759,141,True,10
+order_royal_banquet,15,679,781,144,True,28
+order_merchant_guild,16,719,827,148,True,40
+order_equip_the_guard,14,1122,1291,184,False,21
+order_harbour_expansion,30,1070,1231,219,False,45
+order_hospital,17,1004,1155,195,True,35
+order_agricultural_recovery,15,441,508,92,True,21
+order_royal_uniforms,11,919,1057,168,True,30
+order_overseas_mission,9,1560,1794,331,False,60
+order_customs_office,10,892,1026,174,True,36
+order_town_administration,12,656,755,145,True,42
+order_royal_trading_house,18,1164,1339,236,False,55
+order_governor_s_residence,22,1226,1410,265,False,60

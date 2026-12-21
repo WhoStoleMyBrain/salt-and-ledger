@@ -1,0 +1,85 @@
+model,stocked,mode,Id,Day,Wage,Hired,Limit,Changes,ConsumedQuantity,Payment,food,everyday,ExtraPool,spent,Wealth
+A,False,dye_fine_garments,town_002,1,4615,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,dye_fine_garments,town_002,2,4846,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,dye_fine_garments,town_002,3,5077,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,dye_fine_garments,town_002,4,5308,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,dye_fine_garments,town_002,5,5538,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,dye_fine_garments,town_002,6,5769,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,dye_fine_garments,town_002,7,6000,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,sew_clothing,town_002,1,4615,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,sew_clothing,town_002,2,4846,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,sew_clothing,town_002,3,5077,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,sew_clothing,town_002,4,5308,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,sew_clothing,town_002,5,5538,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,sew_clothing,town_002,6,5769,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,False,sew_clothing,town_002,7,6000,923077,Input cloth,[],0,0,38400,0,0,0,2650
+A,True,dye_fine_garments,town_002,1,4615,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 60000, 'After': 58763, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 20000, 'After': 19686, 'Delta': -314}, {'GoodId': 'fine_garments', 'Before': 0, 'After': 590, 'Delta': 590}]",0,0,38400,0,0,0,2650
+A,True,dye_fine_garments,town_002,2,4846,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 58763, 'After': 57526, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 19686, 'After': 19372, 'Delta': -314}, {'GoodId': 'fine_garments', 'Before': 590, 'After': 1181, 'Delta': 591}]",0,0,38400,0,0,0,2650
+A,True,dye_fine_garments,town_002,3,5077,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 57526, 'After': 56289, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 19372, 'After': 19058, 'Delta': -314}, {'GoodId': 'fine_garments', 'Before': 1181, 'After': 1772, 'Delta': 591}]",0,0,38400,0,0,0,2650
+A,True,dye_fine_garments,town_002,4,5308,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 56289, 'After': 55052, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 19058, 'After': 18744, 'Delta': -314}, {'GoodId': 'fine_garments', 'Before': 1772, 'After': 2363, 'Delta': 591}]",0,0,38400,0,0,0,2650
+A,True,dye_fine_garments,town_002,5,5538,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 55052, 'After': 53815, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 18744, 'After': 18430, 'Delta': -314}, {'GoodId': 'fine_garments', 'Before': 2363, 'After': 2953, 'Delta': 590}]",0,0,38400,0,0,0,2650
+A,True,dye_fine_garments,town_002,6,5769,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 53815, 'After': 52578, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 18430, 'After': 18116, 'Delta': -314}, {'GoodId': 'fine_garments', 'Before': 2953, 'After': 3544, 'Delta': 591}]",0,0,38400,0,0,0,2650
+A,True,dye_fine_garments,town_002,7,6000,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 52578, 'After': 51341, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 18116, 'After': 17803, 'Delta': -313}, {'GoodId': 'fine_garments', 'Before': 3544, 'After': 4135, 'Delta': 591}]",0,0,38400,0,0,0,2650
+A,True,sew_clothing,town_002,1,4615,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 60000, 'After': 58726, 'Delta': -1274}, {'GoodId': 'clothing', 'Before': 0, 'After': 923, 'Delta': 923}]",365,32485,38400,9520,8419916,76645,2650
+A,True,sew_clothing,town_002,2,4846,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 58726, 'After': 57452, 'Delta': -1274}, {'GoodId': 'clothing', 'Before': 558, 'After': 1481, 'Delta': 923}]",366,32574,38400,9605,8366098,76645,2650
+A,True,sew_clothing,town_002,3,5077,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 57452, 'After': 56178, 'Delta': -1274}, {'GoodId': 'clothing', 'Before': 1115, 'After': 2038, 'Delta': 923}]",365,32351,38400,9605,8315393,76649,2650
+A,True,sew_clothing,town_002,4,5308,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 56178, 'After': 54904, 'Delta': -1274}, {'GoodId': 'clothing', 'Before': 1673, 'After': 2596, 'Delta': 923}]",366,32208,38400,9605,8267684,76403,2650
+A,True,sew_clothing,town_002,5,5538,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 54904, 'After': 53630, 'Delta': -1274}, {'GoodId': 'clothing', 'Before': 2230, 'After': 3153, 'Delta': 923}]",366,32208,38400,9605,8223221,76392,2650
+A,True,sew_clothing,town_002,6,5769,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 53630, 'After': 52356, 'Delta': -1274}, {'GoodId': 'clothing', 'Before': 2787, 'After': 3710, 'Delta': 923}]",365,32120,38400,9605,8181769,76418,2650
+A,True,sew_clothing,town_002,7,6000,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 52356, 'After': 51083, 'Delta': -1273}, {'GoodId': 'clothing', 'Before': 3345, 'After': 4268, 'Delta': 923}]",366,31842,38400,9605,8143404,76139,2650
+B,False,dye_fine_garments,town_002,1,4615,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,dye_fine_garments,town_002,2,4846,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,dye_fine_garments,town_002,3,5077,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,dye_fine_garments,town_002,4,5308,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,dye_fine_garments,town_002,5,5538,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,dye_fine_garments,town_002,6,5769,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,dye_fine_garments,town_002,7,6000,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,sew_clothing,town_002,1,4615,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,sew_clothing,town_002,2,4846,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,sew_clothing,town_002,3,5077,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,sew_clothing,town_002,4,5308,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,sew_clothing,town_002,5,5538,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,sew_clothing,town_002,6,5769,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,False,sew_clothing,town_002,7,6000,923077,Input cloth,[],0,0,38400,0,0,0,2650
+B,True,dye_fine_garments,town_002,1,4615,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 60000, 'After': 58763, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 20000, 'After': 19686, 'Delta': -314}, {'GoodId': 'fine_garments', 'Before': 0, 'After': 590, 'Delta': 590}]",0,0,38400,0,0,0,2650
+B,True,dye_fine_garments,town_002,2,4846,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 58763, 'After': 57526, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 19686, 'After': 19372, 'Delta': -314}, {'GoodId': 'fine_garments', 'Before': 590, 'After': 1181, 'Delta': 591}]",0,0,38400,0,0,0,2650
+B,True,dye_fine_garments,town_002,3,5077,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 57526, 'After': 56289, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 19372, 'After': 19058, 'Delta': -314}, {'GoodId': 'fine_garments', 'Before': 1181, 'After': 1772, 'Delta': 591}]",0,0,38400,0,0,0,2650
+B,True,dye_fine_garments,town_002,4,5308,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 56289, 'After': 55052, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 19058, 'After': 18744, 'Delta': -314}, {'GoodId': 'fine_garments', 'Before': 1772, 'After': 2363, 'Delta': 591}]",0,0,38400,0,0,0,2650
+B,True,dye_fine_garments,town_002,5,5538,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 55052, 'After': 53815, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 18744, 'After': 18430, 'Delta': -314}, {'GoodId': 'fine_garments', 'Before': 2363, 'After': 2953, 'Delta': 590}]",0,0,38400,0,0,0,2650
+B,True,dye_fine_garments,town_002,6,5769,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 53815, 'After': 52578, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 18430, 'After': 18116, 'Delta': -314}, {'GoodId': 'fine_garments', 'Before': 2953, 'After': 3544, 'Delta': 591}]",0,0,38400,0,0,0,2650
+B,True,dye_fine_garments,town_002,7,6000,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 52578, 'After': 51341, 'Delta': -1237}, {'GoodId': 'dyes', 'Before': 18116, 'After': 17803, 'Delta': -313}, {'GoodId': 'fine_garments', 'Before': 3544, 'After': 4135, 'Delta': 591}]",0,0,38400,0,0,0,2650
+B,True,sew_clothing,town_002,1,4615,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 60000, 'After': 58726, 'Delta': -1274}, {'GoodId': 'clothing', 'Before': 0, 'After': 923, 'Delta': 923}]",365,32485,38400,9520,8419916,76645,2650
+B,True,sew_clothing,town_002,2,4846,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 58726, 'After': 57452, 'Delta': -1274}, {'GoodId': 'clothing', 'Before': 558, 'After': 1481, 'Delta': 923}]",366,32574,38400,9605,8366098,76645,2650
+B,True,sew_clothing,town_002,3,5077,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 57452, 'After': 56178, 'Delta': -1274}, {'GoodId': 'clothing', 'Before': 1115, 'After': 2038, 'Delta': 923}]",365,32351,38400,9605,8315393,76649,2650
+B,True,sew_clothing,town_002,4,5308,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 56178, 'After': 54904, 'Delta': -1274}, {'GoodId': 'clothing', 'Before': 1673, 'After': 2596, 'Delta': 923}]",366,32208,38400,9605,8267684,76403,2650
+B,True,sew_clothing,town_002,5,5538,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 54904, 'After': 53630, 'Delta': -1274}, {'GoodId': 'clothing', 'Before': 2230, 'After': 3153, 'Delta': 923}]",366,32208,38400,9605,8223221,76392,2650
+B,True,sew_clothing,town_002,6,5769,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 53630, 'After': 52356, 'Delta': -1274}, {'GoodId': 'clothing', 'Before': 2787, 'After': 3710, 'Delta': 923}]",365,32120,38400,9605,8181769,76418,2650
+B,True,sew_clothing,town_002,7,6000,923077,Staff or rate,"[{'GoodId': 'cloth', 'Before': 52356, 'After': 51083, 'Delta': -1273}, {'GoodId': 'clothing', 'Before': 3345, 'After': 4268, 'Delta': 923}]",366,31842,38400,9605,8143404,76139,2650
+C,False,dye_fine_garments,town_002,1,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,dye_fine_garments,town_002,2,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,dye_fine_garments,town_002,3,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,dye_fine_garments,town_002,4,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,dye_fine_garments,town_002,5,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,dye_fine_garments,town_002,6,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,dye_fine_garments,town_002,7,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,sew_clothing,town_002,1,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,sew_clothing,town_002,2,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,sew_clothing,town_002,3,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,sew_clothing,town_002,4,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,sew_clothing,town_002,5,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,sew_clothing,town_002,6,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,False,sew_clothing,town_002,7,0,0,Input cloth,[],0,0,38400,0,0,0,2650
+C,True,dye_fine_garments,town_002,1,0,0,No current demand,[],0,0,38400,0,0,0,2650
+C,True,dye_fine_garments,town_002,2,0,0,No current demand,[],0,0,38400,0,0,0,2650
+C,True,dye_fine_garments,town_002,3,0,0,No current demand,[],0,0,38400,0,0,0,2650
+C,True,dye_fine_garments,town_002,4,0,0,No current demand,[],0,0,38400,0,0,0,2650
+C,True,dye_fine_garments,town_002,5,0,0,No current demand,[],0,0,38400,0,0,0,2650
+C,True,dye_fine_garments,town_002,6,0,0,No current demand,[],0,0,38400,0,0,0,2650
+C,True,dye_fine_garments,town_002,7,0,0,No current demand,[],0,0,38400,0,0,0,2650
+C,True,sew_clothing,town_002,1,25000,5000000,None,"[{'GoodId': 'cloth', 'Before': 60000, 'After': 53100, 'Delta': -6900}, {'GoodId': 'clothing', 'Before': 0, 'After': 5000, 'Delta': 5000}]",365,31755,38400,9520,8385140,76139,2650
+C,True,sew_clothing,town_002,2,23750,5000000,None,"[{'GoodId': 'cloth', 'Before': 53100, 'After': 46200, 'Delta': -6900}, {'GoodId': 'clothing', 'Before': 4635, 'After': 9635, 'Delta': 5000}]",366,30998,38400,9605,8293142,75633,2650
+C,True,sew_clothing,town_002,3,22500,5000000,None,"[{'GoodId': 'cloth', 'Before': 46200, 'After': 39300, 'Delta': -6900}, {'GoodId': 'clothing', 'Before': 9269, 'After': 14269, 'Delta': 5000}]",365,29930,38400,9605,8200627,74906,2650
+C,True,sew_clothing,town_002,4,21250,5000000,None,"[{'GoodId': 'cloth', 'Before': 39300, 'After': 32400, 'Delta': -6900}, {'GoodId': 'clothing', 'Before': 13904, 'After': 18904, 'Delta': 5000}]",366,29280,38400,9605,8107815,74379,2650
+C,True,sew_clothing,town_002,5,20000,5000000,None,"[{'GoodId': 'cloth', 'Before': 32400, 'After': 25500, 'Delta': -6900}, {'GoodId': 'clothing', 'Before': 18538, 'After': 23538, 'Delta': 5000}]",366,28182,38400,9605,8042619,73609,2650
+C,True,sew_clothing,town_002,6,21250,5000000,None,"[{'GoodId': 'cloth', 'Before': 25500, 'After': 18600, 'Delta': -6900}, {'GoodId': 'clothing', 'Before': 23172, 'After': 28172, 'Delta': 5000}]",365,27375,38400,9605,7951669,73142,2650
+C,True,sew_clothing,town_002,7,20000,5000000,None,"[{'GoodId': 'cloth', 'Before': 18600, 'After': 11700, 'Delta': -6900}, {'GoodId': 'clothing', 'Before': 27807, 'After': 32807, 'Delta': 5000}]",366,26352,38400,9605,7860275,72344,2650

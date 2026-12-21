@@ -1,0 +1,1712 @@
+{
+  "raw": {
+    "contract": {
+      "Version": 1,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "765976C25725E63B12A7DC028F0104246DA4A13DC55D212E4BAC014D7D029C03",
+        "7FEC7AAA758BC731CC3DE44170251D3A25EDCD0BC0E75D74BB928D60AAA09142"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": false,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "key": "B266B49EA91047AE8B1583495BC4952738BEA0D935A7E7871AB19B0EF7CF4F28",
+    "Command": [
+      "--suite",
+      "baseline",
+      "--seeds",
+      "-734282136,-42,42,99,1,2,3,4,5,6,48",
+      "--days",
+      "720",
+      "--workers",
+      "5",
+      "--out",
+      "work/35a/raw"
+    ],
+    "SDK": "10.0.402",
+    "SourceDiff": "68270E1E1B1B76A3E1F7D7BDA18A9130982499A8ED09A085C36B50EC28B99999",
+    "Platform": "Microsoft Windows NT 10.0.26300.0",
+    "Runtime": "10.0.13",
+    "Cases": [
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 48,
+        "Profile": "full",
+        "Policy": "neutral"
+      }
+    ],
+    "Performance": {
+      "completed": 11,
+      "failures": 0,
+      "degree": 5,
+      "Seconds": 101.6452428,
+      "CpuSeconds": 192.921875,
+      "PeakWorkingSet64": 283615232
+    },
+    "digest": "1edf3dab4419ea0008fde43dd37a09bf2fc1ab22e933326cc7be12f90ff3ca7c"
+  },
+  "control": {
+    "contract": {
+      "Version": 1,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "765976C25725E63B12A7DC028F0104246DA4A13DC55D212E4BAC014D7D029C03",
+        "5639AA0090798BE2F234C29D90FB88CDBAAEDB571B68C18DABA0FE1B924E5E77"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": false,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "key": "648997E729C365962559A4489461CAC145AA7EF3D7C4E3B42C2365E1DCABACC5",
+    "Command": [
+      "--suite",
+      "baseline",
+      "--seeds",
+      "-734282136,-42,42,99,1,2,3,4,5,6,48",
+      "--days",
+      "720",
+      "--workers",
+      "5",
+      "--out",
+      "work/35a/control"
+    ],
+    "SDK": "10.0.402",
+    "SourceDiff": "956E0AC82BBBB9E162BEDD2585588202B9EF402B9C8281B89A9A87E9C5096D90",
+    "Platform": "Microsoft Windows NT 10.0.26300.0",
+    "Runtime": "10.0.13",
+    "Cases": [
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 48,
+        "Profile": "full",
+        "Policy": "neutral"
+      }
+    ],
+    "Performance": {
+      "completed": 11,
+      "failures": 0,
+      "degree": 5,
+      "Seconds": 94.9139385,
+      "CpuSeconds": 202.4375,
+      "PeakWorkingSet64": 282251264
+    },
+    "digest": "378b7389b3a0ff155b0c405d07b585ee96a9d3acb34be24d6128c54cfd66c574"
+  },
+  "fix": {
+    "contract": {
+      "Version": 1,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "883729B61ACC37CDCB4200D10736115CD6E0CE6235BEAABBC61A49D95EFDD262",
+        "64C06721FA48E0493F4D9B45127172743B66633E6453AD96479BFA3ACF257761"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": false,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "key": "B6C9E44491FFFF4453D8B1A7F2C7E1CF1A5CE73418C4EB36150A4A604113DFE0",
+    "Command": [
+      "--suite",
+      "baseline",
+      "--seeds",
+      "-734282136,-42,42,99,1,2,3,4,5,6,48",
+      "--days",
+      "720",
+      "--workers",
+      "5",
+      "--out",
+      "work/35a/fix"
+    ],
+    "SDK": "10.0.402",
+    "SourceDiff": "C2E08BB86E90156B21E50D827C3A47C8775FDDA15AC172E694191E281D6BC9BB",
+    "Platform": "Microsoft Windows NT 10.0.26300.0",
+    "Runtime": "10.0.13",
+    "Cases": [
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 48,
+        "Profile": "full",
+        "Policy": "neutral"
+      }
+    ],
+    "Performance": {
+      "completed": 11,
+      "failures": 0,
+      "degree": 5,
+      "Seconds": 170.4219137,
+      "CpuSeconds": 252.140625,
+      "PeakWorkingSet64": 275841024
+    },
+    "digest": "096c67a32a87ec77cd6354e27af75eacb072f7933d7e4bc3268e5e65ce498120"
+  },
+  "plan": {
+    "contract": {
+      "Version": 2,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+        "0DB8413744370D88D1DBBDD4B84955AB6D3458DCF6E68E51F8DDADA4FCD656EF"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": false,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "key": "D7B98B9B97E331AD2CE93A5EE7F0455DEBEC6F6E2FAACC51020A1BA454239152",
+    "Command": [
+      "--suite",
+      "baseline",
+      "--seeds",
+      "-734282136,-42,42,99,1,2,3,4,5,6,48",
+      "--days",
+      "720",
+      "--workers",
+      "5",
+      "--out",
+      "work/35a/plan"
+    ],
+    "SDK": "10.0.402",
+    "SourceDiff": "7113A72326BDF30CFD2CD4C93D091335B95EDD035299F3DFD203556D7E493EAC",
+    "Platform": "Microsoft Windows NT 10.0.26300.0",
+    "Runtime": "10.0.13",
+    "Cases": [
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 48,
+        "Profile": "full",
+        "Policy": "neutral"
+      }
+    ],
+    "Performance": {
+      "completed": 11,
+      "failures": 0,
+      "degree": 5,
+      "Seconds": 236.9104951,
+      "CpuSeconds": 249.21875,
+      "PeakWorkingSet64": 300314624
+    },
+    "digest": "92f21d664261cbc153611009e98cd2cafbf44f1acb7d4aca7de264f33e0a3a5b"
+  },
+  "access": {
+    "contract": {
+      "Version": 2,
+      "research": true,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+        "40069B6A9CF810E8171558DB6E5F242F504F2154A9E967C2C2D906CC96BA75D5"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": false,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "key": "B7F849C3400089EC97C185085832952CC4BAC986FE9999CEEF2407DBC7B5BB85",
+    "Command": [
+      "--suite",
+      "access",
+      "--days",
+      "720",
+      "--workers",
+      "4",
+      "--out",
+      "work/35a/measured/access"
+    ],
+    "SDK": "10.0.402",
+    "SourceDiff": "7113A72326BDF30CFD2CD4C93D091335B95EDD035299F3DFD203556D7E493EAC",
+    "Platform": "Microsoft Windows NT 10.0.26300.0",
+    "Runtime": "10.0.13",
+    "Cases": [
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "local"
+      },
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "deficit"
+      },
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "fullbill"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "local"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "deficit"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "fullbill"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "local"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "deficit"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "fullbill"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "local"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "deficit"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "fullbill"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "local"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "deficit"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "fullbill"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "local"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "deficit"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "fullbill"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "local"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "deficit"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "fullbill"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "local"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "deficit"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "fullbill"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "local"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "deficit"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "fullbill"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "local"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "deficit"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "fullbill"
+      }
+    ],
+    "Performance": {
+      "completed": 30,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 564.8202166,
+      "CpuSeconds": 531.40625,
+      "PeakWorkingSet64": 269557760
+    },
+    "digest": "5d7878c615c98e8f85939d7df99f2dfa1d9b058a0f0d5ae6b795ad71cead9890"
+  },
+  "legacy": {
+    "contract": {
+      "Version": 2,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+        "0DB8413744370D88D1DBBDD4B84955AB6D3458DCF6E68E51F8DDADA4FCD656EF"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": false,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "key": "D7B98B9B97E331AD2CE93A5EE7F0455DEBEC6F6E2FAACC51020A1BA454239152",
+    "Command": [
+      "--suite",
+      "legacy",
+      "--days",
+      "720",
+      "--workers",
+      "5",
+      "--out",
+      "work/35a/legacy"
+    ],
+    "SDK": "10.0.402",
+    "SourceDiff": "7113A72326BDF30CFD2CD4C93D091335B95EDD035299F3DFD203556D7E493EAC",
+    "Platform": "Microsoft Windows NT 10.0.26300.0",
+    "Runtime": "10.0.13",
+    "Cases": [
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "value"
+      }
+    ],
+    "Performance": {
+      "completed": 30,
+      "failures": 0,
+      "degree": 5,
+      "Seconds": 583.9883854,
+      "CpuSeconds": 557.84375,
+      "PeakWorkingSet64": 315518976
+    },
+    "digest": "f27591f598a5d97840350acee90c2953967340058f7988d0a38538235e7c8d98"
+  },
+  "confirmation": {
+    "contract": {
+      "Version": 2,
+      "research": true,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+        "40069B6A9CF810E8171558DB6E5F242F504F2154A9E967C2C2D906CC96BA75D5"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": false,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "key": "B7F849C3400089EC97C185085832952CC4BAC986FE9999CEEF2407DBC7B5BB85",
+    "Command": [
+      "--suite",
+      "all",
+      "--research",
+      "--days",
+      "720",
+      "--workers",
+      "5",
+      "--out",
+      "work/35a/confirmation"
+    ],
+    "SDK": "10.0.402",
+    "SourceDiff": "7113A72326BDF30CFD2CD4C93D091335B95EDD035299F3DFD203556D7E493EAC",
+    "Platform": "Microsoft Windows NT 10.0.26300.0",
+    "Runtime": "10.0.13",
+    "Cases": [
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": -734282136,
+        "Profile": "core",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "merchant"
+      },
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": -734282136,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": -42,
+        "Profile": "core",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "merchant"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": -42,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 42,
+        "Profile": "core",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "merchant"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 99,
+        "Profile": "core",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "merchant"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 99,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 1,
+        "Profile": "core",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "merchant"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 1,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 2,
+        "Profile": "core",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "merchant"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 2,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 3,
+        "Profile": "core",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "merchant"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 3,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 4,
+        "Profile": "core",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "merchant"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 4,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 5,
+        "Profile": "core",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "merchant"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 5,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 6,
+        "Profile": "core",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "merchant"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "specialist"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "integrated"
+      },
+      {
+        "Seed": 6,
+        "Profile": "full",
+        "Policy": "value"
+      },
+      {
+        "Seed": 7,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 8,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 9,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 10,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 11,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 12,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 13,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 14,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 15,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 16,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 17,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 18,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 19,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 20,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 21,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 22,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 23,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 24,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 25,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 26,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 27,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 28,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 29,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 30,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 31,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 32,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 33,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 34,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 35,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 36,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 37,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 38,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 39,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 40,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 41,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 43,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 44,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 45,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 46,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 47,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 48,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 49,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 50,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 51,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 52,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 53,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 54,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 55,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 56,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 57,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 58,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 59,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 60,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 61,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 62,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 63,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 64,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 65,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 66,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 67,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 68,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 69,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 70,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 71,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 72,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 73,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 74,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 75,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 76,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 77,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 78,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 79,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 80,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 81,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 82,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 83,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 84,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 85,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 86,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 87,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 88,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 89,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 90,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 91,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 92,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 93,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 94,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 95,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 96,
+        "Profile": "full",
+        "Policy": "neutral"
+      },
+      {
+        "Seed": 97,
+        "Profile": "full",
+        "Policy": "neutral"
+      }
+    ],
+    "Performance": {
+      "completed": 150,
+      "failures": 0,
+      "degree": 5,
+      "Seconds": 2057.6612764,
+      "CpuSeconds": 2496.390625,
+      "PeakWorkingSet64": 341135360
+    },
+    "digest": "f05ac415342ba15959e3dd8255c805b65186719a50303b3e699be7ec354a7a7e"
+  }
+}

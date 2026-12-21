@@ -1,0 +1,816 @@
+{
+  "seed": 6,
+  "contract": {
+    "Version": 2,
+    "research": false,
+    "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+    "binaries": [
+      "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+      "40069B6A9CF810E8171558DB6E5F242F504F2154A9E967C2C2D906CC96BA75D5"
+    ],
+    "charter": "merchant_company",
+    "difficulty": 0,
+    "pricing": 0,
+    "days": 14,
+    "Trace": 1,
+    "Replay": true,
+    "Shards": 1,
+    "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+    "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+    "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+    "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+    "Checkpoints": [
+      7,
+      30,
+      60,
+      90,
+      140,
+      180,
+      360,
+      365,
+      500,
+      540,
+      660,
+      720
+    ]
+  },
+  "initial": "21F98E9ADFCEED83491700E2DCFC56B8C9F07205DB79BDB50B199A2AB197582C",
+  "final": "6FD255E8BA99EA1C220FF6ABCD92E56B0EE2C19107B954DFD783D2CF928CD665",
+  "trace": [
+    {
+      "day": 1,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 0,
+              "After": 7500,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 0,
+              "After": 7173,
+              "Delta": 7173
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 2,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 7500,
+              "After": 15000,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 7173,
+              "After": 14347,
+              "Delta": 7174
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 3,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 15000,
+              "After": 22500,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 14347,
+              "After": 21521,
+              "Delta": 7174
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 4,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 22500,
+              "After": 30000,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 21521,
+              "After": 28695,
+              "Delta": 7174
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 5,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 30000,
+              "After": 37500,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 28695,
+              "After": 35869,
+              "Delta": 7174
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 6,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 37500,
+              "After": 45000,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 35869,
+              "After": 43043,
+              "Delta": 7174
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 7,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 45000,
+              "After": 52500,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 43043,
+              "After": 50217,
+              "Delta": 7174
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 8,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 52500,
+              "After": 60000,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 50217,
+              "After": 57391,
+              "Delta": 7174
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 9,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 60000,
+              "After": 67500,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 57391,
+              "After": 64565,
+              "Delta": 7174
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 10,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 67500,
+              "After": 75000,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 64565,
+              "After": 71739,
+              "Delta": 7174
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 11,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 75000,
+              "After": 82500,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 71739,
+              "After": 78912,
+              "Delta": 7173
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 12,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 52500,
+              "After": 60000,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 78912,
+              "After": 86086,
+              "Delta": 7174
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 13,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 60000,
+              "After": 67500,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 86086,
+              "After": 93260,
+              "Delta": 7174
+            }
+          ]
+        }
+      ],
+      "consumption": []
+    },
+    {
+      "day": 14,
+      "production": [
+        {
+          "PortId": "town_001",
+          "FacilityId": "town_001_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 3,
+          "Changes": []
+        },
+        {
+          "PortId": "town_003",
+          "FacilityId": "town_003_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 67500,
+              "After": 75000,
+              "Delta": 7500
+            }
+          ]
+        },
+        {
+          "PortId": "town_007",
+          "FacilityId": "town_007_throw_pottery",
+          "RecipeId": "throw_pottery",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 30000,
+              "After": 22103,
+              "Delta": -7897
+            },
+            {
+              "GoodId": "logs",
+              "Before": 180000,
+              "After": 177700,
+              "Delta": -2300
+            },
+            {
+              "GoodId": "pottery",
+              "Before": 0,
+              "After": 6133,
+              "Delta": 6133
+            }
+          ]
+        },
+        {
+          "PortId": "town_010",
+          "FacilityId": "town_010_dig_clay",
+          "RecipeId": "dig_clay",
+          "Outcome": 2,
+          "Changes": [
+            {
+              "GoodId": "clay",
+              "Before": 93260,
+              "After": 100434,
+              "Delta": 7174
+            }
+          ]
+        }
+      ],
+      "consumption": [
+        {
+          "PortId": "town_007",
+          "RuleId": "town_007_retail_pottery",
+          "GoodId": "pottery",
+          "RequestedQuantity": 1958,
+          "ConsumedQuantity": 1958,
+          "UnmetQuantity": 0,
+          "Kind": 1,
+          "Payment": 70757,
+          "UnmetStock": 0,
+          "UnmetAffordability": 0
+        }
+      ]
+    }
+  ],
+  "ledger": {
+    "clay": {
+      "Opening": 0,
+      "Market": 197537,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 205434,
+      "Private": 0,
+      "Extracted": 205434,
+      "Input": 7897,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 0,
+      "HouseholdPaid": 0,
+      "Bought": 30000,
+      "Sold": 30000,
+      "BuyCash": 215000,
+      "SellCash": 350000,
+      "EmptyPortDays": 125,
+      "BidSum": 1451,
+      "BidCount": 154,
+      "BidSpread": 89
+    },
+    "logs": {
+      "Opening": 1423000,
+      "Market": 1438477,
+      "Pool": 994,
+      "Cargo": 0,
+      "Public": 180486,
+      "Private": 0,
+      "Extracted": 180486,
+      "Input": 164015,
+      "Boost": 0,
+      "Household": 0,
+      "Municipal": 0,
+      "Construction": 0,
+      "HouseholdPaid": 0,
+      "Bought": 5082,
+      "Sold": 0,
+      "BuyCash": 114336,
+      "SellCash": 0,
+      "EmptyPortDays": 0,
+      "BidSum": 2390,
+      "BidCount": 154,
+      "BidSpread": 148
+    },
+    "pottery": {
+      "Opening": 0,
+      "Market": 4175,
+      "Pool": 0,
+      "Cargo": 0,
+      "Public": 6133,
+      "Private": 0,
+      "Extracted": 0,
+      "Input": 0,
+      "Boost": 0,
+      "Household": 1958,
+      "Municipal": 0,
+      "Construction": 0,
+      "HouseholdPaid": 70757,
+      "Bought": 0,
+      "Sold": 0,
+      "BuyCash": 0,
+      "SellCash": 0,
+      "EmptyPortDays": 153,
+      "BidSum": 6888,
+      "BidCount": 154,
+      "BidSpread": 210
+    }
+  }
+}

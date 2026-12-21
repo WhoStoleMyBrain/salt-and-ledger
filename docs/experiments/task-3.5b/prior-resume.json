@@ -1,0 +1,36 @@
+{
+  "original": [
+    "--suite",
+    "baseline",
+    "--model",
+    "C",
+    "--seed",
+    "42",
+    "--days",
+    "30",
+    "--trace",
+    "1",
+    "--replay",
+    "--workers",
+    "1",
+    "--out",
+    "work/35b/panel/pilot-C"
+  ],
+  "sha256": "416e9e670c548e2569914381b07ec229240640038466c15e90c05e8b26f96b7d",
+  "same_inputs": {
+    "completed": 1,
+    "failures": 0,
+    "degree": 1,
+    "Seconds": 1.0085083,
+    "CpuSeconds": 0.484375,
+    "PeakWorkingSet64": 87994368
+  },
+  "changed_model_B": {
+    "exit": 1,
+    "reason": "dotnet : Verification failed: System.InvalidOperationException: Resume requires the original build, settings and  ordered cases. Use a separate output directory."
+  },
+  "changed_seed_43": {
+    "exit": 1,
+    "reason": "dotnet : Verification failed: System.InvalidOperationException: Resume requires the original build, settings and  ordered cases. Use a separate output directory."
+  }
+}

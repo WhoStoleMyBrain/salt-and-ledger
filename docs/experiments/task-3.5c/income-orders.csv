@@ -1,0 +1,1062 @@
+arm,seed,first,last,reason,quantity
+C0,-734282136,1,60,NPC accepted,770000
+C0,-734282136,1,60,NPC Demand,200000
+C0,-734282136,1,60,NPC Remaining local demand,30000
+C0,-734282136,61,180,NPC accepted,1740000
+C0,-734282136,61,180,NPC Demand,110000
+C0,-734282136,61,180,NPC Remaining local demand,50000
+C0,-734282136,61,180,Store accepted,12000
+C0,-734282136,181,360,NPC accepted,2280000
+C0,-734282136,181,360,NPC Demand,50000
+C0,-734282136,181,360,NPC Remaining local demand,100000
+C0,-734282136,181,360,NPC Marginal or FIFO limit,10000
+C0,-734282136,181,360,NPC PriceLimit,10000
+C0,-734282136,361,540,NPC accepted,2100000
+C0,-734282136,361,540,NPC Demand,130000
+C0,-734282136,361,540,NPC Remaining local demand,90000
+C0,-734282136,541,720,NPC accepted,1510000
+C0,-734282136,541,720,NPC Demand,140000
+C0,-734282136,541,720,NPC Remaining local demand,30000
+C0,-734282136,661,720,NPC accepted,480000
+C0,-734282136,661,720,NPC Demand,40000
+C0,-734282136,661,720,NPC Remaining local demand,10000
+C0,-734282136,1,720,NPC accepted,8400000
+C0,-734282136,1,720,NPC Demand,630000
+C0,-734282136,1,720,NPC Remaining local demand,300000
+C0,-734282136,1,720,Store accepted,12000
+C0,-734282136,1,720,NPC Marginal or FIFO limit,10000
+C0,-734282136,1,720,NPC PriceLimit,10000
+C0,-42,1,60,NPC accepted,230000
+C0,-42,1,60,Store accepted,26923
+C0,-42,61,180,NPC accepted,610000
+C0,-42,61,180,Store accepted,23077
+C0,-42,61,180,NPC Demand,40000
+C0,-42,61,180,NPC Remaining local demand,10000
+C0,-42,181,360,NPC accepted,190000
+C0,-42,181,360,Store accepted,5031
+C0,-42,361,540,NPC accepted,520000
+C0,-42,361,540,Store accepted,6969
+C0,-42,541,720,NPC accepted,360000
+C0,-42,541,720,NPC Demand,10000
+C0,-42,661,720,NPC accepted,80000
+C0,-42,661,720,NPC Demand,10000
+C0,-42,1,720,NPC accepted,1910000
+C0,-42,1,720,Store accepted,62000
+C0,-42,1,720,NPC Demand,50000
+C0,-42,1,720,NPC Remaining local demand,10000
+C0,42,1,60,NPC accepted,320000
+C0,42,1,60,NPC Remaining local demand,10000
+C0,42,1,60,NPC Demand,10000
+C0,42,61,180,NPC accepted,1070000
+C0,42,61,180,NPC Remaining local demand,20000
+C0,42,61,180,NPC Demand,40000
+C0,42,181,360,NPC accepted,1220000
+C0,42,181,360,NPC Remaining local demand,10000
+C0,42,181,360,NPC Demand,20000
+C0,42,361,540,NPC accepted,1080000
+C0,42,361,540,NPC Remaining local demand,10000
+C0,42,541,720,NPC accepted,1630000
+C0,42,541,720,NPC Remaining local demand,10000
+C0,42,541,720,NPC Demand,30000
+C0,42,661,720,NPC accepted,640000
+C0,42,1,720,NPC accepted,5320000
+C0,42,1,720,NPC Remaining local demand,60000
+C0,42,1,720,NPC Demand,100000
+C0,99,1,60,NPC accepted,440000
+C0,99,1,60,NPC Remaining local demand,40000
+C0,99,1,60,NPC Demand,100000
+C0,99,61,180,NPC accepted,1050000
+C0,99,61,180,NPC Remaining local demand,40000
+C0,99,61,180,NPC Demand,180000
+C0,99,61,180,Store accepted,38880
+C0,99,181,360,NPC accepted,1920000
+C0,99,181,360,NPC Remaining local demand,60000
+C0,99,181,360,NPC Demand,170000
+C0,99,181,360,Store accepted,212560
+C0,99,361,540,NPC accepted,1480000
+C0,99,361,540,NPC Remaining local demand,30000
+C0,99,361,540,NPC Demand,190000
+C0,99,361,540,Store accepted,18000
+C0,99,541,720,NPC accepted,1410000
+C0,99,541,720,NPC Demand,60000
+C0,99,661,720,NPC accepted,390000
+C0,99,1,720,NPC accepted,6300000
+C0,99,1,720,NPC Remaining local demand,170000
+C0,99,1,720,NPC Demand,700000
+C0,99,1,720,Store accepted,269440
+C0,1,1,60,NPC accepted,420000
+C0,1,1,60,NPC Remaining local demand,10000
+C0,1,1,60,NPC Demand,50000
+C0,1,61,180,NPC accepted,1160000
+C0,1,61,180,NPC Remaining local demand,30000
+C0,1,61,180,NPC Demand,150000
+C0,1,61,180,Store accepted,12000
+C0,1,181,360,NPC accepted,1690000
+C0,1,181,360,NPC Remaining local demand,30000
+C0,1,181,360,NPC Demand,310000
+C0,1,361,540,NPC accepted,1960000
+C0,1,361,540,NPC Remaining local demand,60000
+C0,1,361,540,NPC Demand,170000
+C0,1,541,720,NPC accepted,2050000
+C0,1,541,720,NPC Remaining local demand,30000
+C0,1,541,720,NPC Demand,60000
+C0,1,661,720,NPC accepted,760000
+C0,1,661,720,NPC Remaining local demand,30000
+C0,1,661,720,NPC Demand,30000
+C0,1,1,720,NPC accepted,7280000
+C0,1,1,720,NPC Remaining local demand,160000
+C0,1,1,720,NPC Demand,740000
+C0,1,1,720,Store accepted,12000
+C0,2,1,60,NPC accepted,350000
+C0,2,1,60,NPC Remaining local demand,40000
+C0,2,1,60,NPC Demand,40000
+C0,2,61,180,NPC accepted,1330000
+C0,2,61,180,NPC Remaining local demand,60000
+C0,2,61,180,NPC Demand,60000
+C0,2,61,180,Store accepted,92960
+C0,2,181,360,NPC accepted,2280000
+C0,2,181,360,NPC Remaining local demand,10000
+C0,2,181,360,NPC Demand,50000
+C0,2,181,360,Store accepted,69200
+C0,2,181,360,NPC Marginal or FIFO limit,10000
+C0,2,361,540,NPC accepted,1930000
+C0,2,361,540,NPC Remaining local demand,20000
+C0,2,361,540,NPC Demand,30000
+C0,2,541,720,NPC accepted,1680000
+C0,2,541,720,NPC Remaining local demand,10000
+C0,2,541,720,NPC Demand,30000
+C0,2,661,720,NPC accepted,630000
+C0,2,1,720,NPC accepted,7570000
+C0,2,1,720,NPC Remaining local demand,140000
+C0,2,1,720,NPC Demand,210000
+C0,2,1,720,Store accepted,162160
+C0,2,1,720,NPC Marginal or FIFO limit,10000
+C0,3,1,60,NPC accepted,350000
+C0,3,1,60,NPC Remaining local demand,20000
+C0,3,1,60,NPC Demand,190000
+C0,3,1,60,Store accepted,34584
+C0,3,61,180,NPC accepted,1830000
+C0,3,61,180,NPC Remaining local demand,140000
+C0,3,61,180,NPC Demand,400000
+C0,3,61,180,Store accepted,15416
+C0,3,181,360,NPC accepted,2440000
+C0,3,181,360,NPC Remaining local demand,30000
+C0,3,181,360,NPC Demand,570000
+C0,3,361,540,NPC accepted,1930000
+C0,3,361,540,NPC Remaining local demand,60000
+C0,3,361,540,NPC Demand,320000
+C0,3,541,720,NPC accepted,2240000
+C0,3,541,720,NPC Remaining local demand,130000
+C0,3,541,720,NPC Demand,390000
+C0,3,661,720,NPC accepted,630000
+C0,3,661,720,NPC Remaining local demand,60000
+C0,3,661,720,NPC Demand,140000
+C0,3,1,720,NPC accepted,8790000
+C0,3,1,720,NPC Remaining local demand,380000
+C0,3,1,720,NPC Demand,1870000
+C0,3,1,720,Store accepted,50000
+C0,4,1,60,NPC accepted,310000
+C0,4,1,60,NPC Demand,50000
+C0,4,61,180,NPC accepted,700000
+C0,4,61,180,NPC Demand,60000
+C0,4,61,180,NPC Remaining local demand,20000
+C0,4,61,180,Store accepted,6214
+C0,4,181,360,NPC accepted,840000
+C0,4,181,360,NPC Remaining local demand,10000
+C0,4,181,360,Store accepted,142
+C0,4,361,540,NPC accepted,850000
+C0,4,361,540,NPC Remaining local demand,10000
+C0,4,541,720,NPC accepted,860000
+C0,4,541,720,NPC Remaining local demand,20000
+C0,4,541,720,Store accepted,1120
+C0,4,661,720,NPC accepted,260000
+C0,4,661,720,Store accepted,560
+C0,4,1,720,NPC accepted,3560000
+C0,4,1,720,NPC Demand,110000
+C0,4,1,720,NPC Remaining local demand,60000
+C0,4,1,720,Store accepted,7476
+C0,5,1,60,NPC accepted,330000
+C0,5,1,60,NPC PriceLimit,40000
+C0,5,1,60,NPC Remaining local demand,20000
+C0,5,1,60,NPC Demand,90000
+C0,5,61,180,NPC accepted,1130000
+C0,5,61,180,NPC Remaining local demand,20000
+C0,5,61,180,NPC Demand,120000
+C0,5,61,180,Store accepted,12000
+C0,5,181,360,NPC accepted,2000000
+C0,5,181,360,NPC PriceLimit,20000
+C0,5,181,360,NPC Remaining local demand,60000
+C0,5,181,360,NPC Demand,120000
+C0,5,361,540,NPC accepted,2120000
+C0,5,361,540,NPC Remaining local demand,100000
+C0,5,361,540,NPC Demand,150000
+C0,5,541,720,NPC accepted,1400000
+C0,5,541,720,NPC Remaining local demand,70000
+C0,5,541,720,NPC Demand,350000
+C0,5,661,720,NPC accepted,430000
+C0,5,661,720,NPC Remaining local demand,50000
+C0,5,661,720,NPC Demand,130000
+C0,5,1,720,NPC accepted,6980000
+C0,5,1,720,NPC PriceLimit,60000
+C0,5,1,720,NPC Remaining local demand,270000
+C0,5,1,720,NPC Demand,830000
+C0,5,1,720,Store accepted,12000
+C0,6,1,60,NPC accepted,560000
+C0,6,1,60,NPC Demand,50000
+C0,6,61,180,NPC accepted,960000
+C0,6,61,180,NPC Demand,160000
+C0,6,61,180,Store accepted,50000
+C0,6,61,180,NPC Remaining local demand,10000
+C0,6,181,360,NPC accepted,1570000
+C0,6,181,360,NPC Demand,210000
+C0,6,181,360,NPC Remaining local demand,90000
+C0,6,361,540,NPC accepted,1400000
+C0,6,361,540,NPC Demand,190000
+C0,6,361,540,NPC Remaining local demand,30000
+C0,6,541,720,NPC accepted,1520000
+C0,6,541,720,NPC Demand,180000
+C0,6,541,720,NPC Remaining local demand,20000
+C0,6,661,720,NPC accepted,570000
+C0,6,661,720,NPC Demand,50000
+C0,6,661,720,NPC Remaining local demand,20000
+C0,6,1,720,NPC accepted,6010000
+C0,6,1,720,NPC Demand,790000
+C0,6,1,720,Store accepted,50000
+C0,6,1,720,NPC Remaining local demand,150000
+C1,-734282136,1,60,NPC accepted,770000
+C1,-734282136,1,60,NPC Demand,200000
+C1,-734282136,1,60,NPC Remaining local demand,30000
+C1,-734282136,61,180,NPC accepted,1700000
+C1,-734282136,61,180,NPC Demand,110000
+C1,-734282136,61,180,NPC Remaining local demand,50000
+C1,-734282136,61,180,Store accepted,12000
+C1,-734282136,181,360,NPC accepted,1900000
+C1,-734282136,181,360,NPC Demand,70000
+C1,-734282136,181,360,NPC Remaining local demand,50000
+C1,-734282136,361,540,NPC accepted,1910000
+C1,-734282136,361,540,NPC Demand,90000
+C1,-734282136,541,720,NPC accepted,1340000
+C1,-734282136,541,720,NPC Demand,100000
+C1,-734282136,541,720,NPC Remaining local demand,20000
+C1,-734282136,661,720,NPC accepted,410000
+C1,-734282136,661,720,NPC Demand,30000
+C1,-734282136,661,720,NPC Remaining local demand,10000
+C1,-734282136,1,720,NPC accepted,7620000
+C1,-734282136,1,720,NPC Demand,570000
+C1,-734282136,1,720,NPC Remaining local demand,150000
+C1,-734282136,1,720,Store accepted,12000
+C1,-42,1,60,NPC accepted,230000
+C1,-42,1,60,Store accepted,26923
+C1,-42,61,180,NPC accepted,610000
+C1,-42,61,180,Store accepted,27132
+C1,-42,61,180,NPC Demand,40000
+C1,-42,61,180,NPC Remaining local demand,10000
+C1,-42,181,360,NPC accepted,30000
+C1,-42,181,360,Store accepted,7945
+C1,-42,1,720,NPC accepted,870000
+C1,-42,1,720,Store accepted,62000
+C1,-42,1,720,NPC Demand,40000
+C1,-42,1,720,NPC Remaining local demand,10000
+C1,42,1,60,NPC accepted,320000
+C1,42,1,60,NPC Remaining local demand,10000
+C1,42,1,60,NPC Demand,10000
+C1,42,61,180,NPC accepted,1040000
+C1,42,61,180,NPC Remaining local demand,20000
+C1,42,61,180,NPC Demand,120000
+C1,42,181,360,NPC accepted,1730000
+C1,42,181,360,NPC Demand,30000
+C1,42,361,540,NPC accepted,1490000
+C1,42,361,540,NPC Demand,10000
+C1,42,541,720,NPC accepted,1510000
+C1,42,661,720,NPC accepted,510000
+C1,42,1,720,NPC accepted,6090000
+C1,42,1,720,NPC Remaining local demand,30000
+C1,42,1,720,NPC Demand,170000
+C1,99,1,60,NPC accepted,450000
+C1,99,1,60,NPC Remaining local demand,20000
+C1,99,1,60,NPC Demand,110000
+C1,99,61,180,NPC accepted,1110000
+C1,99,61,180,NPC Remaining local demand,40000
+C1,99,61,180,NPC Demand,230000
+C1,99,61,180,Store accepted,24800
+C1,99,181,360,NPC accepted,1990000
+C1,99,181,360,NPC Remaining local demand,50000
+C1,99,181,360,NPC Demand,70000
+C1,99,181,360,Store accepted,24400
+C1,99,361,540,NPC accepted,1690000
+C1,99,361,540,NPC Remaining local demand,10000
+C1,99,361,540,NPC Demand,70000
+C1,99,361,540,Store accepted,57000
+C1,99,541,720,NPC accepted,1820000
+C1,99,541,720,NPC Demand,240000
+C1,99,541,720,Store accepted,35720
+C1,99,661,720,NPC accepted,580000
+C1,99,661,720,NPC Demand,80000
+C1,99,661,720,Store accepted,9880
+C1,99,1,720,NPC accepted,7060000
+C1,99,1,720,NPC Remaining local demand,120000
+C1,99,1,720,NPC Demand,720000
+C1,99,1,720,Store accepted,141920
+C1,1,1,60,NPC accepted,420000
+C1,1,1,60,NPC Remaining local demand,10000
+C1,1,1,60,NPC Demand,50000
+C1,1,61,180,NPC accepted,1130000
+C1,1,61,180,NPC Remaining local demand,30000
+C1,1,61,180,NPC Demand,140000
+C1,1,61,180,Store accepted,12000
+C1,1,181,360,NPC accepted,1290000
+C1,1,181,360,NPC Remaining local demand,50000
+C1,1,181,360,NPC Demand,150000
+C1,1,361,540,NPC accepted,1370000
+C1,1,361,540,NPC Demand,60000
+C1,1,361,540,NPC PriceLimit,10000
+C1,1,541,720,NPC accepted,1310000
+C1,1,541,720,NPC Remaining local demand,20000
+C1,1,541,720,NPC Demand,90000
+C1,1,661,720,NPC accepted,560000
+C1,1,661,720,NPC Demand,10000
+C1,1,1,720,NPC accepted,5520000
+C1,1,1,720,NPC Remaining local demand,110000
+C1,1,1,720,NPC Demand,490000
+C1,1,1,720,Store accepted,12000
+C1,1,1,720,NPC PriceLimit,10000
+C1,2,1,60,NPC accepted,350000
+C1,2,1,60,NPC Remaining local demand,40000
+C1,2,1,60,NPC Demand,40000
+C1,2,61,180,NPC accepted,1390000
+C1,2,61,180,NPC Remaining local demand,70000
+C1,2,61,180,NPC Demand,90000
+C1,2,61,180,Store accepted,92960
+C1,2,181,360,NPC accepted,2680000
+C1,2,181,360,NPC Remaining local demand,10000
+C1,2,181,360,NPC Demand,30000
+C1,2,181,360,Store accepted,118480
+C1,2,361,540,NPC accepted,3540000
+C1,2,361,540,NPC Remaining local demand,30000
+C1,2,361,540,NPC Demand,50000
+C1,2,361,540,Store accepted,195480
+C1,2,541,720,NPC accepted,3730000
+C1,2,541,720,NPC Remaining local demand,30000
+C1,2,541,720,NPC Demand,10000
+C1,2,541,720,Store accepted,116200
+C1,2,661,720,NPC accepted,1210000
+C1,2,661,720,NPC Remaining local demand,10000
+C1,2,661,720,NPC Demand,10000
+C1,2,661,720,Store accepted,11680
+C1,2,1,720,NPC accepted,11690000
+C1,2,1,720,NPC Remaining local demand,180000
+C1,2,1,720,NPC Demand,220000
+C1,2,1,720,Store accepted,523120
+C1,3,1,60,NPC accepted,350000
+C1,3,1,60,NPC Remaining local demand,20000
+C1,3,1,60,NPC Demand,190000
+C1,3,1,60,Store accepted,34584
+C1,3,61,180,NPC accepted,1810000
+C1,3,61,180,NPC Remaining local demand,110000
+C1,3,61,180,NPC Demand,350000
+C1,3,61,180,Store accepted,15416
+C1,3,181,360,NPC accepted,2060000
+C1,3,181,360,NPC Remaining local demand,60000
+C1,3,181,360,NPC Demand,570000
+C1,3,361,540,NPC accepted,2350000
+C1,3,361,540,NPC Remaining local demand,60000
+C1,3,361,540,NPC Demand,380000
+C1,3,361,540,NPC PriceLimit,10000
+C1,3,541,720,NPC accepted,2670000
+C1,3,541,720,NPC Remaining local demand,160000
+C1,3,541,720,NPC Demand,810000
+C1,3,661,720,NPC accepted,730000
+C1,3,661,720,NPC Remaining local demand,60000
+C1,3,661,720,NPC Demand,200000
+C1,3,1,720,NPC accepted,9240000
+C1,3,1,720,NPC Remaining local demand,410000
+C1,3,1,720,NPC Demand,2300000
+C1,3,1,720,Store accepted,50000
+C1,3,1,720,NPC PriceLimit,10000
+C1,4,1,60,NPC accepted,310000
+C1,4,1,60,NPC Demand,50000
+C1,4,61,180,NPC accepted,690000
+C1,4,61,180,NPC Demand,50000
+C1,4,61,180,NPC Remaining local demand,20000
+C1,4,61,180,Store accepted,12000
+C1,4,181,360,NPC accepted,760000
+C1,4,361,540,NPC accepted,900000
+C1,4,541,720,NPC accepted,840000
+C1,4,541,720,NPC Demand,20000
+C1,4,661,720,NPC accepted,260000
+C1,4,661,720,NPC Demand,10000
+C1,4,1,720,NPC accepted,3500000
+C1,4,1,720,NPC Demand,120000
+C1,4,1,720,NPC Remaining local demand,20000
+C1,4,1,720,Store accepted,12000
+C1,5,1,60,NPC accepted,330000
+C1,5,1,60,NPC PriceLimit,40000
+C1,5,1,60,NPC Remaining local demand,20000
+C1,5,1,60,NPC Demand,90000
+C1,5,61,180,NPC accepted,1110000
+C1,5,61,180,NPC Remaining local demand,20000
+C1,5,61,180,NPC Demand,110000
+C1,5,61,180,Store accepted,12000
+C1,5,181,360,NPC accepted,1710000
+C1,5,181,360,NPC PriceLimit,20000
+C1,5,181,360,NPC Remaining local demand,10000
+C1,5,181,360,NPC Demand,40000
+C1,5,181,360,NPC Marginal or FIFO limit,10000
+C1,5,361,540,NPC accepted,1560000
+C1,5,361,540,NPC Demand,20000
+C1,5,541,720,NPC accepted,1780000
+C1,5,541,720,NPC Remaining local demand,70000
+C1,5,541,720,NPC Demand,40000
+C1,5,661,720,NPC accepted,630000
+C1,5,661,720,NPC Remaining local demand,20000
+C1,5,661,720,NPC Demand,10000
+C1,5,1,720,NPC accepted,6490000
+C1,5,1,720,NPC PriceLimit,60000
+C1,5,1,720,NPC Remaining local demand,120000
+C1,5,1,720,NPC Demand,300000
+C1,5,1,720,Store accepted,12000
+C1,5,1,720,NPC Marginal or FIFO limit,10000
+C1,6,1,60,NPC accepted,570000
+C1,6,1,60,NPC Demand,50000
+C1,6,61,180,NPC accepted,970000
+C1,6,61,180,NPC Demand,230000
+C1,6,61,180,Store accepted,50000
+C1,6,61,180,NPC Remaining local demand,40000
+C1,6,181,360,NPC accepted,760000
+C1,6,181,360,NPC Demand,230000
+C1,6,181,360,NPC Remaining local demand,10000
+C1,6,361,540,NPC accepted,940000
+C1,6,361,540,NPC Demand,180000
+C1,6,361,540,NPC Remaining local demand,10000
+C1,6,541,720,NPC accepted,870000
+C1,6,541,720,NPC Demand,260000
+C1,6,541,720,NPC Remaining local demand,10000
+C1,6,661,720,NPC accepted,160000
+C1,6,661,720,NPC Demand,50000
+C1,6,1,720,NPC accepted,4110000
+C1,6,1,720,NPC Demand,950000
+C1,6,1,720,Store accepted,50000
+C1,6,1,720,NPC Remaining local demand,70000
+C2,-734282136,1,60,NPC accepted,760000
+C2,-734282136,1,60,NPC Demand,200000
+C2,-734282136,1,60,NPC Remaining local demand,10000
+C2,-734282136,61,180,NPC accepted,1590000
+C2,-734282136,61,180,NPC Demand,30000
+C2,-734282136,61,180,NPC Remaining local demand,90000
+C2,-734282136,61,180,Store accepted,12000
+C2,-734282136,181,360,NPC accepted,1940000
+C2,-734282136,181,360,NPC Demand,280000
+C2,-734282136,181,360,NPC Remaining local demand,30000
+C2,-734282136,361,540,NPC accepted,2010000
+C2,-734282136,361,540,NPC Demand,90000
+C2,-734282136,541,720,NPC accepted,1510000
+C2,-734282136,541,720,NPC Demand,90000
+C2,-734282136,661,720,NPC accepted,480000
+C2,-734282136,661,720,NPC Demand,20000
+C2,-734282136,1,720,NPC accepted,7810000
+C2,-734282136,1,720,NPC Demand,690000
+C2,-734282136,1,720,NPC Remaining local demand,130000
+C2,-734282136,1,720,Store accepted,12000
+C2,-42,1,60,NPC accepted,230000
+C2,-42,1,60,Store accepted,26923
+C2,-42,61,180,NPC accepted,610000
+C2,-42,61,180,Store accepted,27132
+C2,-42,61,180,NPC Demand,40000
+C2,-42,61,180,NPC Remaining local demand,10000
+C2,-42,181,360,NPC accepted,30000
+C2,-42,181,360,Store accepted,7945
+C2,-42,1,720,NPC accepted,870000
+C2,-42,1,720,Store accepted,62000
+C2,-42,1,720,NPC Demand,40000
+C2,-42,1,720,NPC Remaining local demand,10000
+C2,42,1,60,NPC accepted,320000
+C2,42,1,60,NPC Remaining local demand,10000
+C2,42,1,60,NPC Demand,10000
+C2,42,61,180,NPC accepted,1040000
+C2,42,61,180,NPC Remaining local demand,20000
+C2,42,61,180,NPC Demand,120000
+C2,42,181,360,NPC accepted,1800000
+C2,42,181,360,NPC Demand,100000
+C2,42,361,540,NPC accepted,1730000
+C2,42,541,720,NPC accepted,1720000
+C2,42,661,720,NPC accepted,580000
+C2,42,1,720,NPC accepted,6610000
+C2,42,1,720,NPC Remaining local demand,30000
+C2,42,1,720,NPC Demand,230000
+C2,99,1,60,NPC accepted,480000
+C2,99,1,60,NPC Remaining local demand,40000
+C2,99,1,60,NPC Demand,110000
+C2,99,61,180,NPC accepted,1190000
+C2,99,61,180,NPC Remaining local demand,50000
+C2,99,61,180,NPC Demand,140000
+C2,99,181,360,NPC accepted,1840000
+C2,99,181,360,NPC Remaining local demand,40000
+C2,99,181,360,NPC Demand,120000
+C2,99,361,540,NPC accepted,2010000
+C2,99,361,540,NPC Remaining local demand,20000
+C2,99,361,540,NPC Demand,130000
+C2,99,541,720,NPC accepted,1760000
+C2,99,541,720,NPC Remaining local demand,40000
+C2,99,541,720,NPC Demand,100000
+C2,99,661,720,NPC accepted,640000
+C2,99,661,720,NPC Demand,20000
+C2,99,1,720,NPC accepted,7280000
+C2,99,1,720,NPC Remaining local demand,190000
+C2,99,1,720,NPC Demand,600000
+C2,1,1,60,NPC accepted,420000
+C2,1,1,60,NPC Remaining local demand,10000
+C2,1,1,60,NPC Demand,50000
+C2,1,61,180,NPC accepted,1180000
+C2,1,61,180,NPC Remaining local demand,50000
+C2,1,61,180,NPC Demand,80000
+C2,1,61,180,Store accepted,12000
+C2,1,181,360,NPC accepted,1430000
+C2,1,181,360,NPC Remaining local demand,10000
+C2,1,181,360,NPC Demand,20000
+C2,1,361,540,NPC accepted,1460000
+C2,1,361,540,NPC Remaining local demand,10000
+C2,1,361,540,NPC Demand,100000
+C2,1,541,720,NPC accepted,1640000
+C2,1,541,720,NPC Remaining local demand,10000
+C2,1,541,720,NPC Demand,90000
+C2,1,661,720,NPC accepted,510000
+C2,1,661,720,NPC Demand,20000
+C2,1,1,720,NPC accepted,6130000
+C2,1,1,720,NPC Remaining local demand,90000
+C2,1,1,720,NPC Demand,340000
+C2,1,1,720,Store accepted,12000
+C2,2,1,60,NPC accepted,360000
+C2,2,1,60,NPC Remaining local demand,40000
+C2,2,1,60,NPC Demand,40000
+C2,2,61,180,NPC accepted,1170000
+C2,2,61,180,NPC Remaining local demand,40000
+C2,2,61,180,NPC Demand,20000
+C2,2,61,180,Store accepted,92960
+C2,2,181,360,NPC accepted,2200000
+C2,2,181,360,NPC Remaining local demand,60000
+C2,2,181,360,NPC Demand,170000
+C2,2,181,360,Store accepted,33600
+C2,2,361,540,NPC accepted,2010000
+C2,2,361,540,NPC Remaining local demand,20000
+C2,2,361,540,NPC Demand,40000
+C2,2,361,540,Store accepted,22400
+C2,2,361,540,NPC Marginal or FIFO limit,10000
+C2,2,541,720,NPC accepted,2240000
+C2,2,541,720,NPC Remaining local demand,30000
+C2,2,541,720,NPC Demand,60000
+C2,2,541,720,Store accepted,41200
+C2,2,661,720,NPC accepted,700000
+C2,2,661,720,NPC Remaining local demand,10000
+C2,2,661,720,NPC Demand,30000
+C2,2,661,720,Store accepted,15600
+C2,2,1,720,NPC accepted,7980000
+C2,2,1,720,NPC Remaining local demand,190000
+C2,2,1,720,NPC Demand,330000
+C2,2,1,720,Store accepted,190160
+C2,2,1,720,NPC Marginal or FIFO limit,10000
+C2,3,1,60,NPC accepted,350000
+C2,3,1,60,NPC Remaining local demand,20000
+C2,3,1,60,NPC Demand,190000
+C2,3,1,60,Store accepted,34584
+C2,3,61,180,NPC accepted,1810000
+C2,3,61,180,NPC Remaining local demand,110000
+C2,3,61,180,NPC Demand,350000
+C2,3,61,180,Store accepted,15416
+C2,3,181,360,NPC accepted,2060000
+C2,3,181,360,NPC Remaining local demand,60000
+C2,3,181,360,NPC Demand,570000
+C2,3,361,540,NPC accepted,2340000
+C2,3,361,540,NPC Remaining local demand,30000
+C2,3,361,540,NPC Demand,350000
+C2,3,541,720,NPC accepted,2400000
+C2,3,541,720,NPC Remaining local demand,60000
+C2,3,541,720,NPC Demand,410000
+C2,3,661,720,NPC accepted,710000
+C2,3,661,720,NPC Remaining local demand,50000
+C2,3,661,720,NPC Demand,170000
+C2,3,1,720,NPC accepted,8960000
+C2,3,1,720,NPC Remaining local demand,280000
+C2,3,1,720,NPC Demand,1870000
+C2,3,1,720,Store accepted,50000
+C2,4,1,60,NPC accepted,310000
+C2,4,1,60,NPC Demand,50000
+C2,4,61,180,NPC accepted,800000
+C2,4,61,180,NPC Demand,40000
+C2,4,61,180,NPC Remaining local demand,30000
+C2,4,61,180,Store accepted,12000
+C2,4,181,360,NPC accepted,1130000
+C2,4,181,360,NPC Demand,20000
+C2,4,361,540,NPC accepted,970000
+C2,4,361,540,NPC Demand,10000
+C2,4,541,720,NPC accepted,950000
+C2,4,661,720,NPC accepted,370000
+C2,4,1,720,NPC accepted,4160000
+C2,4,1,720,NPC Demand,120000
+C2,4,1,720,NPC Remaining local demand,30000
+C2,4,1,720,Store accepted,12000
+C2,5,1,60,NPC accepted,330000
+C2,5,1,60,NPC PriceLimit,40000
+C2,5,1,60,NPC Remaining local demand,20000
+C2,5,1,60,NPC Demand,90000
+C2,5,61,180,NPC accepted,1110000
+C2,5,61,180,NPC Remaining local demand,20000
+C2,5,61,180,NPC Demand,110000
+C2,5,61,180,Store accepted,12000
+C2,5,181,360,NPC accepted,1710000
+C2,5,181,360,NPC PriceLimit,20000
+C2,5,181,360,NPC Remaining local demand,10000
+C2,5,181,360,NPC Demand,40000
+C2,5,181,360,NPC Marginal or FIFO limit,10000
+C2,5,361,540,NPC accepted,1560000
+C2,5,361,540,NPC Demand,20000
+C2,5,541,720,NPC accepted,1780000
+C2,5,541,720,NPC Remaining local demand,70000
+C2,5,541,720,NPC Demand,40000
+C2,5,661,720,NPC accepted,630000
+C2,5,661,720,NPC Remaining local demand,20000
+C2,5,661,720,NPC Demand,10000
+C2,5,1,720,NPC accepted,6490000
+C2,5,1,720,NPC PriceLimit,60000
+C2,5,1,720,NPC Remaining local demand,120000
+C2,5,1,720,NPC Demand,300000
+C2,5,1,720,Store accepted,12000
+C2,5,1,720,NPC Marginal or FIFO limit,10000
+C2,6,1,60,NPC accepted,590000
+C2,6,1,60,NPC Demand,60000
+C2,6,61,180,NPC accepted,950000
+C2,6,61,180,NPC Demand,210000
+C2,6,61,180,NPC Remaining local demand,40000
+C2,6,61,180,Store accepted,50000
+C2,6,181,360,NPC accepted,1050000
+C2,6,181,360,NPC Demand,210000
+C2,6,361,540,NPC accepted,900000
+C2,6,361,540,NPC Demand,170000
+C2,6,361,540,NPC Remaining local demand,10000
+C2,6,541,720,NPC accepted,770000
+C2,6,541,720,NPC Demand,190000
+C2,6,541,720,NPC Remaining local demand,10000
+C2,6,661,720,NPC accepted,160000
+C2,6,661,720,NPC Demand,60000
+C2,6,1,720,NPC accepted,4260000
+C2,6,1,720,NPC Demand,840000
+C2,6,1,720,NPC Remaining local demand,60000
+C2,6,1,720,Store accepted,50000
+C3,-734282136,1,60,NPC accepted,760000
+C3,-734282136,1,60,NPC Demand,200000
+C3,-734282136,1,60,NPC Remaining local demand,10000
+C3,-734282136,61,180,NPC accepted,1680000
+C3,-734282136,61,180,NPC Demand,20000
+C3,-734282136,61,180,NPC Remaining local demand,40000
+C3,-734282136,61,180,Store accepted,12000
+C3,-734282136,181,360,NPC accepted,2150000
+C3,-734282136,181,360,NPC Demand,110000
+C3,-734282136,181,360,NPC Remaining local demand,50000
+C3,-734282136,361,540,NPC accepted,1920000
+C3,-734282136,361,540,NPC Demand,30000
+C3,-734282136,541,720,NPC accepted,2180000
+C3,-734282136,541,720,NPC Demand,30000
+C3,-734282136,541,720,NPC Remaining local demand,10000
+C3,-734282136,661,720,NPC accepted,910000
+C3,-734282136,661,720,NPC Demand,10000
+C3,-734282136,661,720,NPC Remaining local demand,10000
+C3,-734282136,1,720,NPC accepted,8690000
+C3,-734282136,1,720,NPC Demand,390000
+C3,-734282136,1,720,NPC Remaining local demand,110000
+C3,-734282136,1,720,Store accepted,12000
+C3,-42,1,60,NPC accepted,230000
+C3,-42,1,60,Store accepted,26923
+C3,-42,61,180,NPC accepted,610000
+C3,-42,61,180,Store accepted,27132
+C3,-42,61,180,NPC Demand,40000
+C3,-42,61,180,NPC Remaining local demand,10000
+C3,-42,181,360,NPC accepted,30000
+C3,-42,181,360,Store accepted,7945
+C3,-42,1,720,NPC accepted,870000
+C3,-42,1,720,Store accepted,62000
+C3,-42,1,720,NPC Demand,40000
+C3,-42,1,720,NPC Remaining local demand,10000
+C3,42,1,60,NPC accepted,320000
+C3,42,1,60,NPC Remaining local demand,10000
+C3,42,1,60,NPC Demand,10000
+C3,42,61,180,NPC accepted,1130000
+C3,42,61,180,NPC Remaining local demand,20000
+C3,42,61,180,NPC Demand,140000
+C3,42,181,360,NPC accepted,560000
+C3,42,181,360,NPC Remaining local demand,10000
+C3,42,181,360,NPC Demand,20000
+C3,42,181,360,Store accepted,57770
+C3,42,361,540,NPC accepted,730000
+C3,42,361,540,Store accepted,27200
+C3,42,541,720,NPC accepted,740000
+C3,42,541,720,Store accepted,27200
+C3,42,661,720,NPC accepted,280000
+C3,42,661,720,Store accepted,10880
+C3,42,1,720,NPC accepted,3480000
+C3,42,1,720,NPC Remaining local demand,40000
+C3,42,1,720,NPC Demand,170000
+C3,42,1,720,Store accepted,112170
+C3,99,1,60,NPC accepted,450000
+C3,99,1,60,NPC Remaining local demand,20000
+C3,99,1,60,NPC Demand,160000
+C3,99,61,180,NPC accepted,1140000
+C3,99,61,180,NPC Remaining local demand,60000
+C3,99,61,180,NPC Demand,250000
+C3,99,181,360,NPC accepted,1650000
+C3,99,181,360,NPC Remaining local demand,60000
+C3,99,181,360,NPC Demand,420000
+C3,99,361,540,NPC accepted,1750000
+C3,99,361,540,NPC Remaining local demand,40000
+C3,99,361,540,NPC Demand,340000
+C3,99,541,720,NPC accepted,1660000
+C3,99,541,720,NPC Demand,390000
+C3,99,661,720,NPC accepted,560000
+C3,99,661,720,NPC Demand,160000
+C3,99,1,720,NPC accepted,6650000
+C3,99,1,720,NPC Remaining local demand,180000
+C3,99,1,720,NPC Demand,1560000
+C3,1,1,60,NPC accepted,420000
+C3,1,1,60,NPC Remaining local demand,10000
+C3,1,1,60,NPC Demand,50000
+C3,1,61,180,NPC accepted,1360000
+C3,1,61,180,NPC Remaining local demand,110000
+C3,1,61,180,NPC Demand,180000
+C3,1,61,180,Store accepted,12000
+C3,1,181,360,NPC accepted,1770000
+C3,1,181,360,NPC Remaining local demand,190000
+C3,1,181,360,NPC Demand,470000
+C3,1,361,540,NPC accepted,1810000
+C3,1,361,540,NPC Remaining local demand,70000
+C3,1,361,540,NPC Demand,110000
+C3,1,541,720,NPC accepted,1700000
+C3,1,541,720,NPC Remaining local demand,110000
+C3,1,541,720,NPC Demand,200000
+C3,1,661,720,NPC accepted,620000
+C3,1,661,720,NPC Remaining local demand,30000
+C3,1,661,720,NPC Demand,20000
+C3,1,1,720,NPC accepted,7060000
+C3,1,1,720,NPC Remaining local demand,490000
+C3,1,1,720,NPC Demand,1010000
+C3,1,1,720,Store accepted,12000
+C3,2,1,60,NPC accepted,370000
+C3,2,1,60,NPC Remaining local demand,40000
+C3,2,1,60,NPC Demand,40000
+C3,2,61,180,NPC accepted,1370000
+C3,2,61,180,NPC Remaining local demand,110000
+C3,2,61,180,NPC Demand,40000
+C3,2,61,180,Store accepted,102720
+C3,2,181,360,NPC accepted,2210000
+C3,2,181,360,NPC Remaining local demand,70000
+C3,2,181,360,NPC Demand,110000
+C3,2,181,360,Store accepted,20760
+C3,2,361,540,NPC accepted,2240000
+C3,2,361,540,NPC Remaining local demand,50000
+C3,2,361,540,NPC Demand,100000
+C3,2,361,540,Store accepted,16160
+C3,2,361,540,NPC Marginal or FIFO limit,10000
+C3,2,541,720,NPC accepted,2240000
+C3,2,541,720,NPC Remaining local demand,60000
+C3,2,541,720,NPC Demand,120000
+C3,2,541,720,Store accepted,31040
+C3,2,661,720,NPC accepted,770000
+C3,2,661,720,NPC Remaining local demand,10000
+C3,2,661,720,NPC Demand,40000
+C3,2,661,720,Store accepted,17680
+C3,2,1,720,NPC accepted,8430000
+C3,2,1,720,NPC Remaining local demand,330000
+C3,2,1,720,NPC Demand,410000
+C3,2,1,720,Store accepted,170680
+C3,2,1,720,NPC Marginal or FIFO limit,10000
+C3,3,1,60,NPC accepted,350000
+C3,3,1,60,NPC Remaining local demand,20000
+C3,3,1,60,NPC Demand,190000
+C3,3,1,60,Store accepted,34584
+C3,3,61,180,NPC accepted,1810000
+C3,3,61,180,NPC Remaining local demand,110000
+C3,3,61,180,NPC Demand,350000
+C3,3,61,180,Store accepted,15416
+C3,3,181,360,NPC accepted,2060000
+C3,3,181,360,NPC Remaining local demand,60000
+C3,3,181,360,NPC Demand,570000
+C3,3,361,540,NPC accepted,2340000
+C3,3,361,540,NPC Remaining local demand,30000
+C3,3,361,540,NPC Demand,350000
+C3,3,541,720,NPC accepted,2490000
+C3,3,541,720,NPC Remaining local demand,30000
+C3,3,541,720,NPC Demand,270000
+C3,3,661,720,NPC accepted,810000
+C3,3,661,720,NPC Demand,40000
+C3,3,1,720,NPC accepted,9050000
+C3,3,1,720,NPC Remaining local demand,250000
+C3,3,1,720,NPC Demand,1730000
+C3,3,1,720,Store accepted,50000
+C3,4,1,60,NPC accepted,310000
+C3,4,1,60,NPC Demand,50000
+C3,4,61,180,NPC accepted,700000
+C3,4,61,180,NPC Demand,90000
+C3,4,61,180,Store accepted,12000
+C3,4,181,360,NPC accepted,890000
+C3,4,181,360,NPC Remaining local demand,10000
+C3,4,361,540,NPC accepted,1090000
+C3,4,361,540,NPC Remaining local demand,10000
+C3,4,541,720,NPC accepted,900000
+C3,4,661,720,NPC accepted,290000
+C3,4,1,720,NPC accepted,3890000
+C3,4,1,720,NPC Demand,140000
+C3,4,1,720,Store accepted,12000
+C3,4,1,720,NPC Remaining local demand,20000
+C3,5,1,60,NPC accepted,330000
+C3,5,1,60,NPC PriceLimit,40000
+C3,5,1,60,NPC Remaining local demand,20000
+C3,5,1,60,NPC Demand,90000
+C3,5,61,180,NPC accepted,1150000
+C3,5,61,180,NPC Remaining local demand,30000
+C3,5,61,180,NPC Demand,90000
+C3,5,61,180,Store accepted,12000
+C3,5,181,360,NPC accepted,2000000
+C3,5,181,360,NPC Remaining local demand,90000
+C3,5,181,360,NPC Demand,150000
+C3,5,361,540,NPC accepted,1600000
+C3,5,361,540,NPC Remaining local demand,100000
+C3,5,361,540,NPC Demand,90000
+C3,5,541,720,NPC accepted,810000
+C3,5,661,720,NPC accepted,270000
+C3,5,1,720,NPC accepted,5890000
+C3,5,1,720,NPC PriceLimit,40000
+C3,5,1,720,NPC Remaining local demand,240000
+C3,5,1,720,NPC Demand,420000
+C3,5,1,720,Store accepted,12000
+C3,6,1,60,NPC accepted,570000
+C3,6,1,60,NPC Demand,90000
+C3,6,1,60,NPC Remaining local demand,40000
+C3,6,61,180,NPC accepted,1050000
+C3,6,61,180,NPC Demand,200000
+C3,6,61,180,NPC Remaining local demand,40000
+C3,6,61,180,Store accepted,50000
+C3,6,181,360,NPC accepted,790000
+C3,6,181,360,NPC Demand,150000
+C3,6,361,540,NPC accepted,920000
+C3,6,361,540,NPC Demand,200000
+C3,6,361,540,NPC Remaining local demand,10000
+C3,6,541,720,NPC accepted,570000
+C3,6,541,720,NPC Demand,150000
+C3,6,661,720,NPC accepted,250000
+C3,6,661,720,NPC Demand,50000
+C3,6,1,720,NPC accepted,3900000
+C3,6,1,720,NPC Demand,790000
+C3,6,1,720,NPC Remaining local demand,90000
+C3,6,1,720,Store accepted,50000
+C4,-734282136,1,60,NPC accepted,760000
+C4,-734282136,1,60,NPC Demand,200000
+C4,-734282136,1,60,NPC Remaining local demand,10000
+C4,-734282136,61,180,NPC accepted,1520000
+C4,-734282136,61,180,NPC Demand,70000
+C4,-734282136,61,180,NPC Remaining local demand,40000
+C4,-734282136,61,180,Store accepted,12000
+C4,-734282136,181,360,NPC accepted,2240000
+C4,-734282136,181,360,NPC Demand,280000
+C4,-734282136,181,360,NPC Remaining local demand,30000
+C4,-734282136,361,540,NPC accepted,1570000
+C4,-734282136,361,540,NPC Demand,110000
+C4,-734282136,361,540,NPC Remaining local demand,100000
+C4,-734282136,541,720,NPC accepted,1610000
+C4,-734282136,541,720,NPC Demand,120000
+C4,-734282136,541,720,NPC Remaining local demand,50000
+C4,-734282136,661,720,NPC accepted,550000
+C4,-734282136,661,720,NPC Demand,50000
+C4,-734282136,661,720,NPC Remaining local demand,10000
+C4,-734282136,1,720,NPC accepted,7700000
+C4,-734282136,1,720,NPC Demand,780000
+C4,-734282136,1,720,NPC Remaining local demand,230000
+C4,-734282136,1,720,Store accepted,12000
+C4,-42,1,60,NPC accepted,230000
+C4,-42,1,60,Store accepted,26923
+C4,-42,61,180,NPC accepted,610000
+C4,-42,61,180,Store accepted,27132
+C4,-42,61,180,NPC Demand,40000
+C4,-42,61,180,NPC Remaining local demand,10000
+C4,-42,181,360,NPC accepted,30000
+C4,-42,181,360,Store accepted,7945
+C4,-42,1,720,NPC accepted,870000
+C4,-42,1,720,Store accepted,62000
+C4,-42,1,720,NPC Demand,40000
+C4,-42,1,720,NPC Remaining local demand,10000
+C4,42,1,60,NPC accepted,320000
+C4,42,1,60,NPC Remaining local demand,10000
+C4,42,1,60,NPC Demand,10000
+C4,42,61,180,NPC accepted,1130000
+C4,42,61,180,NPC Remaining local demand,20000
+C4,42,61,180,NPC Demand,140000
+C4,42,181,360,NPC accepted,530000
+C4,42,181,360,NPC Remaining local demand,10000
+C4,42,181,360,NPC Demand,20000
+C4,42,181,360,Store accepted,57770
+C4,42,361,540,NPC accepted,730000
+C4,42,361,540,Store accepted,27200
+C4,42,541,720,NPC accepted,790000
+C4,42,541,720,Store accepted,27200
+C4,42,661,720,NPC accepted,290000
+C4,42,661,720,Store accepted,10880
+C4,42,1,720,NPC accepted,3500000
+C4,42,1,720,NPC Remaining local demand,40000
+C4,42,1,720,NPC Demand,170000
+C4,42,1,720,Store accepted,112170
+C4,99,1,60,NPC accepted,490000
+C4,99,1,60,NPC Remaining local demand,30000
+C4,99,1,60,NPC Demand,120000
+C4,99,61,180,NPC accepted,1050000
+C4,99,61,180,NPC Remaining local demand,30000
+C4,99,61,180,NPC Demand,270000
+C4,99,181,360,NPC accepted,1560000
+C4,99,181,360,NPC Remaining local demand,60000
+C4,99,181,360,NPC Demand,300000
+C4,99,361,540,NPC accepted,1610000
+C4,99,361,540,NPC Demand,310000
+C4,99,541,720,NPC accepted,1490000
+C4,99,541,720,NPC Remaining local demand,40000
+C4,99,541,720,NPC Demand,300000
+C4,99,661,720,NPC accepted,550000
+C4,99,661,720,NPC Remaining local demand,20000
+C4,99,661,720,NPC Demand,90000
+C4,99,1,720,NPC accepted,6200000
+C4,99,1,720,NPC Remaining local demand,160000
+C4,99,1,720,NPC Demand,1300000
+C4,1,1,60,NPC accepted,410000
+C4,1,1,60,NPC Remaining local demand,10000
+C4,1,1,60,NPC Demand,50000
+C4,1,61,180,NPC accepted,1480000
+C4,1,61,180,NPC Remaining local demand,80000
+C4,1,61,180,NPC Demand,60000
+C4,1,61,180,Store accepted,12000
+C4,1,181,360,NPC accepted,1990000
+C4,1,181,360,NPC Remaining local demand,170000
+C4,1,181,360,NPC Demand,330000
+C4,1,361,540,NPC accepted,1210000
+C4,1,361,540,NPC Remaining local demand,70000
+C4,1,361,540,NPC Demand,160000
+C4,1,541,720,NPC accepted,1710000
+C4,1,541,720,NPC Remaining local demand,380000
+C4,1,541,720,NPC Demand,280000
+C4,1,661,720,NPC accepted,570000
+C4,1,661,720,NPC Remaining local demand,50000
+C4,1,661,720,NPC Demand,80000
+C4,1,1,720,NPC accepted,6800000
+C4,1,1,720,NPC Remaining local demand,710000
+C4,1,1,720,NPC Demand,880000
+C4,1,1,720,Store accepted,12000
+C4,2,1,60,NPC accepted,380000
+C4,2,1,60,NPC Remaining local demand,40000
+C4,2,1,60,NPC Demand,40000
+C4,2,61,180,NPC accepted,1430000
+C4,2,61,180,NPC Remaining local demand,10000
+C4,2,61,180,NPC Demand,30000
+C4,2,61,180,Store accepted,80000
+C4,2,181,360,NPC accepted,2160000
+C4,2,181,360,NPC Remaining local demand,80000
+C4,2,181,360,NPC Demand,40000
+C4,2,181,360,Store accepted,22040
+C4,2,361,540,NPC accepted,2280000
+C4,2,361,540,NPC Remaining local demand,50000
+C4,2,361,540,NPC Demand,20000
+C4,2,361,540,Store accepted,24800
+C4,2,361,540,NPC PriceLimit,10000
+C4,2,541,720,NPC accepted,2140000
+C4,2,541,720,NPC Remaining local demand,120000
+C4,2,541,720,NPC Demand,110000
+C4,2,541,720,Store accepted,27040
+C4,2,661,720,NPC accepted,770000
+C4,2,661,720,NPC Remaining local demand,40000
+C4,2,661,720,NPC Demand,40000
+C4,2,661,720,Store accepted,3280
+C4,2,1,720,NPC accepted,8390000
+C4,2,1,720,NPC Remaining local demand,300000
+C4,2,1,720,NPC Demand,240000
+C4,2,1,720,Store accepted,153880
+C4,2,1,720,NPC PriceLimit,10000
+C4,3,1,60,NPC accepted,350000
+C4,3,1,60,NPC Remaining local demand,20000
+C4,3,1,60,NPC Demand,190000
+C4,3,1,60,Store accepted,34584
+C4,3,61,180,NPC accepted,1750000
+C4,3,61,180,NPC Remaining local demand,50000
+C4,3,61,180,NPC Demand,210000
+C4,3,61,180,Store accepted,15416
+C4,3,181,360,NPC accepted,2430000
+C4,3,181,360,NPC Remaining local demand,100000
+C4,3,181,360,NPC Demand,300000
+C4,3,361,540,NPC accepted,2140000
+C4,3,361,540,NPC Remaining local demand,50000
+C4,3,361,540,NPC Demand,680000
+C4,3,541,720,NPC accepted,2140000
+C4,3,541,720,NPC Remaining local demand,70000
+C4,3,541,720,NPC Demand,430000
+C4,3,661,720,NPC accepted,790000
+C4,3,661,720,NPC Remaining local demand,10000
+C4,3,661,720,NPC Demand,160000
+C4,3,1,720,NPC accepted,8810000
+C4,3,1,720,NPC Remaining local demand,290000
+C4,3,1,720,NPC Demand,1810000
+C4,3,1,720,Store accepted,50000
+C4,4,1,60,NPC accepted,350000
+C4,4,1,60,NPC Demand,50000
+C4,4,61,180,NPC accepted,1070000
+C4,4,61,180,NPC Demand,40000
+C4,4,61,180,NPC Remaining local demand,40000
+C4,4,61,180,Store accepted,6224
+C4,4,181,360,NPC accepted,1120000
+C4,4,181,360,NPC Demand,20000
+C4,4,181,360,NPC Remaining local demand,10000
+C4,4,181,360,Store accepted,5776
+C4,4,361,540,NPC accepted,1160000
+C4,4,361,540,NPC Demand,160000
+C4,4,361,540,NPC Remaining local demand,20000
+C4,4,541,720,NPC accepted,1820000
+C4,4,541,720,NPC Demand,110000
+C4,4,541,720,NPC Remaining local demand,10000
+C4,4,661,720,NPC accepted,810000
+C4,4,661,720,NPC Demand,60000
+C4,4,661,720,NPC Remaining local demand,10000
+C4,4,1,720,NPC accepted,5520000
+C4,4,1,720,NPC Demand,380000
+C4,4,1,720,NPC Remaining local demand,80000
+C4,4,1,720,Store accepted,12000
+C4,5,1,60,NPC accepted,330000
+C4,5,1,60,NPC PriceLimit,40000
+C4,5,1,60,NPC Remaining local demand,20000
+C4,5,1,60,NPC Demand,90000
+C4,5,61,180,NPC accepted,1050000
+C4,5,61,180,NPC Remaining local demand,30000
+C4,5,61,180,NPC Demand,60000
+C4,5,61,180,Store accepted,12000
+C4,5,181,360,NPC accepted,1500000
+C4,5,181,360,NPC Remaining local demand,30000
+C4,5,181,360,NPC Demand,130000
+C4,5,361,540,NPC accepted,950000
+C4,5,361,540,NPC Demand,20000
+C4,5,541,720,NPC accepted,830000
+C4,5,661,720,NPC accepted,270000
+C4,5,1,720,NPC accepted,4660000
+C4,5,1,720,NPC PriceLimit,40000
+C4,5,1,720,NPC Remaining local demand,80000
+C4,5,1,720,NPC Demand,300000
+C4,5,1,720,Store accepted,12000
+C4,6,1,60,NPC accepted,570000
+C4,6,1,60,NPC Demand,90000
+C4,6,1,60,NPC Remaining local demand,20000
+C4,6,61,180,NPC accepted,950000
+C4,6,61,180,NPC Demand,280000
+C4,6,61,180,NPC Remaining local demand,50000
+C4,6,61,180,Store accepted,50000
+C4,6,181,360,NPC accepted,980000
+C4,6,181,360,NPC Demand,190000
+C4,6,361,540,NPC accepted,830000
+C4,6,361,540,NPC Demand,200000
+C4,6,361,540,NPC Remaining local demand,20000
+C4,6,541,720,NPC accepted,500000
+C4,6,541,720,NPC Demand,160000
+C4,6,541,720,NPC Remaining local demand,10000
+C4,6,661,720,NPC accepted,100000
+C4,6,661,720,NPC Demand,50000
+C4,6,1,720,NPC accepted,3830000
+C4,6,1,720,NPC Demand,920000
+C4,6,1,720,NPC Remaining local demand,100000
+C4,6,1,720,Store accepted,50000

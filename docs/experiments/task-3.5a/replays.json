@@ -1,0 +1,509 @@
+{
+  "before/food-42": {
+    "compared": "raw",
+    "contract": {
+      "Version": 1,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "765976C25725E63B12A7DC028F0104246DA4A13DC55D212E4BAC014D7D029C03",
+        "7FEC7AAA758BC731CC3DE44170251D3A25EDCD0BC0E75D74BB928D60AAA09142"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": 54,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "results": [
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "neutral",
+        "PolicyVersion": null,
+        "Initial": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+        "Final": "B44719DB0DA296E3CF534CC0391E9240A165B19EA99AE47469AE85887D57488D"
+      }
+    ],
+    "performance": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 37.1926621,
+      "CpuSeconds": 37.125,
+      "PeakWorkingSet64": 149733376
+    }
+  },
+  "baseline-raw/replay": {
+    "compared": "raw",
+    "contract": {
+      "Version": 1,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "46FC9BC980B6EEDBB9E6BAB04AAE2B135AB929D0423B51EA1791F6D12D8D60BD",
+        "7DE770EF941C253B6D57D958DA0136C7ADF32DC43146DE21CE0BDFC274CAE011"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": false,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "results": [
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "neutral",
+        "PolicyVersion": null,
+        "Initial": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+        "Final": "B44719DB0DA296E3CF534CC0391E9240A165B19EA99AE47469AE85887D57488D"
+      }
+    ],
+    "performance": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 57.9386288,
+      "CpuSeconds": 27.390625,
+      "PeakWorkingSet64": 144183296
+    }
+  },
+  "baseline-control/replay": {
+    "compared": "control",
+    "contract": {
+      "Version": 1,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "772FD5FDDA845850C0A3BED0448458D62CCDB07AD23C0FE013F7BC09A96D7C0D",
+        "5EC06AABAEDBC0AF7EA8960E3E7589536C354C0393F62473DB89477F4627C363"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": false,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "results": [
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "neutral",
+        "PolicyVersion": null,
+        "Initial": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+        "Final": "B44719DB0DA296E3CF534CC0391E9240A165B19EA99AE47469AE85887D57488D"
+      }
+    ],
+    "performance": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 46.7989792,
+      "CpuSeconds": 29.015625,
+      "PeakWorkingSet64": 142827520
+    }
+  },
+  "baseline-fix/replay": {
+    "compared": "fix",
+    "contract": {
+      "Version": 1,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "6E0D070DC191C60AFE8CF7D9E321D2BEFA84C794AF9D9A8CDECC76E6C4976D53",
+        "D502E33F285BB603268346FF6D566E3C670A7DDFCC623B10D11F931D17397C9F"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": false,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "results": [
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "neutral",
+        "PolicyVersion": null,
+        "Initial": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+        "Final": "2689002A3D6813A1F20FFE507AE02531C67F4BD4D65D4A39C72664997031F58B"
+      }
+    ],
+    "performance": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 64.5055413,
+      "CpuSeconds": 28.046875,
+      "PeakWorkingSet64": 149348352
+    }
+  },
+  "replay-neutral": {
+    "compared": "plan",
+    "contract": {
+      "Version": 2,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+        "0DB8413744370D88D1DBBDD4B84955AB6D3458DCF6E68E51F8DDADA4FCD656EF"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": 54,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "results": [
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "neutral",
+        "PolicyVersion": "original-1",
+        "Initial": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+        "Final": "EE2F11117158F37F13D138B42D8193162CDB956FF97BDC34CFB7FE31B092903E"
+      }
+    ],
+    "performance": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 51.6223902,
+      "CpuSeconds": 39.78125,
+      "PeakWorkingSet64": 153182208
+    }
+  },
+  "measured/replay-access": {
+    "compared": "access",
+    "contract": {
+      "Version": 2,
+      "research": true,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+        "40069B6A9CF810E8171558DB6E5F242F504F2154A9E967C2C2D906CC96BA75D5"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "results": [
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "local",
+        "PolicyVersion": "access-1",
+        "Initial": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+        "Final": "EE2F11117158F37F13D138B42D8193162CDB956FF97BDC34CFB7FE31B092903E"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "deficit",
+        "PolicyVersion": "access-1",
+        "Initial": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+        "Final": "E2BCBFCC39B9455966FA379834A8AA672021E7B17E3D2278DBDD1D131AE6643D"
+      },
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "fullbill",
+        "PolicyVersion": "access-1",
+        "Initial": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+        "Final": "E2BCBFCC39B9455966FA379834A8AA672021E7B17E3D2278DBDD1D131AE6643D"
+      }
+    ],
+    "performance": {
+      "completed": 3,
+      "failures": 0,
+      "degree": 2,
+      "Seconds": 101.1804494,
+      "CpuSeconds": 92.375,
+      "PeakWorkingSet64": 189374464
+    }
+  },
+  "measured/replay-s": {
+    "compared": "confirmation",
+    "contract": {
+      "Version": 2,
+      "research": true,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+        "40069B6A9CF810E8171558DB6E5F242F504F2154A9E967C2C2D906CC96BA75D5"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "results": [
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "specialist",
+        "PolicyVersion": "research-2",
+        "Initial": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+        "Final": "C80C1365D680E6975D9C9474C16C4AF2568892DF5ED2AC5259712E589065480C"
+      }
+    ],
+    "performance": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 52.2064542,
+      "CpuSeconds": 41.8125,
+      "PeakWorkingSet64": 144977920
+    }
+  },
+  "ci-full": {
+    "compared": null,
+    "contract": {
+      "Version": 2,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+        "4F8044C2AB637B7F8B14C9B9E6C8A33C402BDD9B22D4D8729807C86FE2D061BA"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 10,
+      "Trace": -1,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "results": [
+      {
+        "Seed": 42,
+        "Profile": "full",
+        "Policy": "neutral",
+        "PolicyVersion": "original-1",
+        "Initial": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+        "Final": "0654309F585976CEB547F663F7878DAAB2669B9673C9EC5FD8FBD622420CCC55"
+      }
+    ],
+    "performance": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 15.0465847,
+      "CpuSeconds": 10.515625,
+      "PeakWorkingSet64": 125042688
+    }
+  },
+  "ci-core": {
+    "compared": null,
+    "contract": {
+      "Version": 2,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+        "4F8044C2AB637B7F8B14C9B9E6C8A33C402BDD9B22D4D8729807C86FE2D061BA"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 10,
+      "Trace": -1,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "results": [
+      {
+        "Seed": 42,
+        "Profile": "core",
+        "Policy": "neutral",
+        "PolicyVersion": "original-1",
+        "Initial": "E0A3A1A8D72E91FF0D0D130B7664BB003D284EAB436CCBB9482B86BC4679A483",
+        "Final": "2BF8238374DF427ABB398DE965868716CFED0DC9198963B9257E55A60336CC9B"
+      }
+    ],
+    "performance": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 18.6724018,
+      "CpuSeconds": 8.90625,
+      "PeakWorkingSet64": 117542912
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "income": 0,
+  "defaultsOnly": true,
+  "binaries": [
+    "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+    "6768EC7A962642B512363914E131D99D0DCB7240FE49EB324583A02227493068"
+  ],
+  "content": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+  "generation": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+  "Cases": [
+    {
+      "Seed": 7,
+      "Ship": "merchant_002",
+      "Source": "town_002",
+      "Target": "town_004",
+      "Good": "clay",
+      "Next": "town_005"
+    },
+    {
+      "Seed": 42,
+      "Ship": "merchant_003",
+      "Source": "town_006",
+      "Target": "town_002",
+      "Good": "iron_ore",
+      "Next": "town_004"
+    }
+  ],
+  "start": 0,
+  "days": 90,
+  "charter": "merchant_company",
+  "model": "C",
+  "horizon": 10,
+  "cost": {
+    "seconds": 21.7198617,
+    "cpu": 21.125,
+    "PeakWorkingSet64": 118321152
+  },
+  "checks": {
+    "7-merchant": {
+      "opening_save": "33EE31BE409A334170C5615A1AE2B282A6A08CDDB4B41F82E8573A34EFB002DF",
+      "closing_save": "E0BC4CDCD0641B521D111BA7F4E6CCCAF686647E689AB53DCD5CEEEE08A7B40C",
+      "itinerary_sales": 27,
+      "cash": 18080800,
+      "operating": 80800
+    },
+    "42-merchant": {
+      "opening_save": "8EB51C62F7F3DCE506AE73A8028C5CF8B331D919C46C70A76918054403A18938",
+      "closing_save": "5C7C7A7C10DD0D601D6A3E6FD4075813DEADCC6A7F3AADC528608D41D0D01547",
+      "itinerary_sales": 33,
+      "cash": 20306654,
+      "operating": 2632870
+    },
+    "42-industrial": {
+      "opening_save": "DB8181890D5AB488788E130C9D4841E8C84F102C35E02D953395F10DE17365F2",
+      "closing_save": "39B555E8676DF3E2469DC38BF832CEF4A9AF9D0E123D11FC04EF1522C0C08C10",
+      "itinerary_sales": 38,
+      "cash": 6988455,
+      "operating": -1152191
+    }
+  },
+  "source_sha256": {
+    "lanes": "760e617bf56c01ca17463cc385a470145f78c3708c600a7fba6490e02bc1bbac",
+    "cost": "d00d773699c1cdc9594ce4fdf16edcf79952475d7d6dab9d969c025a7f9a4f25",
+    "7-merchant": "56622632a67686b598b8c5f46e5b2c973cd67cfa2ab910b9ebd339e2184d6fec",
+    "42-merchant": "fd5bacb168ced45f5dbde7ac1a41593ae48eef9f5c1f9a37641589dd93675854",
+    "42-industrial": "0064c59e8e8625e5b9df5d5ab78f1c292d42673ed5eb0200948c7d821e4119b5"
+  },
+  "sha256": {
+    "playtest-cases.json.gz": "3c55e1540fa5a364fbec4ffff7bd8942306457374e1d4862e9651666937f484b"
+  }
+}

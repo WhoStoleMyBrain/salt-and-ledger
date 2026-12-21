@@ -1,0 +1,13 @@
+phase,stock,mode,cloth,dyes,clothing,fine_garments,Wage,Hired,ConsumedQuantity,Payment,food,everyday,spent,dayOnePaid,extraDays
+control,False,dye_fine_garments,0,0,0,0,37153,6461539,0,0,268800,0,0,0,0
+control,False,sew_clothing,0,0,0,0,37153,6461539,0,0,268800,0,0,0,0
+control,True,dye_fine_garments,-8659,-2197,0,4135,37153,6461539,0,0,268800,0,0,0,0
+control,True,sew_clothing,-8917,0,6461,0,37153,6461539,2559,225788,268800,67150,535291,32485,7
+fix,False,dye_fine_garments,0,0,0,0,37153,6461539,0,0,268800,0,0,0,0
+fix,False,sew_clothing,0,0,0,0,37153,6461539,0,0,268800,0,0,0,0
+fix,True,dye_fine_garments,-8659,-2197,0,4135,37153,6461539,0,0,268800,0,0,0,0
+fix,True,sew_clothing,-8917,0,6461,0,37153,6461539,2559,225788,268800,67150,535291,32485,7
+plan,False,dye_fine_garments,0,0,0,0,37153,6461539,0,0,268800,0,0,0,0
+plan,False,sew_clothing,0,0,0,0,37153,6461539,0,0,268800,0,0,0,0
+plan,True,dye_fine_garments,-8659,-2197,0,4135,37153,6461539,0,0,268800,0,0,0,0
+plan,True,sew_clothing,-8917,0,6461,0,37153,6461539,2559,225788,268800,67150,535291,32485,7

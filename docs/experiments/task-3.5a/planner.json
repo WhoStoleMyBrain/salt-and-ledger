@@ -1,0 +1,1725 @@
+{
+  "arms": [
+    {
+      "industry": true,
+      "tie": false,
+      "reviews": [
+        {
+          "day": 8,
+          "LastInvestment": "SupplyInput iron_ore at customer for private_farm",
+          "failed": "Missing local construction materials"
+        },
+        {
+          "day": 14,
+          "LastInvestment": "SupplyInput iron_ore at customer",
+          "failed": "Missing local construction materials"
+        },
+        {
+          "day": 20,
+          "LastInvestment": "SupplyInput iron_ore at customer",
+          "failed": "Missing local construction materials"
+        },
+        {
+          "day": 26,
+          "LastInvestment": "SupplyInput iron at source",
+          "failed": "Missing local construction materials"
+        },
+        {
+          "day": 32,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing local construction materials"
+        },
+        {
+          "day": 38,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing local construction materials"
+        },
+        {
+          "day": 44,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing local construction materials"
+        },
+        {
+          "day": 50,
+          "LastInvestment": "Withdrawing iron shipping after weak results",
+          "failed": "Missing local construction materials"
+        },
+        {
+          "day": 56,
+          "LastInvestment": "SupplyInput tools at customer for private_farm",
+          "failed": "Missing local construction materials"
+        },
+        {
+          "day": 62,
+          "LastInvestment": "NewProduction grain at customer",
+          "failed": null
+        },
+        {
+          "day": 68,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing local construction materials"
+        },
+        {
+          "day": 74,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing local construction materials"
+        },
+        {
+          "day": 80,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing local construction materials"
+        },
+        {
+          "day": 86,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing local construction materials"
+        }
+      ],
+      "events": [
+        {
+          "day": 8,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "iron_ore",
+          "Quantity": 30000,
+          "CashTotal": 372000
+        },
+        {
+          "day": 10,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "iron_ore",
+          "Quantity": 30000,
+          "CashTotal": 648000
+        },
+        {
+          "day": 14,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "iron_ore",
+          "Quantity": 30000,
+          "CashTotal": 484000
+        },
+        {
+          "day": 16,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "iron_ore",
+          "Quantity": 30000,
+          "CashTotal": 648000
+        },
+        {
+          "day": 20,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "iron_ore",
+          "Quantity": 20000,
+          "CashTotal": 384000
+        },
+        {
+          "day": 22,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "iron_ore",
+          "Quantity": 20000,
+          "CashTotal": 444000
+        },
+        {
+          "day": 28,
+          "kind": "Purchase",
+          "PortId": "customer",
+          "GoodId": "iron",
+          "Quantity": 10000,
+          "CashTotal": 545143
+        },
+        {
+          "day": 30,
+          "kind": "Sale",
+          "PortId": "source",
+          "GoodId": "iron",
+          "Quantity": 10000,
+          "CashTotal": 715999
+        },
+        {
+          "day": 32,
+          "kind": "Purchase",
+          "PortId": "customer",
+          "GoodId": "iron",
+          "Quantity": 10000,
+          "CashTotal": 582857
+        },
+        {
+          "day": 34,
+          "kind": "Sale",
+          "PortId": "source",
+          "GoodId": "iron",
+          "Quantity": 10000,
+          "CashTotal": 715999
+        },
+        {
+          "day": 36,
+          "kind": "Purchase",
+          "PortId": "customer",
+          "GoodId": "iron",
+          "Quantity": 10000,
+          "CashTotal": 620191
+        },
+        {
+          "day": 38,
+          "kind": "Sale",
+          "PortId": "source",
+          "GoodId": "iron",
+          "Quantity": 10000,
+          "CashTotal": 715999
+        },
+        {
+          "day": 40,
+          "kind": "Purchase",
+          "PortId": "customer",
+          "GoodId": "iron",
+          "Quantity": 10000,
+          "CashTotal": 657524
+        },
+        {
+          "day": 42,
+          "kind": "Sale",
+          "PortId": "source",
+          "GoodId": "iron",
+          "Quantity": 10000,
+          "CashTotal": 715999
+        },
+        {
+          "day": 56,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "tools",
+          "Quantity": 10000,
+          "CashTotal": 1006216
+        },
+        {
+          "day": 58,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "tools",
+          "Quantity": 10000,
+          "CashTotal": 1136085
+        },
+        {
+          "day": 62,
+          "kind": "Construction",
+          "PortId": "customer",
+          "GoodId": null,
+          "Quantity": 0,
+          "CashTotal": 5286085
+        },
+        {
+          "day": 62,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 63,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 64,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 65,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 66,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 67,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 68,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 69,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 70,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 71,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 72,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 73,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 74,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 75,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 76,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 77,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 78,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 79,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 80,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 81,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 82,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 83,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 84,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 85,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 86,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 87,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 88,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        },
+        {
+          "day": 89,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 7920,
+          "CashTotal": 87120
+        }
+      ],
+      "initial": 12000000,
+      "Cash": 9486132,
+      "FeesPaid": 163587,
+      "CostOfGoodsSold": 4651931,
+      "WagesPaid": 591706,
+      "SalesRevenue": 8179441,
+      "ConstructionExpenditure": 5286085,
+      "OperatingSurplusAfterExpenses": 2772217
+    },
+    {
+      "industry": false,
+      "tie": false,
+      "reviews": [
+        {
+          "day": 8,
+          "LastInvestment": "NewRoute grain at customer",
+          "failed": null
+        },
+        {
+          "day": 14,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        },
+        {
+          "day": 20,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        },
+        {
+          "day": 26,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        },
+        {
+          "day": 32,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        },
+        {
+          "day": 38,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        },
+        {
+          "day": 44,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        },
+        {
+          "day": 50,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        },
+        {
+          "day": 56,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        },
+        {
+          "day": 62,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        },
+        {
+          "day": 68,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        },
+        {
+          "day": 74,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        },
+        {
+          "day": 80,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        },
+        {
+          "day": 86,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": "Missing hull materials at the yard."
+        }
+      ],
+      "events": [
+        {
+          "day": 8,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 10,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 12,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 14,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 16,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 18,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 20,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 22,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 24,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 26,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 28,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 30,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 32,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 34,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 36,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 38,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 40,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 42,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 44,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 46,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 48,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 50,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 52,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 54,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 56,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 58,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 60,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 62,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 64,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 66,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 68,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 70,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 72,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 74,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 76,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 78,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 80,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 82,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 84,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        },
+        {
+          "day": 86,
+          "kind": "Sale",
+          "PortId": "customer",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 330000
+        },
+        {
+          "day": 88,
+          "kind": "Purchase",
+          "PortId": "source",
+          "GoodId": "grain",
+          "Quantity": 30000,
+          "CashTotal": 270000
+        }
+      ],
+      "initial": 12000000,
+      "Cash": 12798000,
+      "FeesPaid": 132000,
+      "CostOfGoodsSold": 5400000,
+      "WagesPaid": 0,
+      "SalesRevenue": 6600000,
+      "ConstructionExpenditure": 0,
+      "OperatingSurplusAfterExpenses": 1068000
+    },
+    {
+      "industry": false,
+      "tie": true,
+      "reviews": [
+        {
+          "day": 8,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 14,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 20,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 26,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 32,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 38,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 44,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 50,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 56,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 62,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 68,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 74,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 80,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        },
+        {
+          "day": 86,
+          "LastInvestment": "Holding capital and continuing existing businesses",
+          "failed": null
+        }
+      ],
+      "events": [],
+      "initial": 12000000,
+      "Cash": 12000000,
+      "FeesPaid": 0,
+      "CostOfGoodsSold": 0,
+      "WagesPaid": 0,
+      "SalesRevenue": 0,
+      "ConstructionExpenditure": 0,
+      "OperatingSurplusAfterExpenses": 0
+    }
+  ],
+  "quote": {
+    "Legs": [
+      {
+        "Source": "source",
+        "Destination": "customer",
+        "GoodId": "iron_ore",
+        "Quantity": 30000,
+        "Cost": 372000,
+        "Net": 635040,
+        "Days": 2,
+        "WaitDays": 0
+      },
+      {
+        "Source": "customer",
+        "Destination": "source",
+        "GoodId": "iron",
+        "Quantity": 20000,
+        "Cost": 1434664,
+        "Net": 1366770,
+        "Days": 24,
+        "WaitDays": 22
+      },
+      {
+        "Source": "source",
+        "Destination": "customer",
+        "GoodId": "tools",
+        "Quantity": 10000,
+        "Cost": 1156085,
+        "Net": 1113363,
+        "Days": 16,
+        "WaitDays": 14
+      }
+    ],
+    "Blocker": null,
+    "RequiredCash": 8248834,
+    "Days": 42,
+    "Ready": false
+  },
+  "mode": {
+    "Mode": "sew_clothing",
+    "Wage": 15083,
+    "made": 5000,
+    "employed": 600,
+    "demand": 480000
+  },
+  "controls": {
+    "original": "765976C25725E63B12A7DC028F0104246DA4A13DC55D212E4BAC014D7D029C03",
+    "correctness": "883729B61ACC37CDCB4200D10736115CD6E0CE6235BEAABBC61A49D95EFDD262",
+    "equalEventsOnBoth": [
+      {
+        "industry": true,
+        "tie": false,
+        "reviews": [
+          {
+            "day": 8,
+            "LastInvestment": "SupplyInput iron_ore at customer",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 14,
+            "LastInvestment": "SupplyInput iron_ore at customer",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 20,
+            "LastInvestment": "SupplyInput iron at source",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 26,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 32,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 38,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 44,
+            "LastInvestment": "Withdrawing iron shipping after weak results",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 50,
+            "LastInvestment": "SupplyInput iron_ore at customer",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 56,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 62,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 68,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 74,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 80,
+            "LastInvestment": "SupplyInput iron at source",
+            "failed": "Missing local construction materials"
+          },
+          {
+            "day": 86,
+            "LastInvestment": "RedistributeSurplus tools at customer",
+            "failed": "Missing local construction materials"
+          }
+        ],
+        "events": [
+          {
+            "day": 8,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "iron_ore",
+            "Quantity": 40000,
+            "CashTotal": 520000
+          },
+          {
+            "day": 10,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "iron_ore",
+            "Quantity": 40000,
+            "CashTotal": 840000
+          },
+          {
+            "day": 14,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "iron_ore",
+            "Quantity": 30000,
+            "CashTotal": 522000
+          },
+          {
+            "day": 16,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "iron_ore",
+            "Quantity": 30000,
+            "CashTotal": 648000
+          },
+          {
+            "day": 22,
+            "kind": "Purchase",
+            "PortId": "customer",
+            "GoodId": "iron",
+            "Quantity": 10000,
+            "CashTotal": 574000
+          },
+          {
+            "day": 24,
+            "kind": "Sale",
+            "PortId": "source",
+            "GoodId": "iron",
+            "Quantity": 10000,
+            "CashTotal": 715999
+          },
+          {
+            "day": 26,
+            "kind": "Purchase",
+            "PortId": "customer",
+            "GoodId": "iron",
+            "Quantity": 10000,
+            "CashTotal": 611333
+          },
+          {
+            "day": 28,
+            "kind": "Sale",
+            "PortId": "source",
+            "GoodId": "iron",
+            "Quantity": 10000,
+            "CashTotal": 715999
+          },
+          {
+            "day": 30,
+            "kind": "Purchase",
+            "PortId": "customer",
+            "GoodId": "iron",
+            "Quantity": 10000,
+            "CashTotal": 648667
+          },
+          {
+            "day": 32,
+            "kind": "Sale",
+            "PortId": "source",
+            "GoodId": "iron",
+            "Quantity": 10000,
+            "CashTotal": 715999
+          },
+          {
+            "day": 50,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "iron_ore",
+            "Quantity": 10000,
+            "CashTotal": 198000
+          },
+          {
+            "day": 52,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "iron_ore",
+            "Quantity": 10000,
+            "CashTotal": 228000
+          },
+          {
+            "day": 82,
+            "kind": "Purchase",
+            "PortId": "customer",
+            "GoodId": "iron",
+            "Quantity": 10000,
+            "CashTotal": 657524
+          },
+          {
+            "day": 84,
+            "kind": "Sale",
+            "PortId": "source",
+            "GoodId": "iron",
+            "Quantity": 10000,
+            "CashTotal": 715999
+          },
+          {
+            "day": 88,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "tools",
+            "Quantity": 10000,
+            "CashTotal": 1006216
+          }
+        ],
+        "initial": 12000000,
+        "Cash": 11750657,
+        "FeesPaid": 91599,
+        "CostOfGoodsSold": 3731524,
+        "WagesPaid": 0,
+        "SalesRevenue": 4579996,
+        "ConstructionExpenditure": 0,
+        "OperatingSurplusAfterExpenses": 756873
+      },
+      {
+        "industry": false,
+        "tie": false,
+        "reviews": [
+          {
+            "day": 8,
+            "LastInvestment": "NewRoute grain at customer",
+            "failed": null
+          },
+          {
+            "day": 14,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          },
+          {
+            "day": 20,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          },
+          {
+            "day": 26,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          },
+          {
+            "day": 32,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          },
+          {
+            "day": 38,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          },
+          {
+            "day": 44,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          },
+          {
+            "day": 50,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          },
+          {
+            "day": 56,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          },
+          {
+            "day": 62,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          },
+          {
+            "day": 68,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          },
+          {
+            "day": 74,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          },
+          {
+            "day": 80,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          },
+          {
+            "day": 86,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": "Missing hull materials at the yard."
+          }
+        ],
+        "events": [
+          {
+            "day": 8,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 10,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 12,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 14,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 16,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 18,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 20,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 22,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 24,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 26,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 28,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 30,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 32,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 34,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 36,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 38,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 40,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 42,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 44,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 46,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 48,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 50,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 52,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 54,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 56,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 58,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 60,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 62,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 64,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 66,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 68,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 70,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 72,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 74,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 76,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 78,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 80,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 82,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 84,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          },
+          {
+            "day": 86,
+            "kind": "Sale",
+            "PortId": "customer",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 330000
+          },
+          {
+            "day": 88,
+            "kind": "Purchase",
+            "PortId": "source",
+            "GoodId": "grain",
+            "Quantity": 30000,
+            "CashTotal": 270000
+          }
+        ],
+        "initial": 12000000,
+        "Cash": 12798000,
+        "FeesPaid": 132000,
+        "CostOfGoodsSold": 5400000,
+        "WagesPaid": 0,
+        "SalesRevenue": 6600000,
+        "ConstructionExpenditure": 0,
+        "OperatingSurplusAfterExpenses": 1068000
+      },
+      {
+        "industry": false,
+        "tie": true,
+        "reviews": [
+          {
+            "day": 8,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 14,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 20,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 26,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 32,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 38,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 44,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 50,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 56,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 62,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 68,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 74,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 80,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          },
+          {
+            "day": 86,
+            "LastInvestment": "Holding capital and continuing existing businesses",
+            "failed": null
+          }
+        ],
+        "events": [],
+        "initial": 12000000,
+        "Cash": 12000000,
+        "FeesPaid": 0,
+        "CostOfGoodsSold": 0,
+        "WagesPaid": 0,
+        "SalesRevenue": 0,
+        "ConstructionExpenditure": 0,
+        "OperatingSurplusAfterExpenses": 0
+      }
+    ],
+    "mode": {
+      "Mode": "dye_fine_garments",
+      "Wage": 15083,
+      "made": 0,
+      "employed": 600,
+      "demand": 480000
+    }
+  },
+  "plannerHashAtComparison": "520C473C839C15F0D61CC9FE2B9ACB36226A8D0EBCAFE350E90E2EA75BFE2DC9",
+  "foundryRegression": {
+    "isolatedBeforeHash": "19C923D81D89305E3DF5D8CC6FAA77F17428651ED88D30A59C852F5A083AA283",
+    "isolatedAfterHash": "CB9CD602F56F0F67084B31B07EA572C88320668DA261EB82AEFF461F4991EDC0",
+    "bothFullBillValues": true,
+    "before": "System.ArgumentOutOfRangeException : The market cannot supply this quantity.",
+    "after": "No stocked supplier or operating source for iron"
+  },
+  "workingReleaseRecheck": {
+    "sha256": "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+    "identicalEvents": true,
+    "testsPassed": 8
+  }
+}

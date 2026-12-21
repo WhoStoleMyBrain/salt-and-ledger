@@ -1,0 +1,393 @@
+{
+  "campaign": {
+    "suite": "campaign",
+    "model": "C",
+    "horizon": 10,
+    "Command": [
+      "--suite",
+      "campaign",
+      "--model",
+      "C",
+      "--out",
+      "work/35b/panel/final/campaign"
+    ],
+    "binaries": [
+      "E58ABA39258A545F3D7B08491D63A414E8B32288F52F74D655E658E375E902FE",
+      "DE21B8652AB4C8A437C77988595D970F45DE604053668220AE7A46583418E5B1"
+    ],
+    "content": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+    "full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+    "schema": 13,
+    "cost": {
+      "code": 0,
+      "Seconds": 360.7669605,
+      "CpuSeconds": 290.5,
+      "PeakWorkingSet64": 182575104
+    },
+    "sha256": "50665ceb0ad976215192bffe281a9bc6006eb9bd0a7af2a231dca7d8d028a0ef"
+  },
+  "focus-A": {
+    "suite": "focus",
+    "model": "A",
+    "horizon": 10,
+    "Command": [
+      "--suite",
+      "focus",
+      "--model",
+      "A",
+      "--out",
+      "work/35b/panel/final/focus-A"
+    ],
+    "binaries": [
+      "E58ABA39258A545F3D7B08491D63A414E8B32288F52F74D655E658E375E902FE",
+      "DE21B8652AB4C8A437C77988595D970F45DE604053668220AE7A46583418E5B1"
+    ],
+    "content": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+    "full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+    "schema": 12,
+    "cost": {
+      "code": 0,
+      "Seconds": 94.2294755,
+      "CpuSeconds": 55.921875,
+      "PeakWorkingSet64": 149057536
+    },
+    "hashes": {
+      "partial": "2088b393395d6f2031b80f36b86d4c0e785cc85f18a2d1bd6629df6c8d5311d3",
+      "tailor": "d6b22861725261f9f136da96ffe9922ed3e31b1d3d687bbc50ae07c586eb75d2",
+      "pottery": "31a3236be73f9e63d98c8357c3828f808b0735fc32143f084a8ed2b8a9134dac",
+      "timber": "72ebe0451f579fb6f13c6c9c99fc63fdc542aa5a5a3ea726e5f22a37a27fa5f1",
+      "d96": "130628a680316eb9e61db89c583919d33adc55c962b7becd96fc76dee92fb438"
+    }
+  },
+  "focus-B": {
+    "suite": "focus",
+    "model": "B",
+    "horizon": 10,
+    "Command": [
+      "--suite",
+      "focus",
+      "--model",
+      "B",
+      "--out",
+      "work/35b/panel/final/focus-B"
+    ],
+    "binaries": [
+      "E58ABA39258A545F3D7B08491D63A414E8B32288F52F74D655E658E375E902FE",
+      "DE21B8652AB4C8A437C77988595D970F45DE604053668220AE7A46583418E5B1"
+    ],
+    "content": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+    "full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+    "schema": 13,
+    "cost": {
+      "code": 0,
+      "Seconds": 118.6066772,
+      "CpuSeconds": 66.9375,
+      "PeakWorkingSet64": 138162176
+    },
+    "hashes": {
+      "partial": "f05b4bda4002961e9b3a766a9104580b4fc2421a61c12fb1201213c207994156",
+      "tailor": "d6b22861725261f9f136da96ffe9922ed3e31b1d3d687bbc50ae07c586eb75d2",
+      "pottery": "57eabf9c0c64b85c39f7ba02a3dff14270c503fcaa62f3d464bd4476b91887bf",
+      "timber": "0af466546b0881f52971d64731a5f88b48be96d87643439bc3bd46f76d310929"
+    }
+  },
+  "focus-C": {
+    "suite": "focus",
+    "model": "C",
+    "horizon": 10,
+    "Command": [
+      "--suite",
+      "focus",
+      "--model",
+      "C",
+      "--out",
+      "work/35b/panel/final/focus-C"
+    ],
+    "binaries": [
+      "E58ABA39258A545F3D7B08491D63A414E8B32288F52F74D655E658E375E902FE",
+      "DE21B8652AB4C8A437C77988595D970F45DE604053668220AE7A46583418E5B1"
+    ],
+    "content": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+    "full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+    "schema": 13,
+    "cost": {
+      "code": 0,
+      "Seconds": 258.6280332,
+      "CpuSeconds": 129.484375,
+      "PeakWorkingSet64": 149606400
+    },
+    "hashes": {
+      "partial": "04e250bf5f30a5853eef3cac489ac75fb8fd290126276b817646c9daf716d592",
+      "tailor": "14d7a501aca8f0a14da3e0380e9492814eef1dd36acdb75069f2705472fb6a22",
+      "pottery": "55744d0877e9bffd92465b23f9d4cc240b3a718d76a3e4468d7706782006e18b",
+      "timber": "905060fc8aafc2e196fdd19f8c30b6e230d7e1b9ae983a73b7b472d8eee5ec7e",
+      "dump": "d6610073f9a7f35659fc435263f2c1b6546bb70701434118d0201f5535ad83e7",
+      "bakery": "d959de7fda1068a1e98a92c9ae58a06d8bc99f2aa0731cf3ce8773a2d66bb87c"
+    }
+  },
+  "pilot-A": {
+    "contract": {
+      "Version": 3,
+      "model": "A",
+      "horizon": 10,
+      "schema": 12,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "E58ABA39258A545F3D7B08491D63A414E8B32288F52F74D655E658E375E902FE",
+        "DE21B8652AB4C8A437C77988595D970F45DE604053668220AE7A46583418E5B1"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 30,
+      "Trace": 1,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "cost": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 1,
+      "Seconds": 19.5974419,
+      "CpuSeconds": 12.203125,
+      "PeakWorkingSet64": 131735552
+    },
+    "key": "46B8FE39284CD05E5FC974C0AA328111F2DF8AAE71EA6E458980D6148102F164",
+    "physical": "B91ACFE8D96C01BC62ED8F00EA18F505DFF9DA10341C3A5AAE754FF71B45C5E4",
+    "final": "106D1FD1E89B5432193E32DA8765A29D9C5CE4395995950A11A91466F50E7BEC",
+    "command": [
+      "--suite",
+      "baseline",
+      "--model",
+      "A",
+      "--seed",
+      "42",
+      "--days",
+      "30",
+      "--trace",
+      "1",
+      "--replay",
+      "--workers",
+      "1",
+      "--out",
+      "work/35b/panel/final/pilot-A"
+    ]
+  },
+  "pilot-B": {
+    "contract": {
+      "Version": 3,
+      "model": "B",
+      "horizon": 10,
+      "schema": 13,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "E58ABA39258A545F3D7B08491D63A414E8B32288F52F74D655E658E375E902FE",
+        "DE21B8652AB4C8A437C77988595D970F45DE604053668220AE7A46583418E5B1"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 30,
+      "Trace": 1,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "cost": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 1,
+      "Seconds": 21.220613,
+      "CpuSeconds": 13.578125,
+      "PeakWorkingSet64": 136302592
+    },
+    "key": "8E26178A5278BDCFCE81D22D05F0648C52CB6CAEC86CF01D1A40835AAF2B1FEF",
+    "physical": "B91ACFE8D96C01BC62ED8F00EA18F505DFF9DA10341C3A5AAE754FF71B45C5E4",
+    "final": "F4E17E640921BDF905BF44B4C1EB23791E5F6B453A28B2483D3913640F1AD679",
+    "command": [
+      "--suite",
+      "baseline",
+      "--model",
+      "B",
+      "--seed",
+      "42",
+      "--days",
+      "30",
+      "--trace",
+      "1",
+      "--replay",
+      "--workers",
+      "1",
+      "--out",
+      "work/35b/panel/final/pilot-B"
+    ]
+  },
+  "pilot-C": {
+    "contract": {
+      "Version": 3,
+      "model": "C",
+      "horizon": 10,
+      "schema": 13,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "E58ABA39258A545F3D7B08491D63A414E8B32288F52F74D655E658E375E902FE",
+        "DE21B8652AB4C8A437C77988595D970F45DE604053668220AE7A46583418E5B1"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 30,
+      "Trace": 1,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "cost": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 1,
+      "Seconds": 27.2596088,
+      "CpuSeconds": 14.890625,
+      "PeakWorkingSet64": 132235264
+    },
+    "key": "AF0F8A31F5C2A7CDCE5173A2CD5081AEDCD4E214797DB575C230518FE574922A",
+    "physical": "B91ACFE8D96C01BC62ED8F00EA18F505DFF9DA10341C3A5AAE754FF71B45C5E4",
+    "final": "47AA2400FFD9939D74A2B14224D20B23B9B872134AB88EC2C3080B21DB304B7F",
+    "command": [
+      "--suite",
+      "baseline",
+      "--model",
+      "C",
+      "--seed",
+      "42",
+      "--days",
+      "30",
+      "--trace",
+      "1",
+      "--replay",
+      "--workers",
+      "1",
+      "--out",
+      "work/35b/panel/final/pilot-C"
+    ],
+    "ore_sha256": "3325d92458267d9cd832f518b4974b5936cbcd5ff20fd2968be88805ccd9e989"
+  },
+  "replay42": {
+    "contract": {
+      "Version": 3,
+      "model": "C",
+      "horizon": 10,
+      "schema": 13,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "E58ABA39258A545F3D7B08491D63A414E8B32288F52F74D655E658E375E902FE",
+        "DE21B8652AB4C8A437C77988595D970F45DE604053668220AE7A46583418E5B1"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": 54,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "cost": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 108.6966442,
+      "CpuSeconds": 57.296875,
+      "PeakWorkingSet64": 149639168
+    },
+    "key": "B2DF718FDB2D5E7F504C0A9DB24B6FFDBCD87C288C483F07EF5F8DA19DD5AF89",
+    "physical": "B91ACFE8D96C01BC62ED8F00EA18F505DFF9DA10341C3A5AAE754FF71B45C5E4",
+    "final": "E01D42DEE440DB5FB9EC900934DE5D862ACC3B88F853C355C1F36CC8F29C7CA9",
+    "command": [
+      "--model",
+      "C",
+      "--seed",
+      "42",
+      "--days",
+      "720",
+      "--trace",
+      "54",
+      "--replay",
+      "--out",
+      "work/35b/panel/final/replay42"
+    ]
+  }
+}

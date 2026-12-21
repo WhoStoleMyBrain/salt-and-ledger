@@ -1,0 +1,46 @@
+{
+  "quantitative_screen": {
+    "C1": {
+      "pairs": 10,
+      "gains": 8,
+      "food_defined": 10,
+      "food_delta": 6.1681945743542155,
+      "both_defined": 10,
+      "both_delta": 0.0,
+      "selling_worlds": 9,
+      "quantitative_pass": false
+    },
+    "C2": {
+      "pairs": 10,
+      "gains": 9,
+      "food_defined": 10,
+      "food_delta": 12.219558019129211,
+      "both_defined": 10,
+      "both_delta": 0.0,
+      "selling_worlds": 9,
+      "quantitative_pass": true
+    },
+    "C3": {
+      "pairs": 10,
+      "gains": 8,
+      "food_defined": 10,
+      "food_delta": 12.992908863080526,
+      "both_defined": 10,
+      "both_delta": 0.0,
+      "selling_worlds": 9,
+      "quantitative_pass": true
+    },
+    "C4": {
+      "pairs": 10,
+      "gains": 7,
+      "food_defined": 10,
+      "food_delta": 17.499328926363436,
+      "both_defined": 10,
+      "both_delta": 0.0,
+      "selling_worlds": 9,
+      "quantitative_pass": true
+    }
+  },
+  "provisional": "C3",
+  "caveat": "Subject to separate exploit, accounting and progression review."
+}

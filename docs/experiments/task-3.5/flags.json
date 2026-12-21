@@ -1,0 +1,40 @@
+{
+  "sites_without_production": [
+    "make_shoes",
+    "weave_wool",
+    "sew_clothing",
+    "make_wine",
+    "make_olive_soap",
+    "sew_silk_garments",
+    "blend_perfume"
+  ],
+  "never_selected": [
+    "weave_wool",
+    "sew_clothing",
+    "make_olive_soap",
+    "sew_silk_garments"
+  ],
+  "private_output_pct": 0.3277017019295033,
+  "world_positive_luxury": 11,
+  "world_positive_everyday": 42,
+  "concentrated_npc_cash": 0,
+  "worlds_with_town_cash_failure": 7,
+  "worlds_with_paid_construction": 0,
+  "total_town_days": 708480,
+  "never_profitable_npc": 0,
+  "wages": 27013284790,
+  "levy": 1020917367,
+  "relief": 13015714,
+  "fees": 155351090,
+  "household_fees": 77676161,
+  "no_food": 227588,
+  "welfare_failures": 706167,
+  "stock_gap": 29323620653,
+  "cash_gap": 158553992,
+  "comfort": 39623981,
+  "luxury": 7129567,
+  "luxury_budget": 1765627513,
+  "npc_margin": 2875329395,
+  "private": 6107645,
+  "public": 1857674253
+}

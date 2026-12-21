@@ -1,0 +1,16 @@
+{
+  "quantitative_screen": {
+    "C3": {
+      "pairs": 10,
+      "gains": 9,
+      "food_defined": 10,
+      "food_delta": 5.825136850229102,
+      "both_defined": 10,
+      "both_delta": 0.0,
+      "selling_worlds": 9,
+      "quantitative_pass": false
+    }
+  },
+  "provisional": "C0",
+  "caveat": "Subject to separate exploit, accounting and progression review."
+}

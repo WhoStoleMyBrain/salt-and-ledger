@@ -1,0 +1,156 @@
+[
+  {
+    "run": "before-bin",
+    "sha": "765976C25725E63B12A7DC028F0104246DA4A13DC55D212E4BAC014D7D029C03",
+    "reloadExact": true,
+    "NextRateAdmittedDay": 5,
+    "rows": [
+      {
+        "mode": "mill_flour",
+        "split": 1,
+        "worked": 10000,
+        "changes": {
+          "grain": -119,
+          "flour": 118,
+          "tools": -2
+        }
+      },
+      {
+        "mode": "mill_flour",
+        "split": 10000,
+        "worked": 0,
+        "changes": {}
+      },
+      {
+        "mode": "catch_fish",
+        "split": 1,
+        "worked": 10000,
+        "changes": {
+          "fish": 68,
+          "rope": -7
+        }
+      },
+      {
+        "mode": "catch_fish",
+        "split": 10000,
+        "worked": 0,
+        "changes": {}
+      },
+      {
+        "mode": "weave_hemp",
+        "split": 1,
+        "worked": 10000,
+        "changes": {
+          "hemp": -125,
+          "cloth": 80
+        }
+      },
+      {
+        "mode": "weave_hemp",
+        "split": 10000,
+        "worked": 0,
+        "changes": {}
+      },
+      {
+        "mode": "raise_cattle",
+        "split": 1,
+        "worked": 10000,
+        "changes": {
+          "grain": -40,
+          "meat": 100,
+          "hides": 20
+        }
+      },
+      {
+        "mode": "raise_cattle",
+        "split": 10000,
+        "worked": 0,
+        "changes": {}
+      }
+    ]
+  },
+  {
+    "run": "precision4",
+    "sha": "883729B61ACC37CDCB4200D10736115CD6E0CE6235BEAABBC61A49D95EFDD262",
+    "reloadExact": true,
+    "NextRateAdmittedDay": 1,
+    "rows": [
+      {
+        "mode": "mill_flour",
+        "split": 1,
+        "worked": 10000,
+        "changes": {
+          "grain": -119,
+          "flour": 118,
+          "tools": -2
+        }
+      },
+      {
+        "mode": "mill_flour",
+        "split": 10000,
+        "worked": 10000,
+        "changes": {
+          "grain": -119,
+          "flour": 118,
+          "tools": -2
+        }
+      },
+      {
+        "mode": "catch_fish",
+        "split": 1,
+        "worked": 10000,
+        "changes": {
+          "fish": 68,
+          "rope": -7
+        }
+      },
+      {
+        "mode": "catch_fish",
+        "split": 10000,
+        "worked": 10000,
+        "changes": {
+          "fish": 68,
+          "rope": -7
+        }
+      },
+      {
+        "mode": "weave_hemp",
+        "split": 1,
+        "worked": 10000,
+        "changes": {
+          "hemp": -125,
+          "cloth": 80
+        }
+      },
+      {
+        "mode": "weave_hemp",
+        "split": 10000,
+        "worked": 10000,
+        "changes": {
+          "hemp": -125,
+          "cloth": 80
+        }
+      },
+      {
+        "mode": "raise_cattle",
+        "split": 1,
+        "worked": 10000,
+        "changes": {
+          "grain": -40,
+          "meat": 100,
+          "hides": 20
+        }
+      },
+      {
+        "mode": "raise_cattle",
+        "split": 10000,
+        "worked": 10000,
+        "changes": {
+          "grain": -40,
+          "meat": 100,
+          "hides": 20
+        }
+      }
+    ]
+  }
+]

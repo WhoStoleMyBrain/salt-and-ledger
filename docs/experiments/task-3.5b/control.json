@@ -1,0 +1,397 @@
+{
+  "manifests": {
+    "neutral": {
+      "contract": {
+        "Version": 2,
+        "research": true,
+        "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+        "binaries": [
+          "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+          "5D7B0EEBC2D9458FAE4491885FDFD91D782CC28B1CFEEA71898A9308C8D739A8"
+        ],
+        "charter": "merchant_company",
+        "difficulty": 0,
+        "pricing": 0,
+        "days": 720,
+        "Trace": -1,
+        "Replay": false,
+        "Shards": 1,
+        "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+        "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+        "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+        "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+        "Checkpoints": [
+          7,
+          30,
+          60,
+          90,
+          140,
+          180,
+          360,
+          365,
+          500,
+          540,
+          660,
+          720
+        ]
+      },
+      "key": "157299E0A5F7686CD7389DDDA5CB74A53EAE87B9B11AB27C78B45C32C790464F",
+      "Command": [
+        "--suite",
+        "matched",
+        "--policy",
+        "neutral",
+        "--research",
+        "--days",
+        "720",
+        "--workers",
+        "3",
+        "--out",
+        "work/35b/panel/original-neutral"
+      ],
+      "SDK": "10.0.402",
+      "SourceDiff": "7113A72326BDF30CFD2CD4C93D091335B95EDD035299F3DFD203556D7E493EAC",
+      "Platform": "Microsoft Windows NT 10.0.26300.0",
+      "Runtime": "10.0.13",
+      "Cases": [
+        {
+          "Seed": -734282136,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": -42,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 42,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 99,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 1,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 2,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 3,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 4,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 5,
+          "Profile": "full",
+          "Policy": "neutral"
+        },
+        {
+          "Seed": 6,
+          "Profile": "full",
+          "Policy": "neutral"
+        }
+      ]
+    },
+    "merchant": {
+      "contract": {
+        "Version": 2,
+        "research": true,
+        "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+        "binaries": [
+          "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+          "5D7B0EEBC2D9458FAE4491885FDFD91D782CC28B1CFEEA71898A9308C8D739A8"
+        ],
+        "charter": "merchant_company",
+        "difficulty": 0,
+        "pricing": 0,
+        "days": 720,
+        "Trace": -1,
+        "Replay": false,
+        "Shards": 1,
+        "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+        "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+        "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+        "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+        "Checkpoints": [
+          7,
+          30,
+          60,
+          90,
+          140,
+          180,
+          360,
+          365,
+          500,
+          540,
+          660,
+          720
+        ]
+      },
+      "key": "157299E0A5F7686CD7389DDDA5CB74A53EAE87B9B11AB27C78B45C32C790464F",
+      "Command": [
+        "--suite",
+        "matched",
+        "--policy",
+        "merchant",
+        "--research",
+        "--days",
+        "720",
+        "--workers",
+        "3",
+        "--out",
+        "work/35b/panel/original-merchant"
+      ],
+      "SDK": "10.0.402",
+      "SourceDiff": "F515DE1675B5A55CC1A2DCA03B6C1E968CE041103E42F8C4C22724D74CB672CF",
+      "Platform": "Microsoft Windows NT 10.0.26300.0",
+      "Runtime": "10.0.13",
+      "Cases": [
+        {
+          "Seed": -734282136,
+          "Profile": "full",
+          "Policy": "merchant"
+        },
+        {
+          "Seed": -42,
+          "Profile": "full",
+          "Policy": "merchant"
+        },
+        {
+          "Seed": 42,
+          "Profile": "full",
+          "Policy": "merchant"
+        },
+        {
+          "Seed": 99,
+          "Profile": "full",
+          "Policy": "merchant"
+        },
+        {
+          "Seed": 1,
+          "Profile": "full",
+          "Policy": "merchant"
+        },
+        {
+          "Seed": 2,
+          "Profile": "full",
+          "Policy": "merchant"
+        },
+        {
+          "Seed": 3,
+          "Profile": "full",
+          "Policy": "merchant"
+        },
+        {
+          "Seed": 4,
+          "Profile": "full",
+          "Policy": "merchant"
+        },
+        {
+          "Seed": 5,
+          "Profile": "full",
+          "Policy": "merchant"
+        },
+        {
+          "Seed": 6,
+          "Profile": "full",
+          "Policy": "merchant"
+        }
+      ]
+    }
+  },
+  "performance": {
+    "neutral": {
+      "completed": 10,
+      "failures": 0,
+      "degree": 3,
+      "Seconds": 108.6148554,
+      "CpuSeconds": 177.046875,
+      "PeakWorkingSet64": 220803072
+    },
+    "merchant": {
+      "completed": 10,
+      "failures": 0,
+      "degree": 3,
+      "Seconds": 107.2326093,
+      "CpuSeconds": 181.21875,
+      "PeakWorkingSet64": 216518656
+    }
+  },
+  "archive": "F05AC415342BA15959E3DD8255C805B65186719A50303B3E699BE7EC354A7A7E",
+  "records": [
+    {
+      "seed": -734282136,
+      "policy": "neutral",
+      "opening": "68364EE9E64DAB236ABE3B12AB5DA33A57FEBE5E93DE39107DAFDCA1BCAD977B",
+      "closing": "20CF1DD9475A7811A09D04BB91E63ACE0569E335486E85FA1B0193297D609337",
+      "canonical_opening": "F513768B3AC6600B1A5AB254F6FACA81BB8BEAC97CA06EB7432AE68A0B192B38",
+      "canonical_closing": "5A3AB416A14D6D890A02C357501725B8DBE9227D55055697E1DD62279801FE1F"
+    },
+    {
+      "seed": -734282136,
+      "policy": "merchant",
+      "opening": "68364EE9E64DAB236ABE3B12AB5DA33A57FEBE5E93DE39107DAFDCA1BCAD977B",
+      "closing": "266FCEA0D63EBCA6896C87C97232313B985109CC3FE72BAC2326446520EC0098",
+      "canonical_opening": "F513768B3AC6600B1A5AB254F6FACA81BB8BEAC97CA06EB7432AE68A0B192B38",
+      "canonical_closing": "042F5729958D2147CB084B0C3299AC5D0649CE6F1F91775178044199DC1FCCAD"
+    },
+    {
+      "seed": -42,
+      "policy": "neutral",
+      "opening": "B03FFF8E0FBA687B6B71F07EF779290FD5244A6D5A5A7410064D9397E066D0AE",
+      "closing": "907052CB4A63EBE2E10DB94B0959F213CB8520FEA487189C9B230E8AE68C5060",
+      "canonical_opening": "02003441530104437CBE188C621F1D570C2F2E56F9AB03A4063E4FA5CC3F1677",
+      "canonical_closing": "E61FFC4A75D06BF5AF99D7F72F42DB4109FB9E8922C56E342EE5800560D366C6"
+    },
+    {
+      "seed": -42,
+      "policy": "merchant",
+      "opening": "B03FFF8E0FBA687B6B71F07EF779290FD5244A6D5A5A7410064D9397E066D0AE",
+      "closing": "BE112DA0B81C30182A0A0159719A81962CD992774AAA96B30408F446060E5265",
+      "canonical_opening": "02003441530104437CBE188C621F1D570C2F2E56F9AB03A4063E4FA5CC3F1677",
+      "canonical_closing": "4507D9A5C8638599873636D51FB8F8974012842AD1A5161154047CCD2792AE58"
+    },
+    {
+      "seed": 42,
+      "policy": "neutral",
+      "opening": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+      "closing": "EE2F11117158F37F13D138B42D8193162CDB956FF97BDC34CFB7FE31B092903E",
+      "canonical_opening": "B91ACFE8D96C01BC62ED8F00EA18F505DFF9DA10341C3A5AAE754FF71B45C5E4",
+      "canonical_closing": "C680064FC7181BB7F21A77D9612D80B38F37A4A9682C13E144BE7D2CCE4F01C8"
+    },
+    {
+      "seed": 42,
+      "policy": "merchant",
+      "opening": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+      "closing": "EAA97A16B347D1E91A7DA45364940D892FF89390F7EDA1161F2FF13801109A0F",
+      "canonical_opening": "B91ACFE8D96C01BC62ED8F00EA18F505DFF9DA10341C3A5AAE754FF71B45C5E4",
+      "canonical_closing": "3CE14A8186330F8A8F9F7DE84F1807A2C403C3702933AB8561F5FA6CF8FE6203"
+    },
+    {
+      "seed": 99,
+      "policy": "neutral",
+      "opening": "D92A013D2DBA8AEE9384680EC313614FFBF34B5CF7F66DDACBA5CF62575A8080",
+      "closing": "C6735274F84858749186B609861EE833949B432004587A35922AD4CEFA574C3B",
+      "canonical_opening": "89B94CBFE4BEB2D73F28983C2B3BA57CCD27B03592702664CBE0201C668111F3",
+      "canonical_closing": "791CDA0959E5B322EC4994B7E2AC5A2156FCE81968EE76F591F9845E783AD110"
+    },
+    {
+      "seed": 99,
+      "policy": "merchant",
+      "opening": "D92A013D2DBA8AEE9384680EC313614FFBF34B5CF7F66DDACBA5CF62575A8080",
+      "closing": "47914DD5DCF9FCD12694CF08F3099F1A50A11B9E48607D04817C610850E6B2D0",
+      "canonical_opening": "89B94CBFE4BEB2D73F28983C2B3BA57CCD27B03592702664CBE0201C668111F3",
+      "canonical_closing": "70144D2479F206777C7F9A67611E4023A46AC554917695D991620FB852D2DFB8"
+    },
+    {
+      "seed": 1,
+      "policy": "neutral",
+      "opening": "7AA6CC759E6DCDB768EA0DE309325D294E0889D5EEFB773030676B8336322462",
+      "closing": "E93F9B0C9816161D9EDDDC1D0AD3DF4F106783B2C27EC2766E9A81C795520B67",
+      "canonical_opening": "F871284745D6D4CB5F3BAB4550C67A1A48CDA9EDF2A1047806491A85FA348ED9",
+      "canonical_closing": "9774692A999F827049651272854FCAB8C1E8C86934654E0C5119D31F7A97105D"
+    },
+    {
+      "seed": 1,
+      "policy": "merchant",
+      "opening": "7AA6CC759E6DCDB768EA0DE309325D294E0889D5EEFB773030676B8336322462",
+      "closing": "B076E9C64022F7A43D4DAEA6B8DDE7114BE98CEFB34831963EA88FDE2D300196",
+      "canonical_opening": "F871284745D6D4CB5F3BAB4550C67A1A48CDA9EDF2A1047806491A85FA348ED9",
+      "canonical_closing": "11071E8BB1A04745E1808B4545C31DB61C65AE26B06C3445E9D646CAECC15933"
+    },
+    {
+      "seed": 2,
+      "policy": "neutral",
+      "opening": "4D02B8F5EED1E56907A5996496B609605CA1C69ACDFBB14C1546E8FABBDA5FDC",
+      "closing": "4B16B0B3FAD74A57C0786E2A383C505C1E4E70C3E67F148D0DFE33E41E23FAFF",
+      "canonical_opening": "BD3F28685B229CE2E7975C8F49648E8BEF490A0D56E213034C08E1F6DFF19A32",
+      "canonical_closing": "59C02237688AD34494A1E773009A834E3A7B6187729D8853534879454CAC0E47"
+    },
+    {
+      "seed": 2,
+      "policy": "merchant",
+      "opening": "4D02B8F5EED1E56907A5996496B609605CA1C69ACDFBB14C1546E8FABBDA5FDC",
+      "closing": "4057B2E0A8905A719D472DC5AE17070393B2E9C4DC6ED92FBC0706BB3D6358C0",
+      "canonical_opening": "BD3F28685B229CE2E7975C8F49648E8BEF490A0D56E213034C08E1F6DFF19A32",
+      "canonical_closing": "4782D077A0C269FDD6F4AE543E41AF6A050E88CC3BEDBB6F2F73CC9521781C7E"
+    },
+    {
+      "seed": 3,
+      "policy": "neutral",
+      "opening": "EDCEAAF899FC13F76308869AF343FC3AFD1FF4CA1CA9B8E3229B7B34AFA05A42",
+      "closing": "D6AF65B219081F52B2E082C72ADB6EDA4668DA146E53BFE225386BBD8E2BBFB4",
+      "canonical_opening": "BE3491557DC08D64E11C8E7F64EBD435AC9EEF6BF7A8CAC81C79AB31E5D3A752",
+      "canonical_closing": "B0B595447E20F939E884847F94B5B1EF01CEBFEC0D89B4627FA027934D0764A0"
+    },
+    {
+      "seed": 3,
+      "policy": "merchant",
+      "opening": "EDCEAAF899FC13F76308869AF343FC3AFD1FF4CA1CA9B8E3229B7B34AFA05A42",
+      "closing": "C2068C3661251DDAB342386561A2D2C97C33349270F819AFBC31EA65BC250E1A",
+      "canonical_opening": "BE3491557DC08D64E11C8E7F64EBD435AC9EEF6BF7A8CAC81C79AB31E5D3A752",
+      "canonical_closing": "25D8C910B2DD15372FA25BC6ECC71E3C6E3E903DFAF571675178A18E6ABA7536"
+    },
+    {
+      "seed": 4,
+      "policy": "neutral",
+      "opening": "9F662EB6F0382811FFD7DA48577DE93D73B16E68655E4003942A1F872857CCD8",
+      "closing": "F43068F57C72A418296A1A4D6782BC89D179A7E43DDB8292CBFCC29CCC21E32E",
+      "canonical_opening": "0A62E4E35B1E7AB639DDC832952E8211A9726B5657E8A5E673343D1BBE16BD51",
+      "canonical_closing": "AAACB7B02AC2096E16EA8C14ED862895E50322EA655D329023B303DC80720141"
+    },
+    {
+      "seed": 4,
+      "policy": "merchant",
+      "opening": "9F662EB6F0382811FFD7DA48577DE93D73B16E68655E4003942A1F872857CCD8",
+      "closing": "48023138C3ADA0F2E883A8D854D1AC3146A14DCDF9200F4108BD6F638F027EC4",
+      "canonical_opening": "0A62E4E35B1E7AB639DDC832952E8211A9726B5657E8A5E673343D1BBE16BD51",
+      "canonical_closing": "7BB2108CB6604A44516ADE05F44287E7825DAED3DDA5F4A75DCF3220C6EE43FE"
+    },
+    {
+      "seed": 5,
+      "policy": "neutral",
+      "opening": "8E812F67D00591ED5382C27004E460121F17A30CA126C79C76A721A7F32A58F3",
+      "closing": "88F19E5043CB5F0DE051BF25DDB89EBF13FD38875C39596F5AFF3554860E81E2",
+      "canonical_opening": "838CCB7CFE092621C768B9F876171BDBEEF836B2854531DA590A265900C8D0B2",
+      "canonical_closing": "BF518803C895A9D98ACFAF39EE4EF29824123C97B5704871B149BDFB6F069721"
+    },
+    {
+      "seed": 5,
+      "policy": "merchant",
+      "opening": "8E812F67D00591ED5382C27004E460121F17A30CA126C79C76A721A7F32A58F3",
+      "closing": "75F06BEA4BA9B1FA9E10E4CD60DC73298D5C366CD85E015ED4ABC50FC5E21255",
+      "canonical_opening": "838CCB7CFE092621C768B9F876171BDBEEF836B2854531DA590A265900C8D0B2",
+      "canonical_closing": "ECBA23255D5AE4EC522409CC62DC8F74DD07DE56CD473FD5FBDE16F3BDFD5BE4"
+    },
+    {
+      "seed": 6,
+      "policy": "neutral",
+      "opening": "21F98E9ADFCEED83491700E2DCFC56B8C9F07205DB79BDB50B199A2AB197582C",
+      "closing": "78134747D46809196AE3BD2184EA971E8CC1EDD1D108437E6E896302FCDAF96F",
+      "canonical_opening": "663A11A41213FAA9CF11B3884FF320A0F6C6F0934FACB110D1FBDB11512925FF",
+      "canonical_closing": "8C1B2BF4D65EF7C1A1C0FA1971863734CA3F043C17E5A5C45D43616A73958E4E"
+    },
+    {
+      "seed": 6,
+      "policy": "merchant",
+      "opening": "21F98E9ADFCEED83491700E2DCFC56B8C9F07205DB79BDB50B199A2AB197582C",
+      "closing": "663A75AC620AA8E7F319D0CA14BDB9701544009458FAB787E9CF97C41DFF5342",
+      "canonical_opening": "663A11A41213FAA9CF11B3884FF320A0F6C6F0934FACB110D1FBDB11512925FF",
+      "canonical_closing": "079AF141B62FAEDD2B86C26F7DFBF13F565931AD5C42A5C0CE19902830239FB9"
+    }
+  ]
+}

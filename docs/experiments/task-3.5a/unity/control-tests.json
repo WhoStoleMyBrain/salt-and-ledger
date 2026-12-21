@@ -1,0 +1,217 @@
+[
+  {
+    "run": "control-edit",
+    "seconds": 175.0376311,
+    "counts": {
+      "Passed": 59,
+      "Failed": 8
+    },
+    "failures": [
+      {
+        "test": "CommissionCompletionAddsSelectableScaledMarkerAndRetryRemovesIt",
+        "where": "ExpandingMapTests.cs:21",
+        "observed": "Expected: Started But was: InsufficientStock"
+      },
+      {
+        "test": "InitialPresentationOfLoadedFleetAndNpcInspectionNeedNoSinglePlayerAssumption",
+        "where": "ExpandingMapTests.cs:21",
+        "observed": "Expected: Started But was: InsufficientStock"
+      },
+      {
+        "test": "CommissionedShipsHaveIndependentTargetsAndPolicies",
+        "where": "ExpandingSessionPersistenceTests.cs:86",
+        "observed": "Expected: Started But was: InsufficientStock"
+      },
+      {
+        "test": "RepeatedMillConstructionAndFractionalFormattingUseAuthoritativeUnits",
+        "where": "ExpandingSessionPersistenceTests.cs:121",
+        "observed": "Expected: 2 But was: 0"
+      },
+      {
+        "test": "SaveLoadRestoresExactEconomyAndClearsTransientPlayback",
+        "where": "ExpandingSessionPersistenceTests.cs:36",
+        "observed": "Expected: 7 But was: 39"
+      },
+      {
+        "test": "ContextualRoutesAndExplicitOverlayAreReadOnlyAndKeepAllMarkers",
+        "where": "MapViewportTests.cs:81",
+        "observed": "System.InvalidOperationException : Sequence contains no matching element"
+      },
+      {
+        "test": "GeneratedTownLabelsAvoidRealSailingMarkersWithoutChangingTheWorld",
+        "where": "MapViewportTests.cs:158",
+        "observed": "Expected: not <empty> But was: <empty>"
+      },
+      {
+        "test": "OverlappingShipCalloutsSeparateAndGeneratedVoyagesKeepExactAnchors",
+        "where": "MapViewportTests.cs:188",
+        "observed": "System.InvalidOperationException : Sequence contains no matching element"
+      }
+    ]
+  },
+  {
+    "run": "control-play",
+    "seconds": 1460.9284191,
+    "counts": {
+      "Failed": 31,
+      "Passed": 61
+    },
+    "failures": [
+      {
+        "test": "BakeryPurchaseCanOpenPlannerAndReturnWithoutAHiddenFactoryModal",
+        "where": "ApprovedTradingExperienceTests.cs:499",
+        "observed": "construct_private_bakery Expected: True But was: False"
+      },
+      {
+        "test": "FleetHarborArrowsTradeOnlyTheSelectedSecondShipsPhysicalHold",
+        "where": "ApprovedTradingExperienceTests.cs:342",
+        "observed": "Expected: Started But was: InsufficientStock"
+      },
+      {
+        "test": "FleetPickerSelectsEveryShipWhenVoyageMarkersOverlap",
+        "where": "ArchipelagoLabTests.cs:79",
+        "observed": "Expected: (462.50, 565.50) But was: (115.50, 154.50)"
+      },
+      {
+        "test": "InitialDockedMarkersStayFiniteAndClearOfTownLabels",
+        "where": "ArchipelagoLabTests.cs:58",
+        "observed": "merchant_002 Expected: 8 +/- 1 But was: -84.4718628f"
+      },
+      {
+        "test": "MapSelectionShowsPortsAndReadOnlyNpcOwnershipWithoutSpendingTime",
+        "where": "ArchipelagoLabTests.cs:100",
+        "observed": "Expected string length 9 but was 10. Strings differ at index 0. Expected: \"Westhaven\" But was: \"Brinehaven\" -----------^"
+      },
+      {
+        "test": "PrivateConstructionPoliciesProductionAndShipTransfersUseTheControls",
+        "where": "ArchipelagoLabTests.cs:387",
+        "observed": "construct_private_sawmill Expected: not null But was: null"
+      },
+      {
+        "test": "EveryScaleKeepsScreensAndScrollableActionsReachableAtBothResolutions",
+        "where": null,
+        "observed": "Timeout value of 180000 ms was exceeded. If this is intended, increase the timeout value using a TimeoutAttribute."
+      },
+      {
+        "test": "FleetPreservesTheChosenSecondShipThroughPlannerHarborAndMapAndNpcIsReadOnly",
+        "where": "CommandDeckExperienceTests.cs:308",
+        "observed": "Expected: Started But was: InsufficientStock"
+      },
+      {
+        "test": "InitialMapChooserSelectionClearAndOverlayDoNotMutateTheWorld",
+        "where": "CommandDeckExperienceTests.cs:76",
+        "observed": "Expected: 3 But was: 2"
+      },
+      {
+        "test": "ModernLocalStockHarborKeepsBothOrdersAndExactFeePreviewInTheInitialDefaultViewport",
+        "where": "CommandDeckExperienceTests.cs:476",
+        "observed": "construct_private_mill Expected: True But was: False"
+      },
+      {
+        "test": "RealHarborPurchaseFundsPooledMillAndProductionSignalsTrackCommittedBatches",
+        "where": "CommandDeckExperienceTests.cs:475",
+        "observed": "construct_private_mill Expected: not null But was: null"
+      },
+      {
+        "test": "CityNeedAmountsAndCurrentProductionPredictionRemainAuthoritative",
+        "where": "ExpandingIndustryExperienceTests.cs:107",
+        "observed": "System.InvalidOperationException : Sequence contains more than one matching element"
+      },
+      {
+        "test": "FleetSelectorLoadsIndependentAppliedRoutesAndReferenceValueIncludesPendingShip",
+        "where": "ArchipelagoLabSession.cs:398",
+        "observed": "System.InvalidOperationException : This port has no authorized shipwright."
+      },
+      {
+        "test": "MultipleMillsAndFractionalWarehouseUseExactControlsWithoutFractionalCargo",
+        "where": "ExpandingIndustryExperienceTests.cs:33",
+        "observed": "System.InvalidOperationException : Sequence contains no matching element"
+      },
+      {
+        "test": "ChosenOwnedShipReceivesOnlyWholeTradeOrdersAndNpcRemainsInspectionOnly",
+        "where": "ExpandingRunExperienceTests.cs:302",
+        "observed": "commissionShipButton Expected: True But was: False"
+      },
+      {
+        "test": "LocalSaveFlowRestoresPendingTravelAndProjectsRejectsCorruptionAndReturnsThroughNestedScreens",
+        "where": "ExpandingRunExperienceTests.cs:302",
+        "observed": "commissionShipButton Expected: True But was: False"
+      },
+      {
+        "test": "NpcInspectionShowsCompanyFleetAndIndustryWithoutChangingOwnershipOrTime",
+        "where": "ExpandingRunExperienceTests.cs:49",
+        "observed": "System.InvalidOperationException : Sequence contains no matching element"
+      },
+      {
+        "test": "RoyalControlsRequireRealSilverAndDockingAndCommitOnlyOneAuthorizedIssuance",
+        "where": "ExpandingRunExperienceTests.cs:302",
+        "observed": "commissionShipButton Expected: True But was: False"
+      },
+      {
+        "test": "V3SetupShowsVersionedRolesAndExactStartWithoutChangingThePreviewedWorld",
+        "where": "ExpandingRunExperienceTests.cs:104",
+        "observed": "Expected: 3 But was: 4"
+      },
+      {
+        "test": "JournalPausesReturnsToItsParentAndRetainsExactSavedVoyageAndRetryPlan",
+        "where": "GrandCommissionExperienceTests.cs:133",
+        "observed": "Expected: String containing \"179 days remaining\" But was: \"Day 1 · deadline Day 720 · 719 days remaining Company cash 1800 / 100 coins required at victory\""
+      },
+      {
+        "test": "TerminalJournalShowsFourFrozenGoalsAndSeedEditsInvalidateTheUnfinishedDraft",
+        "where": "GrandCommissionExperienceTests.cs:148",
+        "observed": "Expected: String containing \"Mission draft v1\" But was: \"The Grand Commission Merchant Company · Day 0 of 720 Expanding Economy · Seed -42 · StockOnly pricing · Ascension 0: Normal · generator 4 · config 452be510f522 · shared town stoc"
+      },
+      {
+        "test": "MillAndBakeryConsumeTheTownPoolThroughRealFundedDays",
+        "where": "HarborExperienceTests.cs:123",
+        "observed": "construct_private_mill Expected: not null But was: null"
+      },
+      {
+        "test": "BakeryShortagePurchaseDraftApplyAndRealProductionFormOneJourney",
+        "where": "IndustryApprovedExperienceTests.cs:185",
+        "observed": "construct_private_bakery Expected: True But was: False"
+      },
+      {
+        "test": "ConstructionControlsShowExactTimelineAndNoCompletionDayBatch",
+        "where": "IndustryUsabilityTests.cs:258",
+        "observed": "construct_private_bakery Expected: True But was: False"
+      },
+      {
+        "test": "FactorySettingsCommitTogetherAndWarehouseEditsApplyWithoutPurchases",
+        "where": "IndustryUsabilityTests.cs:50",
+        "observed": "Expected: 7 But was: 39"
+      },
+      {
+        "test": "MissingInputsUseLocalQuotesAndFinancialFeedbackUsesCommittedAmounts",
+        "where": "IndustryUsabilityTests.cs:258",
+        "observed": "construct_private_bakery Expected: True But was: False"
+      },
+      {
+        "test": "WarehouseBuysBeforeProductionAndRetainsUnsoldOutputWithExactFeedback",
+        "where": "IndustryUsabilityTests.cs:258",
+        "observed": "construct_private_bakery Expected: True But was: False"
+      },
+      {
+        "test": "FutureWarehouseWaitSurvivesLoadThenConstructionEnablesSameRoute",
+        "where": "ItineraryExperienceTests.cs:265",
+        "observed": "System.InvalidOperationException : Sequence contains no matching element"
+      },
+      {
+        "test": "RouteCaptionsAvoidTownsShipsAndEachOtherAcrossSeededLayouts",
+        "where": "ArchipelagoCommodityIntelligence.cs:138",
+        "observed": "System.ArgumentNullException : Value cannot be null. Parameter name: e"
+      },
+      {
+        "test": "DeadlineFailureShowsResultsAndCanStartAnotherCompanyWithoutReloadingScene",
+        "where": null,
+        "observed": "Timeout value of 180000 ms was exceeded. If this is intended, increase the timeout value using a TimeoutAttribute."
+      },
+      {
+        "test": "StartupShowsTitleAndSelectedCharterCreatesAuthoritativeAssets",
+        "where": "RunExperienceTests.cs:62",
+        "observed": "String lengths are both 8. Strings differ at index 7. Expected: \"town_004\" But was: \"town_001\" ------------------^"
+      }
+    ]
+  }
+]

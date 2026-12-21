@@ -1,0 +1,115 @@
+{
+  "logSha256": "4260172cce8ffeb3d64392c41e7932143a0f3a99c07f9ea76bb86a2e0c23b162",
+  "binaries": {
+    "SaltAndLedger.ArchipelagoLab.exe": "ac52a872fc9dd41f49f03a796a85af890447405b28cc0167eef7679267ff04eb",
+    "SaltAndLedger.Simulation.dll": "f4709670bd3808a48161feede316a72e86be8a7e521bd766c3cb118eec4e8f43",
+    "SaltAndLedger.UnityHost.dll": "c435c454ea524c4ece7a411a1ee98ac4b515e7259fbe65c06735ea5d820661b5"
+  },
+  "inputs": {
+    "Assets/Generated/Resources/CanonicalContent.json": "08286a659de9f1d2d1ebf23a399fe0406700566a8b428cc0fe0de2ffa3017862",
+    "Assets/Generated/Resources/Encyclopedia.json": "6331391bfd3ed606ae2d166817e7f873edd187ec36a4aa06a4aa61b7dda50afb",
+    "Assets/Generated/Resources/WorldGeneration.json": "97a88de9b634b99eb74d8ff54818fd9e5d4785a1e07819210c4de3d460cd8ccf",
+    "Assets/Generated/Simulation/SaltAndLedger.Simulation.dll": "f4709670bd3808a48161feede316a72e86be8a7e521bd766c3cb118eec4e8f43",
+    "Assets/SaltAndLedger/Editor/ArchipelagoLabBuild.cs": "1e8adfb0d66c168f03dff6a09fdcb6ec290f4a8dc6a62b764cbe52632672917d",
+    "Assets/SaltAndLedger/Editor/SaltAndLedger.UnityHost.Editor.asmdef": "bd806090ca9ae4e42d1f6bb37baf918ebf427f980dfa3eb2967dd111d5550e01",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ApprovedMaritimeAssets.cs": "d859f246ea84b26142e4f1318edd0d498653b48fdc21edef087a2ee2656b70dd",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoAdaptiveDiagnostics.cs": "1183a0f0b869e22e0b4ca131d0dde17a37e634c50dc525348946f7dabdea0d9f",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoApprovedTrading.cs": "92be8a81f665c5f90da290efe658c00f90cde8290ef85fc09e95265c46e7c13f",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoApprovedUX.cs": "273673cd7ad3aaf676b7acc741dc16af3599cb010f59f223918b1456a426d1be",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoApprovedUX.uss": "6f6b2136f2ccf6810ae6e9ade25a09720d15c274f99288b56e72708a640d2513",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoCityEconomy.cs": "1b36501d45aff94b41eeb0ffbeedfc65c2deb78873059f0d730a74b44eec5e2c",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoCommandDeck.cs": "f2453f151e922485cd38d7039c13522d2697040ab0b16ea19eca95eb01c4e27d",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoCommandDeck.uss": "5138714d1a43d2a2b56d6cebf16419725c239deee8e706bbf79d5a2633afb64e",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoCommission.cs": "158484a09be370d7b91b735cef0d1ba56ce34ade67d4bb6113e9e4142740f4e0",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoCommodityIntelligence.cs": "165641d98e88d7d688dce0a7a73deae5dee2077d9dc189fc8ea560941854203e",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoCompanyPanels.cs": "e71f7df04e6fd7d5e5d647a1d9ca73e105e3a3363a9bab075431c6095874510a",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoDevelopment.cs": "f397aa3c82772175380f425eb7d7a0e84a0194b06586c966096f2dd856a54e2e",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoEncyclopedia.cs": "4b961f8be889d0b31f4fab8585d73584fb8736c2413aa830c5eede436dee345c",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoHarbor.cs": "fa9676079266fd609f8e10ec812ab4a58a1b763dfcc2aae8f25e9f893879dbc8",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoIndustryOverlay.cs": "0607cbbe4747489f9636516c18bbe5f0e5dcfe60bfc00a6d8cc6aa3f0a5f196b",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoLab.uss": "72606bf79e9676d83214818ef810c418e7782541d35ac6c9ff69e26a8bdeed64",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoLab.uxml": "e70174d12f2e79db24c91cf1403e46596b1b87db6c7c8a98b73731171635ab80",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoLabController.cs": "7d45f95227c9dd277cb6fe60f05fd66c42e9d3693e70c47f97a72a7d34d3793a",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoLabController.Opportunities.cs": "0660731a5f005a37d9d9e66f18570a330e66848f3ab559d046792087f0ca933f",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoLabSession.cs": "536df54ec8dc4264ee47b0e83d9711fab39400ccd363b0cc6c66df2a994ce018",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoMap.cs": "49b54d56ecdfc092bdf81599852efac6e1d1bc40f0d83005ac1c40cdfb090a89",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoMaritimeKit.cs": "dff94cdb0c6505d780017cccbc120c07625c3036d26d3edd469089a47654a902",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoRouteCommodities.cs": "6dedc8c79f490648b50d687969fc2465c4e79b7084d671ab495fe844b7d7b979",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoRoutePlanner.cs": "bfddbbccecfad665a7604b17f406e5f9d6e8d86429e9c84a7fb721db4b280ad1",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoRunExperience.cs": "bf04a027cbf7982692c53529c19ded4e546346bc30547faec19abafd50e71470",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoRunExperience.uss": "26b48d2aa25ceb3faa710deae0728eb33ca329a80cc62f34458f77f1c90954e4",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoRunSetup.cs": "00cf0d865cad00643615727c58ccc8d2b6412cc45e8807f7a907448c5596c5d3",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoTextScale.cs": "e7ee63a5309817e3b79bd546644103479959664817eb47dd4e74e6eeade7945a",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoTradeOverlay.cs": "ce5f2f7a25d750b75cc78f6002a65982c7e9970a525341321ee636f0ec0caf54",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoWarehouseAutomation.cs": "cc07d87232724c2bde73fa2eafac01b7983099b64e508d35cda17cab0051958f",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoWorkspaces.cs": "e43289945e6e30269f3cfe5c0511686d1974d36772f5fb4fe835e67d14b07983",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/EconomicText.cs": "e90709694f2549ffa4c2a4ad04bdefd0c931b4917a1322cd5e419f1de6415049",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/EncyclopediaCatalog.cs": "5e1fb6f1838ade01e646de2be8387d3c963770891cae12476146541196508b87",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/HarborIllustration.cs": "e440a00be6dc074599a929f84357a1591971be5a9fbb5d85cb6ad3c37412843b",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/IllustratedMaritime.uss": "bc0489008ac48e45047bfac3bbfca9576d7faa50fd8d2ccd1332795ee9f4064f",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/IndustryApprovedUX.cs": "3872266255574a827bf0875851088b4571543d3ab7401c5ad3ac81a23dd6a055",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/IndustryApprovedUX.uss": "0fea2244b8cbdb95fa230a6590059aabfd22deefdce95e97d08c5368a420fa0a",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/IndustryApprovedUX.uxml": "144f189c5ee3c62a24412ec8f93e062f4ee0848bbf409bf69a174c1d1a72fd28",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/LocalRunSaveStore.cs": "547c7d51e67638d3664e2f6fe57f6b9b6365fdb06727cee1ae544b76f5a53834",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/LocalWorldGenerationConfiguration.cs": "eaa7ce8d5d0d4ecd8a2be906a59a1799b091a1f8a50c64bd69ddd235fb528c5e",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/MapViewport.cs": "a8c3cacb0ca1dbd94280e30e940ca6e35ce149f073193b80fb776b005976c565",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/MaritimeArtwork.cs": "e3a8704b887250a99699c106ea91fe17499de94fa69b1d6b176f6a59f6be4a70",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/MaritimeGlyph.cs": "060dfb64d16c1992132a8ed7c290bda33fdf21d623e48b4cdc89bc703347bce4",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/MaritimeIllustration.cs": "f99f155488dd57e6d442725b61854cc77ff5960ef1689c7ff48152b1cdc7f14c",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/RouteApprovedUX.cs": "96443db4d570fd65ebe28e415fe0265e6f6fc71845570890bc024fcaed5fe21c",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/RouteApprovedUX.uss": "0dbecb011d054f8cfd843836543d9a7caebf05c1a42d12cfb63cbdf5b7e5c91a",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/RunReportExportStore.cs": "defb69f1c0734ebf1f3813cf6201cce31d87e19f33794819b6a7fe0419fcffb9",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/Unity35cProbe.cs": "998660e1bfbfa060ac1da66b4756c4322558fe80cc01b3491a8982814f93c9c6",
+    "Assets/SaltAndLedger/Runtime/ArchipelagoLab/VoyageVisualInterval.cs": "29abd284f774a3399ee0e7e731e744ef39ee320a97da1bd0ce2fe3e877372276",
+    "Assets/SaltAndLedger/Runtime/SaltAndLedger.UnityHost.asmdef": "d9fdb1ac98ddbf6b0317a602e3fabcc4ac2b9acc0835d352b33ca59bc5a220a2",
+    "Assets/Scenes/ArchipelagoLab.unity": "4016bca55a44e7ebf6f30d01c5e5546d07e43aa664f8785195f2cd0b37d3fe05",
+    "Assets/Settings/Scenes/URP2DSceneTemplate.unity": "f6fb3e91aaa90417e2920b7f903066833b3b9aea72ddcb5e46b91afa729c2e90",
+    "ProjectSettings/ProjectVersion.txt": "9207210a75d6f7e920816752a3a9228f1366df762e660fb6c1f8f56ee3af8661",
+    "Packages/packages-lock.json": "654e4c9e5088eb219348ccc2e6fd21b9355528eebff94da90fbcf21f1e8512a9",
+    "Packages/manifest.json": "1ebac273de3eceae5eec8141750cb92864ca1b90fe6e448529c6008abf2a27a0"
+  },
+  "cleanLogSha256": "1368cfb35f0a7a262de8b1edbe1f2399f09331ee68d565621b3bc0d3627b1a51",
+  "playableBinaries": {
+    "SaltAndLedger.ArchipelagoLab.exe": "ac52a872fc9dd41f49f03a796a85af890447405b28cc0167eef7679267ff04eb",
+    "SaltAndLedger.Simulation.dll": "f4709670bd3808a48161feede316a72e86be8a7e521bd766c3cb118eec4e8f43",
+    "SaltAndLedger.UnityHost.dll": "e4ec1a04d6208247bb3d59eab98e624767ca5524e4cc224513d664ba62967ac5"
+  },
+  "companyAndProduct": [
+    "DefaultCompany",
+    "unity"
+  ],
+  "trial": {
+    "binaries": {
+      "SaltAndLedger.ArchipelagoLab.exe": "ac52a872fc9dd41f49f03a796a85af890447405b28cc0167eef7679267ff04eb",
+      "SaltAndLedger.Simulation.dll": "f4709670bd3808a48161feede316a72e86be8a7e521bd766c3cb118eec4e8f43",
+      "SaltAndLedger.UnityHost.dll": "d781463073f2470c96d7161b45b6f6d5da5faef6d1c2ddc0838706d225a0a764"
+    },
+    "logSha256": "b2ce13027126b6b8b642356cbdd6a73f0097b2f5710bdd99da4e4e7d00fbc6c2",
+    "companyAndProduct": [
+      "SaltAndLedgerPlaytests",
+      "SaltAndLedger-35c-C3"
+    ],
+    "overrides": {
+      "Assets/SaltAndLedger/Editor/BuildC3.cs": "5dc3e89ec45ca4f89b30ffb22b6f9a11116e30f951901a9388f3ab2aab109bc6",
+      "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoCommission.cs": "4552339e460b1300e0d15a208241e6d18f1890f32f0d73cc8ee5da04dffb5a2f",
+      "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoLabSession.cs": "f836b05f91637ed2033efde4b61808018ee7bf4306cf809ea42d32848c98088c",
+      "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoRunExperience.cs": "175d625b0bcb3a07880ce4f8ddb3eaba9c03dce6e3310f5b90882e53efb3c89a",
+      "Assets/SaltAndLedger/Runtime/ArchipelagoLab/ArchipelagoRunSetup.cs": "33126a215e44f36c2178f43dd9b21873f6c1900122fd1ecab0458af174519233"
+    },
+    "test": {
+      "run": "trial-test",
+      "duration": 10.9687165,
+      "counts": {
+        "Passed": 1
+      },
+      "failed": [],
+      "xmlSha256": "5b246d3d442bd39438f206f56b63c5993a83bd396e2b3388d83202faaa1ad0e6",
+      "start": "2026-12-21 20:43:53Z",
+      "end": "2026-12-21 20:44:03Z",
+      "seconds": {
+        "SaltAndLedger.UnityHost.Tests.C3TrialTests.IsolatedMenuPreviewOpeningDayAndRetry": 10.878058
+      },
+      "sourceSha256": "1a498aa3adc2ef1aa4a83eb0ab5a63478175c0e47f747c21ced3da0ab263cc37"
+    }
+  }
+}

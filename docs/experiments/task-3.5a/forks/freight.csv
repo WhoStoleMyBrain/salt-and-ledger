@@ -1,0 +1,16 @@
+phase,trial,end,cashDelta,valueDelta,fees,unsold,paidFood,baselineFood,site,date,built,paid,missingTools,missingPlanks
+control,food,102,1365196,1365196,29085,0,1574281,0,,,,,,
+control,industrial,90,-264092,685908,57053,10000,,,town_008,46,False,0,10000,0
+control,industrial_buffer,90,-3788705,3720295,105854,0,,,town_004,68,True,3640066,0,0
+control,industrial_buyer,90,657617,657617,75863,0,,,town_004,42,False,0,0,10000
+control,industrial_supply,90,694187,694187,83054,0,,,town_004,68,False,0,0,20000
+fix,food,102,-60000,1740000,0,60000,1754572,1754572,,,,,,
+fix,industrial,90,-264092,685908,57053,10000,,,town_008,46,False,0,10000,0
+fix,industrial_buffer,90,-3788705,3720295,105854,0,,,town_004,68,True,3640066,0,0
+fix,industrial_buyer,90,657617,657617,75863,0,,,town_004,42,False,0,0,10000
+fix,industrial_supply,90,694187,694187,83054,0,,,town_004,68,False,0,0,20000
+plan,food,102,-60000,1740000,0,60000,1754572,1754572,,,,,,
+plan,industrial,90,-264092,685908,57053,10000,,,town_008,46,False,0,10000,0
+plan,industrial_buffer,90,-3788705,3720295,105854,0,,,town_004,68,True,3640066,0,0
+plan,industrial_buyer,90,657617,657617,75863,0,,,town_004,42,False,0,0,10000
+plan,industrial_supply,90,694187,694187,83054,0,,,town_004,68,False,0,0,20000

@@ -1,0 +1,114 @@
+{
+  "hash": "34B8CE31FBD4AE0264BAA0CB4A583301501821E24ED44C54D39F601398A7333D",
+  "day": 96,
+  "cargo": 60000,
+  "Inventory": {
+    "beer": 28597,
+    "bread": 9412,
+    "bricks": 0,
+    "cheese": 0,
+    "clay": 240000,
+    "cloth": 60000,
+    "clothing": 0,
+    "dyes": 0,
+    "fine_garments": 0,
+    "fish": 32126,
+    "flour": 20000,
+    "furniture": 19999,
+    "grain": 0,
+    "grapes": 19998,
+    "hemp": 167278,
+    "hides": 0,
+    "iron": 0,
+    "iron_ore": 0,
+    "jewelry": 0,
+    "leather": 0,
+    "logs": 360000,
+    "meat": 0,
+    "milk": 0,
+    "olive_oil": 0,
+    "olives": 0,
+    "perfume": 0,
+    "planks": 0,
+    "pottery": 0,
+    "resin": 60000,
+    "rope": 0,
+    "salt": 40000,
+    "shoes": 0,
+    "silk": 20000,
+    "silver": 0,
+    "soap": 0,
+    "spices": 12159,
+    "tools": 0,
+    "wine": 0,
+    "wool": 0
+  },
+  "MarketCash": 87591,
+  "gross": 1118038,
+  "comparison": [
+    {
+      "policy": "A",
+      "offer": {
+        "Requested": 60000,
+        "Accepted": 0,
+        "Reason": "Insufficient market funds.",
+        "Demand": null,
+        "Price": null,
+        "Gross": 0,
+        "Fee": 0,
+        "Net": 0,
+        "Shortfall": 0,
+        "CivicFee": 0,
+        "HouseholdFee": 0
+      }
+    },
+    {
+      "policy": "B",
+      "offer": {
+        "Requested": 60000,
+        "Accepted": 60000,
+        "Reason": "Full quantity",
+        "Demand": null,
+        "Price": {
+          "Quantity": 60000,
+          "FirstMarginalPrice": 24,
+          "LastMarginalPrice": 13,
+          "TotalAmount": 1118038,
+          "IsUniform": false
+        },
+        "Gross": 1118038,
+        "Fee": 22361,
+        "Net": 1095677,
+        "Shortfall": 1030447,
+        "CivicFee": 11181,
+        "HouseholdFee": 11180
+      }
+    },
+    {
+      "policy": "C",
+      "offer": {
+        "Requested": 60000,
+        "Accepted": 0,
+        "Reason": "Already enough in stock",
+        "Demand": {
+          "Household": 19911,
+          "Industry": 0,
+          "Municipal": 0,
+          "Construction": 0,
+          "Stock": 32126,
+          "Inbound": 0,
+          "Remaining": 0,
+          "WholeLimit": 0,
+          "Reason": "Already enough in stock"
+        },
+        "Price": null,
+        "Gross": 0,
+        "Fee": 0,
+        "Net": 0,
+        "Shortfall": 0,
+        "CivicFee": 0,
+        "HouseholdFee": 0
+      }
+    }
+  ]
+}

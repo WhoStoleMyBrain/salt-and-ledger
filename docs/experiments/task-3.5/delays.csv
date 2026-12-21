@@ -1,0 +1,5 @@
+good,crates,delay,Day,place,PaidCash,ExternalCash,rivalHeld,status
+rope,3,0,144,town_004,7490000,1260000,0,Succeeded
+rope,3,15,144,town_004,4620000,4130000,30000,Failed
+salt,2,0,144,town_004,7490000,1260000,0,Succeeded
+salt,2,15,144,town_004,4320000,4430000,20000,Failed

@@ -1,0 +1,1481 @@
+[
+  {
+    "trial": "food",
+    "opening": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+    "actions": [
+      {
+        "start": 54,
+        "origin": "town_001",
+        "target": "town_004",
+        "arrival": 67,
+        "cargo": 0
+      },
+      {
+        "Day": 67,
+        "port": "town_004",
+        "good": "fish",
+        "side": "Buy",
+        "crates": 6,
+        "amount": 60000,
+        "cashChange": -60000,
+        "market": 9093070,
+        "local": 237562
+      },
+      {
+        "start": 67,
+        "origin": "town_004",
+        "target": "town_005",
+        "arrival": 74,
+        "cargo": 60000
+      },
+      {
+        "Day": 74,
+        "port": "town_005",
+        "good": "fish",
+        "side": "Sell",
+        "crates": 6,
+        "amount": 60000,
+        "cashChange": 1425196,
+        "market": 1693873,
+        "local": 0
+      }
+    ],
+    "results": [
+      {
+        "Day": 75,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1410873,
+          "households": 26531758
+        },
+        "actual": {
+          "Basic": 89580,
+          "Floor": 89600,
+          "Paid": 62834,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 62835,
+          "households": 26454600
+        }
+      },
+      {
+        "Day": 76,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1120873,
+          "households": 26821758
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89620,
+          "Paid": 65714,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 1690451,
+          "households": 26664886
+        }
+      },
+      {
+        "Day": 77,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 830873,
+          "households": 27111758
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89610,
+          "Paid": 66102,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 1473553,
+          "households": 26881784
+        }
+      },
+      {
+        "Day": 78,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 540873,
+          "households": 27401758
+        },
+        "actual": {
+          "Basic": 89580,
+          "Floor": 89600,
+          "Paid": 68678,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 1252231,
+          "households": 27103106
+        }
+      },
+      {
+        "Day": 79,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 250873,
+          "households": 27691758
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89620,
+          "Paid": 69348,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 1031579,
+          "households": 27323758
+        }
+      },
+      {
+        "Day": 80,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89610,
+          "Paid": 71688,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 71689,
+          "households": 27517029
+        }
+      },
+      {
+        "Day": 81,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89580,
+          "Floor": 89600,
+          "Paid": 72570,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 72571,
+          "households": 27516147
+        }
+      },
+      {
+        "Day": 82,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89620,
+          "Paid": 74675,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 74676,
+          "households": 27514042
+        }
+      },
+      {
+        "Day": 83,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89610,
+          "Paid": 75840,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 75841,
+          "households": 27512877
+        }
+      },
+      {
+        "Day": 84,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89580,
+          "Floor": 89600,
+          "Paid": 77636,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 77637,
+          "households": 27511081
+        }
+      },
+      {
+        "Day": 85,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89620,
+          "Paid": 79086,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 79087,
+          "households": 27509631
+        }
+      },
+      {
+        "Day": 86,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89610,
+          "Paid": 80649,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 80650,
+          "households": 27508068
+        }
+      },
+      {
+        "Day": 87,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89580,
+          "Floor": 89600,
+          "Paid": 82305,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 82306,
+          "households": 27506412
+        }
+      },
+      {
+        "Day": 88,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89620,
+          "Paid": 83636,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 83637,
+          "households": 27505081
+        }
+      },
+      {
+        "Day": 89,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89610,
+          "Paid": 85578,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 85579,
+          "households": 27503139
+        }
+      },
+      {
+        "Day": 90,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89580,
+          "Floor": 89600,
+          "Paid": 86594,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 862175,
+          "households": 27636545
+        }
+      },
+      {
+        "Day": 91,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89620,
+          "Paid": 88824,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 723999,
+          "households": 27774721
+        }
+      },
+      {
+        "Day": 92,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89610,
+          "Paid": 89610,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 579609,
+          "households": 27919111
+        }
+      },
+      {
+        "Day": 93,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89580,
+          "Floor": 89600,
+          "Paid": 92040,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 430649,
+          "households": 28068071
+        }
+      },
+      {
+        "Day": 94,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 89610,
+          "Floor": 89620,
+          "Paid": 92597,
+          "StockGap": 0,
+          "CashGap": 0,
+          "market": 275246,
+          "households": 28223474
+        }
+      },
+      {
+        "Day": 95,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 8010,
+          "Floor": 89610,
+          "Paid": 8277,
+          "StockGap": 81600,
+          "CashGap": 0,
+          "market": 28523,
+          "households": 28470197
+        }
+      },
+      {
+        "Day": 96,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 28498719
+        }
+      },
+      {
+        "Day": 97,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 28498719
+        }
+      },
+      {
+        "Day": 98,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 28498719
+        }
+      },
+      {
+        "Day": 99,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 28498719
+        }
+      },
+      {
+        "Day": 100,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 28498719
+        }
+      },
+      {
+        "Day": 101,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 28498719
+        }
+      },
+      {
+        "Day": 102,
+        "control": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 27942630
+        },
+        "actual": {
+          "Basic": 0,
+          "Floor": 89600,
+          "Paid": 0,
+          "StockGap": 89600,
+          "CashGap": 0,
+          "market": 1,
+          "households": 28498719
+        }
+      }
+    ],
+    "intervention": {
+      "Day": 102,
+      "cash": 19365196,
+      "value": 24365196,
+      "CargoUnits": 0,
+      "tools": 0,
+      "MintedCurrency": 0,
+      "fees": 29085,
+      "playerSites": 0
+    },
+    "passive": {
+      "Day": 102,
+      "cash": 18000000,
+      "value": 23000000,
+      "CargoUnits": 0,
+      "tools": 0,
+      "MintedCurrency": 0,
+      "fees": 0,
+      "playerSites": 0
+    }
+  },
+  {
+    "trial": "industrial",
+    "opening": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+    "actions": [
+      {
+        "start": 0,
+        "origin": "town_001",
+        "target": "town_006",
+        "arrival": 8,
+        "cargo": 0
+      },
+      {
+        "start": 8,
+        "waited": 5,
+        "good": "iron_ore",
+        "dock": "town_006",
+        "stock": 51458
+      },
+      {
+        "Day": 13,
+        "port": "town_006",
+        "good": "iron_ore",
+        "side": "Buy",
+        "crates": 5,
+        "amount": 50000,
+        "cashChange": -909252,
+        "market": 8328345,
+        "local": 51458
+      },
+      {
+        "start": 13,
+        "origin": "town_006",
+        "target": "town_002",
+        "arrival": 17,
+        "cargo": 50000
+      },
+      {
+        "Day": 17,
+        "port": "town_002",
+        "good": "iron_ore",
+        "side": "Sell",
+        "crates": 5,
+        "amount": 50000,
+        "cashChange": 1193640,
+        "market": 7716466,
+        "local": 0
+      },
+      {
+        "start": 17,
+        "waited": 14,
+        "good": "iron",
+        "dock": "town_002",
+        "stock": 20676
+      },
+      {
+        "Day": 31,
+        "port": "town_002",
+        "good": "iron",
+        "side": "Buy",
+        "crates": 3,
+        "amount": 20000,
+        "cashChange": -1189932,
+        "market": 1312870,
+        "local": 20676
+      },
+      {
+        "start": 31,
+        "origin": "town_002",
+        "target": "town_004",
+        "arrival": 40,
+        "cargo": 20000
+      },
+      {
+        "Day": 40,
+        "port": "town_004",
+        "good": "iron",
+        "side": "Sell",
+        "crates": 2,
+        "amount": 20000,
+        "cashChange": 1601971,
+        "market": 11591068,
+        "local": 0
+      },
+      {
+        "start": 40,
+        "waited": 2,
+        "good": "tools",
+        "dock": "town_004",
+        "stock": 11000
+      },
+      {
+        "Day": 42,
+        "port": "town_004",
+        "good": "tools",
+        "side": "Buy",
+        "crates": 1,
+        "amount": 10000,
+        "cashChange": -960519,
+        "market": 9896589,
+        "local": 11000
+      },
+      {
+        "Day": 42,
+        "locations": [
+          {
+            "p": "town_008",
+            "stock": 40000,
+            "depth": 0,
+            "cash": 91547
+          },
+          {
+            "p": "town_004",
+            "stock": 30000,
+            "depth": 10000,
+            "cash": 10857108
+          },
+          {
+            "p": "town_005",
+            "stock": 0,
+            "depth": 10000,
+            "cash": 13934500
+          },
+          {
+            "p": "town_007",
+            "stock": 0,
+            "depth": 10000,
+            "cash": 5214463
+          }
+        ]
+      },
+      {
+        "start": 42,
+        "origin": "town_004",
+        "target": "town_008",
+        "arrival": 46,
+        "cargo": 10000
+      },
+      {
+        "Day": 46,
+        "port": "town_008",
+        "good": "tools",
+        "side": "Sell",
+        "crates": 1,
+        "amount": 0,
+        "cashChange": 0,
+        "market": 94039,
+        "local": 0
+      }
+    ],
+    "results": {
+      "smelter": "town_002",
+      "shop": "town_004",
+      "site": "town_008",
+      "date": 46,
+      "Lines": [
+        {
+          "Good": "planks",
+          "Owned": 0,
+          "Bought": 40000,
+          "Missing": 0,
+          "Cost": 1660000
+        },
+        {
+          "Good": "tools",
+          "Owned": 0,
+          "Bought": 0,
+          "Missing": 10000,
+          "Cost": 0
+        }
+      ],
+      "Payment": 2760000,
+      "built": false
+    },
+    "intervention": {
+      "Day": 90,
+      "cash": 17735908,
+      "value": 23685908,
+      "CargoUnits": 10000,
+      "tools": 8032,
+      "MintedCurrency": 0,
+      "fees": 57053,
+      "playerSites": 0
+    },
+    "passive": {
+      "Day": 90,
+      "cash": 18000000,
+      "value": 23000000,
+      "CargoUnits": 0,
+      "tools": 0,
+      "MintedCurrency": 0,
+      "fees": 0,
+      "playerSites": 0
+    }
+  },
+  {
+    "trial": "industrial_buffer",
+    "opening": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+    "actions": [
+      {
+        "start": 0,
+        "origin": "town_001",
+        "target": "town_006",
+        "arrival": 8,
+        "cargo": 0
+      },
+      {
+        "start": 8,
+        "waited": 5,
+        "good": "iron_ore",
+        "dock": "town_006",
+        "stock": 51458
+      },
+      {
+        "Day": 13,
+        "port": "town_006",
+        "good": "iron_ore",
+        "side": "Buy",
+        "crates": 5,
+        "amount": 50000,
+        "cashChange": -909252,
+        "market": 8328345,
+        "local": 51458
+      },
+      {
+        "start": 13,
+        "origin": "town_006",
+        "target": "town_002",
+        "arrival": 17,
+        "cargo": 50000
+      },
+      {
+        "Day": 17,
+        "port": "town_002",
+        "good": "iron_ore",
+        "side": "Sell",
+        "crates": 5,
+        "amount": 50000,
+        "cashChange": 1193640,
+        "market": 7716466,
+        "local": 0
+      },
+      {
+        "start": 17,
+        "waited": 14,
+        "good": "iron",
+        "dock": "town_002",
+        "stock": 20676
+      },
+      {
+        "Day": 31,
+        "port": "town_002",
+        "good": "iron",
+        "side": "Buy",
+        "crates": 3,
+        "amount": 20000,
+        "cashChange": -1189932,
+        "market": 1312870,
+        "local": 20676
+      },
+      {
+        "start": 31,
+        "origin": "town_002",
+        "target": "town_004",
+        "arrival": 40,
+        "cargo": 20000
+      },
+      {
+        "Day": 40,
+        "port": "town_004",
+        "good": "iron",
+        "side": "Sell",
+        "crates": 2,
+        "amount": 20000,
+        "cashChange": 1601971,
+        "market": 11591068,
+        "local": 0
+      },
+      {
+        "start": 40,
+        "waited": 2,
+        "good": "tools",
+        "dock": "town_004",
+        "stock": 11000
+      },
+      {
+        "Day": 42,
+        "port": "town_004",
+        "good": "tools",
+        "side": "Buy",
+        "crates": 1,
+        "amount": 10000,
+        "cashChange": -960519,
+        "market": 9896589,
+        "local": 11000
+      },
+      {
+        "Day": 42,
+        "locations": [
+          {
+            "p": "town_004",
+            "stock": 30000,
+            "depth": 10000,
+            "cash": 10857108
+          },
+          {
+            "p": "town_005",
+            "stock": 0,
+            "depth": 10000,
+            "cash": 13934500
+          },
+          {
+            "p": "town_007",
+            "stock": 0,
+            "depth": 10000,
+            "cash": 5214463
+          },
+          {
+            "p": "town_008",
+            "stock": 40000,
+            "depth": 0,
+            "cash": 91547
+          }
+        ]
+      },
+      {
+        "start": 42,
+        "origin": "town_004",
+        "target": "town_001",
+        "arrival": 55,
+        "cargo": 10000
+      },
+      {
+        "Day": 55,
+        "port": "town_001",
+        "good": "planks",
+        "side": "Buy",
+        "crates": 4,
+        "amount": 40000,
+        "cashChange": -1323144,
+        "market": 53776,
+        "local": 54214
+      },
+      {
+        "start": 55,
+        "origin": "town_001",
+        "target": "town_004",
+        "arrival": 68,
+        "cargo": 50000
+      },
+      {
+        "Day": 68,
+        "port": "town_004",
+        "good": "planks",
+        "side": "Sell",
+        "crates": 4,
+        "amount": 40000,
+        "cashChange": 1509200,
+        "market": 8984329,
+        "local": 10000
+      },
+      {
+        "Day": 68,
+        "port": "town_004",
+        "good": "tools",
+        "side": "Sell",
+        "crates": 1,
+        "amount": 10000,
+        "cashChange": 882065,
+        "market": 7459729,
+        "local": 8032
+      }
+    ],
+    "results": {
+      "smelter": "town_002",
+      "shop": "town_004",
+      "site": "town_004",
+      "date": 68,
+      "Lines": [
+        {
+          "Good": "planks",
+          "Owned": 0,
+          "Bought": 40000,
+          "Missing": 0,
+          "Cost": 1620000
+        },
+        {
+          "Good": "tools",
+          "Owned": 0,
+          "Bought": 10000,
+          "Missing": 0,
+          "Cost": 920066
+        }
+      ],
+      "Payment": 3640066,
+      "built": true
+    },
+    "intervention": {
+      "Day": 90,
+      "cash": 14211295,
+      "value": 26720295,
+      "CargoUnits": 0,
+      "tools": 8032,
+      "MintedCurrency": 0,
+      "fees": 105854,
+      "playerSites": 1
+    },
+    "passive": {
+      "Day": 90,
+      "cash": 18000000,
+      "value": 23000000,
+      "CargoUnits": 0,
+      "tools": 0,
+      "MintedCurrency": 0,
+      "fees": 0,
+      "playerSites": 0
+    }
+  },
+  {
+    "trial": "industrial_buyer",
+    "opening": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+    "actions": [
+      {
+        "start": 0,
+        "origin": "town_001",
+        "target": "town_006",
+        "arrival": 8,
+        "cargo": 0
+      },
+      {
+        "start": 8,
+        "waited": 5,
+        "good": "iron_ore",
+        "dock": "town_006",
+        "stock": 51458
+      },
+      {
+        "Day": 13,
+        "port": "town_006",
+        "good": "iron_ore",
+        "side": "Buy",
+        "crates": 5,
+        "amount": 50000,
+        "cashChange": -909252,
+        "market": 8328345,
+        "local": 51458
+      },
+      {
+        "start": 13,
+        "origin": "town_006",
+        "target": "town_002",
+        "arrival": 17,
+        "cargo": 50000
+      },
+      {
+        "Day": 17,
+        "port": "town_002",
+        "good": "iron_ore",
+        "side": "Sell",
+        "crates": 5,
+        "amount": 50000,
+        "cashChange": 1193640,
+        "market": 7716466,
+        "local": 0
+      },
+      {
+        "start": 17,
+        "waited": 14,
+        "good": "iron",
+        "dock": "town_002",
+        "stock": 20676
+      },
+      {
+        "Day": 31,
+        "port": "town_002",
+        "good": "iron",
+        "side": "Buy",
+        "crates": 3,
+        "amount": 20000,
+        "cashChange": -1189932,
+        "market": 1312870,
+        "local": 20676
+      },
+      {
+        "start": 31,
+        "origin": "town_002",
+        "target": "town_004",
+        "arrival": 40,
+        "cargo": 20000
+      },
+      {
+        "Day": 40,
+        "port": "town_004",
+        "good": "iron",
+        "side": "Sell",
+        "crates": 2,
+        "amount": 20000,
+        "cashChange": 1601971,
+        "market": 11591068,
+        "local": 0
+      },
+      {
+        "start": 40,
+        "waited": 2,
+        "good": "tools",
+        "dock": "town_004",
+        "stock": 11000
+      },
+      {
+        "Day": 42,
+        "port": "town_004",
+        "good": "tools",
+        "side": "Buy",
+        "crates": 1,
+        "amount": 10000,
+        "cashChange": -960519,
+        "market": 9896589,
+        "local": 11000
+      },
+      {
+        "Day": 42,
+        "locations": [
+          {
+            "p": "town_004",
+            "stock": 30000,
+            "depth": 10000,
+            "cash": 10857108
+          },
+          {
+            "p": "town_005",
+            "stock": 0,
+            "depth": 10000,
+            "cash": 13934500
+          },
+          {
+            "p": "town_007",
+            "stock": 0,
+            "depth": 10000,
+            "cash": 5214463
+          },
+          {
+            "p": "town_008",
+            "stock": 40000,
+            "depth": 0,
+            "cash": 91547
+          }
+        ]
+      },
+      {
+        "Day": 42,
+        "port": "town_004",
+        "good": "tools",
+        "side": "Sell",
+        "crates": 1,
+        "amount": 10000,
+        "cashChange": 921709,
+        "market": 10857108,
+        "local": 1000
+      }
+    ],
+    "results": {
+      "smelter": "town_002",
+      "shop": "town_004",
+      "site": "town_004",
+      "date": 42,
+      "Lines": [
+        {
+          "Good": "planks",
+          "Owned": 0,
+          "Bought": 30000,
+          "Missing": 10000,
+          "Cost": 1260000
+        },
+        {
+          "Good": "tools",
+          "Owned": 0,
+          "Bought": 10000,
+          "Missing": 0,
+          "Cost": 960519
+        }
+      ],
+      "Payment": 3320519,
+      "built": false
+    },
+    "intervention": {
+      "Day": 90,
+      "cash": 18657617,
+      "value": 23657617,
+      "CargoUnits": 0,
+      "tools": 18032,
+      "MintedCurrency": 0,
+      "fees": 75863,
+      "playerSites": 0
+    },
+    "passive": {
+      "Day": 90,
+      "cash": 18000000,
+      "value": 23000000,
+      "CargoUnits": 0,
+      "tools": 0,
+      "MintedCurrency": 0,
+      "fees": 0,
+      "playerSites": 0
+    }
+  },
+  {
+    "trial": "industrial_supply",
+    "opening": "BA67E0F6C49B697FC58A0B053B6C63141F99C19FE5484AF19150B37933ED8F51",
+    "actions": [
+      {
+        "start": 0,
+        "origin": "town_001",
+        "target": "town_006",
+        "arrival": 8,
+        "cargo": 0
+      },
+      {
+        "start": 8,
+        "waited": 5,
+        "good": "iron_ore",
+        "dock": "town_006",
+        "stock": 51458
+      },
+      {
+        "Day": 13,
+        "port": "town_006",
+        "good": "iron_ore",
+        "side": "Buy",
+        "crates": 5,
+        "amount": 50000,
+        "cashChange": -909252,
+        "market": 8328345,
+        "local": 51458
+      },
+      {
+        "start": 13,
+        "origin": "town_006",
+        "target": "town_002",
+        "arrival": 17,
+        "cargo": 50000
+      },
+      {
+        "Day": 17,
+        "port": "town_002",
+        "good": "iron_ore",
+        "side": "Sell",
+        "crates": 5,
+        "amount": 50000,
+        "cashChange": 1193640,
+        "market": 7716466,
+        "local": 0
+      },
+      {
+        "start": 17,
+        "waited": 14,
+        "good": "iron",
+        "dock": "town_002",
+        "stock": 20676
+      },
+      {
+        "Day": 31,
+        "port": "town_002",
+        "good": "iron",
+        "side": "Buy",
+        "crates": 3,
+        "amount": 20000,
+        "cashChange": -1189932,
+        "market": 1312870,
+        "local": 20676
+      },
+      {
+        "start": 31,
+        "origin": "town_002",
+        "target": "town_004",
+        "arrival": 40,
+        "cargo": 20000
+      },
+      {
+        "Day": 40,
+        "port": "town_004",
+        "good": "iron",
+        "side": "Sell",
+        "crates": 2,
+        "amount": 20000,
+        "cashChange": 1601971,
+        "market": 11591068,
+        "local": 0
+      },
+      {
+        "start": 40,
+        "waited": 2,
+        "good": "tools",
+        "dock": "town_004",
+        "stock": 11000
+      },
+      {
+        "Day": 42,
+        "port": "town_004",
+        "good": "tools",
+        "side": "Buy",
+        "crates": 1,
+        "amount": 10000,
+        "cashChange": -960519,
+        "market": 9896589,
+        "local": 11000
+      },
+      {
+        "Day": 42,
+        "locations": [
+          {
+            "p": "town_004",
+            "stock": 30000,
+            "depth": 10000,
+            "cash": 10857108
+          },
+          {
+            "p": "town_005",
+            "stock": 0,
+            "depth": 10000,
+            "cash": 13934500
+          },
+          {
+            "p": "town_007",
+            "stock": 0,
+            "depth": 10000,
+            "cash": 5214463
+          },
+          {
+            "p": "town_008",
+            "stock": 40000,
+            "depth": 0,
+            "cash": 91547
+          }
+        ]
+      },
+      {
+        "start": 42,
+        "origin": "town_004",
+        "target": "town_001",
+        "arrival": 55,
+        "cargo": 10000
+      },
+      {
+        "Day": 55,
+        "port": "town_001",
+        "good": "planks",
+        "side": "Buy",
+        "crates": 1,
+        "amount": 10000,
+        "cashChange": -315786,
+        "market": 53776,
+        "local": 54214
+      },
+      {
+        "start": 55,
+        "origin": "town_001",
+        "target": "town_004",
+        "arrival": 68,
+        "cargo": 20000
+      },
+      {
+        "Day": 68,
+        "port": "town_004",
+        "good": "planks",
+        "side": "Sell",
+        "crates": 1,
+        "amount": 10000,
+        "cashChange": 392000,
+        "market": 8984329,
+        "local": 10000
+      },
+      {
+        "Day": 68,
+        "port": "town_004",
+        "good": "tools",
+        "side": "Sell",
+        "crates": 1,
+        "amount": 10000,
+        "cashChange": 882065,
+        "market": 8588329,
+        "local": 8032
+      }
+    ],
+    "results": {
+      "smelter": "town_002",
+      "shop": "town_004",
+      "site": "town_004",
+      "date": 68,
+      "Lines": [
+        {
+          "Good": "planks",
+          "Owned": 0,
+          "Bought": 20000,
+          "Missing": 20000,
+          "Cost": 850000
+        },
+        {
+          "Good": "tools",
+          "Owned": 0,
+          "Bought": 10000,
+          "Missing": 0,
+          "Cost": 920066
+        }
+      ],
+      "Payment": 2870066,
+      "built": false
+    },
+    "intervention": {
+      "Day": 90,
+      "cash": 18694187,
+      "value": 23694187,
+      "CargoUnits": 0,
+      "tools": 18032,
+      "MintedCurrency": 0,
+      "fees": 83054,
+      "playerSites": 0
+    },
+    "passive": {
+      "Day": 90,
+      "cash": 18000000,
+      "value": 23000000,
+      "CargoUnits": 0,
+      "tools": 0,
+      "MintedCurrency": 0,
+      "fees": 0,
+      "playerSites": 0
+    }
+  }
+]

@@ -1,0 +1,5 @@
+first,second,local_override,low,first_advantage_low,tie,high,first_advantage_high
+make_olive_soap,make_fish_soap,olive_oil,45.51,0.0042,45.51724138,45.52,-0.0016
+make_olive_soap,make_fish_soap,fish,29.65,-0.008,29.65909091,29.66,0.0008
+weave_hemp,weave_wool,wool,24,-0.2,24.2,24.40,0.2
+dye_fine_garments,sew_silk_garments,incoming_freight,3.61,0.005,3.62,3.63,-0.005

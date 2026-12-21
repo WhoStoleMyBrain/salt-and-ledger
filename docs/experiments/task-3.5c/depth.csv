@@ -1,0 +1,10 @@
+seed,source,target,good,travel,hold,whole_days,buyer_days,overlap,positive,free_positive,peak_day,peak_crates,loaded_min,round_trip_min
+7,town_002,town_004,clay,3,6,33,90,33,33,3,1,12,36,12
+7,town_011,town_004,logs,5,6,90,25,25,25,1,75,2,10,10
+7,town_003,town_005,clay,3,6,90,0,0,0,0,1,0,0,0
+7,town_002,town_004,logs,3,6,90,25,25,25,0,75,2,6,6
+42,town_006,town_002,iron_ore,4,5,42,90,42,42,18,1,10,40,16
+42,town_002,town_004,iron,9,5,55,86,53,53,9,1,5,45,18
+42,town_005,town_002,logs,2,5,57,0,0,0,0,1,0,0,0
+42,town_004,town_005,tools,7,5,0,48,0,0,0,1,1,7,14
+42,town_004,town_005,fish,7,5,14,36,11,0,0,56,3,21,14

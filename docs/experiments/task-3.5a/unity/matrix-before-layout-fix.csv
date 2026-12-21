@@ -1,0 +1,9 @@
+resolution,scale,checks,errors,failed,layoutWarnings,images,font,scrollY,goods,stock,cost,cargo,topUpCost,missingTools,rejection,everydayGap,start,pending,after
+1366x768,Compact,21,0,False,0,7,14.0,1760.0,39,8000,80000,20000,127220,10000,Missing materials,22000,dye_fine_garments,sew_silk_garments,sew_silk_garments
+1366x768,Default,21,0,False,0,7,17.0,1905.0,39,8000,80000,20000,127220,10000,Missing materials,22000,dye_fine_garments,sew_silk_garments,sew_silk_garments
+1366x768,Large,21,0,False,0,7,21.0,2324.0,39,8000,80000,20000,127220,10000,Missing materials,22000,dye_fine_garments,sew_silk_garments,sew_silk_garments
+1366x768,ExtraLarge,21,0,False,0,7,25.0,2720.0,39,8000,80000,20000,127220,10000,Missing materials,22000,dye_fine_garments,sew_silk_garments,sew_silk_garments
+1920x1080,Compact,21,0,False,0,7,14.0,1508.0,39,8000,80000,20000,127220,10000,Missing materials,22000,dye_fine_garments,sew_silk_garments,sew_silk_garments
+1920x1080,Default,21,0,False,0,7,17.0,1529.0,39,8000,80000,20000,127220,10000,Missing materials,22000,dye_fine_garments,sew_silk_garments,sew_silk_garments
+1920x1080,Large,21,0,False,0,7,21.0,2013.0,39,8000,80000,20000,127220,10000,Missing materials,22000,dye_fine_garments,sew_silk_garments,sew_silk_garments
+1920x1080,ExtraLarge,21,0,False,0,7,25.0,2394.0,39,8000,80000,20000,127220,10000,Missing materials,22000,dye_fine_garments,sew_silk_garments,sew_silk_garments

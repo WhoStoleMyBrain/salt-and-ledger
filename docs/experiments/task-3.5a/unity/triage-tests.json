@@ -1,0 +1,167 @@
+[
+  {
+    "run": "staged-edit",
+    "seconds": 141.2123331,
+    "counts": {
+      "Passed": 74
+    },
+    "failures": []
+  },
+  {
+    "run": "staged-play",
+    "seconds": 761.2754126,
+    "counts": {
+      "Passed": 87,
+      "Failed": 6
+    },
+    "failures": [
+      {
+        "test": "InitialDockedMarkersStayFiniteAndClearOfTownLabels",
+        "where": "ArchipelagoLabTests.cs:63",
+        "observed": "merchant_002 Expected: 8 +/- 1 But was: 6.0f"
+      },
+      {
+        "test": "MapVoyageRequiresConfirmationAndMovesOnlyDuringWholeDays",
+        "where": "ArchipelagoLabTests.cs:163",
+        "observed": "Expected: False But was: True"
+      },
+      {
+        "test": "PrivateConstructionPoliciesProductionAndShipTransfersUseTheControls",
+        "where": "ArchipelagoLabTests.cs:349",
+        "observed": "Expected: 16550000 But was: 15111897"
+      },
+      {
+        "test": "NpcInspectionShowsCompanyFleetAndIndustryWithoutChangingOwnershipOrTime",
+        "where": "ExpandingRunExperienceTests.cs:310",
+        "observed": "openTradeButton Expected: True But was: False"
+      },
+      {
+        "test": "V3SetupShowsVersionedRolesAndExactStartWithoutChangingThePreviewedWorld",
+        "where": "ExpandingRunExperienceTests.cs:116",
+        "observed": "Expected: String containing \"Public Mint and shipwright\" But was: \"Public: Dye Garden, Pottery Shop Can build: Cattle Ranch, Dye Garden, Pottery Shop, Ropewalk, Tool Workshop, Furniture Shop Unavailable: Bakery, Brewery, Brickworks, Ch"
+      },
+      {
+        "test": "RouteCaptionsAvoidTownsShipsAndEachOtherAcrossSeededLayouts",
+        "where": "MapCaptionReadabilityTests.cs:56",
+        "observed": "(1366.00, 768.00) / ExtraLarge / seed -2147483648 / 427 units · 5d / port_town_012 Expected: False But was: True"
+      }
+    ]
+  },
+  {
+    "run": "final-edit",
+    "seconds": 74.5009821,
+    "counts": {
+      "Passed": 74
+    },
+    "failures": []
+  },
+  {
+    "run": "final-play",
+    "seconds": 707.0520256,
+    "counts": {
+      "Passed": 85,
+      "Failed": 8
+    },
+    "failures": [
+      {
+        "test": "InitialDockedMarkersStayFiniteAndClearOfTownLabels",
+        "where": "ArchipelagoLabTests.cs:63",
+        "observed": "merchant_002 Expected: 8 +/- 1 But was: 6.0f"
+      },
+      {
+        "test": "MapVoyageRequiresConfirmationAndMovesOnlyDuringWholeDays",
+        "where": "ArchipelagoLabTests.cs:163",
+        "observed": "Expected: False But was: True"
+      },
+      {
+        "test": "PrivateConstructionPoliciesProductionAndShipTransfersUseTheControls",
+        "where": "ArchipelagoLabTests.cs:349",
+        "observed": "Expected: 16550000 But was: 15111897"
+      },
+      {
+        "test": "CommodityRowsBindPublicNeedsAndPrivateInputsWithoutChangingTheTradeTargetOrEconomy",
+        "where": "EconomicVisibilityExperienceTests.cs:222",
+        "observed": "Expected: String containing \"inputs 0\" and String containing \"consumption need 2.0796\" But was: \"Makes + uses · Days 1–12: enabled output 14.4; inputs 0; reference need 2.0796. Estimates assume production and purchases can be funded. S"
+      },
+      {
+        "test": "SelectedGoodComparisonUsesActualTownQuotesAndReturnsThroughModalBackPassively",
+        "where": "EconomicVisibilityExperienceTests.cs:222",
+        "observed": "Expected: String containing \"inputs 0\" and String containing \"consumption need 0.3069\" But was: \"Uses · Days 1–12: enabled output 0; inputs 0; reference need 0.3069. Estimates assume production and purchases can be funded. Select for e"
+      },
+      {
+        "test": "NpcInspectionShowsCompanyFleetAndIndustryWithoutChangingOwnershipOrTime",
+        "where": "ExpandingRunExperienceTests.cs:310",
+        "observed": "openTradeButton Expected: True But was: False"
+      },
+      {
+        "test": "V3SetupShowsVersionedRolesAndExactStartWithoutChangingThePreviewedWorld",
+        "where": "ExpandingRunExperienceTests.cs:116",
+        "observed": "Expected: String containing \"Public Mint and shipwright\" But was: \"Public: Dye Garden, Pottery Shop Can build: Cattle Ranch, Dye Garden, Pottery Shop, Ropewalk, Tool Workshop, Furniture Shop Unavailable: Bakery, Brewery, Brickworks, Ch"
+      },
+      {
+        "test": "RouteCaptionsAvoidTownsShipsAndEachOtherAcrossSeededLayouts",
+        "where": "MapCaptionReadabilityTests.cs:56",
+        "observed": "(1366.00, 768.00) / ExtraLarge / seed -2147483648 / 427 units · 5d / ship_merchant_004 Expected: False But was: True"
+      }
+    ]
+  },
+  {
+    "run": "focused-check",
+    "seconds": 38.4002324,
+    "counts": {
+      "Failed": 2,
+      "Passed": 4
+    },
+    "failures": [
+      {
+        "test": "InitialDockedMarkersStayFiniteAndClearOfTownLabels",
+        "where": "ArchipelagoLabTests.cs:63",
+        "observed": "merchant_002 Expected: 8 +/- 1 But was: 6.0f"
+      },
+      {
+        "test": "RouteCaptionsAvoidTownsShipsAndEachOtherAcrossSeededLayouts",
+        "where": "MapCaptionReadabilityTests.cs:56",
+        "observed": "(1366.00, 768.00) / ExtraLarge / seed -2147483648 / 427 units · 5d / ship_merchant_004 Expected: False But was: True"
+      }
+    ]
+  },
+  {
+    "run": "focused2",
+    "seconds": 30.1497476,
+    "counts": {
+      "Passed": 6
+    },
+    "failures": []
+  },
+  {
+    "run": "focused3",
+    "seconds": 22.0818022,
+    "counts": {
+      "Passed": 3
+    },
+    "failures": []
+  },
+  {
+    "run": "map1",
+    "seconds": 19.5393667,
+    "counts": {
+      "Passed": 1,
+      "Failed": 1
+    },
+    "failures": [
+      {
+        "test": "RouteCaptionsAvoidTownsShipsAndEachOtherAcrossSeededLayouts",
+        "where": "MapCaptionReadabilityTests.cs:56",
+        "observed": "(1366.00, 768.00) / ExtraLarge / seed -2147483648 / 427 units · 5d / ship_merchant_004 Expected: False But was: True"
+      }
+    ]
+  },
+  {
+    "run": "map2",
+    "seconds": 30.7901002,
+    "counts": {
+      "Passed": 2
+    },
+    "failures": []
+  }
+]

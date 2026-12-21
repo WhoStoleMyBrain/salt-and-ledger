@@ -1,0 +1,5 @@
+good,competing,origin,target,Day,paid,net,rivalPaid,rivalSale,marketStock,rivalHeld
+furniture,False,town_003,town_001,7,969999,901600,5299995,0,70000,50000
+furniture,True,town_003,town_001,7,969999,754600,5299995,4213996,120000,0
+silver,False,town_003,town_001,7,842000,605640,1760000,0,70000,20000
+silver,True,town_003,town_001,7,842000,556640,1760000,1185800,90000,0

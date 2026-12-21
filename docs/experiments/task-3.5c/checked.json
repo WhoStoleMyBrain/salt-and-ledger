@@ -1,0 +1,988 @@
+{
+  "full": {
+    "command": [
+      "--suite",
+      "baseline",
+      "--profile",
+      "full",
+      "--seed",
+      "42",
+      "--days",
+      "10",
+      "--workers",
+      "1",
+      "--replay",
+      "--out",
+      "work/35c/panel/checked/full"
+    ],
+    "contract": {
+      "Version": 4,
+      "suite": "baseline",
+      "model": "C",
+      "horizon": 10,
+      "income": 0,
+      "IncomeVersion": 0,
+      "schema": 13,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+        "088CE89BF1D71D3A086C1FCF5146B07C4018356B91BE77802E291468840B7F95"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 10,
+      "Trace": -1,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "cost": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 1,
+      "Seconds": 12.8735516,
+      "CpuSeconds": 11.15625,
+      "PeakWorkingSet64": 121196544
+    },
+    "initial": "8EB51C62F7F3DCE506AE73A8028C5CF8B331D919C46C70A76918054403A18938",
+    "final": "400085875E958811BEE01F40F5FD3B641AE5910EA3FD38BFFA046E37B066D33F",
+    "physical": "B91ACFE8D96C01BC62ED8F00EA18F505DFF9DA10341C3A5AAE754FF71B45C5E4",
+    "observations": "51c45b7147bd339a7261e06aeeacdd3632b44caf4230c2cf4e41e0f35d2218f6",
+    "source": "C279E0D4F24DE11C88051347DDD6481EAE4A6939B3E08ABFFD6D13D961900860"
+  },
+  "core": {
+    "command": [
+      "--suite",
+      "baseline",
+      "--profile",
+      "core",
+      "--seed",
+      "42",
+      "--days",
+      "10",
+      "--workers",
+      "1",
+      "--replay",
+      "--out",
+      "work/35c/panel/checked/core"
+    ],
+    "contract": {
+      "Version": 4,
+      "suite": "baseline",
+      "model": "C",
+      "horizon": 10,
+      "income": 0,
+      "IncomeVersion": 0,
+      "schema": 13,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+        "088CE89BF1D71D3A086C1FCF5146B07C4018356B91BE77802E291468840B7F95"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 10,
+      "Trace": -1,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "cost": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 1,
+      "Seconds": 15.3639623,
+      "CpuSeconds": 11.390625,
+      "PeakWorkingSet64": 123068416
+    },
+    "initial": "2E177D44F72806F7DB104257E8F00414BCDAC82F20E5D7402750C4783A6EDC13",
+    "final": "6A480631809CDE16B0B594E8EAF7A42AE444A9FDDACC5F59D024F84EA21199D7",
+    "physical": "081DD883B67F1DD0FC7273AEE09AB70A674E41939B32246853FE2B95EA6447A6",
+    "observations": "08df54c01fedc2bd3161239d68f4516c92616876e5a7888d8626dcdda7847117",
+    "source": "EDF9A3244760BBC7BF96E9D41CFE8108C9CB8687DFCAE2688B0CE41FAC757D6A"
+  },
+  "resume": [
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "42",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--out",
+        "work/35c/panel/checked/negative/resume"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "42",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--income",
+        "C4",
+        "--out",
+        "work/35c/panel/checked/negative/resume"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Resume requires the original build, settings and ordered cases. Use a separate output directory."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "42",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--model",
+        "A",
+        "--out",
+        "work/35c/panel/checked/negative/resume"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Resume requires the original build, settings and ordered cases. Use a separate output directory."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "42",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--horizon",
+        "9",
+        "--out",
+        "work/35c/panel/checked/negative/resume"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Resume requires the original build, settings and ordered cases. Use a separate output directory."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "42",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--research",
+        "--out",
+        "work/35c/panel/checked/negative/resume"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Resume requires the original build, settings and ordered cases. Use a separate output directory."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "core",
+        "--seed",
+        "42",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--out",
+        "work/35c/panel/checked/negative/resume"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Resume requires the original build, settings and ordered cases. Use a separate output directory."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "7",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--out",
+        "work/35c/panel/checked/negative/resume"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Resume requires the original build, settings and ordered cases. Use a separate output directory."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "42",
+        "--days",
+        "9",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--out",
+        "work/35c/panel/checked/negative/resume"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Resume requires the original build, settings and ordered cases. Use a separate output directory."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/locked/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "42",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--out",
+        "work/35c/panel/checked/negative/resume"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Resume requires the original build, settings and ordered cases. Use a separate output directory."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--seed",
+        "42",
+        "--days",
+        "1",
+        "--income",
+        "C5",
+        "--out",
+        "work/35c/panel/checked/negative/rejected"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.ArgumentException: Expected --income C0, C1, C2, C3 or C4."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--model",
+        "B",
+        "--income",
+        "C3",
+        "--out",
+        "work/35c/panel/checked/negative/rejected"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.ArgumentException: Only a new Model C run can override income."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "income",
+        "--income",
+        "C0",
+        "--seed",
+        "42",
+        "--out",
+        "work/35c/panel/checked/negative/rejected"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.ArgumentException: Fixed income comparison requires the unmodified Sandbox roster and settings."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "42",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--out",
+        "work/35c/panel/checked/negative/stale-policy"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Resume inputs changed for work/35c/panel/checked/negative/stale-policy\\full-neutral-42.json"
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "42",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--out",
+        "work/35c/panel/checked/negative/stale-contract"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Resume requires the original build, settings and ordered cases. Use a separate output directory."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "42",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--out",
+        "work/35c/panel/checked/negative/missing-manifest"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Resume requires the original manifest in a nonempty directory."
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "42",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--out",
+        "work/35c/panel/checked/negative/bad-row"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Invalid resume JSON in work/35c/panel/checked/negative/bad-row\\full-neutral-42.json"
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--profile",
+        "full",
+        "--seed",
+        "42",
+        "--days",
+        "10",
+        "--workers",
+        "1",
+        "--replay",
+        "--resume",
+        "--out",
+        "work/35c/panel/checked/negative/bad-manifest"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Invalid resume JSON in work/35c/panel/checked/negative/bad-manifest\\manifest-0.json"
+    },
+    {
+      "command": [
+        "dotnet",
+        "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+        "data/content.json",
+        "--economy-35",
+        "--suite",
+        "baseline",
+        "--seeds",
+        "42,7",
+        "--days",
+        "1",
+        "--workers",
+        "2",
+        "--resume",
+        "--out",
+        "work/35c/panel/checked/negative/batch"
+      ],
+      "exit": 1,
+      "error": "Verification failed: System.InvalidOperationException: Resume inputs changed for work/35c/panel/checked/negative/batch\\full-neutral-7.json"
+    }
+  ],
+  "batch": {
+    "command": [
+      "dotnet",
+      "work/35c/panel/checked/bin/SaltAndLedger.Demo.dll",
+      "data/content.json",
+      "--economy-35",
+      "--suite",
+      "baseline",
+      "--seeds",
+      "42,7",
+      "--days",
+      "1",
+      "--workers",
+      "2",
+      "--out",
+      "work/35c/panel/checked/negative/batch"
+    ],
+    "exit": 0,
+    "unchanged": {
+      "full-neutral-42.json": "18f9477710e4ca4f30aabba7e22223c83ff5b365189c16d1ea3e45b29ae53d00",
+      "full-neutral-7.json": "e16aad8bab2a346cef14161249be72aa4b6e63af3e4c6e2984456a2bf6bb9a92",
+      "manifest-0.json": "fdf4ae7f7b7e853c3cb5109c96e47452f2140174cd7986759a05ce737a49a72f",
+      "performance-0.json": "aa99db2359927a08189b6a05d99e981822ff963c6c1b8a159c2ffa6d7b29edbf"
+    }
+  },
+  "default": {
+    "command": [
+      "--suite",
+      "baseline",
+      "--seed",
+      "42",
+      "--days",
+      "720",
+      "--workers",
+      "1",
+      "--replay",
+      "--out",
+      "work/35c/panel/checked/default"
+    ],
+    "contract": {
+      "Version": 4,
+      "suite": "baseline",
+      "model": "C",
+      "horizon": 10,
+      "income": 0,
+      "IncomeVersion": 0,
+      "schema": 13,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+        "088CE89BF1D71D3A086C1FCF5146B07C4018356B91BE77802E291468840B7F95"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "cost": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 1,
+      "Seconds": 83.7480869,
+      "CpuSeconds": 54.40625,
+      "PeakWorkingSet64": 172924928
+    },
+    "initial": "8EB51C62F7F3DCE506AE73A8028C5CF8B331D919C46C70A76918054403A18938",
+    "final": "E01D42DEE440DB5FB9EC900934DE5D862ACC3B88F853C355C1F36CC8F29C7CA9",
+    "physical": "B91ACFE8D96C01BC62ED8F00EA18F505DFF9DA10341C3A5AAE754FF71B45C5E4",
+    "observations": "afacea4423a6223289fabdd0f6ea0d3f9760a7bcb997f3201f1f7977aeb36431",
+    "source": "848E2FC2BB0832A7330E10AD998333DA0F89D588496562CDB206385DB0A5605D"
+  },
+  "explicit": {
+    "command": [
+      "--suite",
+      "baseline",
+      "--seed",
+      "42",
+      "--days",
+      "720",
+      "--workers",
+      "1",
+      "--income",
+      "C0",
+      "--out",
+      "work/35c/panel/checked/explicit"
+    ],
+    "contract": {
+      "Version": 4,
+      "suite": "baseline",
+      "model": "C",
+      "horizon": 10,
+      "income": 0,
+      "IncomeVersion": 0,
+      "schema": 13,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+        "088CE89BF1D71D3A086C1FCF5146B07C4018356B91BE77802E291468840B7F95"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": false,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "cost": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 1,
+      "Seconds": 78.4971639,
+      "CpuSeconds": 36.9375,
+      "PeakWorkingSet64": 158298112
+    },
+    "initial": "8EB51C62F7F3DCE506AE73A8028C5CF8B331D919C46C70A76918054403A18938",
+    "final": "E01D42DEE440DB5FB9EC900934DE5D862ACC3B88F853C355C1F36CC8F29C7CA9",
+    "physical": "B91ACFE8D96C01BC62ED8F00EA18F505DFF9DA10341C3A5AAE754FF71B45C5E4",
+    "observations": "afacea4423a6223289fabdd0f6ea0d3f9760a7bcb997f3201f1f7977aeb36431",
+    "source": "D9C1ECF6EB0137797A0B88FD677B96B14C4B611CD79A37DE36D8843F3A1EE29B"
+  },
+  "priorVerification": "verification.json",
+  "campaign": {
+    "suite": "campaign",
+    "model": "C",
+    "horizon": 10,
+    "income": 0,
+    "IncomeVersion": 0,
+    "Command": [
+      "--suite",
+      "campaign",
+      "--out",
+      "work/35c/panel/final/campaign"
+    ],
+    "binaries": [
+      "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+      "6768EC7A962642B512363914E131D99D0DCB7240FE49EB324583A02227493068"
+    ],
+    "content": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+    "full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+    "schema": 13,
+    "performance": {
+      "code": 0,
+      "Seconds": 290.3872939,
+      "CpuSeconds": 292.53125,
+      "PeakWorkingSet64": 169865216
+    },
+    "results": [
+      {
+        "ComparisonGroup": "grand_commission/merchant_company/ascension0/expanding-v4-seed42-stockonly-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+        "choices": [
+          "second_command",
+          "artisan_guild",
+          "royal_exporter",
+          "royal_institution"
+        ],
+        "day": 720,
+        "final": "B04428697832EDABE522D5E4CA991343DB47E0652CEF886BA2F62BBA47B14B9E",
+        "error": null
+      },
+      {
+        "ComparisonGroup": "grand_commission/merchant_company/ascension0/expanding-v4-seed42-coverage-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+        "choices": [
+          "second_command",
+          "artisan_guild",
+          "royal_exporter",
+          "royal_institution"
+        ],
+        "day": 720,
+        "final": "73F6AF14381DFB5DDBEF1DD51841BE72E008788960F52275881FA0C657158BC6",
+        "error": null
+      },
+      {
+        "ComparisonGroup": "grand_commission/merchant_company/ascension1/expanding-v4-seed42-stockonly-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+        "choices": [
+          "second_command",
+          "artisan_guild",
+          "royal_exporter",
+          "royal_institution"
+        ],
+        "day": 720,
+        "final": "CA5BA1FE84673DB1D86DF5347661BADC17388AE53CC28C54B9171224FE55AE05",
+        "error": null
+      },
+      {
+        "ComparisonGroup": "grand_commission/merchant_company/ascension1/expanding-v4-seed42-coverage-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+        "choices": [
+          "second_command",
+          "artisan_guild",
+          "royal_exporter",
+          "royal_institution"
+        ],
+        "day": 720,
+        "final": "370FA8D0A57991B99752257E32B46585BAC55CFDEC474CDC5750EB5BDF6861A8",
+        "error": null
+      },
+      {
+        "ComparisonGroup": "grand_commission/industrial_consortium/ascension0/expanding-v4-seed42-stockonly-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+        "choices": [
+          "second_command",
+          "artisan_guild",
+          "royal_exporter",
+          "royal_institution"
+        ],
+        "day": 720,
+        "final": "2552869282DDD4104BE94AB211CC7204694CED82D9605CA914BF6FFFEBA7F5C2",
+        "error": null
+      },
+      {
+        "ComparisonGroup": "grand_commission/industrial_consortium/ascension0/expanding-v4-seed42-coverage-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+        "choices": [
+          "second_command",
+          "artisan_guild",
+          "royal_exporter",
+          "royal_institution"
+        ],
+        "day": 720,
+        "final": "140C38EF427CE7EECA99FA198F7407DA489D2BB5BBDCDF7B6F0CE1EF3609D3C5",
+        "error": null
+      },
+      {
+        "ComparisonGroup": "grand_commission/industrial_consortium/ascension1/expanding-v4-seed42-stockonly-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+        "choices": [
+          "second_command",
+          "artisan_guild",
+          "royal_exporter",
+          "royal_institution"
+        ],
+        "day": 720,
+        "final": "E5DDC295640941366C12796436304A29C8521E399818EE3E371BE5CFA1CD5148",
+        "error": null
+      },
+      {
+        "ComparisonGroup": "grand_commission/industrial_consortium/ascension1/expanding-v4-seed42-coverage-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+        "choices": [
+          "second_command",
+          "artisan_guild",
+          "royal_exporter",
+          "royal_institution"
+        ],
+        "day": 720,
+        "final": "0EF7C612DE7AC123212ADE500EEC69BEAEEC25C53ED9ECAF43F438F782D42819",
+        "error": null
+      },
+      {
+        "ComparisonGroup": "grand_commission/independent_traders/ascension0/expanding-v4-seed42-stockonly-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+        "choices": [
+          "second_command",
+          "artisan_guild",
+          "royal_exporter",
+          "royal_institution"
+        ],
+        "day": 720,
+        "final": "F3DF05C256BB14E6A2BAA7EBA98E5BE0237EE490B3A97B8229CBEECDC0464612",
+        "error": null
+      },
+      {
+        "ComparisonGroup": "grand_commission/independent_traders/ascension0/expanding-v4-seed42-coverage-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+        "choices": [
+          "second_command",
+          "artisan_guild",
+          "royal_exporter",
+          "royal_institution"
+        ],
+        "day": 720,
+        "final": "0A385CD7F71CAF42EF88F3542EA5867404DCE00A3983FC0E1F920DC3523FACD2",
+        "error": null
+      },
+      {
+        "ComparisonGroup": "grand_commission/independent_traders/ascension1/expanding-v4-seed42-stockonly-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+        "choices": [
+          "second_command",
+          "artisan_guild",
+          "royal_exporter",
+          "royal_institution"
+        ],
+        "day": 720,
+        "final": "65B99D843777AABC3EAB7E4DF37DA210BD027BED5764FA590134FE36DDCA0F8C",
+        "error": null
+      },
+      {
+        "ComparisonGroup": "grand_commission/independent_traders/ascension1/expanding-v4-seed42-coverage-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+        "choices": [
+          "second_command",
+          "artisan_guild",
+          "royal_exporter",
+          "royal_institution"
+        ],
+        "day": 720,
+        "final": "1E138B9A0E09547FA8FFC9124F1E3DED8C607DA589A36AA37C35F9D1E7455639",
+        "error": null
+      }
+    ]
+  },
+  "development": {
+    "command": [
+      "--suite",
+      "baseline",
+      "--seed",
+      "42",
+      "--days",
+      "720",
+      "--workers",
+      "1",
+      "--income",
+      "C3",
+      "--replay",
+      "--out",
+      "work/35c/panel/final/development"
+    ],
+    "contract": {
+      "Version": 4,
+      "suite": "baseline",
+      "model": "C",
+      "horizon": 10,
+      "income": 1600,
+      "IncomeVersion": 1,
+      "schema": 13,
+      "research": false,
+      "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+      "binaries": [
+        "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+        "6768EC7A962642B512363914E131D99D0DCB7240FE49EB324583A02227493068"
+      ],
+      "charter": "merchant_company",
+      "difficulty": 0,
+      "pricing": 0,
+      "days": 720,
+      "Trace": -1,
+      "Replay": true,
+      "Shards": 1,
+      "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+      "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+      "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+      "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+      "Checkpoints": [
+        7,
+        30,
+        60,
+        90,
+        140,
+        180,
+        360,
+        365,
+        500,
+        540,
+        660,
+        720
+      ]
+    },
+    "cost": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 1,
+      "Seconds": 159.3337329,
+      "CpuSeconds": 64.453125,
+      "PeakWorkingSet64": 153255936
+    },
+    "initial": "EE0EAC19E02C1EDD81CC215A08FAB957A557868B3B601BFECF8BD02418C5B213",
+    "final": "7A113F5E0CBBD7FFC18B1EE8ADEEEB1E27EA47827F69F67CDC0D9BCE828C6522",
+    "physical": "B91ACFE8D96C01BC62ED8F00EA18F505DFF9DA10341C3A5AAE754FF71B45C5E4",
+    "observations": "e22db58f108c97de1dbe6bee4e4b63d8f42744accd0882c5aad0b180766e6888",
+    "source": "F603EB334B32BA75EBE8DE9AFAC0BEF5FCAD3C3AC770E120B9CD6645960BA867"
+  },
+  "regenerated": {
+    "confirm-bottlenecks.csv": "575C4BE5838344A0071D16FE3E537D628A6735C62219F3C93BAD54D51126CC09",
+    "confirm-categories.csv": "31F6707E6B6AF287D2D7399586714F8AB3A789467396B835F0EF0332C0BA72F0",
+    "confirm-identity.csv": "21CBF332DA5A6AEB769EB8698C4956FD973D834DFB4959594B9A3193E50955E9",
+    "confirm-investments.json": "9DE816EC9BD800B408569425832133C466FBD198CF708A39143A370901B49ACB",
+    "confirm-late.csv": "9D850C070ADB38D71DCA668FFB349B0550BD299354B09C3596FD0B26F95FC603",
+    "confirm-orders.csv": "83E0E776227278E0C94EF33BE09A53CA47637FB3919D7B975FB2A62261FBE964",
+    "confirm-pairs.csv": "0B9491E2E447767DC0D679D637B61B29657FC92B6E249DFBADD302082FDA7707",
+    "confirm-screen.json": "20C715A2F466CEE72B2E488CB624030227E95BAAC9458BE42B3738C8BB45587F",
+    "confirm-summary.csv": "B0AE07E15B12A1079A1F1CE8DE3DFD81AB8F80CF7FE73A74A2F4F5593C0264C4",
+    "confirm-traffic.csv": "08E4ED7D560F4ED2E022C3416535E243B7300C5AF51D65DB86CA01F80F96F8D8",
+    "confirm-windows.csv": "74519DAEEBE45A4FADEC676090C7D0C2728D64E16F5B84885CF73A3412D1A8C2",
+    "income-bottlenecks.csv": "6470E07329A0DA97245D013DF81BCA8A79FE5BE1AD9FA06082B1786ACDD4CAF6",
+    "income-categories.csv": "B1103C22A1422D83931FE6B25599C2FE619D319EA5ADD441CEE5AFCDD6BAA2CE",
+    "income-identity.csv": "8444444408933ACED7008E91EB311E819580B07FA94B3BD529FC6A7782E2C53E",
+    "income-investments.json": "7F1CF309A0D0C5D0509525FE5F40C1AC3226038A0F4124581F86D0F928980197",
+    "income-late.csv": "E2E47766B71387860E9B119D30C715FF1DF2189FF9F6E21774F5EC6DB08DC277",
+    "income-orders.csv": "09EE886FBC8208C4E748C80A2ECA14CBFC741F408CD94A7E988137580A1E69B7",
+    "income-pairs.csv": "3BC3B284A6B7E3E594AE54DE1679DABCE8DC711B2AA4D9340B99973B056BE477",
+    "income-screen.json": "71B6B43F6E3DDFAD74CF57D6E4173FB44A877FBF27163F205D1182E6AD1B48CC",
+    "income-summary.csv": "1EA559D91EA445E4965E52DA40D90A84E9554198E439914E8BAD90FDB46C6A36",
+    "income-traffic.csv": "8203D1A4500BD0D3786672936B94B0592481981B02F293B8D9FB3D0A5DBA7219",
+    "income-windows.csv": "5CC1A864BECCD61970311E9F4B05173C9F4D824076B021039A839C0DF5096304"
+  }
+}

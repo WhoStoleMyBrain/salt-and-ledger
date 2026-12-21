@@ -11,8 +11,8 @@ permissions:
 jobs:
   headless:
     runs-on: ubuntu-latest
-    # Normal v3 reports add measured replay time; exhaustive sweeps remain opt-in.
-    timeout-minutes: 20
+    # Full tests plus the bounded witnesses can exceed 30 minutes on a busy runner.
+    timeout-minutes: 50
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
       DOTNET_NOLOGO: "1"
@@ -39,8 +39,16 @@ jobs:
         run: dotnet restore SaltAndLedger.sln --locked-mode
       - name: Compile standalone foundation
         run: dotnet build SaltAndLedger.sln --configuration Release --no-restore
+      - name: Check both daily profiles, instrumentation and save continuation
+        run: |
+          dotnet run --project samples/SaltAndLedger.Demo -c Release --no-build -- data/content.json --economy-35 --profile core --seed 42 --days 10 --replay --out artifacts/core
+          dotnet run --project samples/SaltAndLedger.Demo -c Release --no-build -- data/content.json --economy-35 --profile full --seed 42 --days 10 --replay --out artifacts/full
       - name: Test simulation
         run: dotnet test SaltAndLedger.sln --configuration Release --no-build
+      - name: Check portable host and deterministic world generation
+        run: |
+          dotnet run --project tests/SaltAndLedger.UnityHost.Checks -c Release --no-build
+          dotnet run --project samples/SaltAndLedger.Demo -c Release --no-build -- data/content.json --world-generation --check
       - name: Verify complete Grand Commission journeys
         run: dotnet run --project samples/SaltAndLedger.Demo --configuration Release --no-build -- data/content.json --grand-commission --check
       - name: Verify expanding economy and exact continuation
@@ -58,7 +66,7 @@ jobs:
   economic-circulation:
     runs-on: ubuntu-latest
     # Separate from the current game gate: fixed 80-world matrix, no deep sweep.
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
       DOTNET_NOLOGO: "1"

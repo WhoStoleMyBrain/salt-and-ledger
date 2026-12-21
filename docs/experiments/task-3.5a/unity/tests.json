@@ -1,0 +1,52 @@
+[
+  {
+    "run": "accepted-edit",
+    "seconds": 122.5814996,
+    "counts": {
+      "Passed": 74
+    },
+    "failures": [],
+    "xmlSha256": "357E10F0E16770B19839B9A06C716D66784E48988F30801D69D645A2CD0D701A",
+    "startUTC": "2026-12-20 18:39:47Z",
+    "endUTC": "2026-12-20 18:41:49Z",
+    "exercised": {
+      "OpeningMarketCannotSupplyAPaidHullOrMillWithoutTheMaterials": 0.454732,
+      "UnsupportedSchemaPreservesTheActiveSession(1)": 1.48227,
+      "UnsupportedSchemaPreservesTheActiveSession(2)": 1.641296,
+      "UnsupportedSchemaPreservesTheActiveSession(3)": 1.49549,
+      "UnsupportedSchemaPreservesTheActiveSession(4)": 1.687788,
+      "UnsupportedSchemaPreservesTheActiveSession(5)": 1.597625,
+      "UnsupportedSchemaPreservesTheActiveSession(6)": 1.55944,
+      "UnsupportedSchemaPreservesTheActiveSession(7)": 1.486638,
+      "UnsupportedSchemaPreservesTheActiveSession(8)": 1.579264,
+      "UnsupportedSchemaPreservesTheActiveSession(9)": 1.354524,
+      "UnsupportedSchemaPreservesTheActiveSession(10)": 1.552584,
+      "UnsupportedSchemaPreservesTheActiveSession(11)": 1.53339,
+      "SaveReplacementAndLoadKeepExactStateAndExposeThreeSlots": 6.211844
+    }
+  },
+  {
+    "run": "accepted-play",
+    "seconds": 620.1962195,
+    "counts": {
+      "Passed": 93
+    },
+    "failures": [],
+    "xmlSha256": "B39A1F0098646B80959887AC05306D934CE9886AF86949E5592777EC91993BA9",
+    "startUTC": "2026-12-20 18:39:10Z",
+    "endUTC": "2026-12-20 18:49:31Z",
+    "exercised": {
+      "InitialDockedMarkersStayFiniteAndClearOfTownLabels": 2.376524,
+      "MapVoyageRequiresConfirmationAndMovesOnlyDuringWholeDays": 4.827162,
+      "PrivateConstructionPoliciesProductionAndShipTransfersUseTheControls": 12.090506,
+      "EveryScaleKeepsScreensAndScrollableActionsReachableAtBothResolutions": 104.558104,
+      "RealHarborPurchaseFundsPooledMillAndProductionSignalsTrackCommittedBatches": 3.444209,
+      "TownEconomyBindsExactSignalsAndHarborIndustryAndDetailReturnsPreserveContext": 2.562825,
+      "NpcInspectionShowsCompanyFleetAndIndustryWithoutChangingOwnershipOrTime": 3.388907,
+      "V3SetupShowsVersionedRolesAndExactStartWithoutChangingThePreviewedWorld": 1.749412,
+      "ComparisonAndPricesRebindAfterAPassiveWorldReplacement": 2.62261,
+      "RouteCaptionsAvoidTownsShipsAndEachOtherAcrossSeededLayouts": 25.970796,
+      "DeadlineFailureShowsResultsAndCanStartAnotherCompanyWithoutReloadingScene": 70.440873
+    }
+  }
+]

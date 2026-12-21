@@ -1,0 +1,83 @@
+[
+  {
+    "run": "clean",
+    "args": [
+      "--suite",
+      "baseline",
+      "--days",
+      "4",
+      "--seed",
+      "48",
+      "--replay"
+    ],
+    "exit": 0,
+    "first": "1/1 full neutral 48 D4 BCBD297C328DB998E812C34D8790FC8BCF69F0E2785A6B00FC59355DA74087BA"
+  },
+  {
+    "run": "resume",
+    "args": [
+      "--suite",
+      "baseline",
+      "--days",
+      "4",
+      "--seed",
+      "48",
+      "--replay",
+      "--resume"
+    ],
+    "exit": 0,
+    "first": "reused"
+  },
+  {
+    "run": "wrong_seed",
+    "args": [
+      "--suite",
+      "baseline",
+      "--days",
+      "4",
+      "--seed",
+      "42",
+      "--replay",
+      "--resume"
+    ],
+    "exit": 1,
+    "first": "Verification failed: System.InvalidOperationException: Resume requires the original build, settings and ordered cases. Use a separate output directory."
+  },
+  {
+    "run": "wrong_version",
+    "args": [
+      "--suite",
+      "baseline",
+      "--days",
+      "4",
+      "--seed",
+      "48",
+      "--research",
+      "--replay",
+      "--resume"
+    ],
+    "exit": 1,
+    "first": "Verification failed: System.InvalidOperationException: Resume requires the original build, settings and ordered cases. Use a separate output directory."
+  },
+  {
+    "run": "legacy_research",
+    "args": [
+      "--suite",
+      "legacy",
+      "--research"
+    ],
+    "exit": 1,
+    "first": "Verification failed: System.ArgumentException: Legacy requires the original policies."
+  },
+  {
+    "run": "duplicate",
+    "args": [
+      "--suite",
+      "all",
+      "--seeds",
+      "42,42"
+    ],
+    "exit": 1,
+    "first": "Verification failed: System.ArgumentException: Duplicate seeds."
+  }
+]

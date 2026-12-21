@@ -1,0 +1,133 @@
+[
+  {
+    "day": 10,
+    "trades": [
+      {
+        "ShipId": "merchant_004",
+        "OwnerId": "merchant_company_004",
+        "PortId": "town_006",
+        "Trade": {
+          "Direction": 0,
+          "GoodId": "iron_ore",
+          "Quantity": 30000,
+          "Price": {
+            "Quantity": 30000,
+            "FirstMarginalPrice": 17,
+            "LastMarginalPrice": 20,
+            "TotalAmount": 552000,
+            "IsUniform": false
+          },
+          "UnitPrice": 17,
+          "TotalAmount": 552000,
+          "ExecutedQuantity": 30000,
+          "ExecutedAmount": 552000,
+          "Outcome": 0,
+          "MarketInventoryChange": {
+            "GoodId": "iron_ore",
+            "Before": 40000,
+            "After": 10000,
+            "Delta": -30000
+          },
+          "TraderInventoryChange": {
+            "GoodId": "iron_ore",
+            "Before": 0,
+            "After": 30000,
+            "Delta": 30000
+          },
+          "MarketCashChange": {
+            "Before": 9200000,
+            "After": 9200000,
+            "Delta": 0
+          },
+          "TraderCashChange": {
+            "Before": 5630000,
+            "After": 5078000,
+            "Delta": -552000
+          }
+        }
+      }
+    ],
+    "production": []
+  },
+  {
+    "day": 14,
+    "trades": [
+      {
+        "ShipId": "merchant_004",
+        "OwnerId": "merchant_company_004",
+        "PortId": "town_002",
+        "Trade": {
+          "Direction": 1,
+          "GoodId": "iron_ore",
+          "Quantity": 30000,
+          "Price": {
+            "Quantity": 30000,
+            "FirstMarginalPrice": 27,
+            "LastMarginalPrice": 24,
+            "TotalAmount": 768000,
+            "IsUniform": false
+          },
+          "UnitPrice": 27,
+          "TotalAmount": 768000,
+          "ExecutedQuantity": 30000,
+          "ExecutedAmount": 768000,
+          "ServiceFee": 15360,
+          "MarketServiceFee": 7680,
+          "HouseholdServiceFee": 7680,
+          "NetProceeds": 752640,
+          "Outcome": 0,
+          "MarketInventoryChange": {
+            "GoodId": "iron_ore",
+            "Before": 0,
+            "After": 30000,
+            "Delta": 30000
+          },
+          "TraderInventoryChange": {
+            "GoodId": "iron_ore",
+            "Before": 30000,
+            "After": 0,
+            "Delta": -30000
+          },
+          "MarketCashChange": {
+            "Before": 11020000,
+            "After": 11027680,
+            "Delta": 7680
+          },
+          "TraderCashChange": {
+            "Before": 5078000,
+            "After": 5830640,
+            "Delta": 752640
+          }
+        }
+      }
+    ],
+    "production": [
+      {
+        "PortId": "town_002",
+        "FacilityId": "town_002_smelt_iron",
+        "RecipeId": "smelt_iron",
+        "Outcome": 2,
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 30000,
+            "After": 19500,
+            "Delta": -10500
+          },
+          {
+            "GoodId": "logs",
+            "Before": 170000,
+            "After": 164500,
+            "Delta": -5500
+          },
+          {
+            "GoodId": "iron",
+            "Before": 0,
+            "After": 8000,
+            "Delta": 8000
+          }
+        ]
+      }
+    ]
+  }
+]

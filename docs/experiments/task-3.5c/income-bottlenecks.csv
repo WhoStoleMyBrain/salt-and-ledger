@@ -1,0 +1,1851 @@
+arm,seed,recipe,Day,port,id,Limit,blocked_days
+C0,-734282136,dye_fine_garments,1,town_001,town_001_dye_fine_garments,Input cloth,1440
+C0,-734282136,tan_hides,1,town_001,town_001_tan_hides,Input hides,720
+C0,-734282136,press_oil,1,town_002,town_002_press_oil,Input olives,1431
+C0,-734282136,reel_silk,1,town_002,town_002_reel_silk,No current demand,1440
+C0,-734282136,blend_perfume,1,town_003,town_003_blend_perfume,Input olive_oil,1440
+C0,-734282136,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C0,-734282136,fire_bricks,1,town_003,town_003_fire_bricks,Input clay,1428
+C0,-734282136,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,699
+C0,-734282136,set_jewelry,1,town_003,town_003_set_jewelry,Input silver,1440
+C0,-734282136,harvest_logs,1,town_004,town_004_harvest_logs,No current demand,481
+C0,-734282136,make_fish_soap,1,town_004,town_004_make_fish_soap,Input fish,1440
+C0,-734282136,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C0,-734282136,harvest_salt,1,town_005,town_005_harvest_salt,No current demand,1433
+C0,-734282136,shear_sheep,1,town_005,town_005_shear_sheep,No current demand,1440
+C0,-734282136,catch_fish,1,town_006,town_006_catch_fish,No current demand,945
+C0,-734282136,collect_milk,1,town_006,town_006_collect_milk,No current demand,565
+C0,-734282136,forge_tools,1,town_006,town_006_forge_tools,Input iron,1428
+C0,-734282136,tap_resin,1,town_006,town_006_tap_resin,No current demand,720
+C0,-734282136,make_cheese,1,town_007,town_007_make_cheese,Input milk,1438
+C0,-734282136,grow_spices,1,town_008,town_008_grow_spices,No current demand,1440
+C0,-734282136,grow_dyes,1,town_009,town_009_grow_dyes,No current demand,1420
+C0,-734282136,make_shoes,1,town_009,town_009_make_shoes,Input leather,1440
+C0,-734282136,mill_flour,1,town_009,town_009_mill_flour,No current demand,711
+C0,-734282136,mine_silver,1,town_009,town_009_mine_silver,No current demand,1440
+C0,-734282136,smelt_iron,1,town_009,town_009_smelt_iron,Input iron_ore,707
+C0,-734282136,weave_hemp,1,town_009,town_009_weave_hemp,Input hemp,709
+C0,-734282136,grow_grapes,1,town_010,town_010_grow_grapes,No current demand,182
+C0,-734282136,make_furniture,1,town_010,town_010_make_furniture,No current demand,720
+C0,-734282136,twist_rope,1,town_010,town_010_twist_rope,Input hemp,1432
+C0,-734282136,bake_bread,1,town_011,town_011_bake_bread,No current demand,692
+C0,-734282136,harvest_grain,1,town_011,town_011_harvest_grain,No current demand,360
+C0,-734282136,throw_pottery,1,town_011,town_011_throw_pottery,Input clay,689
+C0,-734282136,dig_clay,2,town_012,town_012_dig_clay,No current demand,1416
+C0,-734282136,saw_planks,6,town_011,town_011_saw_planks,No current demand,493
+C0,-734282136,mine_iron_ore,9,town_001,town_001_mine_iron_ore,No current demand,704
+C0,-734282136,raise_cattle,12,town_010,town_010_raise_cattle,No current demand,695
+C0,-734282136,grow_olives,27,town_001,town_001_grow_olives,No current demand,138
+C0,-42,bake_bread,1,town_001,town_001_bake_bread,No current demand,2139
+C0,-42,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C0,-42,brew_beer,1,town_001,town_001_brew_beer,No current demand,1440
+C0,-42,make_fish_soap,1,town_001,town_001_make_fish_soap,Input fish,1440
+C0,-42,make_shoes,1,town_001,town_001_make_shoes,Input leather,1440
+C0,-42,mine_silver,1,town_001,town_001_mine_silver,No current demand,720
+C0,-42,saw_planks,1,town_001,town_001_saw_planks,No current demand,1351
+C0,-42,smelt_iron,1,town_001,town_001_smelt_iron,Input iron_ore,720
+C0,-42,fire_bricks,1,town_002,town_002_fire_bricks,Input clay,1437
+C0,-42,grow_hemp,1,town_002,town_002_grow_hemp,No current demand,720
+C0,-42,forge_tools,1,town_003,town_003_forge_tools,Input iron,1440
+C0,-42,grow_dyes,1,town_003,town_003_grow_dyes,No current demand,720
+C0,-42,harvest_logs,1,town_003,town_003_harvest_logs,No current demand,653
+C0,-42,tap_resin,1,town_003,town_003_tap_resin,No current demand,1440
+C0,-42,weave_hemp,1,town_003,town_003_weave_hemp,Input hemp,1440
+C0,-42,grow_olives,1,town_004,town_004_grow_olives,No current demand,991
+C0,-42,make_cheese,1,town_004,town_004_make_cheese,Input milk,1438
+C0,-42,shear_sheep,1,town_004,town_004_shear_sheep,No current demand,720
+C0,-42,throw_pottery,1,town_004,town_004_throw_pottery,Input clay,1440
+C0,-42,dye_fine_garments,1,town_005,town_005_dye_fine_garments,Input cloth,1440
+C0,-42,make_wine,1,town_005,town_005_make_wine,Input grapes,720
+C0,-42,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,1440
+C0,-42,grow_grapes,1,town_006,town_006_grow_grapes,No current demand,719
+C0,-42,harvest_grain,1,town_006,town_006_harvest_grain,No current demand,715
+C0,-42,mine_iron_ore,1,town_006,town_006_mine_iron_ore,No current demand,1434
+C0,-42,catch_fish,1,town_007,town_007_catch_fish,No current demand,661
+C0,-42,collect_milk,1,town_007,town_007_collect_milk,No current demand,682
+C0,-42,dig_clay,1,town_007,town_007_dig_clay,No current demand,1433
+C0,-42,grow_spices,1,town_007,town_007_grow_spices,No current demand,720
+C0,-42,make_furniture,1,town_007,town_007_make_furniture,No current demand,1440
+C0,-42,press_oil,1,town_007,town_007_press_oil,Input olives,720
+C0,-42,twist_rope,1,town_007,town_007_twist_rope,Input hemp,1440
+C0,-42,mill_flour,1,town_008,town_008_mill_flour,No current demand,719
+C0,-42,reel_silk,1,town_008,town_008_reel_silk,No current demand,720
+C0,-42,tan_hides,1,town_008,town_008_tan_hides,Input hides,720
+C0,-42,harvest_salt,5,town_003,town_003_harvest_salt,No current demand,716
+C0,-42,raise_cattle,26,town_007,town_007_raise_cattle,No current demand,695
+C0,42,bake_bread,1,town_001,town_001_bake_bread,No current demand,685
+C0,42,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,1440
+C0,42,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,705
+C0,42,grow_dyes,1,town_001,town_001_grow_dyes,No current demand,720
+C0,42,harvest_grain,1,town_001,town_001_harvest_grain,No current demand,1201
+C0,42,make_shoes,1,town_001,town_001_make_shoes,Input leather,714
+C0,42,make_wine,1,town_001,town_001_make_wine,Input grapes,720
+C0,42,saw_planks,1,town_001,town_001_saw_planks,No current demand,1256
+C0,42,weave_hemp,1,town_001,town_001_weave_hemp,Input hemp,1440
+C0,42,dye_fine_garments,1,town_002,town_002_dye_fine_garments,Input cloth,1440
+C0,42,grow_grapes,1,town_002,town_002_grow_grapes,No current demand,1421
+C0,42,make_cheese,1,town_002,town_002_make_cheese,Input milk,720
+C0,42,make_fish_soap,1,town_002,town_002_make_fish_soap,Input fish,1417
+C0,42,set_jewelry,1,town_002,town_002_set_jewelry,Input silver,1440
+C0,42,shear_sheep,1,town_002,town_002_shear_sheep,No current demand,720
+C0,42,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,1427
+C0,42,catch_fish,1,town_003,town_003_catch_fish,No current demand,670
+C0,42,forge_tools,1,town_004,town_004_forge_tools,Input iron,1423
+C0,42,mill_flour,1,town_004,town_004_mill_flour,No current demand,1427
+C0,42,brew_beer,1,town_005,town_005_brew_beer,No current demand,1440
+C0,42,grow_hemp,1,town_005,town_005_grow_hemp,No current demand,1440
+C0,42,grow_spices,1,town_005,town_005_grow_spices,No current demand,1440
+C0,42,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,676
+C0,42,make_furniture,1,town_005,town_005_make_furniture,No current demand,1440
+C0,42,mine_silver,1,town_006,town_006_mine_silver,No current demand,720
+C0,42,tan_hides,1,town_006,town_006_tan_hides,Input hides,713
+C0,42,throw_pottery,1,town_006,town_006_throw_pottery,Input clay,720
+C0,42,twist_rope,1,town_006,town_006_twist_rope,Input hemp,720
+C0,42,collect_milk,1,town_007,town_007_collect_milk,No current demand,138
+C0,42,reel_silk,1,town_007,town_007_reel_silk,No current demand,1440
+C0,42,tap_resin,1,town_007,town_007_tap_resin,No current demand,720
+C0,42,dig_clay,1,town_008,town_008_dig_clay,No current demand,1426
+C0,42,harvest_salt,1,town_008,town_008_harvest_salt,No current demand,1432
+C0,42,press_oil,1,town_008,town_008_press_oil,Input olives,720
+C0,42,grow_olives,2,town_003,town_003_grow_olives,No current demand,1321
+C0,42,mine_iron_ore,4,town_006,town_006_mine_iron_ore,No current demand,706
+C0,42,raise_cattle,6,town_003,town_003_raise_cattle,No current demand,695
+C0,99,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C0,99,grow_hemp,1,town_001,town_001_grow_hemp,No current demand,1440
+C0,99,make_wine,1,town_001,town_001_make_wine,Input grapes,1440
+C0,99,mill_flour,1,town_001,town_001_mill_flour,No current demand,625
+C0,99,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,1440
+C0,99,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,1428
+C0,99,twist_rope,1,town_002,town_002_twist_rope,Input hemp,1440
+C0,99,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C0,99,catch_fish,1,town_003,town_003_catch_fish,No current demand,439
+C0,99,make_shoes,1,town_003,town_003_make_shoes,Input leather,716
+C0,99,set_jewelry,1,town_003,town_003_set_jewelry,Input silver,1440
+C0,99,tap_resin,1,town_003,town_003_tap_resin,No current demand,1437
+C0,99,collect_milk,1,town_004,town_004_collect_milk,No current demand,641
+C0,99,dye_fine_garments,1,town_004,town_004_dye_fine_garments,Input cloth,720
+C0,99,harvest_grain,1,town_004,town_004_harvest_grain,No current demand,1480
+C0,99,harvest_logs,1,town_004,town_004_harvest_logs,No current demand,549
+C0,99,press_oil,1,town_004,town_004_press_oil,Input olives,1438
+C0,99,tan_hides,1,town_004,town_004_tan_hides,Input hides,715
+C0,99,bake_bread,1,town_005,town_005_bake_bread,No current demand,1336
+C0,99,fire_bricks,1,town_005,town_005_fire_bricks,Input clay,1427
+C0,99,forge_tools,1,town_005,town_005_forge_tools,Input iron,1425
+C0,99,grow_dyes,1,town_005,town_005_grow_dyes,No current demand,720
+C0,99,make_cheese,1,town_005,town_005_make_cheese,Input milk,1440
+C0,99,reel_silk,1,town_005,town_005_reel_silk,No current demand,1440
+C0,99,throw_pottery,1,town_005,town_005_throw_pottery,Input clay,696
+C0,99,weave_hemp,1,town_005,town_005_weave_hemp,Input hemp,1440
+C0,99,grow_grapes,1,town_006,town_006_grow_grapes,No current demand,719
+C0,99,grow_olives,1,town_006,town_006_grow_olives,No current demand,953
+C0,99,make_fish_soap,1,town_007,town_007_make_fish_soap,Input fish,720
+C0,99,mine_silver,1,town_007,town_007_mine_silver,No current demand,720
+C0,99,dig_clay,1,town_008,town_008_dig_clay,No current demand,1416
+C0,99,grow_spices,1,town_008,town_008_grow_spices,No current demand,716
+C0,99,make_furniture,1,town_008,town_008_make_furniture,No current demand,720
+C0,99,saw_planks,2,town_007,town_007_saw_planks,No current demand,526
+C0,99,harvest_salt,6,town_003,town_003_harvest_salt,No current demand,715
+C0,99,mine_iron_ore,8,town_005,town_005_mine_iron_ore,No current demand,705
+C0,99,raise_cattle,27,town_003,town_003_raise_cattle,No current demand,635
+C0,1,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C0,1,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,713
+C0,1,make_wine,1,town_001,town_001_make_wine,Input grapes,720
+C0,1,mine_silver,1,town_001,town_001_mine_silver,No current demand,1440
+C0,1,reel_silk,1,town_001,town_001_reel_silk,No current demand,1440
+C0,1,catch_fish,1,town_002,town_002_catch_fish,No current demand,1309
+C0,1,collect_milk,1,town_002,town_002_collect_milk,No current demand,492
+C0,1,grow_dyes,1,town_002,town_002_grow_dyes,No current demand,1440
+C0,1,grow_spices,1,town_002,town_002_grow_spices,No current demand,720
+C0,1,harvest_grain,1,town_002,town_002_harvest_grain,No current demand,1359
+C0,1,press_oil,1,town_002,town_002_press_oil,Input olives,1440
+C0,1,saw_planks,1,town_002,town_002_saw_planks,No current demand,1152
+C0,1,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,712
+C0,1,harvest_logs,1,town_003,town_003_harvest_logs,No current demand,1250
+C0,1,make_shoes,1,town_003,town_003_make_shoes,Input leather,1424
+C0,1,mill_flour,1,town_003,town_003_mill_flour,No current demand,1397
+C0,1,forge_tools,1,town_004,town_004_forge_tools,Input iron,1430
+C0,1,grow_grapes,1,town_004,town_004_grow_grapes,No current demand,1008
+C0,1,make_cheese,1,town_004,town_004_make_cheese,Input milk,2158
+C0,1,make_fish_soap,1,town_004,town_004_make_fish_soap,Input fish,1379
+C0,1,make_furniture,1,town_005,town_005_make_furniture,No current demand,720
+C0,1,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1438
+C0,1,brew_beer,1,town_007,town_007_brew_beer,No current demand,720
+C0,1,dye_fine_garments,1,town_007,town_007_dye_fine_garments,Input cloth,1440
+C0,1,grow_olives,1,town_007,town_007_grow_olives,No current demand,688
+C0,1,set_jewelry,1,town_007,town_007_set_jewelry,Input silver,720
+C0,1,shear_sheep,1,town_007,town_007_shear_sheep,No current demand,720
+C0,1,throw_pottery,1,town_007,town_007_throw_pottery,Input clay,1435
+C0,1,twist_rope,1,town_007,town_007_twist_rope,Input hemp,1440
+C0,1,bake_bread,1,town_008,town_008_bake_bread,No current demand,664
+C0,1,tan_hides,1,town_008,town_008_tan_hides,Input hides,701
+C0,1,tap_resin,1,town_008,town_008_tap_resin,No current demand,720
+C0,1,grow_hemp,1,town_009,town_009_grow_hemp,No current demand,720
+C0,1,dig_clay,1,town_010,town_010_dig_clay,No current demand,1426
+C0,1,mine_iron_ore,1,town_010,town_010_mine_iron_ore,No current demand,1428
+C0,1,harvest_salt,5,town_002,town_002_harvest_salt,No current demand,705
+C0,1,raise_cattle,26,town_009,town_009_raise_cattle,No current demand,669
+C0,2,mill_flour,1,town_001,town_001_mill_flour,No current demand,664
+C0,2,reel_silk,1,town_001,town_001_reel_silk,No current demand,720
+C0,2,weave_hemp,1,town_001,town_001_weave_hemp,Input hemp,2158
+C0,2,harvest_salt,1,town_002,town_002_harvest_salt,No current demand,1434
+C0,2,raise_cattle,1,town_002,town_002_raise_cattle,No current demand,710
+C0,2,set_jewelry,1,town_002,town_002_set_jewelry,Input silver,720
+C0,2,collect_milk,1,town_003,town_003_collect_milk,No current demand,599
+C0,2,grow_grapes,1,town_003,town_003_grow_grapes,No current demand,1160
+C0,2,make_fish_soap,1,town_003,town_003_make_fish_soap,Input fish,1440
+C0,2,make_furniture,1,town_003,town_003_make_furniture,No current demand,1440
+C0,2,smelt_iron,1,town_003,town_003_smelt_iron,Input iron_ore,1428
+C0,2,grow_spices,1,town_004,town_004_grow_spices,No current demand,1432
+C0,2,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C0,2,brew_beer,1,town_005,town_005_brew_beer,No current demand,1440
+C0,2,grow_dyes,1,town_005,town_005_grow_dyes,No current demand,1440
+C0,2,tap_resin,1,town_005,town_005_tap_resin,No current demand,1440
+C0,2,throw_pottery,1,town_005,town_005_throw_pottery,Input clay,677
+C0,2,bake_bread,1,town_006,town_006_bake_bread,No current demand,2070
+C0,2,make_cheese,1,town_006,town_006_make_cheese,Input milk,720
+C0,2,blend_perfume,1,town_007,town_007_blend_perfume,Input olive_oil,720
+C0,2,harvest_logs,1,town_007,town_007_harvest_logs,No current demand,529
+C0,2,catch_fish,1,town_008,town_008_catch_fish,No current demand,629
+C0,2,harvest_grain,1,town_008,town_008_harvest_grain,No current demand,1606
+C0,2,tan_hides,1,town_008,town_008_tan_hides,Input hides,720
+C0,2,fire_bricks,1,town_009,town_009_fire_bricks,Input clay,713
+C0,2,mine_silver,1,town_009,town_009_mine_silver,No current demand,1440
+C0,2,dye_fine_garments,1,town_010,town_010_dye_fine_garments,Input cloth,720
+C0,2,grow_hemp,1,town_010,town_010_grow_hemp,No current demand,1440
+C0,2,mine_iron_ore,1,town_010,town_010_mine_iron_ore,No current demand,1425
+C0,2,shear_sheep,1,town_010,town_010_shear_sheep,No current demand,1440
+C0,2,saw_planks,1,town_011,town_011_saw_planks,No current demand,1248
+C0,2,forge_tools,1,town_012,town_012_forge_tools,Input iron,704
+C0,2,make_shoes,1,town_012,town_012_make_shoes,Input leather,720
+C0,2,make_wine,1,town_012,town_012_make_wine,Input grapes,720
+C0,2,twist_rope,1,town_012,town_012_twist_rope,Input hemp,720
+C0,2,dig_clay,8,town_008,town_008_dig_clay,No current demand,705
+C0,2,grow_olives,18,town_003,town_003_grow_olives,No current demand,314
+C0,3,reel_silk,1,town_001,town_001_reel_silk,No current demand,1440
+C0,3,saw_planks,1,town_001,town_001_saw_planks,No current demand,1048
+C0,3,throw_pottery,1,town_002,town_002_throw_pottery,Input clay,1431
+C0,3,fire_bricks,1,town_003,town_003_fire_bricks,Input clay,1432
+C0,3,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,700
+C0,3,make_cheese,1,town_003,town_003_make_cheese,Input milk,1428
+C0,3,press_oil,1,town_003,town_003_press_oil,Input olives,1440
+C0,3,tan_hides,1,town_003,town_003_tan_hides,Input hides,703
+C0,3,blend_perfume,1,town_004,town_004_blend_perfume,Input olive_oil,1440
+C0,3,make_wine,1,town_004,town_004_make_wine,Input grapes,1440
+C0,3,mill_flour,1,town_004,town_004_mill_flour,No current demand,1439
+C0,3,smelt_iron,1,town_004,town_004_smelt_iron,Input iron_ore,1426
+C0,3,bake_bread,1,town_005,town_005_bake_bread,No current demand,1397
+C0,3,catch_fish,1,town_005,town_005_catch_fish,No current demand,617
+C0,3,collect_milk,1,town_005,town_005_collect_milk,No current demand,1167
+C0,3,forge_tools,1,town_005,town_005_forge_tools,Input iron,1422
+C0,3,grow_grapes,1,town_005,town_005_grow_grapes,No current demand,1431
+C0,3,grow_spices,1,town_005,town_005_grow_spices,No current demand,1440
+C0,3,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,1407
+C0,3,make_furniture,1,town_005,town_005_make_furniture,No current demand,1440
+C0,3,grow_dyes,1,town_006,town_006_grow_dyes,No current demand,720
+C0,3,harvest_logs,1,town_006,town_006_harvest_logs,No current demand,2538
+C0,3,tap_resin,1,town_006,town_006_tap_resin,No current demand,1440
+C0,3,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1430
+C0,3,grow_olives,1,town_007,town_007_grow_olives,No current demand,1187
+C0,3,twist_rope,1,town_007,town_007_twist_rope,Input hemp,716
+C0,3,brew_beer,1,town_008,town_008_brew_beer,No current demand,720
+C0,3,dig_clay,1,town_008,town_008_dig_clay,No current demand,1425
+C0,3,mine_iron_ore,1,town_008,town_008_mine_iron_ore,No current demand,1424
+C0,3,make_fish_soap,1,town_009,town_009_make_fish_soap,Input fish,720
+C0,3,shear_sheep,1,town_009,town_009_shear_sheep,No current demand,1440
+C0,3,make_shoes,1,town_010,town_010_make_shoes,Input leather,708
+C0,3,set_jewelry,1,town_010,town_010_set_jewelry,Input silver,720
+C0,3,dye_fine_garments,1,town_011,town_011_dye_fine_garments,Input cloth,720
+C0,3,mine_silver,1,town_011,town_011_mine_silver,No current demand,720
+C0,3,harvest_salt,5,town_005,town_005_harvest_salt,No current demand,711
+C0,3,raise_cattle,6,town_010,town_010_raise_cattle,No current demand,1311
+C0,4,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,1436
+C0,4,grow_grapes,1,town_001,town_001_grow_grapes,No current demand,897
+C0,4,grow_spices,1,town_001,town_001_grow_spices,No current demand,1440
+C0,4,mill_flour,1,town_001,town_001_mill_flour,No current demand,708
+C0,4,reel_silk,1,town_001,town_001_reel_silk,No current demand,720
+C0,4,saw_planks,1,town_001,town_001_saw_planks,No current demand,550
+C0,4,dye_fine_garments,1,town_002,town_002_dye_fine_garments,Input cloth,1440
+C0,4,harvest_logs,1,town_002,town_002_harvest_logs,No current demand,1250
+C0,4,make_shoes,1,town_002,town_002_make_shoes,Input leather,1428
+C0,4,tap_resin,1,town_002,town_002_tap_resin,No current demand,1440
+C0,4,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C0,4,catch_fish,1,town_003,town_003_catch_fish,No current demand,1418
+C0,4,collect_milk,1,town_003,town_003_collect_milk,No current demand,564
+C0,4,forge_tools,1,town_003,town_003_forge_tools,Input iron,712
+C0,4,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,1440
+C0,4,harvest_salt,1,town_003,town_003_harvest_salt,No current demand,1427
+C0,4,press_oil,1,town_003,town_003_press_oil,Input olives,1440
+C0,4,blend_perfume,1,town_004,town_004_blend_perfume,Input olive_oil,1440
+C0,4,grow_olives,1,town_004,town_004_grow_olives,No current demand,1424
+C0,4,make_cheese,1,town_004,town_004_make_cheese,Input milk,1438
+C0,4,shear_sheep,1,town_004,town_004_shear_sheep,No current demand,1440
+C0,4,throw_pottery,1,town_004,town_004_throw_pottery,Input clay,720
+C0,4,bake_bread,1,town_005,town_005_bake_bread,No current demand,1412
+C0,4,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,680
+C0,4,make_fish_soap,1,town_005,town_005_make_fish_soap,Input fish,720
+C0,4,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,720
+C0,4,smelt_iron,1,town_005,town_005_smelt_iron,Input iron_ore,712
+C0,4,tan_hides,1,town_005,town_005_tan_hides,Input hides,1427
+C0,4,grow_dyes,1,town_006,town_006_grow_dyes,No current demand,1440
+C0,4,make_furniture,1,town_006,town_006_make_furniture,No current demand,720
+C0,4,make_wine,1,town_006,town_006_make_wine,Input grapes,720
+C0,4,mine_silver,1,town_006,town_006_mine_silver,No current demand,720
+C0,4,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1440
+C0,4,mine_iron_ore,1,town_007,town_007_mine_iron_ore,No current demand,1429
+C0,4,twist_rope,1,town_008,town_008_twist_rope,Input hemp,720
+C0,4,dig_clay,5,town_006,town_006_dig_clay,No current demand,714
+C0,4,raise_cattle,16,town_003,town_003_raise_cattle,No current demand,1266
+C0,5,collect_milk,1,town_001,town_001_collect_milk,No current demand,307
+C0,5,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,708
+C0,5,mine_silver,1,town_001,town_001_mine_silver,No current demand,1440
+C0,5,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,1440
+C0,5,smelt_iron,1,town_001,town_001_smelt_iron,Input iron_ore,1421
+C0,5,tap_resin,1,town_001,town_001_tap_resin,No current demand,1440
+C0,5,brew_beer,1,town_002,town_002_brew_beer,No current demand,1440
+C0,5,make_cheese,1,town_002,town_002_make_cheese,Input milk,1438
+C0,5,press_oil,1,town_002,town_002_press_oil,Input olives,718
+C0,5,tan_hides,1,town_002,town_002_tan_hides,Input hides,1440
+C0,5,grow_dyes,1,town_003,town_003_grow_dyes,No current demand,1440
+C0,5,make_fish_soap,1,town_003,town_003_make_fish_soap,Input fish,1440
+C0,5,reel_silk,1,town_003,town_003_reel_silk,No current demand,720
+C0,5,weave_hemp,1,town_003,town_003_weave_hemp,Input hemp,720
+C0,5,grow_hemp,1,town_004,town_004_grow_hemp,No current demand,720
+C0,5,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C0,5,mill_flour,1,town_004,town_004_mill_flour,No current demand,717
+C0,5,blend_perfume,1,town_005,town_005_blend_perfume,Input olive_oil,720
+C0,5,catch_fish,1,town_005,town_005_catch_fish,No current demand,657
+C0,5,forge_tools,1,town_005,town_005_forge_tools,Input iron,1412
+C0,5,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,1195
+C0,5,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,1610
+C0,5,harvest_salt,1,town_005,town_005_harvest_salt,No current demand,1436
+C0,5,make_furniture,1,town_005,town_005_make_furniture,No current demand,720
+C0,5,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,1440
+C0,5,twist_rope,1,town_005,town_005_twist_rope,Input hemp,1440
+C0,5,grow_olives,1,town_006,town_006_grow_olives,No current demand,815
+C0,5,throw_pottery,1,town_006,town_006_throw_pottery,Input clay,1434
+C0,5,dig_clay,1,town_007,town_007_dig_clay,No current demand,1424
+C0,5,dye_fine_garments,1,town_008,town_008_dye_fine_garments,Input cloth,1440
+C0,5,grow_grapes,1,town_008,town_008_grow_grapes,No current demand,350
+C0,5,mine_iron_ore,1,town_008,town_008_mine_iron_ore,No current demand,1424
+C0,5,bake_bread,1,town_009,town_009_bake_bread,No current demand,687
+C0,5,grow_spices,1,town_009,town_009_grow_spices,No current demand,720
+C0,5,make_shoes,1,town_009,town_009_make_shoes,Input leather,720
+C0,5,saw_planks,1,town_009,town_009_saw_planks,No current demand,496
+C0,5,raise_cattle,11,town_001,town_001_raise_cattle,No current demand,1358
+C0,6,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,1433
+C0,6,grow_grapes,1,town_001,town_001_grow_grapes,No current demand,587
+C0,6,harvest_grain,1,town_001,town_001_harvest_grain,No current demand,1174
+C0,6,saw_planks,1,town_001,town_001_saw_planks,No current demand,572
+C0,6,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,720
+C0,6,throw_pottery,1,town_001,town_001_throw_pottery,Input clay,1358
+C0,6,catch_fish,1,town_002,town_002_catch_fish,No current demand,1159
+C0,6,collect_milk,1,town_002,town_002_collect_milk,No current demand,661
+C0,6,mill_flour,1,town_003,town_003_mill_flour,No current demand,654
+C0,6,mine_silver,1,town_003,town_003_mine_silver,No current demand,720
+C0,6,bake_bread,1,town_004,town_004_bake_bread,No current demand,2029
+C0,6,make_furniture,1,town_004,town_004_make_furniture,No current demand,1440
+C0,6,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C0,6,press_oil,1,town_004,town_004_press_oil,Input olives,1422
+C0,6,twist_rope,1,town_004,town_004_twist_rope,Input hemp,1440
+C0,6,weave_hemp,1,town_004,town_004_weave_hemp,Input hemp,2158
+C0,6,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,1307
+C0,6,reel_silk,1,town_005,town_005_reel_silk,No current demand,720
+C0,6,tap_resin,1,town_006,town_006_tap_resin,No current demand,1439
+C0,6,blend_perfume,1,town_007,town_007_blend_perfume,Input olive_oil,720
+C0,6,make_fish_soap,1,town_007,town_007_make_fish_soap,Input fish,1440
+C0,6,tan_hides,1,town_007,town_007_tan_hides,Input hides,720
+C0,6,dye_fine_garments,1,town_008,town_008_dye_fine_garments,Input cloth,720
+C0,6,make_shoes,1,town_008,town_008_make_shoes,Input leather,1440
+C0,6,smelt_iron,1,town_008,town_008_smelt_iron,Input iron_ore,710
+C0,6,forge_tools,1,town_009,town_009_forge_tools,Input iron,1429
+C0,6,grow_dyes,1,town_009,town_009_grow_dyes,No current demand,720
+C0,6,grow_spices,1,town_009,town_009_grow_spices,No current demand,1440
+C0,6,make_cheese,1,town_009,town_009_make_cheese,Input milk,720
+C0,6,set_jewelry,1,town_009,town_009_set_jewelry,Input silver,1440
+C0,6,brew_beer,1,town_010,town_010_brew_beer,No current demand,720
+C0,6,dig_clay,1,town_010,town_010_dig_clay,No current demand,1412
+C0,6,grow_hemp,1,town_011,town_011_grow_hemp,No current demand,720
+C0,6,harvest_salt,5,town_002,town_002_harvest_salt,No current demand,716
+C0,6,raise_cattle,8,town_009,town_009_raise_cattle,No current demand,655
+C0,6,mine_iron_ore,10,town_009,town_009_mine_iron_ore,No current demand,708
+C0,6,grow_olives,13,town_007,town_007_grow_olives,No current demand,371
+C1,-734282136,dye_fine_garments,1,town_001,town_001_dye_fine_garments,Input cloth,1440
+C1,-734282136,tan_hides,1,town_001,town_001_tan_hides,Input hides,720
+C1,-734282136,press_oil,1,town_002,town_002_press_oil,Input olives,1440
+C1,-734282136,reel_silk,1,town_002,town_002_reel_silk,No current demand,1440
+C1,-734282136,blend_perfume,1,town_003,town_003_blend_perfume,Input olive_oil,1440
+C1,-734282136,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C1,-734282136,fire_bricks,1,town_003,town_003_fire_bricks,Input clay,1428
+C1,-734282136,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,695
+C1,-734282136,set_jewelry,1,town_003,town_003_set_jewelry,Input silver,1440
+C1,-734282136,harvest_logs,1,town_004,town_004_harvest_logs,No current demand,517
+C1,-734282136,make_fish_soap,1,town_004,town_004_make_fish_soap,Input fish,1440
+C1,-734282136,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C1,-734282136,harvest_salt,1,town_005,town_005_harvest_salt,No current demand,1433
+C1,-734282136,shear_sheep,1,town_005,town_005_shear_sheep,No current demand,1440
+C1,-734282136,catch_fish,1,town_006,town_006_catch_fish,No current demand,1244
+C1,-734282136,collect_milk,1,town_006,town_006_collect_milk,No current demand,494
+C1,-734282136,forge_tools,1,town_006,town_006_forge_tools,Input iron,1428
+C1,-734282136,tap_resin,1,town_006,town_006_tap_resin,No current demand,720
+C1,-734282136,make_cheese,1,town_007,town_007_make_cheese,Input milk,1438
+C1,-734282136,grow_spices,1,town_008,town_008_grow_spices,No current demand,1440
+C1,-734282136,grow_dyes,1,town_009,town_009_grow_dyes,No current demand,1420
+C1,-734282136,make_shoes,1,town_009,town_009_make_shoes,Input leather,1440
+C1,-734282136,mill_flour,1,town_009,town_009_mill_flour,No current demand,720
+C1,-734282136,mine_silver,1,town_009,town_009_mine_silver,No current demand,1440
+C1,-734282136,smelt_iron,1,town_009,town_009_smelt_iron,Input iron_ore,707
+C1,-734282136,weave_hemp,1,town_009,town_009_weave_hemp,Input hemp,708
+C1,-734282136,grow_grapes,1,town_010,town_010_grow_grapes,No current demand,275
+C1,-734282136,make_furniture,1,town_010,town_010_make_furniture,No current demand,720
+C1,-734282136,twist_rope,1,town_010,town_010_twist_rope,Input hemp,1432
+C1,-734282136,bake_bread,1,town_011,town_011_bake_bread,No current demand,693
+C1,-734282136,harvest_grain,1,town_011,town_011_harvest_grain,No current demand,510
+C1,-734282136,throw_pottery,1,town_011,town_011_throw_pottery,Input clay,703
+C1,-734282136,dig_clay,2,town_012,town_012_dig_clay,No current demand,1420
+C1,-734282136,saw_planks,6,town_011,town_011_saw_planks,No current demand,506
+C1,-734282136,mine_iron_ore,9,town_001,town_001_mine_iron_ore,No current demand,704
+C1,-734282136,raise_cattle,12,town_010,town_010_raise_cattle,No current demand,696
+C1,-734282136,grow_olives,27,town_001,town_001_grow_olives,No current demand,63
+C1,-42,bake_bread,1,town_001,town_001_bake_bread,No current demand,2139
+C1,-42,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C1,-42,brew_beer,1,town_001,town_001_brew_beer,No current demand,1440
+C1,-42,make_fish_soap,1,town_001,town_001_make_fish_soap,Input fish,1440
+C1,-42,make_shoes,1,town_001,town_001_make_shoes,Input leather,1440
+C1,-42,mine_silver,1,town_001,town_001_mine_silver,No current demand,720
+C1,-42,saw_planks,1,town_001,town_001_saw_planks,No current demand,1386
+C1,-42,smelt_iron,1,town_001,town_001_smelt_iron,Input iron_ore,720
+C1,-42,fire_bricks,1,town_002,town_002_fire_bricks,Input clay,1437
+C1,-42,grow_hemp,1,town_002,town_002_grow_hemp,No current demand,720
+C1,-42,forge_tools,1,town_003,town_003_forge_tools,Input iron,1440
+C1,-42,grow_dyes,1,town_003,town_003_grow_dyes,No current demand,720
+C1,-42,harvest_logs,1,town_003,town_003_harvest_logs,No current demand,687
+C1,-42,tap_resin,1,town_003,town_003_tap_resin,No current demand,1440
+C1,-42,weave_hemp,1,town_003,town_003_weave_hemp,Input hemp,1440
+C1,-42,grow_olives,1,town_004,town_004_grow_olives,No current demand,1440
+C1,-42,make_cheese,1,town_004,town_004_make_cheese,Input milk,1438
+C1,-42,shear_sheep,1,town_004,town_004_shear_sheep,No current demand,720
+C1,-42,throw_pottery,1,town_004,town_004_throw_pottery,Input clay,1440
+C1,-42,dye_fine_garments,1,town_005,town_005_dye_fine_garments,Input cloth,1440
+C1,-42,make_wine,1,town_005,town_005_make_wine,Input grapes,720
+C1,-42,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,1440
+C1,-42,grow_grapes,1,town_006,town_006_grow_grapes,No current demand,719
+C1,-42,harvest_grain,1,town_006,town_006_harvest_grain,No current demand,715
+C1,-42,mine_iron_ore,1,town_006,town_006_mine_iron_ore,No current demand,1434
+C1,-42,catch_fish,1,town_007,town_007_catch_fish,No current demand,714
+C1,-42,collect_milk,1,town_007,town_007_collect_milk,No current demand,717
+C1,-42,dig_clay,1,town_007,town_007_dig_clay,No current demand,1434
+C1,-42,grow_spices,1,town_007,town_007_grow_spices,No current demand,720
+C1,-42,make_furniture,1,town_007,town_007_make_furniture,No current demand,1440
+C1,-42,press_oil,1,town_007,town_007_press_oil,Input olives,720
+C1,-42,twist_rope,1,town_007,town_007_twist_rope,Input hemp,1440
+C1,-42,mill_flour,1,town_008,town_008_mill_flour,No current demand,719
+C1,-42,reel_silk,1,town_008,town_008_reel_silk,No current demand,720
+C1,-42,tan_hides,1,town_008,town_008_tan_hides,Input hides,720
+C1,-42,harvest_salt,5,town_003,town_003_harvest_salt,No current demand,716
+C1,-42,raise_cattle,26,town_007,town_007_raise_cattle,No current demand,695
+C1,42,bake_bread,1,town_001,town_001_bake_bread,No current demand,694
+C1,42,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,1440
+C1,42,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,711
+C1,42,grow_dyes,1,town_001,town_001_grow_dyes,No current demand,720
+C1,42,harvest_grain,1,town_001,town_001_harvest_grain,No current demand,1359
+C1,42,make_shoes,1,town_001,town_001_make_shoes,Input leather,714
+C1,42,make_wine,1,town_001,town_001_make_wine,Input grapes,720
+C1,42,saw_planks,1,town_001,town_001_saw_planks,No current demand,1242
+C1,42,weave_hemp,1,town_001,town_001_weave_hemp,Input hemp,1440
+C1,42,dye_fine_garments,1,town_002,town_002_dye_fine_garments,Input cloth,1440
+C1,42,grow_grapes,1,town_002,town_002_grow_grapes,No current demand,1426
+C1,42,make_cheese,1,town_002,town_002_make_cheese,Input milk,719
+C1,42,make_fish_soap,1,town_002,town_002_make_fish_soap,Input fish,1440
+C1,42,set_jewelry,1,town_002,town_002_set_jewelry,Input silver,1440
+C1,42,shear_sheep,1,town_002,town_002_shear_sheep,No current demand,720
+C1,42,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,1431
+C1,42,catch_fish,1,town_003,town_003_catch_fish,No current demand,1077
+C1,42,forge_tools,1,town_004,town_004_forge_tools,Input iron,1428
+C1,42,mill_flour,1,town_004,town_004_mill_flour,No current demand,1440
+C1,42,brew_beer,1,town_005,town_005_brew_beer,No current demand,1440
+C1,42,grow_hemp,1,town_005,town_005_grow_hemp,No current demand,1440
+C1,42,grow_spices,1,town_005,town_005_grow_spices,No current demand,1440
+C1,42,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,720
+C1,42,make_furniture,1,town_005,town_005_make_furniture,No current demand,1440
+C1,42,mine_silver,1,town_006,town_006_mine_silver,No current demand,720
+C1,42,tan_hides,1,town_006,town_006_tan_hides,Input hides,713
+C1,42,throw_pottery,1,town_006,town_006_throw_pottery,Input clay,720
+C1,42,twist_rope,1,town_006,town_006_twist_rope,Input hemp,720
+C1,42,collect_milk,1,town_007,town_007_collect_milk,No current demand,651
+C1,42,reel_silk,1,town_007,town_007_reel_silk,No current demand,1440
+C1,42,tap_resin,1,town_007,town_007_tap_resin,No current demand,720
+C1,42,dig_clay,1,town_008,town_008_dig_clay,No current demand,1430
+C1,42,harvest_salt,1,town_008,town_008_harvest_salt,No current demand,1432
+C1,42,press_oil,1,town_008,town_008_press_oil,Input olives,720
+C1,42,grow_olives,2,town_003,town_003_grow_olives,No current demand,1355
+C1,42,mine_iron_ore,4,town_006,town_006_mine_iron_ore,No current demand,711
+C1,42,raise_cattle,6,town_003,town_003_raise_cattle,No current demand,704
+C1,99,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C1,99,grow_hemp,1,town_001,town_001_grow_hemp,No current demand,1440
+C1,99,make_wine,1,town_001,town_001_make_wine,Input grapes,1440
+C1,99,mill_flour,1,town_001,town_001_mill_flour,No current demand,612
+C1,99,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,1440
+C1,99,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,1428
+C1,99,twist_rope,1,town_002,town_002_twist_rope,Input hemp,1440
+C1,99,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C1,99,catch_fish,1,town_003,town_003_catch_fish,No current demand,720
+C1,99,make_shoes,1,town_003,town_003_make_shoes,Input leather,720
+C1,99,set_jewelry,1,town_003,town_003_set_jewelry,Input silver,1440
+C1,99,tap_resin,1,town_003,town_003_tap_resin,No current demand,1437
+C1,99,collect_milk,1,town_004,town_004_collect_milk,No current demand,720
+C1,99,dye_fine_garments,1,town_004,town_004_dye_fine_garments,Input cloth,720
+C1,99,harvest_grain,1,town_004,town_004_harvest_grain,No current demand,1266
+C1,99,harvest_logs,1,town_004,town_004_harvest_logs,No current demand,528
+C1,99,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C1,99,tan_hides,1,town_004,town_004_tan_hides,Input hides,720
+C1,99,bake_bread,1,town_005,town_005_bake_bread,No current demand,1330
+C1,99,fire_bricks,1,town_005,town_005_fire_bricks,Input clay,1425
+C1,99,forge_tools,1,town_005,town_005_forge_tools,Input iron,1425
+C1,99,grow_dyes,1,town_005,town_005_grow_dyes,No current demand,720
+C1,99,make_cheese,1,town_005,town_005_make_cheese,Input milk,1440
+C1,99,reel_silk,1,town_005,town_005_reel_silk,No current demand,1440
+C1,99,throw_pottery,1,town_005,town_005_throw_pottery,Input clay,692
+C1,99,weave_hemp,1,town_005,town_005_weave_hemp,Input hemp,1440
+C1,99,grow_grapes,1,town_006,town_006_grow_grapes,No current demand,719
+C1,99,grow_olives,1,town_006,town_006_grow_olives,No current demand,946
+C1,99,make_fish_soap,1,town_007,town_007_make_fish_soap,Input fish,720
+C1,99,mine_silver,1,town_007,town_007_mine_silver,No current demand,720
+C1,99,dig_clay,1,town_008,town_008_dig_clay,No current demand,1419
+C1,99,grow_spices,1,town_008,town_008_grow_spices,No current demand,716
+C1,99,make_furniture,1,town_008,town_008_make_furniture,No current demand,720
+C1,99,saw_planks,2,town_007,town_007_saw_planks,No current demand,505
+C1,99,harvest_salt,6,town_003,town_003_harvest_salt,No current demand,715
+C1,99,mine_iron_ore,8,town_005,town_005_mine_iron_ore,No current demand,705
+C1,99,raise_cattle,27,town_003,town_003_raise_cattle,No current demand,694
+C1,1,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C1,1,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,713
+C1,1,make_wine,1,town_001,town_001_make_wine,Input grapes,720
+C1,1,mine_silver,1,town_001,town_001_mine_silver,No current demand,1440
+C1,1,reel_silk,1,town_001,town_001_reel_silk,No current demand,1440
+C1,1,catch_fish,1,town_002,town_002_catch_fish,No current demand,1277
+C1,1,collect_milk,1,town_002,town_002_collect_milk,No current demand,478
+C1,1,grow_dyes,1,town_002,town_002_grow_dyes,No current demand,1440
+C1,1,grow_spices,1,town_002,town_002_grow_spices,No current demand,720
+C1,1,harvest_grain,1,town_002,town_002_harvest_grain,No current demand,1413
+C1,1,press_oil,1,town_002,town_002_press_oil,Input olives,1440
+C1,1,saw_planks,1,town_002,town_002_saw_planks,No current demand,1226
+C1,1,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,712
+C1,1,harvest_logs,1,town_003,town_003_harvest_logs,No current demand,1271
+C1,1,make_shoes,1,town_003,town_003_make_shoes,Input leather,1406
+C1,1,mill_flour,1,town_003,town_003_mill_flour,No current demand,1434
+C1,1,forge_tools,1,town_004,town_004_forge_tools,Input iron,1429
+C1,1,grow_grapes,1,town_004,town_004_grow_grapes,No current demand,1428
+C1,1,make_cheese,1,town_004,town_004_make_cheese,Input milk,2132
+C1,1,make_fish_soap,1,town_004,town_004_make_fish_soap,Input fish,1403
+C1,1,make_furniture,1,town_005,town_005_make_furniture,No current demand,720
+C1,1,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1438
+C1,1,brew_beer,1,town_007,town_007_brew_beer,No current demand,720
+C1,1,dye_fine_garments,1,town_007,town_007_dye_fine_garments,Input cloth,1440
+C1,1,grow_olives,1,town_007,town_007_grow_olives,No current demand,720
+C1,1,set_jewelry,1,town_007,town_007_set_jewelry,Input silver,720
+C1,1,shear_sheep,1,town_007,town_007_shear_sheep,No current demand,720
+C1,1,throw_pottery,1,town_007,town_007_throw_pottery,Input clay,1424
+C1,1,twist_rope,1,town_007,town_007_twist_rope,Input hemp,1440
+C1,1,bake_bread,1,town_008,town_008_bake_bread,No current demand,678
+C1,1,tan_hides,1,town_008,town_008_tan_hides,Input hides,681
+C1,1,tap_resin,1,town_008,town_008_tap_resin,No current demand,720
+C1,1,grow_hemp,1,town_009,town_009_grow_hemp,No current demand,720
+C1,1,dig_clay,1,town_010,town_010_dig_clay,No current demand,1426
+C1,1,mine_iron_ore,1,town_010,town_010_mine_iron_ore,No current demand,1428
+C1,1,harvest_salt,5,town_002,town_002_harvest_salt,No current demand,689
+C1,1,raise_cattle,26,town_009,town_009_raise_cattle,No current demand,516
+C1,2,mill_flour,1,town_001,town_001_mill_flour,No current demand,610
+C1,2,reel_silk,1,town_001,town_001_reel_silk,No current demand,720
+C1,2,weave_hemp,1,town_001,town_001_weave_hemp,Input hemp,2158
+C1,2,harvest_salt,1,town_002,town_002_harvest_salt,No current demand,1433
+C1,2,raise_cattle,1,town_002,town_002_raise_cattle,No current demand,619
+C1,2,set_jewelry,1,town_002,town_002_set_jewelry,Input silver,720
+C1,2,collect_milk,1,town_003,town_003_collect_milk,No current demand,483
+C1,2,grow_grapes,1,town_003,town_003_grow_grapes,No current demand,1439
+C1,2,make_fish_soap,1,town_003,town_003_make_fish_soap,Input fish,1440
+C1,2,make_furniture,1,town_003,town_003_make_furniture,No current demand,1440
+C1,2,smelt_iron,1,town_003,town_003_smelt_iron,Input iron_ore,1427
+C1,2,grow_spices,1,town_004,town_004_grow_spices,No current demand,1432
+C1,2,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C1,2,brew_beer,1,town_005,town_005_brew_beer,No current demand,1440
+C1,2,grow_dyes,1,town_005,town_005_grow_dyes,No current demand,1440
+C1,2,tap_resin,1,town_005,town_005_tap_resin,No current demand,1440
+C1,2,throw_pottery,1,town_005,town_005_throw_pottery,Input clay,644
+C1,2,bake_bread,1,town_006,town_006_bake_bread,No current demand,1999
+C1,2,make_cheese,1,town_006,town_006_make_cheese,Input milk,705
+C1,2,blend_perfume,1,town_007,town_007_blend_perfume,Input olive_oil,720
+C1,2,harvest_logs,1,town_007,town_007_harvest_logs,No current demand,636
+C1,2,catch_fish,1,town_008,town_008_catch_fish,No current demand,720
+C1,2,harvest_grain,1,town_008,town_008_harvest_grain,No current demand,1355
+C1,2,tan_hides,1,town_008,town_008_tan_hides,Input hides,720
+C1,2,fire_bricks,1,town_009,town_009_fire_bricks,Input clay,713
+C1,2,mine_silver,1,town_009,town_009_mine_silver,No current demand,1440
+C1,2,dye_fine_garments,1,town_010,town_010_dye_fine_garments,Input cloth,720
+C1,2,grow_hemp,1,town_010,town_010_grow_hemp,No current demand,1440
+C1,2,mine_iron_ore,1,town_010,town_010_mine_iron_ore,No current demand,1425
+C1,2,shear_sheep,1,town_010,town_010_shear_sheep,No current demand,1440
+C1,2,saw_planks,1,town_011,town_011_saw_planks,No current demand,1320
+C1,2,forge_tools,1,town_012,town_012_forge_tools,Input iron,701
+C1,2,make_shoes,1,town_012,town_012_make_shoes,Input leather,720
+C1,2,make_wine,1,town_012,town_012_make_wine,Input grapes,720
+C1,2,twist_rope,1,town_012,town_012_twist_rope,Input hemp,720
+C1,2,dig_clay,8,town_008,town_008_dig_clay,No current demand,701
+C1,2,grow_olives,18,town_003,town_003_grow_olives,No current demand,291
+C1,3,reel_silk,1,town_001,town_001_reel_silk,No current demand,1440
+C1,3,saw_planks,1,town_001,town_001_saw_planks,No current demand,1015
+C1,3,throw_pottery,1,town_002,town_002_throw_pottery,Input clay,1426
+C1,3,fire_bricks,1,town_003,town_003_fire_bricks,Input clay,1432
+C1,3,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,715
+C1,3,make_cheese,1,town_003,town_003_make_cheese,Input milk,1440
+C1,3,press_oil,1,town_003,town_003_press_oil,Input olives,1440
+C1,3,tan_hides,1,town_003,town_003_tan_hides,Input hides,720
+C1,3,blend_perfume,1,town_004,town_004_blend_perfume,Input olive_oil,1440
+C1,3,make_wine,1,town_004,town_004_make_wine,Input grapes,1440
+C1,3,mill_flour,1,town_004,town_004_mill_flour,No current demand,1439
+C1,3,smelt_iron,1,town_004,town_004_smelt_iron,Input iron_ore,1425
+C1,3,bake_bread,1,town_005,town_005_bake_bread,No current demand,1395
+C1,3,catch_fish,1,town_005,town_005_catch_fish,No current demand,352
+C1,3,collect_milk,1,town_005,town_005_collect_milk,No current demand,1349
+C1,3,forge_tools,1,town_005,town_005_forge_tools,Input iron,1420
+C1,3,grow_grapes,1,town_005,town_005_grow_grapes,No current demand,1438
+C1,3,grow_spices,1,town_005,town_005_grow_spices,No current demand,1440
+C1,3,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,1432
+C1,3,make_furniture,1,town_005,town_005_make_furniture,No current demand,1440
+C1,3,grow_dyes,1,town_006,town_006_grow_dyes,No current demand,720
+C1,3,harvest_logs,1,town_006,town_006_harvest_logs,No current demand,2734
+C1,3,tap_resin,1,town_006,town_006_tap_resin,No current demand,1440
+C1,3,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1436
+C1,3,grow_olives,1,town_007,town_007_grow_olives,No current demand,1162
+C1,3,twist_rope,1,town_007,town_007_twist_rope,Input hemp,720
+C1,3,brew_beer,1,town_008,town_008_brew_beer,No current demand,720
+C1,3,dig_clay,1,town_008,town_008_dig_clay,No current demand,1424
+C1,3,mine_iron_ore,1,town_008,town_008_mine_iron_ore,No current demand,1425
+C1,3,make_fish_soap,1,town_009,town_009_make_fish_soap,Input fish,720
+C1,3,shear_sheep,1,town_009,town_009_shear_sheep,No current demand,1440
+C1,3,make_shoes,1,town_010,town_010_make_shoes,Input leather,720
+C1,3,set_jewelry,1,town_010,town_010_set_jewelry,Input silver,720
+C1,3,dye_fine_garments,1,town_011,town_011_dye_fine_garments,Input cloth,720
+C1,3,mine_silver,1,town_011,town_011_mine_silver,No current demand,720
+C1,3,harvest_salt,5,town_005,town_005_harvest_salt,No current demand,716
+C1,3,raise_cattle,6,town_010,town_010_raise_cattle,No current demand,1197
+C1,4,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,1436
+C1,4,grow_grapes,1,town_001,town_001_grow_grapes,No current demand,1027
+C1,4,grow_spices,1,town_001,town_001_grow_spices,No current demand,1440
+C1,4,mill_flour,1,town_001,town_001_mill_flour,No current demand,710
+C1,4,reel_silk,1,town_001,town_001_reel_silk,No current demand,720
+C1,4,saw_planks,1,town_001,town_001_saw_planks,No current demand,566
+C1,4,dye_fine_garments,1,town_002,town_002_dye_fine_garments,Input cloth,1440
+C1,4,harvest_logs,1,town_002,town_002_harvest_logs,No current demand,1281
+C1,4,make_shoes,1,town_002,town_002_make_shoes,Input leather,1428
+C1,4,tap_resin,1,town_002,town_002_tap_resin,No current demand,1440
+C1,4,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C1,4,catch_fish,1,town_003,town_003_catch_fish,No current demand,1440
+C1,4,collect_milk,1,town_003,town_003_collect_milk,No current demand,719
+C1,4,forge_tools,1,town_003,town_003_forge_tools,Input iron,712
+C1,4,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,1440
+C1,4,harvest_salt,1,town_003,town_003_harvest_salt,No current demand,1429
+C1,4,press_oil,1,town_003,town_003_press_oil,Input olives,1440
+C1,4,blend_perfume,1,town_004,town_004_blend_perfume,Input olive_oil,1440
+C1,4,grow_olives,1,town_004,town_004_grow_olives,No current demand,1396
+C1,4,make_cheese,1,town_004,town_004_make_cheese,Input milk,1438
+C1,4,shear_sheep,1,town_004,town_004_shear_sheep,No current demand,1440
+C1,4,throw_pottery,1,town_004,town_004_throw_pottery,Input clay,694
+C1,4,bake_bread,1,town_005,town_005_bake_bread,No current demand,1408
+C1,4,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,569
+C1,4,make_fish_soap,1,town_005,town_005_make_fish_soap,Input fish,720
+C1,4,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,720
+C1,4,smelt_iron,1,town_005,town_005_smelt_iron,Input iron_ore,712
+C1,4,tan_hides,1,town_005,town_005_tan_hides,Input hides,1427
+C1,4,grow_dyes,1,town_006,town_006_grow_dyes,No current demand,1440
+C1,4,make_furniture,1,town_006,town_006_make_furniture,No current demand,720
+C1,4,make_wine,1,town_006,town_006_make_wine,Input grapes,720
+C1,4,mine_silver,1,town_006,town_006_mine_silver,No current demand,720
+C1,4,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1440
+C1,4,mine_iron_ore,1,town_007,town_007_mine_iron_ore,No current demand,1429
+C1,4,twist_rope,1,town_008,town_008_twist_rope,Input hemp,720
+C1,4,dig_clay,5,town_006,town_006_dig_clay,No current demand,714
+C1,4,raise_cattle,16,town_003,town_003_raise_cattle,No current demand,1246
+C1,5,collect_milk,1,town_001,town_001_collect_milk,No current demand,178
+C1,5,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,706
+C1,5,mine_silver,1,town_001,town_001_mine_silver,No current demand,1440
+C1,5,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,1440
+C1,5,smelt_iron,1,town_001,town_001_smelt_iron,Input iron_ore,1426
+C1,5,tap_resin,1,town_001,town_001_tap_resin,No current demand,1440
+C1,5,brew_beer,1,town_002,town_002_brew_beer,No current demand,1440
+C1,5,make_cheese,1,town_002,town_002_make_cheese,Input milk,1438
+C1,5,press_oil,1,town_002,town_002_press_oil,Input olives,720
+C1,5,tan_hides,1,town_002,town_002_tan_hides,Input hides,1440
+C1,5,grow_dyes,1,town_003,town_003_grow_dyes,No current demand,1440
+C1,5,make_fish_soap,1,town_003,town_003_make_fish_soap,Input fish,1440
+C1,5,reel_silk,1,town_003,town_003_reel_silk,No current demand,720
+C1,5,weave_hemp,1,town_003,town_003_weave_hemp,Input hemp,720
+C1,5,grow_hemp,1,town_004,town_004_grow_hemp,No current demand,718
+C1,5,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C1,5,mill_flour,1,town_004,town_004_mill_flour,No current demand,720
+C1,5,blend_perfume,1,town_005,town_005_blend_perfume,Input olive_oil,720
+C1,5,catch_fish,1,town_005,town_005_catch_fish,No current demand,720
+C1,5,forge_tools,1,town_005,town_005_forge_tools,Input iron,1422
+C1,5,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,1409
+C1,5,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,1468
+C1,5,harvest_salt,1,town_005,town_005_harvest_salt,No current demand,1434
+C1,5,make_furniture,1,town_005,town_005_make_furniture,No current demand,720
+C1,5,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,1440
+C1,5,twist_rope,1,town_005,town_005_twist_rope,Input hemp,1440
+C1,5,grow_olives,1,town_006,town_006_grow_olives,No current demand,908
+C1,5,throw_pottery,1,town_006,town_006_throw_pottery,Input clay,1437
+C1,5,dig_clay,1,town_007,town_007_dig_clay,No current demand,1426
+C1,5,dye_fine_garments,1,town_008,town_008_dye_fine_garments,Input cloth,1440
+C1,5,grow_grapes,1,town_008,town_008_grow_grapes,No current demand,719
+C1,5,mine_iron_ore,1,town_008,town_008_mine_iron_ore,No current demand,1429
+C1,5,bake_bread,1,town_009,town_009_bake_bread,No current demand,688
+C1,5,grow_spices,1,town_009,town_009_grow_spices,No current demand,720
+C1,5,make_shoes,1,town_009,town_009_make_shoes,Input leather,720
+C1,5,saw_planks,1,town_009,town_009_saw_planks,No current demand,547
+C1,5,raise_cattle,11,town_001,town_001_raise_cattle,No current demand,1415
+C1,6,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,1433
+C1,6,grow_grapes,1,town_001,town_001_grow_grapes,No current demand,578
+C1,6,harvest_grain,1,town_001,town_001_harvest_grain,No current demand,1278
+C1,6,saw_planks,1,town_001,town_001_saw_planks,No current demand,675
+C1,6,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,720
+C1,6,throw_pottery,1,town_001,town_001_throw_pottery,Input clay,1324
+C1,6,catch_fish,1,town_002,town_002_catch_fish,No current demand,1433
+C1,6,collect_milk,1,town_002,town_002_collect_milk,No current demand,720
+C1,6,mill_flour,1,town_003,town_003_mill_flour,No current demand,681
+C1,6,mine_silver,1,town_003,town_003_mine_silver,No current demand,720
+C1,6,bake_bread,1,town_004,town_004_bake_bread,No current demand,2076
+C1,6,make_furniture,1,town_004,town_004_make_furniture,No current demand,1440
+C1,6,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C1,6,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C1,6,twist_rope,1,town_004,town_004_twist_rope,Input hemp,1440
+C1,6,weave_hemp,1,town_004,town_004_weave_hemp,Input hemp,2158
+C1,6,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,1440
+C1,6,reel_silk,1,town_005,town_005_reel_silk,No current demand,720
+C1,6,tap_resin,1,town_006,town_006_tap_resin,No current demand,1439
+C1,6,blend_perfume,1,town_007,town_007_blend_perfume,Input olive_oil,720
+C1,6,make_fish_soap,1,town_007,town_007_make_fish_soap,Input fish,1440
+C1,6,tan_hides,1,town_007,town_007_tan_hides,Input hides,720
+C1,6,dye_fine_garments,1,town_008,town_008_dye_fine_garments,Input cloth,720
+C1,6,make_shoes,1,town_008,town_008_make_shoes,Input leather,1440
+C1,6,smelt_iron,1,town_008,town_008_smelt_iron,Input iron_ore,710
+C1,6,forge_tools,1,town_009,town_009_forge_tools,Input iron,1429
+C1,6,grow_dyes,1,town_009,town_009_grow_dyes,No current demand,720
+C1,6,grow_spices,1,town_009,town_009_grow_spices,No current demand,1440
+C1,6,make_cheese,1,town_009,town_009_make_cheese,Input milk,720
+C1,6,set_jewelry,1,town_009,town_009_set_jewelry,Input silver,1440
+C1,6,brew_beer,1,town_010,town_010_brew_beer,No current demand,720
+C1,6,dig_clay,1,town_010,town_010_dig_clay,No current demand,1384
+C1,6,grow_hemp,1,town_011,town_011_grow_hemp,No current demand,720
+C1,6,harvest_salt,5,town_002,town_002_harvest_salt,No current demand,716
+C1,6,raise_cattle,8,town_009,town_009_raise_cattle,No current demand,295
+C1,6,mine_iron_ore,10,town_009,town_009_mine_iron_ore,No current demand,708
+C1,6,grow_olives,13,town_007,town_007_grow_olives,No current demand,642
+C2,-734282136,dye_fine_garments,1,town_001,town_001_dye_fine_garments,Input cloth,1440
+C2,-734282136,tan_hides,1,town_001,town_001_tan_hides,Input hides,720
+C2,-734282136,press_oil,1,town_002,town_002_press_oil,Input olives,1440
+C2,-734282136,reel_silk,1,town_002,town_002_reel_silk,No current demand,1440
+C2,-734282136,blend_perfume,1,town_003,town_003_blend_perfume,Input olive_oil,1440
+C2,-734282136,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C2,-734282136,fire_bricks,1,town_003,town_003_fire_bricks,Input clay,1428
+C2,-734282136,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,695
+C2,-734282136,set_jewelry,1,town_003,town_003_set_jewelry,Input silver,1440
+C2,-734282136,harvest_logs,1,town_004,town_004_harvest_logs,No current demand,522
+C2,-734282136,make_fish_soap,1,town_004,town_004_make_fish_soap,Input fish,1440
+C2,-734282136,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C2,-734282136,harvest_salt,1,town_005,town_005_harvest_salt,No current demand,1432
+C2,-734282136,shear_sheep,1,town_005,town_005_shear_sheep,No current demand,1440
+C2,-734282136,catch_fish,1,town_006,town_006_catch_fish,No current demand,1165
+C2,-734282136,collect_milk,1,town_006,town_006_collect_milk,No current demand,498
+C2,-734282136,forge_tools,1,town_006,town_006_forge_tools,Input iron,1429
+C2,-734282136,tap_resin,1,town_006,town_006_tap_resin,No current demand,720
+C2,-734282136,make_cheese,1,town_007,town_007_make_cheese,Input milk,1438
+C2,-734282136,grow_spices,1,town_008,town_008_grow_spices,No current demand,1440
+C2,-734282136,grow_dyes,1,town_009,town_009_grow_dyes,No current demand,1420
+C2,-734282136,make_shoes,1,town_009,town_009_make_shoes,Input leather,1440
+C2,-734282136,mill_flour,1,town_009,town_009_mill_flour,No current demand,720
+C2,-734282136,mine_silver,1,town_009,town_009_mine_silver,No current demand,1440
+C2,-734282136,smelt_iron,1,town_009,town_009_smelt_iron,Input iron_ore,707
+C2,-734282136,weave_hemp,1,town_009,town_009_weave_hemp,Input hemp,710
+C2,-734282136,grow_grapes,1,town_010,town_010_grow_grapes,No current demand,169
+C2,-734282136,make_furniture,1,town_010,town_010_make_furniture,No current demand,720
+C2,-734282136,twist_rope,1,town_010,town_010_twist_rope,Input hemp,1431
+C2,-734282136,bake_bread,1,town_011,town_011_bake_bread,No current demand,697
+C2,-734282136,harvest_grain,1,town_011,town_011_harvest_grain,No current demand,441
+C2,-734282136,throw_pottery,1,town_011,town_011_throw_pottery,Input clay,699
+C2,-734282136,dig_clay,2,town_012,town_012_dig_clay,No current demand,1421
+C2,-734282136,saw_planks,6,town_011,town_011_saw_planks,No current demand,515
+C2,-734282136,mine_iron_ore,9,town_001,town_001_mine_iron_ore,No current demand,704
+C2,-734282136,raise_cattle,12,town_010,town_010_raise_cattle,No current demand,695
+C2,-734282136,grow_olives,27,town_001,town_001_grow_olives,No current demand,90
+C2,-42,bake_bread,1,town_001,town_001_bake_bread,No current demand,2139
+C2,-42,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C2,-42,brew_beer,1,town_001,town_001_brew_beer,No current demand,1440
+C2,-42,make_fish_soap,1,town_001,town_001_make_fish_soap,Input fish,1440
+C2,-42,make_shoes,1,town_001,town_001_make_shoes,Input leather,1440
+C2,-42,mine_silver,1,town_001,town_001_mine_silver,No current demand,720
+C2,-42,saw_planks,1,town_001,town_001_saw_planks,No current demand,1386
+C2,-42,smelt_iron,1,town_001,town_001_smelt_iron,Input iron_ore,720
+C2,-42,fire_bricks,1,town_002,town_002_fire_bricks,Input clay,1437
+C2,-42,grow_hemp,1,town_002,town_002_grow_hemp,No current demand,720
+C2,-42,forge_tools,1,town_003,town_003_forge_tools,Input iron,1440
+C2,-42,grow_dyes,1,town_003,town_003_grow_dyes,No current demand,720
+C2,-42,harvest_logs,1,town_003,town_003_harvest_logs,No current demand,687
+C2,-42,tap_resin,1,town_003,town_003_tap_resin,No current demand,1440
+C2,-42,weave_hemp,1,town_003,town_003_weave_hemp,Input hemp,1440
+C2,-42,grow_olives,1,town_004,town_004_grow_olives,No current demand,1440
+C2,-42,make_cheese,1,town_004,town_004_make_cheese,Input milk,1438
+C2,-42,shear_sheep,1,town_004,town_004_shear_sheep,No current demand,720
+C2,-42,throw_pottery,1,town_004,town_004_throw_pottery,Input clay,1440
+C2,-42,dye_fine_garments,1,town_005,town_005_dye_fine_garments,Input cloth,1440
+C2,-42,make_wine,1,town_005,town_005_make_wine,Input grapes,720
+C2,-42,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,1440
+C2,-42,grow_grapes,1,town_006,town_006_grow_grapes,No current demand,719
+C2,-42,harvest_grain,1,town_006,town_006_harvest_grain,No current demand,715
+C2,-42,mine_iron_ore,1,town_006,town_006_mine_iron_ore,No current demand,1434
+C2,-42,catch_fish,1,town_007,town_007_catch_fish,No current demand,714
+C2,-42,collect_milk,1,town_007,town_007_collect_milk,No current demand,717
+C2,-42,dig_clay,1,town_007,town_007_dig_clay,No current demand,1434
+C2,-42,grow_spices,1,town_007,town_007_grow_spices,No current demand,720
+C2,-42,make_furniture,1,town_007,town_007_make_furniture,No current demand,1440
+C2,-42,press_oil,1,town_007,town_007_press_oil,Input olives,720
+C2,-42,twist_rope,1,town_007,town_007_twist_rope,Input hemp,1440
+C2,-42,mill_flour,1,town_008,town_008_mill_flour,No current demand,719
+C2,-42,reel_silk,1,town_008,town_008_reel_silk,No current demand,720
+C2,-42,tan_hides,1,town_008,town_008_tan_hides,Input hides,720
+C2,-42,harvest_salt,5,town_003,town_003_harvest_salt,No current demand,716
+C2,-42,raise_cattle,26,town_007,town_007_raise_cattle,No current demand,695
+C2,42,bake_bread,1,town_001,town_001_bake_bread,No current demand,694
+C2,42,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,1440
+C2,42,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,711
+C2,42,grow_dyes,1,town_001,town_001_grow_dyes,No current demand,720
+C2,42,harvest_grain,1,town_001,town_001_harvest_grain,No current demand,1352
+C2,42,make_shoes,1,town_001,town_001_make_shoes,Input leather,716
+C2,42,make_wine,1,town_001,town_001_make_wine,Input grapes,720
+C2,42,saw_planks,1,town_001,town_001_saw_planks,No current demand,1241
+C2,42,weave_hemp,1,town_001,town_001_weave_hemp,Input hemp,1440
+C2,42,dye_fine_garments,1,town_002,town_002_dye_fine_garments,Input cloth,1440
+C2,42,grow_grapes,1,town_002,town_002_grow_grapes,No current demand,1440
+C2,42,make_cheese,1,town_002,town_002_make_cheese,Input milk,720
+C2,42,make_fish_soap,1,town_002,town_002_make_fish_soap,Input fish,1440
+C2,42,set_jewelry,1,town_002,town_002_set_jewelry,Input silver,1440
+C2,42,shear_sheep,1,town_002,town_002_shear_sheep,No current demand,720
+C2,42,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,1431
+C2,42,catch_fish,1,town_003,town_003_catch_fish,No current demand,683
+C2,42,forge_tools,1,town_004,town_004_forge_tools,Input iron,1428
+C2,42,mill_flour,1,town_004,town_004_mill_flour,No current demand,1440
+C2,42,brew_beer,1,town_005,town_005_brew_beer,No current demand,1440
+C2,42,grow_hemp,1,town_005,town_005_grow_hemp,No current demand,1440
+C2,42,grow_spices,1,town_005,town_005_grow_spices,No current demand,1440
+C2,42,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,720
+C2,42,make_furniture,1,town_005,town_005_make_furniture,No current demand,1440
+C2,42,mine_silver,1,town_006,town_006_mine_silver,No current demand,720
+C2,42,tan_hides,1,town_006,town_006_tan_hides,Input hides,713
+C2,42,throw_pottery,1,town_006,town_006_throw_pottery,Input clay,720
+C2,42,twist_rope,1,town_006,town_006_twist_rope,Input hemp,720
+C2,42,collect_milk,1,town_007,town_007_collect_milk,No current demand,234
+C2,42,reel_silk,1,town_007,town_007_reel_silk,No current demand,1440
+C2,42,tap_resin,1,town_007,town_007_tap_resin,No current demand,720
+C2,42,dig_clay,1,town_008,town_008_dig_clay,No current demand,1430
+C2,42,harvest_salt,1,town_008,town_008_harvest_salt,No current demand,1432
+C2,42,press_oil,1,town_008,town_008_press_oil,Input olives,720
+C2,42,grow_olives,2,town_003,town_003_grow_olives,No current demand,1372
+C2,42,mine_iron_ore,4,town_006,town_006_mine_iron_ore,No current demand,711
+C2,42,raise_cattle,6,town_003,town_003_raise_cattle,No current demand,704
+C2,99,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C2,99,grow_hemp,1,town_001,town_001_grow_hemp,No current demand,1440
+C2,99,make_wine,1,town_001,town_001_make_wine,Input grapes,1440
+C2,99,mill_flour,1,town_001,town_001_mill_flour,No current demand,613
+C2,99,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,1440
+C2,99,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,1428
+C2,99,twist_rope,1,town_002,town_002_twist_rope,Input hemp,1440
+C2,99,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C2,99,catch_fish,1,town_003,town_003_catch_fish,No current demand,720
+C2,99,make_shoes,1,town_003,town_003_make_shoes,Input leather,720
+C2,99,set_jewelry,1,town_003,town_003_set_jewelry,Input silver,1440
+C2,99,tap_resin,1,town_003,town_003_tap_resin,No current demand,1437
+C2,99,collect_milk,1,town_004,town_004_collect_milk,No current demand,714
+C2,99,dye_fine_garments,1,town_004,town_004_dye_fine_garments,Input cloth,720
+C2,99,harvest_grain,1,town_004,town_004_harvest_grain,No current demand,1131
+C2,99,harvest_logs,1,town_004,town_004_harvest_logs,No current demand,1035
+C2,99,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C2,99,tan_hides,1,town_004,town_004_tan_hides,Input hides,720
+C2,99,bake_bread,1,town_005,town_005_bake_bread,No current demand,1344
+C2,99,fire_bricks,1,town_005,town_005_fire_bricks,Input clay,1427
+C2,99,forge_tools,1,town_005,town_005_forge_tools,Input iron,1425
+C2,99,grow_dyes,1,town_005,town_005_grow_dyes,No current demand,720
+C2,99,make_cheese,1,town_005,town_005_make_cheese,Input milk,1440
+C2,99,reel_silk,1,town_005,town_005_reel_silk,No current demand,1440
+C2,99,throw_pottery,1,town_005,town_005_throw_pottery,Input clay,689
+C2,99,weave_hemp,1,town_005,town_005_weave_hemp,Input hemp,1440
+C2,99,grow_grapes,1,town_006,town_006_grow_grapes,No current demand,709
+C2,99,grow_olives,1,town_006,town_006_grow_olives,No current demand,911
+C2,99,make_fish_soap,1,town_007,town_007_make_fish_soap,Input fish,720
+C2,99,mine_silver,1,town_007,town_007_mine_silver,No current demand,720
+C2,99,dig_clay,1,town_008,town_008_dig_clay,No current demand,1418
+C2,99,grow_spices,1,town_008,town_008_grow_spices,No current demand,716
+C2,99,make_furniture,1,town_008,town_008_make_furniture,No current demand,720
+C2,99,saw_planks,2,town_007,town_007_saw_planks,No current demand,505
+C2,99,harvest_salt,6,town_003,town_003_harvest_salt,No current demand,715
+C2,99,mine_iron_ore,8,town_005,town_005_mine_iron_ore,No current demand,705
+C2,99,raise_cattle,27,town_003,town_003_raise_cattle,No current demand,690
+C2,1,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C2,1,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,713
+C2,1,make_wine,1,town_001,town_001_make_wine,Input grapes,720
+C2,1,mine_silver,1,town_001,town_001_mine_silver,No current demand,1440
+C2,1,reel_silk,1,town_001,town_001_reel_silk,No current demand,1440
+C2,1,catch_fish,1,town_002,town_002_catch_fish,No current demand,1224
+C2,1,collect_milk,1,town_002,town_002_collect_milk,No current demand,421
+C2,1,grow_dyes,1,town_002,town_002_grow_dyes,No current demand,1440
+C2,1,grow_spices,1,town_002,town_002_grow_spices,No current demand,720
+C2,1,harvest_grain,1,town_002,town_002_harvest_grain,No current demand,1402
+C2,1,press_oil,1,town_002,town_002_press_oil,Input olives,1440
+C2,1,saw_planks,1,town_002,town_002_saw_planks,No current demand,1227
+C2,1,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,712
+C2,1,harvest_logs,1,town_003,town_003_harvest_logs,No current demand,1270
+C2,1,make_shoes,1,town_003,town_003_make_shoes,Input leather,1418
+C2,1,mill_flour,1,town_003,town_003_mill_flour,No current demand,1432
+C2,1,forge_tools,1,town_004,town_004_forge_tools,Input iron,1428
+C2,1,grow_grapes,1,town_004,town_004_grow_grapes,No current demand,1428
+C2,1,make_cheese,1,town_004,town_004_make_cheese,Input milk,2119
+C2,1,make_fish_soap,1,town_004,town_004_make_fish_soap,Input fish,1398
+C2,1,make_furniture,1,town_005,town_005_make_furniture,No current demand,720
+C2,1,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1438
+C2,1,brew_beer,1,town_007,town_007_brew_beer,No current demand,720
+C2,1,dye_fine_garments,1,town_007,town_007_dye_fine_garments,Input cloth,1440
+C2,1,grow_olives,1,town_007,town_007_grow_olives,No current demand,719
+C2,1,set_jewelry,1,town_007,town_007_set_jewelry,Input silver,720
+C2,1,shear_sheep,1,town_007,town_007_shear_sheep,No current demand,720
+C2,1,throw_pottery,1,town_007,town_007_throw_pottery,Input clay,1435
+C2,1,twist_rope,1,town_007,town_007_twist_rope,Input hemp,1440
+C2,1,bake_bread,1,town_008,town_008_bake_bread,No current demand,676
+C2,1,tan_hides,1,town_008,town_008_tan_hides,Input hides,694
+C2,1,tap_resin,1,town_008,town_008_tap_resin,No current demand,720
+C2,1,grow_hemp,1,town_009,town_009_grow_hemp,No current demand,720
+C2,1,dig_clay,1,town_010,town_010_dig_clay,No current demand,1426
+C2,1,mine_iron_ore,1,town_010,town_010_mine_iron_ore,No current demand,1428
+C2,1,harvest_salt,5,town_002,town_002_harvest_salt,No current demand,687
+C2,1,raise_cattle,26,town_009,town_009_raise_cattle,No current demand,603
+C2,2,mill_flour,1,town_001,town_001_mill_flour,No current demand,710
+C2,2,reel_silk,1,town_001,town_001_reel_silk,No current demand,720
+C2,2,weave_hemp,1,town_001,town_001_weave_hemp,Input hemp,2158
+C2,2,harvest_salt,1,town_002,town_002_harvest_salt,No current demand,1432
+C2,2,raise_cattle,1,town_002,town_002_raise_cattle,No current demand,601
+C2,2,set_jewelry,1,town_002,town_002_set_jewelry,Input silver,720
+C2,2,collect_milk,1,town_003,town_003_collect_milk,No current demand,324
+C2,2,grow_grapes,1,town_003,town_003_grow_grapes,No current demand,1432
+C2,2,make_fish_soap,1,town_003,town_003_make_fish_soap,Input fish,1440
+C2,2,make_furniture,1,town_003,town_003_make_furniture,No current demand,1440
+C2,2,smelt_iron,1,town_003,town_003_smelt_iron,Input iron_ore,1427
+C2,2,grow_spices,1,town_004,town_004_grow_spices,No current demand,1432
+C2,2,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C2,2,brew_beer,1,town_005,town_005_brew_beer,No current demand,1440
+C2,2,grow_dyes,1,town_005,town_005_grow_dyes,No current demand,1440
+C2,2,tap_resin,1,town_005,town_005_tap_resin,No current demand,1440
+C2,2,throw_pottery,1,town_005,town_005_throw_pottery,Input clay,631
+C2,2,bake_bread,1,town_006,town_006_bake_bread,No current demand,2112
+C2,2,make_cheese,1,town_006,town_006_make_cheese,Input milk,720
+C2,2,blend_perfume,1,town_007,town_007_blend_perfume,Input olive_oil,720
+C2,2,harvest_logs,1,town_007,town_007_harvest_logs,No current demand,677
+C2,2,catch_fish,1,town_008,town_008_catch_fish,No current demand,720
+C2,2,harvest_grain,1,town_008,town_008_harvest_grain,No current demand,1150
+C2,2,tan_hides,1,town_008,town_008_tan_hides,Input hides,720
+C2,2,fire_bricks,1,town_009,town_009_fire_bricks,Input clay,713
+C2,2,mine_silver,1,town_009,town_009_mine_silver,No current demand,1440
+C2,2,dye_fine_garments,1,town_010,town_010_dye_fine_garments,Input cloth,720
+C2,2,grow_hemp,1,town_010,town_010_grow_hemp,No current demand,1440
+C2,2,mine_iron_ore,1,town_010,town_010_mine_iron_ore,No current demand,1425
+C2,2,shear_sheep,1,town_010,town_010_shear_sheep,No current demand,1440
+C2,2,saw_planks,1,town_011,town_011_saw_planks,No current demand,1362
+C2,2,forge_tools,1,town_012,town_012_forge_tools,Input iron,703
+C2,2,make_shoes,1,town_012,town_012_make_shoes,Input leather,720
+C2,2,make_wine,1,town_012,town_012_make_wine,Input grapes,720
+C2,2,twist_rope,1,town_012,town_012_twist_rope,Input hemp,720
+C2,2,dig_clay,8,town_008,town_008_dig_clay,No current demand,693
+C2,2,grow_olives,18,town_003,town_003_grow_olives,No current demand,350
+C2,3,reel_silk,1,town_001,town_001_reel_silk,No current demand,1440
+C2,3,saw_planks,1,town_001,town_001_saw_planks,No current demand,1037
+C2,3,throw_pottery,1,town_002,town_002_throw_pottery,Input clay,1427
+C2,3,fire_bricks,1,town_003,town_003_fire_bricks,Input clay,1432
+C2,3,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,711
+C2,3,make_cheese,1,town_003,town_003_make_cheese,Input milk,1440
+C2,3,press_oil,1,town_003,town_003_press_oil,Input olives,1440
+C2,3,tan_hides,1,town_003,town_003_tan_hides,Input hides,716
+C2,3,blend_perfume,1,town_004,town_004_blend_perfume,Input olive_oil,1440
+C2,3,make_wine,1,town_004,town_004_make_wine,Input grapes,1440
+C2,3,mill_flour,1,town_004,town_004_mill_flour,No current demand,1439
+C2,3,smelt_iron,1,town_004,town_004_smelt_iron,Input iron_ore,1425
+C2,3,bake_bread,1,town_005,town_005_bake_bread,No current demand,1396
+C2,3,catch_fish,1,town_005,town_005_catch_fish,No current demand,351
+C2,3,collect_milk,1,town_005,town_005_collect_milk,No current demand,1303
+C2,3,forge_tools,1,town_005,town_005_forge_tools,Input iron,1422
+C2,3,grow_grapes,1,town_005,town_005_grow_grapes,No current demand,1435
+C2,3,grow_spices,1,town_005,town_005_grow_spices,No current demand,1440
+C2,3,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,1421
+C2,3,make_furniture,1,town_005,town_005_make_furniture,No current demand,1440
+C2,3,grow_dyes,1,town_006,town_006_grow_dyes,No current demand,720
+C2,3,harvest_logs,1,town_006,town_006_harvest_logs,No current demand,2482
+C2,3,tap_resin,1,town_006,town_006_tap_resin,No current demand,1440
+C2,3,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1436
+C2,3,grow_olives,1,town_007,town_007_grow_olives,No current demand,1137
+C2,3,twist_rope,1,town_007,town_007_twist_rope,Input hemp,716
+C2,3,brew_beer,1,town_008,town_008_brew_beer,No current demand,720
+C2,3,dig_clay,1,town_008,town_008_dig_clay,No current demand,1424
+C2,3,mine_iron_ore,1,town_008,town_008_mine_iron_ore,No current demand,1425
+C2,3,make_fish_soap,1,town_009,town_009_make_fish_soap,Input fish,720
+C2,3,shear_sheep,1,town_009,town_009_shear_sheep,No current demand,1440
+C2,3,make_shoes,1,town_010,town_010_make_shoes,Input leather,716
+C2,3,set_jewelry,1,town_010,town_010_set_jewelry,Input silver,720
+C2,3,dye_fine_garments,1,town_011,town_011_dye_fine_garments,Input cloth,720
+C2,3,mine_silver,1,town_011,town_011_mine_silver,No current demand,720
+C2,3,harvest_salt,5,town_005,town_005_harvest_salt,No current demand,716
+C2,3,raise_cattle,6,town_010,town_010_raise_cattle,No current demand,1165
+C2,4,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,1432
+C2,4,grow_grapes,1,town_001,town_001_grow_grapes,No current demand,1003
+C2,4,grow_spices,1,town_001,town_001_grow_spices,No current demand,1440
+C2,4,mill_flour,1,town_001,town_001_mill_flour,No current demand,709
+C2,4,reel_silk,1,town_001,town_001_reel_silk,No current demand,720
+C2,4,saw_planks,1,town_001,town_001_saw_planks,No current demand,535
+C2,4,dye_fine_garments,1,town_002,town_002_dye_fine_garments,Input cloth,1440
+C2,4,harvest_logs,1,town_002,town_002_harvest_logs,No current demand,1254
+C2,4,make_shoes,1,town_002,town_002_make_shoes,Input leather,1428
+C2,4,tap_resin,1,town_002,town_002_tap_resin,No current demand,1440
+C2,4,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C2,4,catch_fish,1,town_003,town_003_catch_fish,No current demand,1440
+C2,4,collect_milk,1,town_003,town_003_collect_milk,No current demand,718
+C2,4,forge_tools,1,town_003,town_003_forge_tools,Input iron,711
+C2,4,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,1440
+C2,4,harvest_salt,1,town_003,town_003_harvest_salt,No current demand,1429
+C2,4,press_oil,1,town_003,town_003_press_oil,Input olives,1440
+C2,4,blend_perfume,1,town_004,town_004_blend_perfume,Input olive_oil,1440
+C2,4,grow_olives,1,town_004,town_004_grow_olives,No current demand,1409
+C2,4,make_cheese,1,town_004,town_004_make_cheese,Input milk,1438
+C2,4,shear_sheep,1,town_004,town_004_shear_sheep,No current demand,1440
+C2,4,throw_pottery,1,town_004,town_004_throw_pottery,Input clay,720
+C2,4,bake_bread,1,town_005,town_005_bake_bread,No current demand,1399
+C2,4,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,594
+C2,4,make_fish_soap,1,town_005,town_005_make_fish_soap,Input fish,720
+C2,4,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,720
+C2,4,smelt_iron,1,town_005,town_005_smelt_iron,Input iron_ore,710
+C2,4,tan_hides,1,town_005,town_005_tan_hides,Input hides,1427
+C2,4,grow_dyes,1,town_006,town_006_grow_dyes,No current demand,1440
+C2,4,make_furniture,1,town_006,town_006_make_furniture,No current demand,720
+C2,4,make_wine,1,town_006,town_006_make_wine,Input grapes,720
+C2,4,mine_silver,1,town_006,town_006_mine_silver,No current demand,720
+C2,4,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1440
+C2,4,mine_iron_ore,1,town_007,town_007_mine_iron_ore,No current demand,1429
+C2,4,twist_rope,1,town_008,town_008_twist_rope,Input hemp,720
+C2,4,dig_clay,5,town_006,town_006_dig_clay,No current demand,714
+C2,4,raise_cattle,16,town_003,town_003_raise_cattle,No current demand,1266
+C2,5,collect_milk,1,town_001,town_001_collect_milk,No current demand,178
+C2,5,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,706
+C2,5,mine_silver,1,town_001,town_001_mine_silver,No current demand,1440
+C2,5,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,1440
+C2,5,smelt_iron,1,town_001,town_001_smelt_iron,Input iron_ore,1426
+C2,5,tap_resin,1,town_001,town_001_tap_resin,No current demand,1440
+C2,5,brew_beer,1,town_002,town_002_brew_beer,No current demand,1440
+C2,5,make_cheese,1,town_002,town_002_make_cheese,Input milk,1438
+C2,5,press_oil,1,town_002,town_002_press_oil,Input olives,720
+C2,5,tan_hides,1,town_002,town_002_tan_hides,Input hides,1440
+C2,5,grow_dyes,1,town_003,town_003_grow_dyes,No current demand,1440
+C2,5,make_fish_soap,1,town_003,town_003_make_fish_soap,Input fish,1440
+C2,5,reel_silk,1,town_003,town_003_reel_silk,No current demand,720
+C2,5,weave_hemp,1,town_003,town_003_weave_hemp,Input hemp,720
+C2,5,grow_hemp,1,town_004,town_004_grow_hemp,No current demand,718
+C2,5,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C2,5,mill_flour,1,town_004,town_004_mill_flour,No current demand,720
+C2,5,blend_perfume,1,town_005,town_005_blend_perfume,Input olive_oil,720
+C2,5,catch_fish,1,town_005,town_005_catch_fish,No current demand,720
+C2,5,forge_tools,1,town_005,town_005_forge_tools,Input iron,1422
+C2,5,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,1409
+C2,5,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,1468
+C2,5,harvest_salt,1,town_005,town_005_harvest_salt,No current demand,1434
+C2,5,make_furniture,1,town_005,town_005_make_furniture,No current demand,720
+C2,5,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,1440
+C2,5,twist_rope,1,town_005,town_005_twist_rope,Input hemp,1440
+C2,5,grow_olives,1,town_006,town_006_grow_olives,No current demand,908
+C2,5,throw_pottery,1,town_006,town_006_throw_pottery,Input clay,1437
+C2,5,dig_clay,1,town_007,town_007_dig_clay,No current demand,1426
+C2,5,dye_fine_garments,1,town_008,town_008_dye_fine_garments,Input cloth,1440
+C2,5,grow_grapes,1,town_008,town_008_grow_grapes,No current demand,719
+C2,5,mine_iron_ore,1,town_008,town_008_mine_iron_ore,No current demand,1429
+C2,5,bake_bread,1,town_009,town_009_bake_bread,No current demand,688
+C2,5,grow_spices,1,town_009,town_009_grow_spices,No current demand,720
+C2,5,make_shoes,1,town_009,town_009_make_shoes,Input leather,720
+C2,5,saw_planks,1,town_009,town_009_saw_planks,No current demand,547
+C2,5,raise_cattle,11,town_001,town_001_raise_cattle,No current demand,1415
+C2,6,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,1432
+C2,6,grow_grapes,1,town_001,town_001_grow_grapes,No current demand,579
+C2,6,harvest_grain,1,town_001,town_001_harvest_grain,No current demand,1275
+C2,6,saw_planks,1,town_001,town_001_saw_planks,No current demand,669
+C2,6,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,720
+C2,6,throw_pottery,1,town_001,town_001_throw_pottery,Input clay,1364
+C2,6,catch_fish,1,town_002,town_002_catch_fish,No current demand,1432
+C2,6,collect_milk,1,town_002,town_002_collect_milk,No current demand,720
+C2,6,mill_flour,1,town_003,town_003_mill_flour,No current demand,665
+C2,6,mine_silver,1,town_003,town_003_mine_silver,No current demand,720
+C2,6,bake_bread,1,town_004,town_004_bake_bread,No current demand,2055
+C2,6,make_furniture,1,town_004,town_004_make_furniture,No current demand,1440
+C2,6,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C2,6,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C2,6,twist_rope,1,town_004,town_004_twist_rope,Input hemp,1440
+C2,6,weave_hemp,1,town_004,town_004_weave_hemp,Input hemp,2158
+C2,6,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,1440
+C2,6,reel_silk,1,town_005,town_005_reel_silk,No current demand,720
+C2,6,tap_resin,1,town_006,town_006_tap_resin,No current demand,1439
+C2,6,blend_perfume,1,town_007,town_007_blend_perfume,Input olive_oil,720
+C2,6,make_fish_soap,1,town_007,town_007_make_fish_soap,Input fish,1440
+C2,6,tan_hides,1,town_007,town_007_tan_hides,Input hides,720
+C2,6,dye_fine_garments,1,town_008,town_008_dye_fine_garments,Input cloth,720
+C2,6,make_shoes,1,town_008,town_008_make_shoes,Input leather,1440
+C2,6,smelt_iron,1,town_008,town_008_smelt_iron,Input iron_ore,710
+C2,6,forge_tools,1,town_009,town_009_forge_tools,Input iron,1429
+C2,6,grow_dyes,1,town_009,town_009_grow_dyes,No current demand,720
+C2,6,grow_spices,1,town_009,town_009_grow_spices,No current demand,1440
+C2,6,make_cheese,1,town_009,town_009_make_cheese,Input milk,720
+C2,6,set_jewelry,1,town_009,town_009_set_jewelry,Input silver,1440
+C2,6,brew_beer,1,town_010,town_010_brew_beer,No current demand,720
+C2,6,dig_clay,1,town_010,town_010_dig_clay,No current demand,1388
+C2,6,grow_hemp,1,town_011,town_011_grow_hemp,No current demand,720
+C2,6,harvest_salt,5,town_002,town_002_harvest_salt,No current demand,716
+C2,6,raise_cattle,8,town_009,town_009_raise_cattle,No current demand,301
+C2,6,mine_iron_ore,10,town_009,town_009_mine_iron_ore,No current demand,708
+C2,6,grow_olives,13,town_007,town_007_grow_olives,No current demand,640
+C3,-734282136,dye_fine_garments,1,town_001,town_001_dye_fine_garments,Input cloth,1440
+C3,-734282136,tan_hides,1,town_001,town_001_tan_hides,Input hides,720
+C3,-734282136,press_oil,1,town_002,town_002_press_oil,Input olives,1440
+C3,-734282136,reel_silk,1,town_002,town_002_reel_silk,No current demand,1440
+C3,-734282136,blend_perfume,1,town_003,town_003_blend_perfume,Input olive_oil,1440
+C3,-734282136,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C3,-734282136,fire_bricks,1,town_003,town_003_fire_bricks,Input clay,1428
+C3,-734282136,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,699
+C3,-734282136,set_jewelry,1,town_003,town_003_set_jewelry,Input silver,1440
+C3,-734282136,harvest_logs,1,town_004,town_004_harvest_logs,No current demand,519
+C3,-734282136,make_fish_soap,1,town_004,town_004_make_fish_soap,Input fish,1440
+C3,-734282136,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C3,-734282136,harvest_salt,1,town_005,town_005_harvest_salt,No current demand,1432
+C3,-734282136,shear_sheep,1,town_005,town_005_shear_sheep,No current demand,1440
+C3,-734282136,catch_fish,1,town_006,town_006_catch_fish,No current demand,1122
+C3,-734282136,collect_milk,1,town_006,town_006_collect_milk,No current demand,497
+C3,-734282136,forge_tools,1,town_006,town_006_forge_tools,Input iron,1429
+C3,-734282136,tap_resin,1,town_006,town_006_tap_resin,No current demand,719
+C3,-734282136,make_cheese,1,town_007,town_007_make_cheese,Input milk,1438
+C3,-734282136,grow_spices,1,town_008,town_008_grow_spices,No current demand,1439
+C3,-734282136,grow_dyes,1,town_009,town_009_grow_dyes,No current demand,1420
+C3,-734282136,make_shoes,1,town_009,town_009_make_shoes,Input leather,1440
+C3,-734282136,mill_flour,1,town_009,town_009_mill_flour,No current demand,720
+C3,-734282136,mine_silver,1,town_009,town_009_mine_silver,No current demand,1440
+C3,-734282136,smelt_iron,1,town_009,town_009_smelt_iron,Input iron_ore,707
+C3,-734282136,weave_hemp,1,town_009,town_009_weave_hemp,Input hemp,709
+C3,-734282136,grow_grapes,1,town_010,town_010_grow_grapes,No current demand,167
+C3,-734282136,make_furniture,1,town_010,town_010_make_furniture,No current demand,720
+C3,-734282136,twist_rope,1,town_010,town_010_twist_rope,Input hemp,1432
+C3,-734282136,bake_bread,1,town_011,town_011_bake_bread,No current demand,696
+C3,-734282136,harvest_grain,1,town_011,town_011_harvest_grain,No current demand,421
+C3,-734282136,throw_pottery,1,town_011,town_011_throw_pottery,Input clay,702
+C3,-734282136,dig_clay,2,town_012,town_012_dig_clay,No current demand,1421
+C3,-734282136,saw_planks,6,town_011,town_011_saw_planks,No current demand,496
+C3,-734282136,mine_iron_ore,9,town_001,town_001_mine_iron_ore,No current demand,704
+C3,-734282136,raise_cattle,12,town_010,town_010_raise_cattle,No current demand,695
+C3,-734282136,grow_olives,27,town_001,town_001_grow_olives,No current demand,105
+C3,-42,bake_bread,1,town_001,town_001_bake_bread,No current demand,2139
+C3,-42,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C3,-42,brew_beer,1,town_001,town_001_brew_beer,No current demand,1440
+C3,-42,make_fish_soap,1,town_001,town_001_make_fish_soap,Input fish,1440
+C3,-42,make_shoes,1,town_001,town_001_make_shoes,Input leather,1440
+C3,-42,mine_silver,1,town_001,town_001_mine_silver,No current demand,720
+C3,-42,saw_planks,1,town_001,town_001_saw_planks,No current demand,1386
+C3,-42,smelt_iron,1,town_001,town_001_smelt_iron,Input iron_ore,720
+C3,-42,fire_bricks,1,town_002,town_002_fire_bricks,Input clay,1437
+C3,-42,grow_hemp,1,town_002,town_002_grow_hemp,No current demand,720
+C3,-42,forge_tools,1,town_003,town_003_forge_tools,Input iron,1440
+C3,-42,grow_dyes,1,town_003,town_003_grow_dyes,No current demand,720
+C3,-42,harvest_logs,1,town_003,town_003_harvest_logs,No current demand,687
+C3,-42,tap_resin,1,town_003,town_003_tap_resin,No current demand,1440
+C3,-42,weave_hemp,1,town_003,town_003_weave_hemp,Input hemp,1440
+C3,-42,grow_olives,1,town_004,town_004_grow_olives,No current demand,1440
+C3,-42,make_cheese,1,town_004,town_004_make_cheese,Input milk,1438
+C3,-42,shear_sheep,1,town_004,town_004_shear_sheep,No current demand,720
+C3,-42,throw_pottery,1,town_004,town_004_throw_pottery,Input clay,1440
+C3,-42,dye_fine_garments,1,town_005,town_005_dye_fine_garments,Input cloth,1440
+C3,-42,make_wine,1,town_005,town_005_make_wine,Input grapes,720
+C3,-42,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,1440
+C3,-42,grow_grapes,1,town_006,town_006_grow_grapes,No current demand,719
+C3,-42,harvest_grain,1,town_006,town_006_harvest_grain,No current demand,715
+C3,-42,mine_iron_ore,1,town_006,town_006_mine_iron_ore,No current demand,1434
+C3,-42,catch_fish,1,town_007,town_007_catch_fish,No current demand,714
+C3,-42,collect_milk,1,town_007,town_007_collect_milk,No current demand,717
+C3,-42,dig_clay,1,town_007,town_007_dig_clay,No current demand,1434
+C3,-42,grow_spices,1,town_007,town_007_grow_spices,No current demand,720
+C3,-42,make_furniture,1,town_007,town_007_make_furniture,No current demand,1440
+C3,-42,press_oil,1,town_007,town_007_press_oil,Input olives,720
+C3,-42,twist_rope,1,town_007,town_007_twist_rope,Input hemp,1440
+C3,-42,mill_flour,1,town_008,town_008_mill_flour,No current demand,719
+C3,-42,reel_silk,1,town_008,town_008_reel_silk,No current demand,720
+C3,-42,tan_hides,1,town_008,town_008_tan_hides,Input hides,720
+C3,-42,harvest_salt,5,town_003,town_003_harvest_salt,No current demand,716
+C3,-42,raise_cattle,26,town_007,town_007_raise_cattle,No current demand,695
+C3,42,bake_bread,1,town_001,town_001_bake_bread,No current demand,705
+C3,42,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,1440
+C3,42,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,712
+C3,42,grow_dyes,1,town_001,town_001_grow_dyes,No current demand,720
+C3,42,harvest_grain,1,town_001,town_001_harvest_grain,No current demand,994
+C3,42,make_shoes,1,town_001,town_001_make_shoes,Input leather,712
+C3,42,make_wine,1,town_001,town_001_make_wine,Input grapes,720
+C3,42,saw_planks,1,town_001,town_001_saw_planks,No current demand,1400
+C3,42,weave_hemp,1,town_001,town_001_weave_hemp,Input hemp,1440
+C3,42,dye_fine_garments,1,town_002,town_002_dye_fine_garments,Input cloth,1440
+C3,42,grow_grapes,1,town_002,town_002_grow_grapes,No current demand,1397
+C3,42,make_cheese,1,town_002,town_002_make_cheese,Input milk,720
+C3,42,make_fish_soap,1,town_002,town_002_make_fish_soap,Input fish,1440
+C3,42,set_jewelry,1,town_002,town_002_set_jewelry,Input silver,1440
+C3,42,shear_sheep,1,town_002,town_002_shear_sheep,No current demand,720
+C3,42,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,1430
+C3,42,catch_fish,1,town_003,town_003_catch_fish,No current demand,1226
+C3,42,forge_tools,1,town_004,town_004_forge_tools,Input iron,1426
+C3,42,mill_flour,1,town_004,town_004_mill_flour,No current demand,1440
+C3,42,brew_beer,1,town_005,town_005_brew_beer,No current demand,1440
+C3,42,grow_hemp,1,town_005,town_005_grow_hemp,No current demand,1440
+C3,42,grow_spices,1,town_005,town_005_grow_spices,No current demand,1440
+C3,42,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,720
+C3,42,make_furniture,1,town_005,town_005_make_furniture,No current demand,1440
+C3,42,mine_silver,1,town_006,town_006_mine_silver,No current demand,720
+C3,42,tan_hides,1,town_006,town_006_tan_hides,Input hides,710
+C3,42,throw_pottery,1,town_006,town_006_throw_pottery,Input clay,720
+C3,42,twist_rope,1,town_006,town_006_twist_rope,Input hemp,720
+C3,42,collect_milk,1,town_007,town_007_collect_milk,No current demand,682
+C3,42,reel_silk,1,town_007,town_007_reel_silk,No current demand,1440
+C3,42,tap_resin,1,town_007,town_007_tap_resin,No current demand,720
+C3,42,dig_clay,1,town_008,town_008_dig_clay,No current demand,1430
+C3,42,harvest_salt,1,town_008,town_008_harvest_salt,No current demand,1430
+C3,42,press_oil,1,town_008,town_008_press_oil,Input olives,720
+C3,42,grow_olives,2,town_003,town_003_grow_olives,No current demand,1054
+C3,42,mine_iron_ore,4,town_006,town_006_mine_iron_ore,No current demand,710
+C3,42,raise_cattle,6,town_003,town_003_raise_cattle,No current demand,697
+C3,99,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C3,99,grow_hemp,1,town_001,town_001_grow_hemp,No current demand,1440
+C3,99,make_wine,1,town_001,town_001_make_wine,Input grapes,1440
+C3,99,mill_flour,1,town_001,town_001_mill_flour,No current demand,681
+C3,99,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,1440
+C3,99,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,1429
+C3,99,twist_rope,1,town_002,town_002_twist_rope,Input hemp,1440
+C3,99,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C3,99,catch_fish,1,town_003,town_003_catch_fish,No current demand,720
+C3,99,make_shoes,1,town_003,town_003_make_shoes,Input leather,711
+C3,99,set_jewelry,1,town_003,town_003_set_jewelry,Input silver,1440
+C3,99,tap_resin,1,town_003,town_003_tap_resin,No current demand,1437
+C3,99,collect_milk,1,town_004,town_004_collect_milk,No current demand,719
+C3,99,dye_fine_garments,1,town_004,town_004_dye_fine_garments,Input cloth,720
+C3,99,harvest_grain,1,town_004,town_004_harvest_grain,No current demand,1140
+C3,99,harvest_logs,1,town_004,town_004_harvest_logs,No current demand,527
+C3,99,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C3,99,tan_hides,1,town_004,town_004_tan_hides,Input hides,708
+C3,99,bake_bread,1,town_005,town_005_bake_bread,No current demand,1398
+C3,99,fire_bricks,1,town_005,town_005_fire_bricks,Input clay,1428
+C3,99,forge_tools,1,town_005,town_005_forge_tools,Input iron,1428
+C3,99,grow_dyes,1,town_005,town_005_grow_dyes,No current demand,720
+C3,99,make_cheese,1,town_005,town_005_make_cheese,Input milk,1440
+C3,99,reel_silk,1,town_005,town_005_reel_silk,No current demand,1440
+C3,99,throw_pottery,1,town_005,town_005_throw_pottery,Input clay,708
+C3,99,weave_hemp,1,town_005,town_005_weave_hemp,Input hemp,1440
+C3,99,grow_grapes,1,town_006,town_006_grow_grapes,No current demand,720
+C3,99,grow_olives,1,town_006,town_006_grow_olives,No current demand,799
+C3,99,make_fish_soap,1,town_007,town_007_make_fish_soap,Input fish,720
+C3,99,mine_silver,1,town_007,town_007_mine_silver,No current demand,720
+C3,99,dig_clay,1,town_008,town_008_dig_clay,No current demand,1419
+C3,99,grow_spices,1,town_008,town_008_grow_spices,No current demand,712
+C3,99,make_furniture,1,town_008,town_008_make_furniture,No current demand,720
+C3,99,saw_planks,2,town_007,town_007_saw_planks,No current demand,509
+C3,99,harvest_salt,6,town_003,town_003_harvest_salt,No current demand,711
+C3,99,mine_iron_ore,8,town_005,town_005_mine_iron_ore,No current demand,705
+C3,99,raise_cattle,27,town_003,town_003_raise_cattle,No current demand,672
+C3,1,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C3,1,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,713
+C3,1,make_wine,1,town_001,town_001_make_wine,Input grapes,720
+C3,1,mine_silver,1,town_001,town_001_mine_silver,No current demand,1440
+C3,1,reel_silk,1,town_001,town_001_reel_silk,No current demand,1440
+C3,1,catch_fish,1,town_002,town_002_catch_fish,No current demand,1309
+C3,1,collect_milk,1,town_002,town_002_collect_milk,No current demand,603
+C3,1,grow_dyes,1,town_002,town_002_grow_dyes,No current demand,1440
+C3,1,grow_spices,1,town_002,town_002_grow_spices,No current demand,720
+C3,1,harvest_grain,1,town_002,town_002_harvest_grain,No current demand,1436
+C3,1,press_oil,1,town_002,town_002_press_oil,Input olives,1440
+C3,1,saw_planks,1,town_002,town_002_saw_planks,No current demand,1105
+C3,1,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,706
+C3,1,harvest_logs,1,town_003,town_003_harvest_logs,No current demand,1955
+C3,1,make_shoes,1,town_003,town_003_make_shoes,Input leather,1420
+C3,1,mill_flour,1,town_003,town_003_mill_flour,No current demand,1440
+C3,1,forge_tools,1,town_004,town_004_forge_tools,Input iron,1425
+C3,1,grow_grapes,1,town_004,town_004_grow_grapes,No current demand,1432
+C3,1,make_cheese,1,town_004,town_004_make_cheese,Input milk,2155
+C3,1,make_fish_soap,1,town_004,town_004_make_fish_soap,Input fish,1420
+C3,1,make_furniture,1,town_005,town_005_make_furniture,No current demand,720
+C3,1,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1438
+C3,1,brew_beer,1,town_007,town_007_brew_beer,No current demand,720
+C3,1,dye_fine_garments,1,town_007,town_007_dye_fine_garments,Input cloth,1440
+C3,1,grow_olives,1,town_007,town_007_grow_olives,No current demand,720
+C3,1,set_jewelry,1,town_007,town_007_set_jewelry,Input silver,720
+C3,1,shear_sheep,1,town_007,town_007_shear_sheep,No current demand,720
+C3,1,throw_pottery,1,town_007,town_007_throw_pottery,Input clay,1430
+C3,1,twist_rope,1,town_007,town_007_twist_rope,Input hemp,1440
+C3,1,bake_bread,1,town_008,town_008_bake_bread,No current demand,685
+C3,1,tan_hides,1,town_008,town_008_tan_hides,Input hides,698
+C3,1,tap_resin,1,town_008,town_008_tap_resin,No current demand,720
+C3,1,grow_hemp,1,town_009,town_009_grow_hemp,No current demand,720
+C3,1,dig_clay,1,town_010,town_010_dig_clay,No current demand,1426
+C3,1,mine_iron_ore,1,town_010,town_010_mine_iron_ore,No current demand,1428
+C3,1,harvest_salt,5,town_002,town_002_harvest_salt,No current demand,701
+C3,1,raise_cattle,26,town_009,town_009_raise_cattle,No current demand,455
+C3,2,mill_flour,1,town_001,town_001_mill_flour,No current demand,704
+C3,2,reel_silk,1,town_001,town_001_reel_silk,No current demand,720
+C3,2,weave_hemp,1,town_001,town_001_weave_hemp,Input hemp,2158
+C3,2,harvest_salt,1,town_002,town_002_harvest_salt,No current demand,1428
+C3,2,raise_cattle,1,town_002,town_002_raise_cattle,No current demand,601
+C3,2,set_jewelry,1,town_002,town_002_set_jewelry,Input silver,720
+C3,2,collect_milk,1,town_003,town_003_collect_milk,No current demand,351
+C3,2,grow_grapes,1,town_003,town_003_grow_grapes,No current demand,1434
+C3,2,make_fish_soap,1,town_003,town_003_make_fish_soap,Input fish,1440
+C3,2,make_furniture,1,town_003,town_003_make_furniture,No current demand,1440
+C3,2,smelt_iron,1,town_003,town_003_smelt_iron,Input iron_ore,1429
+C3,2,grow_spices,1,town_004,town_004_grow_spices,No current demand,1432
+C3,2,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C3,2,brew_beer,1,town_005,town_005_brew_beer,No current demand,1440
+C3,2,grow_dyes,1,town_005,town_005_grow_dyes,No current demand,1440
+C3,2,tap_resin,1,town_005,town_005_tap_resin,No current demand,1440
+C3,2,throw_pottery,1,town_005,town_005_throw_pottery,Input clay,665
+C3,2,bake_bread,1,town_006,town_006_bake_bread,No current demand,2108
+C3,2,make_cheese,1,town_006,town_006_make_cheese,Input milk,696
+C3,2,blend_perfume,1,town_007,town_007_blend_perfume,Input olive_oil,720
+C3,2,harvest_logs,1,town_007,town_007_harvest_logs,No current demand,696
+C3,2,catch_fish,1,town_008,town_008_catch_fish,No current demand,720
+C3,2,harvest_grain,1,town_008,town_008_harvest_grain,No current demand,1092
+C3,2,tan_hides,1,town_008,town_008_tan_hides,Input hides,720
+C3,2,fire_bricks,1,town_009,town_009_fire_bricks,Input clay,713
+C3,2,mine_silver,1,town_009,town_009_mine_silver,No current demand,1440
+C3,2,dye_fine_garments,1,town_010,town_010_dye_fine_garments,Input cloth,720
+C3,2,grow_hemp,1,town_010,town_010_grow_hemp,No current demand,1440
+C3,2,mine_iron_ore,1,town_010,town_010_mine_iron_ore,No current demand,1425
+C3,2,shear_sheep,1,town_010,town_010_shear_sheep,No current demand,1440
+C3,2,saw_planks,1,town_011,town_011_saw_planks,No current demand,1376
+C3,2,forge_tools,1,town_012,town_012_forge_tools,Input iron,706
+C3,2,make_shoes,1,town_012,town_012_make_shoes,Input leather,720
+C3,2,make_wine,1,town_012,town_012_make_wine,Input grapes,720
+C3,2,twist_rope,1,town_012,town_012_twist_rope,Input hemp,720
+C3,2,dig_clay,8,town_008,town_008_dig_clay,No current demand,695
+C3,2,grow_olives,18,town_003,town_003_grow_olives,No current demand,348
+C3,3,reel_silk,1,town_001,town_001_reel_silk,No current demand,1440
+C3,3,saw_planks,1,town_001,town_001_saw_planks,No current demand,1037
+C3,3,throw_pottery,1,town_002,town_002_throw_pottery,Input clay,1428
+C3,3,fire_bricks,1,town_003,town_003_fire_bricks,Input clay,1432
+C3,3,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,711
+C3,3,make_cheese,1,town_003,town_003_make_cheese,Input milk,1440
+C3,3,press_oil,1,town_003,town_003_press_oil,Input olives,1440
+C3,3,tan_hides,1,town_003,town_003_tan_hides,Input hides,720
+C3,3,blend_perfume,1,town_004,town_004_blend_perfume,Input olive_oil,1440
+C3,3,make_wine,1,town_004,town_004_make_wine,Input grapes,1440
+C3,3,mill_flour,1,town_004,town_004_mill_flour,No current demand,1439
+C3,3,smelt_iron,1,town_004,town_004_smelt_iron,Input iron_ore,1425
+C3,3,bake_bread,1,town_005,town_005_bake_bread,No current demand,1396
+C3,3,catch_fish,1,town_005,town_005_catch_fish,No current demand,369
+C3,3,collect_milk,1,town_005,town_005_collect_milk,No current demand,1307
+C3,3,forge_tools,1,town_005,town_005_forge_tools,Input iron,1422
+C3,3,grow_grapes,1,town_005,town_005_grow_grapes,No current demand,1437
+C3,3,grow_spices,1,town_005,town_005_grow_spices,No current demand,1440
+C3,3,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,1425
+C3,3,make_furniture,1,town_005,town_005_make_furniture,No current demand,1440
+C3,3,grow_dyes,1,town_006,town_006_grow_dyes,No current demand,720
+C3,3,harvest_logs,1,town_006,town_006_harvest_logs,No current demand,2548
+C3,3,tap_resin,1,town_006,town_006_tap_resin,No current demand,1440
+C3,3,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1436
+C3,3,grow_olives,1,town_007,town_007_grow_olives,No current demand,1130
+C3,3,twist_rope,1,town_007,town_007_twist_rope,Input hemp,717
+C3,3,brew_beer,1,town_008,town_008_brew_beer,No current demand,720
+C3,3,dig_clay,1,town_008,town_008_dig_clay,No current demand,1424
+C3,3,mine_iron_ore,1,town_008,town_008_mine_iron_ore,No current demand,1425
+C3,3,make_fish_soap,1,town_009,town_009_make_fish_soap,Input fish,720
+C3,3,shear_sheep,1,town_009,town_009_shear_sheep,No current demand,1440
+C3,3,make_shoes,1,town_010,town_010_make_shoes,Input leather,720
+C3,3,set_jewelry,1,town_010,town_010_set_jewelry,Input silver,720
+C3,3,dye_fine_garments,1,town_011,town_011_dye_fine_garments,Input cloth,720
+C3,3,mine_silver,1,town_011,town_011_mine_silver,No current demand,720
+C3,3,harvest_salt,5,town_005,town_005_harvest_salt,No current demand,716
+C3,3,raise_cattle,6,town_010,town_010_raise_cattle,No current demand,1179
+C3,4,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,1433
+C3,4,grow_grapes,1,town_001,town_001_grow_grapes,No current demand,991
+C3,4,grow_spices,1,town_001,town_001_grow_spices,No current demand,1440
+C3,4,mill_flour,1,town_001,town_001_mill_flour,No current demand,707
+C3,4,reel_silk,1,town_001,town_001_reel_silk,No current demand,720
+C3,4,saw_planks,1,town_001,town_001_saw_planks,No current demand,556
+C3,4,dye_fine_garments,1,town_002,town_002_dye_fine_garments,Input cloth,1440
+C3,4,harvest_logs,1,town_002,town_002_harvest_logs,No current demand,1277
+C3,4,make_shoes,1,town_002,town_002_make_shoes,Input leather,1428
+C3,4,tap_resin,1,town_002,town_002_tap_resin,No current demand,1440
+C3,4,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C3,4,catch_fish,1,town_003,town_003_catch_fish,No current demand,1440
+C3,4,collect_milk,1,town_003,town_003_collect_milk,No current demand,719
+C3,4,forge_tools,1,town_003,town_003_forge_tools,Input iron,714
+C3,4,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,1440
+C3,4,harvest_salt,1,town_003,town_003_harvest_salt,No current demand,1429
+C3,4,press_oil,1,town_003,town_003_press_oil,Input olives,1440
+C3,4,blend_perfume,1,town_004,town_004_blend_perfume,Input olive_oil,1440
+C3,4,grow_olives,1,town_004,town_004_grow_olives,No current demand,1406
+C3,4,make_cheese,1,town_004,town_004_make_cheese,Input milk,1438
+C3,4,shear_sheep,1,town_004,town_004_shear_sheep,No current demand,1440
+C3,4,throw_pottery,1,town_004,town_004_throw_pottery,Input clay,720
+C3,4,bake_bread,1,town_005,town_005_bake_bread,No current demand,1402
+C3,4,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,593
+C3,4,make_fish_soap,1,town_005,town_005_make_fish_soap,Input fish,720
+C3,4,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,720
+C3,4,smelt_iron,1,town_005,town_005_smelt_iron,Input iron_ore,712
+C3,4,tan_hides,1,town_005,town_005_tan_hides,Input hides,1427
+C3,4,grow_dyes,1,town_006,town_006_grow_dyes,No current demand,1440
+C3,4,make_furniture,1,town_006,town_006_make_furniture,No current demand,720
+C3,4,make_wine,1,town_006,town_006_make_wine,Input grapes,720
+C3,4,mine_silver,1,town_006,town_006_mine_silver,No current demand,720
+C3,4,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1440
+C3,4,mine_iron_ore,1,town_007,town_007_mine_iron_ore,No current demand,1429
+C3,4,twist_rope,1,town_008,town_008_twist_rope,Input hemp,720
+C3,4,dig_clay,5,town_006,town_006_dig_clay,No current demand,714
+C3,4,raise_cattle,16,town_003,town_003_raise_cattle,No current demand,1266
+C3,5,collect_milk,1,town_001,town_001_collect_milk,No current demand,140
+C3,5,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,707
+C3,5,mine_silver,1,town_001,town_001_mine_silver,No current demand,1440
+C3,5,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,1440
+C3,5,smelt_iron,1,town_001,town_001_smelt_iron,Input iron_ore,1429
+C3,5,tap_resin,1,town_001,town_001_tap_resin,No current demand,1440
+C3,5,brew_beer,1,town_002,town_002_brew_beer,No current demand,1440
+C3,5,make_cheese,1,town_002,town_002_make_cheese,Input milk,1438
+C3,5,press_oil,1,town_002,town_002_press_oil,Input olives,713
+C3,5,tan_hides,1,town_002,town_002_tan_hides,Input hides,1440
+C3,5,grow_dyes,1,town_003,town_003_grow_dyes,No current demand,1440
+C3,5,make_fish_soap,1,town_003,town_003_make_fish_soap,Input fish,1440
+C3,5,reel_silk,1,town_003,town_003_reel_silk,No current demand,720
+C3,5,weave_hemp,1,town_003,town_003_weave_hemp,Input hemp,720
+C3,5,grow_hemp,1,town_004,town_004_grow_hemp,No current demand,720
+C3,5,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C3,5,mill_flour,1,town_004,town_004_mill_flour,No current demand,720
+C3,5,blend_perfume,1,town_005,town_005_blend_perfume,Input olive_oil,720
+C3,5,catch_fish,1,town_005,town_005_catch_fish,No current demand,720
+C3,5,forge_tools,1,town_005,town_005_forge_tools,Input iron,1418
+C3,5,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,1365
+C3,5,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,1380
+C3,5,harvest_salt,1,town_005,town_005_harvest_salt,No current demand,1434
+C3,5,make_furniture,1,town_005,town_005_make_furniture,No current demand,720
+C3,5,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,1440
+C3,5,twist_rope,1,town_005,town_005_twist_rope,Input hemp,1440
+C3,5,grow_olives,1,town_006,town_006_grow_olives,No current demand,867
+C3,5,throw_pottery,1,town_006,town_006_throw_pottery,Input clay,1432
+C3,5,dig_clay,1,town_007,town_007_dig_clay,No current demand,1421
+C3,5,dye_fine_garments,1,town_008,town_008_dye_fine_garments,Input cloth,1440
+C3,5,grow_grapes,1,town_008,town_008_grow_grapes,No current demand,720
+C3,5,mine_iron_ore,1,town_008,town_008_mine_iron_ore,No current demand,1430
+C3,5,bake_bread,1,town_009,town_009_bake_bread,No current demand,684
+C3,5,grow_spices,1,town_009,town_009_grow_spices,No current demand,720
+C3,5,make_shoes,1,town_009,town_009_make_shoes,Input leather,720
+C3,5,saw_planks,1,town_009,town_009_saw_planks,No current demand,651
+C3,5,raise_cattle,11,town_001,town_001_raise_cattle,No current demand,1416
+C3,6,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,1433
+C3,6,grow_grapes,1,town_001,town_001_grow_grapes,No current demand,585
+C3,6,harvest_grain,1,town_001,town_001_harvest_grain,No current demand,1266
+C3,6,saw_planks,1,town_001,town_001_saw_planks,No current demand,673
+C3,6,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,720
+C3,6,throw_pottery,1,town_001,town_001_throw_pottery,Input clay,1376
+C3,6,catch_fish,1,town_002,town_002_catch_fish,No current demand,1440
+C3,6,collect_milk,1,town_002,town_002_collect_milk,No current demand,720
+C3,6,mill_flour,1,town_003,town_003_mill_flour,No current demand,681
+C3,6,mine_silver,1,town_003,town_003_mine_silver,No current demand,720
+C3,6,bake_bread,1,town_004,town_004_bake_bread,No current demand,2078
+C3,6,make_furniture,1,town_004,town_004_make_furniture,No current demand,1440
+C3,6,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C3,6,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C3,6,twist_rope,1,town_004,town_004_twist_rope,Input hemp,1440
+C3,6,weave_hemp,1,town_004,town_004_weave_hemp,Input hemp,2158
+C3,6,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,1439
+C3,6,reel_silk,1,town_005,town_005_reel_silk,No current demand,720
+C3,6,tap_resin,1,town_006,town_006_tap_resin,No current demand,1439
+C3,6,blend_perfume,1,town_007,town_007_blend_perfume,Input olive_oil,720
+C3,6,make_fish_soap,1,town_007,town_007_make_fish_soap,Input fish,1440
+C3,6,tan_hides,1,town_007,town_007_tan_hides,Input hides,720
+C3,6,dye_fine_garments,1,town_008,town_008_dye_fine_garments,Input cloth,720
+C3,6,make_shoes,1,town_008,town_008_make_shoes,Input leather,1440
+C3,6,smelt_iron,1,town_008,town_008_smelt_iron,Input iron_ore,710
+C3,6,forge_tools,1,town_009,town_009_forge_tools,Input iron,1429
+C3,6,grow_dyes,1,town_009,town_009_grow_dyes,No current demand,720
+C3,6,grow_spices,1,town_009,town_009_grow_spices,No current demand,1440
+C3,6,make_cheese,1,town_009,town_009_make_cheese,Input milk,720
+C3,6,set_jewelry,1,town_009,town_009_set_jewelry,Input silver,1440
+C3,6,brew_beer,1,town_010,town_010_brew_beer,No current demand,720
+C3,6,dig_clay,1,town_010,town_010_dig_clay,No current demand,1380
+C3,6,grow_hemp,1,town_011,town_011_grow_hemp,No current demand,720
+C3,6,harvest_salt,5,town_002,town_002_harvest_salt,No current demand,716
+C3,6,raise_cattle,8,town_009,town_009_raise_cattle,No current demand,300
+C3,6,mine_iron_ore,10,town_009,town_009_mine_iron_ore,No current demand,708
+C3,6,grow_olives,13,town_007,town_007_grow_olives,No current demand,638
+C4,-734282136,dye_fine_garments,1,town_001,town_001_dye_fine_garments,Input cloth,1440
+C4,-734282136,tan_hides,1,town_001,town_001_tan_hides,Input hides,720
+C4,-734282136,press_oil,1,town_002,town_002_press_oil,Input olives,1440
+C4,-734282136,reel_silk,1,town_002,town_002_reel_silk,No current demand,1440
+C4,-734282136,blend_perfume,1,town_003,town_003_blend_perfume,Input olive_oil,1440
+C4,-734282136,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C4,-734282136,fire_bricks,1,town_003,town_003_fire_bricks,Input clay,1428
+C4,-734282136,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,697
+C4,-734282136,set_jewelry,1,town_003,town_003_set_jewelry,Input silver,1440
+C4,-734282136,harvest_logs,1,town_004,town_004_harvest_logs,No current demand,516
+C4,-734282136,make_fish_soap,1,town_004,town_004_make_fish_soap,Input fish,1440
+C4,-734282136,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C4,-734282136,harvest_salt,1,town_005,town_005_harvest_salt,No current demand,1431
+C4,-734282136,shear_sheep,1,town_005,town_005_shear_sheep,No current demand,1440
+C4,-734282136,catch_fish,1,town_006,town_006_catch_fish,No current demand,1207
+C4,-734282136,collect_milk,1,town_006,town_006_collect_milk,No current demand,475
+C4,-734282136,forge_tools,1,town_006,town_006_forge_tools,Input iron,1428
+C4,-734282136,tap_resin,1,town_006,town_006_tap_resin,No current demand,719
+C4,-734282136,make_cheese,1,town_007,town_007_make_cheese,Input milk,1438
+C4,-734282136,grow_spices,1,town_008,town_008_grow_spices,No current demand,1440
+C4,-734282136,grow_dyes,1,town_009,town_009_grow_dyes,No current demand,1420
+C4,-734282136,make_shoes,1,town_009,town_009_make_shoes,Input leather,1440
+C4,-734282136,mill_flour,1,town_009,town_009_mill_flour,No current demand,720
+C4,-734282136,mine_silver,1,town_009,town_009_mine_silver,No current demand,1440
+C4,-734282136,smelt_iron,1,town_009,town_009_smelt_iron,Input iron_ore,707
+C4,-734282136,weave_hemp,1,town_009,town_009_weave_hemp,Input hemp,709
+C4,-734282136,grow_grapes,1,town_010,town_010_grow_grapes,No current demand,284
+C4,-734282136,make_furniture,1,town_010,town_010_make_furniture,No current demand,720
+C4,-734282136,twist_rope,1,town_010,town_010_twist_rope,Input hemp,1432
+C4,-734282136,bake_bread,1,town_011,town_011_bake_bread,No current demand,696
+C4,-734282136,harvest_grain,1,town_011,town_011_harvest_grain,No current demand,521
+C4,-734282136,throw_pottery,1,town_011,town_011_throw_pottery,Input clay,700
+C4,-734282136,dig_clay,2,town_012,town_012_dig_clay,No current demand,1420
+C4,-734282136,saw_planks,6,town_011,town_011_saw_planks,No current demand,497
+C4,-734282136,mine_iron_ore,9,town_001,town_001_mine_iron_ore,No current demand,704
+C4,-734282136,raise_cattle,12,town_010,town_010_raise_cattle,No current demand,695
+C4,-734282136,grow_olives,27,town_001,town_001_grow_olives,No current demand,82
+C4,-42,bake_bread,1,town_001,town_001_bake_bread,No current demand,2139
+C4,-42,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C4,-42,brew_beer,1,town_001,town_001_brew_beer,No current demand,1440
+C4,-42,make_fish_soap,1,town_001,town_001_make_fish_soap,Input fish,1440
+C4,-42,make_shoes,1,town_001,town_001_make_shoes,Input leather,1440
+C4,-42,mine_silver,1,town_001,town_001_mine_silver,No current demand,720
+C4,-42,saw_planks,1,town_001,town_001_saw_planks,No current demand,1386
+C4,-42,smelt_iron,1,town_001,town_001_smelt_iron,Input iron_ore,720
+C4,-42,fire_bricks,1,town_002,town_002_fire_bricks,Input clay,1437
+C4,-42,grow_hemp,1,town_002,town_002_grow_hemp,No current demand,720
+C4,-42,forge_tools,1,town_003,town_003_forge_tools,Input iron,1440
+C4,-42,grow_dyes,1,town_003,town_003_grow_dyes,No current demand,720
+C4,-42,harvest_logs,1,town_003,town_003_harvest_logs,No current demand,687
+C4,-42,tap_resin,1,town_003,town_003_tap_resin,No current demand,1440
+C4,-42,weave_hemp,1,town_003,town_003_weave_hemp,Input hemp,1440
+C4,-42,grow_olives,1,town_004,town_004_grow_olives,No current demand,1440
+C4,-42,make_cheese,1,town_004,town_004_make_cheese,Input milk,1438
+C4,-42,shear_sheep,1,town_004,town_004_shear_sheep,No current demand,720
+C4,-42,throw_pottery,1,town_004,town_004_throw_pottery,Input clay,1440
+C4,-42,dye_fine_garments,1,town_005,town_005_dye_fine_garments,Input cloth,1440
+C4,-42,make_wine,1,town_005,town_005_make_wine,Input grapes,720
+C4,-42,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,1440
+C4,-42,grow_grapes,1,town_006,town_006_grow_grapes,No current demand,719
+C4,-42,harvest_grain,1,town_006,town_006_harvest_grain,No current demand,715
+C4,-42,mine_iron_ore,1,town_006,town_006_mine_iron_ore,No current demand,1434
+C4,-42,catch_fish,1,town_007,town_007_catch_fish,No current demand,714
+C4,-42,collect_milk,1,town_007,town_007_collect_milk,No current demand,717
+C4,-42,dig_clay,1,town_007,town_007_dig_clay,No current demand,1434
+C4,-42,grow_spices,1,town_007,town_007_grow_spices,No current demand,720
+C4,-42,make_furniture,1,town_007,town_007_make_furniture,No current demand,1440
+C4,-42,press_oil,1,town_007,town_007_press_oil,Input olives,720
+C4,-42,twist_rope,1,town_007,town_007_twist_rope,Input hemp,1440
+C4,-42,mill_flour,1,town_008,town_008_mill_flour,No current demand,719
+C4,-42,reel_silk,1,town_008,town_008_reel_silk,No current demand,720
+C4,-42,tan_hides,1,town_008,town_008_tan_hides,Input hides,720
+C4,-42,harvest_salt,5,town_003,town_003_harvest_salt,No current demand,716
+C4,-42,raise_cattle,26,town_007,town_007_raise_cattle,No current demand,695
+C4,42,bake_bread,1,town_001,town_001_bake_bread,No current demand,705
+C4,42,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,1440
+C4,42,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,712
+C4,42,grow_dyes,1,town_001,town_001_grow_dyes,No current demand,720
+C4,42,harvest_grain,1,town_001,town_001_harvest_grain,No current demand,945
+C4,42,make_shoes,1,town_001,town_001_make_shoes,Input leather,714
+C4,42,make_wine,1,town_001,town_001_make_wine,Input grapes,720
+C4,42,saw_planks,1,town_001,town_001_saw_planks,No current demand,1400
+C4,42,weave_hemp,1,town_001,town_001_weave_hemp,Input hemp,1440
+C4,42,dye_fine_garments,1,town_002,town_002_dye_fine_garments,Input cloth,1440
+C4,42,grow_grapes,1,town_002,town_002_grow_grapes,No current demand,1388
+C4,42,make_cheese,1,town_002,town_002_make_cheese,Input milk,720
+C4,42,make_fish_soap,1,town_002,town_002_make_fish_soap,Input fish,1440
+C4,42,set_jewelry,1,town_002,town_002_set_jewelry,Input silver,1440
+C4,42,shear_sheep,1,town_002,town_002_shear_sheep,No current demand,720
+C4,42,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,1431
+C4,42,catch_fish,1,town_003,town_003_catch_fish,No current demand,1248
+C4,42,forge_tools,1,town_004,town_004_forge_tools,Input iron,1428
+C4,42,mill_flour,1,town_004,town_004_mill_flour,No current demand,1440
+C4,42,brew_beer,1,town_005,town_005_brew_beer,No current demand,1440
+C4,42,grow_hemp,1,town_005,town_005_grow_hemp,No current demand,1440
+C4,42,grow_spices,1,town_005,town_005_grow_spices,No current demand,1440
+C4,42,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,720
+C4,42,make_furniture,1,town_005,town_005_make_furniture,No current demand,1440
+C4,42,mine_silver,1,town_006,town_006_mine_silver,No current demand,720
+C4,42,tan_hides,1,town_006,town_006_tan_hides,Input hides,713
+C4,42,throw_pottery,1,town_006,town_006_throw_pottery,Input clay,720
+C4,42,twist_rope,1,town_006,town_006_twist_rope,Input hemp,720
+C4,42,collect_milk,1,town_007,town_007_collect_milk,No current demand,682
+C4,42,reel_silk,1,town_007,town_007_reel_silk,No current demand,1440
+C4,42,tap_resin,1,town_007,town_007_tap_resin,No current demand,720
+C4,42,dig_clay,1,town_008,town_008_dig_clay,No current demand,1430
+C4,42,harvest_salt,1,town_008,town_008_harvest_salt,No current demand,1430
+C4,42,press_oil,1,town_008,town_008_press_oil,Input olives,720
+C4,42,grow_olives,2,town_003,town_003_grow_olives,No current demand,1023
+C4,42,mine_iron_ore,4,town_006,town_006_mine_iron_ore,No current demand,711
+C4,42,raise_cattle,6,town_003,town_003_raise_cattle,No current demand,700
+C4,99,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C4,99,grow_hemp,1,town_001,town_001_grow_hemp,No current demand,1440
+C4,99,make_wine,1,town_001,town_001_make_wine,Input grapes,1440
+C4,99,mill_flour,1,town_001,town_001_mill_flour,No current demand,605
+C4,99,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,1440
+C4,99,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,1430
+C4,99,twist_rope,1,town_002,town_002_twist_rope,Input hemp,1440
+C4,99,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C4,99,catch_fish,1,town_003,town_003_catch_fish,No current demand,720
+C4,99,make_shoes,1,town_003,town_003_make_shoes,Input leather,720
+C4,99,set_jewelry,1,town_003,town_003_set_jewelry,Input silver,1440
+C4,99,tap_resin,1,town_003,town_003_tap_resin,No current demand,1437
+C4,99,collect_milk,1,town_004,town_004_collect_milk,No current demand,717
+C4,99,dye_fine_garments,1,town_004,town_004_dye_fine_garments,Input cloth,720
+C4,99,harvest_grain,1,town_004,town_004_harvest_grain,No current demand,1144
+C4,99,harvest_logs,1,town_004,town_004_harvest_logs,No current demand,552
+C4,99,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C4,99,tan_hides,1,town_004,town_004_tan_hides,Input hides,720
+C4,99,bake_bread,1,town_005,town_005_bake_bread,No current demand,1327
+C4,99,fire_bricks,1,town_005,town_005_fire_bricks,Input clay,1428
+C4,99,forge_tools,1,town_005,town_005_forge_tools,Input iron,1428
+C4,99,grow_dyes,1,town_005,town_005_grow_dyes,No current demand,720
+C4,99,make_cheese,1,town_005,town_005_make_cheese,Input milk,1440
+C4,99,reel_silk,1,town_005,town_005_reel_silk,No current demand,1440
+C4,99,throw_pottery,1,town_005,town_005_throw_pottery,Input clay,687
+C4,99,weave_hemp,1,town_005,town_005_weave_hemp,Input hemp,1440
+C4,99,grow_grapes,1,town_006,town_006_grow_grapes,No current demand,705
+C4,99,grow_olives,1,town_006,town_006_grow_olives,No current demand,891
+C4,99,make_fish_soap,1,town_007,town_007_make_fish_soap,Input fish,720
+C4,99,mine_silver,1,town_007,town_007_mine_silver,No current demand,720
+C4,99,dig_clay,1,town_008,town_008_dig_clay,No current demand,1418
+C4,99,grow_spices,1,town_008,town_008_grow_spices,No current demand,712
+C4,99,make_furniture,1,town_008,town_008_make_furniture,No current demand,720
+C4,99,saw_planks,2,town_007,town_007_saw_planks,No current demand,533
+C4,99,harvest_salt,6,town_003,town_003_harvest_salt,No current demand,715
+C4,99,mine_iron_ore,8,town_005,town_005_mine_iron_ore,No current demand,705
+C4,99,raise_cattle,27,town_003,town_003_raise_cattle,No current demand,694
+C4,1,blend_perfume,1,town_001,town_001_blend_perfume,Input olive_oil,720
+C4,1,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,720
+C4,1,make_wine,1,town_001,town_001_make_wine,Input grapes,720
+C4,1,mine_silver,1,town_001,town_001_mine_silver,No current demand,1440
+C4,1,reel_silk,1,town_001,town_001_reel_silk,No current demand,1440
+C4,1,catch_fish,1,town_002,town_002_catch_fish,No current demand,1318
+C4,1,collect_milk,1,town_002,town_002_collect_milk,No current demand,655
+C4,1,grow_dyes,1,town_002,town_002_grow_dyes,No current demand,1440
+C4,1,grow_spices,1,town_002,town_002_grow_spices,No current demand,717
+C4,1,harvest_grain,1,town_002,town_002_harvest_grain,No current demand,1425
+C4,1,press_oil,1,town_002,town_002_press_oil,Input olives,1440
+C4,1,saw_planks,1,town_002,town_002_saw_planks,No current demand,1112
+C4,1,smelt_iron,1,town_002,town_002_smelt_iron,Input iron_ore,707
+C4,1,harvest_logs,1,town_003,town_003_harvest_logs,No current demand,2593
+C4,1,make_shoes,1,town_003,town_003_make_shoes,Input leather,1404
+C4,1,mill_flour,1,town_003,town_003_mill_flour,No current demand,1440
+C4,1,forge_tools,1,town_004,town_004_forge_tools,Input iron,1423
+C4,1,grow_grapes,1,town_004,town_004_grow_grapes,No current demand,1345
+C4,1,make_cheese,1,town_004,town_004_make_cheese,Input milk,2158
+C4,1,make_fish_soap,1,town_004,town_004_make_fish_soap,Input fish,1433
+C4,1,make_furniture,1,town_005,town_005_make_furniture,No current demand,720
+C4,1,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1438
+C4,1,brew_beer,1,town_007,town_007_brew_beer,No current demand,720
+C4,1,dye_fine_garments,1,town_007,town_007_dye_fine_garments,Input cloth,1440
+C4,1,grow_olives,1,town_007,town_007_grow_olives,No current demand,718
+C4,1,set_jewelry,1,town_007,town_007_set_jewelry,Input silver,720
+C4,1,shear_sheep,1,town_007,town_007_shear_sheep,No current demand,720
+C4,1,throw_pottery,1,town_007,town_007_throw_pottery,Input clay,1428
+C4,1,twist_rope,1,town_007,town_007_twist_rope,Input hemp,1440
+C4,1,bake_bread,1,town_008,town_008_bake_bread,No current demand,691
+C4,1,tan_hides,1,town_008,town_008_tan_hides,Input hides,670
+C4,1,tap_resin,1,town_008,town_008_tap_resin,No current demand,719
+C4,1,grow_hemp,1,town_009,town_009_grow_hemp,No current demand,720
+C4,1,dig_clay,1,town_010,town_010_dig_clay,No current demand,1426
+C4,1,mine_iron_ore,1,town_010,town_010_mine_iron_ore,No current demand,1428
+C4,1,harvest_salt,5,town_002,town_002_harvest_salt,No current demand,693
+C4,1,raise_cattle,26,town_009,town_009_raise_cattle,No current demand,447
+C4,2,mill_flour,1,town_001,town_001_mill_flour,No current demand,710
+C4,2,reel_silk,1,town_001,town_001_reel_silk,No current demand,720
+C4,2,weave_hemp,1,town_001,town_001_weave_hemp,Input hemp,2158
+C4,2,harvest_salt,1,town_002,town_002_harvest_salt,No current demand,1432
+C4,2,raise_cattle,1,town_002,town_002_raise_cattle,No current demand,601
+C4,2,set_jewelry,1,town_002,town_002_set_jewelry,Input silver,720
+C4,2,collect_milk,1,town_003,town_003_collect_milk,No current demand,315
+C4,2,grow_grapes,1,town_003,town_003_grow_grapes,No current demand,1440
+C4,2,make_fish_soap,1,town_003,town_003_make_fish_soap,Input fish,1440
+C4,2,make_furniture,1,town_003,town_003_make_furniture,No current demand,1433
+C4,2,smelt_iron,1,town_003,town_003_smelt_iron,Input iron_ore,1427
+C4,2,grow_spices,1,town_004,town_004_grow_spices,No current demand,1432
+C4,2,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C4,2,brew_beer,1,town_005,town_005_brew_beer,No current demand,1440
+C4,2,grow_dyes,1,town_005,town_005_grow_dyes,No current demand,1440
+C4,2,tap_resin,1,town_005,town_005_tap_resin,No current demand,1440
+C4,2,throw_pottery,1,town_005,town_005_throw_pottery,Input clay,693
+C4,2,bake_bread,1,town_006,town_006_bake_bread,No current demand,2116
+C4,2,make_cheese,1,town_006,town_006_make_cheese,Input milk,720
+C4,2,blend_perfume,1,town_007,town_007_blend_perfume,Input olive_oil,720
+C4,2,harvest_logs,1,town_007,town_007_harvest_logs,No current demand,709
+C4,2,catch_fish,1,town_008,town_008_catch_fish,No current demand,720
+C4,2,harvest_grain,1,town_008,town_008_harvest_grain,No current demand,1108
+C4,2,tan_hides,1,town_008,town_008_tan_hides,Input hides,720
+C4,2,fire_bricks,1,town_009,town_009_fire_bricks,Input clay,713
+C4,2,mine_silver,1,town_009,town_009_mine_silver,No current demand,1440
+C4,2,dye_fine_garments,1,town_010,town_010_dye_fine_garments,Input cloth,720
+C4,2,grow_hemp,1,town_010,town_010_grow_hemp,No current demand,1440
+C4,2,mine_iron_ore,1,town_010,town_010_mine_iron_ore,No current demand,1425
+C4,2,shear_sheep,1,town_010,town_010_shear_sheep,No current demand,1440
+C4,2,saw_planks,1,town_011,town_011_saw_planks,No current demand,1390
+C4,2,forge_tools,1,town_012,town_012_forge_tools,Input iron,703
+C4,2,make_shoes,1,town_012,town_012_make_shoes,Input leather,720
+C4,2,make_wine,1,town_012,town_012_make_wine,Input grapes,720
+C4,2,twist_rope,1,town_012,town_012_twist_rope,Input hemp,720
+C4,2,dig_clay,8,town_008,town_008_dig_clay,No current demand,700
+C4,2,grow_olives,18,town_003,town_003_grow_olives,No current demand,356
+C4,3,reel_silk,1,town_001,town_001_reel_silk,No current demand,1440
+C4,3,saw_planks,1,town_001,town_001_saw_planks,No current demand,1032
+C4,3,throw_pottery,1,town_002,town_002_throw_pottery,Input clay,1434
+C4,3,fire_bricks,1,town_003,town_003_fire_bricks,Input clay,1431
+C4,3,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,715
+C4,3,make_cheese,1,town_003,town_003_make_cheese,Input milk,1440
+C4,3,press_oil,1,town_003,town_003_press_oil,Input olives,1440
+C4,3,tan_hides,1,town_003,town_003_tan_hides,Input hides,707
+C4,3,blend_perfume,1,town_004,town_004_blend_perfume,Input olive_oil,1440
+C4,3,make_wine,1,town_004,town_004_make_wine,Input grapes,1440
+C4,3,mill_flour,1,town_004,town_004_mill_flour,No current demand,1439
+C4,3,smelt_iron,1,town_004,town_004_smelt_iron,Input iron_ore,1425
+C4,3,bake_bread,1,town_005,town_005_bake_bread,No current demand,1397
+C4,3,catch_fish,1,town_005,town_005_catch_fish,No current demand,297
+C4,3,collect_milk,1,town_005,town_005_collect_milk,No current demand,1216
+C4,3,forge_tools,1,town_005,town_005_forge_tools,Input iron,1428
+C4,3,grow_grapes,1,town_005,town_005_grow_grapes,No current demand,1377
+C4,3,grow_spices,1,town_005,town_005_grow_spices,No current demand,1440
+C4,3,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,1411
+C4,3,make_furniture,1,town_005,town_005_make_furniture,No current demand,1440
+C4,3,grow_dyes,1,town_006,town_006_grow_dyes,No current demand,720
+C4,3,harvest_logs,1,town_006,town_006_harvest_logs,No current demand,1874
+C4,3,tap_resin,1,town_006,town_006_tap_resin,No current demand,1440
+C4,3,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1435
+C4,3,grow_olives,1,town_007,town_007_grow_olives,No current demand,1280
+C4,3,twist_rope,1,town_007,town_007_twist_rope,Input hemp,720
+C4,3,brew_beer,1,town_008,town_008_brew_beer,No current demand,720
+C4,3,dig_clay,1,town_008,town_008_dig_clay,No current demand,1425
+C4,3,mine_iron_ore,1,town_008,town_008_mine_iron_ore,No current demand,1425
+C4,3,make_fish_soap,1,town_009,town_009_make_fish_soap,Input fish,720
+C4,3,shear_sheep,1,town_009,town_009_shear_sheep,No current demand,1440
+C4,3,make_shoes,1,town_010,town_010_make_shoes,Input leather,708
+C4,3,set_jewelry,1,town_010,town_010_set_jewelry,Input silver,720
+C4,3,dye_fine_garments,1,town_011,town_011_dye_fine_garments,Input cloth,720
+C4,3,mine_silver,1,town_011,town_011_mine_silver,No current demand,720
+C4,3,harvest_salt,5,town_005,town_005_harvest_salt,No current demand,716
+C4,3,raise_cattle,6,town_010,town_010_raise_cattle,No current demand,1130
+C4,4,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,1432
+C4,4,grow_grapes,1,town_001,town_001_grow_grapes,No current demand,1085
+C4,4,grow_spices,1,town_001,town_001_grow_spices,No current demand,1432
+C4,4,mill_flour,1,town_001,town_001_mill_flour,No current demand,642
+C4,4,reel_silk,1,town_001,town_001_reel_silk,No current demand,720
+C4,4,saw_planks,1,town_001,town_001_saw_planks,No current demand,579
+C4,4,dye_fine_garments,1,town_002,town_002_dye_fine_garments,Input cloth,1440
+C4,4,harvest_logs,1,town_002,town_002_harvest_logs,No current demand,1289
+C4,4,make_shoes,1,town_002,town_002_make_shoes,Input leather,1333
+C4,4,tap_resin,1,town_002,town_002_tap_resin,No current demand,1438
+C4,4,brew_beer,1,town_003,town_003_brew_beer,No current demand,720
+C4,4,catch_fish,1,town_003,town_003_catch_fish,No current demand,1440
+C4,4,collect_milk,1,town_003,town_003_collect_milk,No current demand,713
+C4,4,forge_tools,1,town_003,town_003_forge_tools,Input iron,712
+C4,4,grow_hemp,1,town_003,town_003_grow_hemp,No current demand,1440
+C4,4,harvest_salt,1,town_003,town_003_harvest_salt,No current demand,1394
+C4,4,press_oil,1,town_003,town_003_press_oil,Input olives,1440
+C4,4,blend_perfume,1,town_004,town_004_blend_perfume,Input olive_oil,1440
+C4,4,grow_olives,1,town_004,town_004_grow_olives,No current demand,1384
+C4,4,make_cheese,1,town_004,town_004_make_cheese,Input milk,1438
+C4,4,shear_sheep,1,town_004,town_004_shear_sheep,No current demand,1440
+C4,4,throw_pottery,1,town_004,town_004_throw_pottery,Input clay,719
+C4,4,bake_bread,1,town_005,town_005_bake_bread,No current demand,1352
+C4,4,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,579
+C4,4,make_fish_soap,1,town_005,town_005_make_fish_soap,Input fish,720
+C4,4,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,720
+C4,4,smelt_iron,1,town_005,town_005_smelt_iron,Input iron_ore,710
+C4,4,tan_hides,1,town_005,town_005_tan_hides,Input hides,1344
+C4,4,grow_dyes,1,town_006,town_006_grow_dyes,No current demand,1440
+C4,4,make_furniture,1,town_006,town_006_make_furniture,No current demand,720
+C4,4,make_wine,1,town_006,town_006_make_wine,Input grapes,720
+C4,4,mine_silver,1,town_006,town_006_mine_silver,No current demand,720
+C4,4,weave_hemp,1,town_006,town_006_weave_hemp,Input hemp,1440
+C4,4,mine_iron_ore,1,town_007,town_007_mine_iron_ore,No current demand,1429
+C4,4,twist_rope,1,town_008,town_008_twist_rope,Input hemp,720
+C4,4,dig_clay,5,town_006,town_006_dig_clay,No current demand,712
+C4,4,raise_cattle,16,town_003,town_003_raise_cattle,No current demand,1151
+C4,5,collect_milk,1,town_001,town_001_collect_milk,No current demand,157
+C4,5,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,709
+C4,5,mine_silver,1,town_001,town_001_mine_silver,No current demand,1440
+C4,5,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,1440
+C4,5,smelt_iron,1,town_001,town_001_smelt_iron,Input iron_ore,1429
+C4,5,tap_resin,1,town_001,town_001_tap_resin,No current demand,1440
+C4,5,brew_beer,1,town_002,town_002_brew_beer,No current demand,1440
+C4,5,make_cheese,1,town_002,town_002_make_cheese,Input milk,1438
+C4,5,press_oil,1,town_002,town_002_press_oil,Input olives,720
+C4,5,tan_hides,1,town_002,town_002_tan_hides,Input hides,1440
+C4,5,grow_dyes,1,town_003,town_003_grow_dyes,No current demand,1440
+C4,5,make_fish_soap,1,town_003,town_003_make_fish_soap,Input fish,1440
+C4,5,reel_silk,1,town_003,town_003_reel_silk,No current demand,720
+C4,5,weave_hemp,1,town_003,town_003_weave_hemp,Input hemp,720
+C4,5,grow_hemp,1,town_004,town_004_grow_hemp,No current demand,720
+C4,5,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C4,5,mill_flour,1,town_004,town_004_mill_flour,No current demand,720
+C4,5,blend_perfume,1,town_005,town_005_blend_perfume,Input olive_oil,720
+C4,5,catch_fish,1,town_005,town_005_catch_fish,No current demand,720
+C4,5,forge_tools,1,town_005,town_005_forge_tools,Input iron,1427
+C4,5,harvest_grain,1,town_005,town_005_harvest_grain,No current demand,1435
+C4,5,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,1790
+C4,5,harvest_salt,1,town_005,town_005_harvest_salt,No current demand,1434
+C4,5,make_furniture,1,town_005,town_005_make_furniture,No current demand,720
+C4,5,set_jewelry,1,town_005,town_005_set_jewelry,Input silver,1440
+C4,5,twist_rope,1,town_005,town_005_twist_rope,Input hemp,1440
+C4,5,grow_olives,1,town_006,town_006_grow_olives,No current demand,983
+C4,5,throw_pottery,1,town_006,town_006_throw_pottery,Input clay,1432
+C4,5,dig_clay,1,town_007,town_007_dig_clay,No current demand,1423
+C4,5,dye_fine_garments,1,town_008,town_008_dye_fine_garments,Input cloth,1440
+C4,5,grow_grapes,1,town_008,town_008_grow_grapes,No current demand,720
+C4,5,mine_iron_ore,1,town_008,town_008_mine_iron_ore,No current demand,1430
+C4,5,bake_bread,1,town_009,town_009_bake_bread,No current demand,694
+C4,5,grow_spices,1,town_009,town_009_grow_spices,No current demand,720
+C4,5,make_shoes,1,town_009,town_009_make_shoes,Input leather,720
+C4,5,saw_planks,1,town_009,town_009_saw_planks,No current demand,633
+C4,5,raise_cattle,11,town_001,town_001_raise_cattle,No current demand,1415
+C4,6,fire_bricks,1,town_001,town_001_fire_bricks,Input clay,1433
+C4,6,grow_grapes,1,town_001,town_001_grow_grapes,No current demand,576
+C4,6,harvest_grain,1,town_001,town_001_harvest_grain,No current demand,1288
+C4,6,saw_planks,1,town_001,town_001_saw_planks,No current demand,681
+C4,6,shear_sheep,1,town_001,town_001_shear_sheep,No current demand,720
+C4,6,throw_pottery,1,town_001,town_001_throw_pottery,Input clay,1378
+C4,6,catch_fish,1,town_002,town_002_catch_fish,No current demand,1438
+C4,6,collect_milk,1,town_002,town_002_collect_milk,No current demand,720
+C4,6,mill_flour,1,town_003,town_003_mill_flour,No current demand,678
+C4,6,mine_silver,1,town_003,town_003_mine_silver,No current demand,720
+C4,6,bake_bread,1,town_004,town_004_bake_bread,No current demand,2077
+C4,6,make_furniture,1,town_004,town_004_make_furniture,No current demand,1440
+C4,6,make_wine,1,town_004,town_004_make_wine,Input grapes,720
+C4,6,press_oil,1,town_004,town_004_press_oil,Input olives,1440
+C4,6,twist_rope,1,town_004,town_004_twist_rope,Input hemp,1440
+C4,6,weave_hemp,1,town_004,town_004_weave_hemp,Input hemp,2158
+C4,6,harvest_logs,1,town_005,town_005_harvest_logs,No current demand,1440
+C4,6,reel_silk,1,town_005,town_005_reel_silk,No current demand,720
+C4,6,tap_resin,1,town_006,town_006_tap_resin,No current demand,1438
+C4,6,blend_perfume,1,town_007,town_007_blend_perfume,Input olive_oil,720
+C4,6,make_fish_soap,1,town_007,town_007_make_fish_soap,Input fish,1440
+C4,6,tan_hides,1,town_007,town_007_tan_hides,Input hides,720
+C4,6,dye_fine_garments,1,town_008,town_008_dye_fine_garments,Input cloth,720
+C4,6,make_shoes,1,town_008,town_008_make_shoes,Input leather,1440
+C4,6,smelt_iron,1,town_008,town_008_smelt_iron,Input iron_ore,710
+C4,6,forge_tools,1,town_009,town_009_forge_tools,Input iron,1429
+C4,6,grow_dyes,1,town_009,town_009_grow_dyes,No current demand,720
+C4,6,grow_spices,1,town_009,town_009_grow_spices,No current demand,1438
+C4,6,make_cheese,1,town_009,town_009_make_cheese,Input milk,720
+C4,6,set_jewelry,1,town_009,town_009_set_jewelry,Input silver,1440
+C4,6,brew_beer,1,town_010,town_010_brew_beer,No current demand,720
+C4,6,dig_clay,1,town_010,town_010_dig_clay,No current demand,1380
+C4,6,grow_hemp,1,town_011,town_011_grow_hemp,No current demand,720
+C4,6,harvest_salt,5,town_002,town_002_harvest_salt,No current demand,716
+C4,6,raise_cattle,8,town_009,town_009_raise_cattle,No current demand,269
+C4,6,mine_iron_ore,10,town_009,town_009_mine_iron_ore,No current demand,708
+C4,6,grow_olives,13,town_007,town_007_grow_olives,No current demand,647

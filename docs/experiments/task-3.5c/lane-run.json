@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "income": 1600,
+  "binaries": [
+    "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+    "3B9A61E95F81B4BECC45DB37948A5F476FA7A871D737793118C0C7955A89A56F"
+  ],
+  "content": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+  "generation": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+  "Cases": [
+    {
+      "Seed": 7,
+      "Ship": "merchant_002",
+      "Source": "town_002",
+      "Target": "town_004",
+      "Good": "clay",
+      "Next": "town_005"
+    },
+    {
+      "Seed": 42,
+      "Ship": "merchant_003",
+      "Source": "town_006",
+      "Target": "town_002",
+      "Good": "iron_ore",
+      "Next": "town_004"
+    }
+  ],
+  "start": 0,
+  "days": 90,
+  "charter": "merchant_company",
+  "model": "C",
+  "horizon": 10,
+  "cost": {
+    "seconds": 34.4715379,
+    "cpu": 44.71875,
+    "PeakWorkingSet64": 152854528
+  },
+  "panel_sha256": {
+    "C0": "c2ad10694e5dad0f0095c61b108c007ffdf2ba16cef0f065ea644f80d7d04ad8",
+    "C1": "c5ca785fc17f905b1a3c9a6eae8a581378d3530bc9ab1e1267e3656bee481b47",
+    "C2": "8cb5cfd6c255d61984a92ca2d0462e658f85a6586f6357c9483933df24a9e688",
+    "C3": "9207a9fca4a74c796aefe88d07543e1ca353cf449e992e879641a24677d759f9",
+    "C4": "3ed76b34b23e0639112286c1654d69b12196a7fd9f96d6419aef02ba47aa7eaa"
+  },
+  "source_sha256": {
+    "lanes": "9a645461b01f71a19a9fb948ae72b62eb35f2ec4bda570deaaf3ad260e4c8b49",
+    "cost": "0d6bd6c46e72f1d0681c2d585262ecc81d5c857f0e751c8b6fe690ee0ec972e3",
+    "tailor": "5ec06be0da2088f9686e1cd4f7692e63ef3150d8ba1de2714de42a4537394153",
+    "7-ordinary": "f5c0133b3df013a7031eef7a5aeaf186062ba310d53b341de7d834b33341bdef",
+    "7-redirect": "d93adc4c14e4fa3fe4736bbd92ff206421b8aa86e791e9db65ffabc3aac4599e",
+    "7-fleet": "b37a72016dd2c8f778e6090d037d499c9f38b3a8bb4f0c7146b530fb32db09b6",
+    "7-split": "7322a39cba9804e771f017c7ab1535ed726faa53df2c72f45b70f0340814857f",
+    "7-merchant": "d0a078b04cb859513d75e4c337adb32c036fe79ac197c74b4c5c763ee030e66c",
+    "42-ordinary": "15b4e988e6f847942b58cc370e31478d2b057a4d6a8cc8c69a1f8b2e25e6bb31",
+    "42-redirect": "fb6f22b74a119cb2618fd5d77349239a4c507bbdcb9573f1ad200953dbd6350f",
+    "42-fleet": "bbbd5e555b6ffa4322b26b8656b605be4cb2fe074f4d28aa103db3ba4469b4de",
+    "42-split": "1f50d7bb8d33755cf113ebaabe1f7a422a503ff66fbbf68c118e0008510997f9",
+    "42-merchant": "10c647549157d8389dbe3055e2a5b04b13d6bb157c697380138cdf661aa18473",
+    "42-fish": "645fb7f035ef5eabb4fd200c1e51d84942ca4bf546234d0112b11015da3bd01d",
+    "42-industrial": "c50c3931c16de92c9ea11980ee1f766e68969ebfdd87f3e641494aa6af47ba29"
+  },
+  "sha256": {
+    "lane-cases.json.gz": "6d85dacb0e2215d1cf41e4d42ecfab18389461140a2b7625c8e6d70461163c25",
+    "freight.csv": "bb95ad1c28401b3f51860a66692ef9e243ab0ec278844aeb5fedcae090211bcb",
+    "sites.csv": "513a68bbcd3409915877bf4830e8bab2b1f86889a3f86cc7ce7cd85bdb2dcbed",
+    "depth.csv": "af319e50745e17786546d6e4aaf88fbd06d32f87801cf19d373d20b70d6c76fe",
+    "lane-panel42.csv": "ecfd281d35bd120b37194a6e3ed33ea6969feed9732c476236914fc1395be37a"
+  }
+}

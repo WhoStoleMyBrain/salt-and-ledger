@@ -1,0 +1,7 @@
+model,site,first_paid,first_shipment,clay_received,logs_received,clay_used,logs_used,produced,retail,paid,floor,available_elsewhere,limit_days
+A,town_004,49,49,60000,0,23842,6945,18518,18518,672244,15272676,711,"{""Input clay"": 711, ""Staff or rate"": 9}"
+A,town_005,9,9,430000,40000,430000,125243,333980,333980,8748355,14267812,672,"{""Input clay"": 672, ""None"": 15, ""Staff or rate"": 33}"
+B,town_004,49,49,240000,100000,94476,27518,73379,73379,2525707,15071573,696,"{""Fractional work"": 1, ""Input clay"": 695, ""Staff or rate"": 24}"
+B,town_005,9,9,3290000,960000,3279552,955210,2547224,800835,18240795,13820460,287,"{""Input clay"": 287, ""None"": 107, ""Staff or rate"": 326}"
+C,town_004,10,10,220000,0,75602,22020,58720,58720,2107571,15552459,283,"{""Input clay"": 283, ""Input logs"": 433, ""None"": 4}"
+C,town_005,,,0,0,0,0,0,0,0,11520000,720,"{""Input clay"": 720}"

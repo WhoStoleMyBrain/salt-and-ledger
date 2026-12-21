@@ -1,0 +1,55 @@
+{
+  "edit1.xml": {
+    "sha256": "fa3ddfef8421c0cc1a84a70db6f4d56bfcda8a2997eb4d9e894f6c500eeb232d",
+    "simulation": "e58aba39258a545f3d7b08491d63a414e8b32288f52f74d655e658e375e902fe",
+    "passed": 74,
+    "total": 75,
+    "seconds": 239.533996,
+    "failures": [
+      "ScheduledEconomyAndNpcMovementAreObservedFromStructuredResults"
+    ]
+  },
+  "play1.xml": {
+    "sha256": "7edef15b0840a433486747aaca8028194e45ccaa793e580e127132c66d6aa9f3",
+    "simulation": "a291bb05925cf84c07be0bb50eb8371ecd5e5a5d18d82dc5fd395e08f436f5ed",
+    "passed": 82,
+    "total": 94,
+    "seconds": 1589.0726821,
+    "failures": [
+      "BakeryPurchaseCanOpenPlannerAndReturnWithoutAHiddenFactoryModal",
+      "CargoRequiresManualControlAndActualDockWhileCompanyStockRemainsIndependent",
+      "IndustryManualTradeKeepsPairedArrowsAndExactOrderOnTheSameWarehouse",
+      "ShipAndWarehouseReadOneDemandWithExactPartialQuoteAndNoStalePayout",
+      "EveryCommodityMaximumAndAverageUseFreshAuthoritativeQuotes",
+      "FleetPickerSelectsEveryShipWhenVoyageMarkersOverlap",
+      "MapVoyageRequiresConfirmationAndMovesOnlyDuringWholeDays",
+      "ScheduledEconomyAndNpcMarkersAreVisible",
+      "RealHarborPurchaseFundsPooledMillAndProductionSignalsTrackCommittedBatches",
+      "TownEconomyBindsExactSignalsAndHarborIndustryAndDetailReturnsPreserveContext",
+      "SawmillAndBakeryConsumeTheTownPoolThroughRealFundedDays",
+      "WarehouseBuysBeforeProductionAndRetainsUnsoldOutputWithExactFeedback"
+    ]
+  },
+  "runtime1-1366x768": {
+    "sha256": "16888268b986e74e24b54648d58160050b35301564c676b1116a18d9ca6f3f51",
+    "simulation": "06fee89059b88c20fcdc2ab4d7bcd17b9268bf271837af78b56384275db7d05a",
+    "failures": [
+      {
+        "label": "1366x768-Compact",
+        "passed": 23,
+        "issue": "System.InvalidOperationException: Failed route warns that demand can change"
+      }
+    ]
+  },
+  "runtime2-1366x768": {
+    "sha256": "6b72e62f9ab9a71e9a66ed02222707c76e9edf2b7a8b972a7ec1cbec0360554d",
+    "simulation": "e58aba39258a545f3d7b08491d63a414e8b32288f52f74d655e658e375e902fe",
+    "failures": [
+      {
+        "label": "1366x768-Compact",
+        "passed": 34,
+        "issue": "System.InvalidOperationException: Failed last crate blocks competing substitute"
+      }
+    ]
+  }
+}

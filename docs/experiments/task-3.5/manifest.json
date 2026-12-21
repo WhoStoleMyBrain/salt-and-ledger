@@ -1,0 +1,958 @@
+{
+  "contract": {
+    "Version": 1,
+    "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+    "binaries": [
+      "11CCA2F6EF05D27931686BEBC1709046965B73B7E36091AB7556FB9F11BDB49C",
+      "18BAB4428E2F9E74CF6CA0D2FF4045ABFC3F4A562BF7B04D5BF6FA7F11137624"
+    ],
+    "charter": "merchant_company",
+    "difficulty": 0,
+    "pricing": 0,
+    "days": 720,
+    "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+    "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+    "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+    "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+    "Checkpoints": [
+      7,
+      30,
+      60,
+      90,
+      140,
+      180,
+      360,
+      365,
+      500,
+      540,
+      660,
+      720
+    ]
+  },
+  "key": "B63247EBB449E9AAE72E34CA2496CB7884AC328EC72A3BA483A5A8A2964DE75B",
+  "Command": [
+    "--suite",
+    "all",
+    "--days",
+    "720",
+    "--workers",
+    "6",
+    "--out",
+    "work/35/panel2"
+  ],
+  "SourceDiff": "35AB10C98652DC52E5C764FF80DA37C318ED3AE9746D68FCF9033C1120C54959",
+  "Platform": "Microsoft Windows NT 10.0.26300.0",
+  "Runtime": "10.0.13",
+  "Cases": [
+    {
+      "Seed": -734282136,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": -734282136,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": -734282136,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": -734282136,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": -734282136,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": -734282136,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": -42,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": -42,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": -42,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": -42,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": -42,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": -42,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 42,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 42,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 42,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 42,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 42,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 42,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 99,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 99,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 99,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 99,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 99,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 99,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 1,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 1,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 1,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 1,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 1,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 1,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 2,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 2,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 2,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 2,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 2,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 2,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 3,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 3,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 3,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 3,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 3,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 3,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 4,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 4,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 4,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 4,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 4,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 4,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 5,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 5,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 5,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 5,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 5,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 5,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 6,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 6,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 6,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 6,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 6,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 6,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 7,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 8,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 9,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 10,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 11,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 12,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 13,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 14,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 15,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 16,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 17,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 18,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 19,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 20,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 21,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 22,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 23,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 24,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 25,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 26,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 27,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 28,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 29,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 30,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 31,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 32,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 33,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 34,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 35,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 36,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 37,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 38,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 39,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 40,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 41,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 43,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 44,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 45,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 46,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 47,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 48,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 49,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 50,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 51,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 52,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 53,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 54,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 55,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 56,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 57,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 58,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 59,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 60,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 61,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 62,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 63,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 64,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 65,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 66,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 67,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 68,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 69,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 70,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 71,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 72,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 73,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 74,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 75,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 76,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 77,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 78,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 79,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 80,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 81,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 82,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 83,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 84,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 85,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 86,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 87,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 88,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 89,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 90,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 91,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 92,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 93,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 94,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 95,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 96,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 97,
+      "Profile": "full",
+      "Policy": "neutral"
+    }
+  ],
+  "SDK": "10.0.402",
+  "Units": "10000 per coin, crate or reference satisfaction. Hired and BaseTicks use 1e6 per worker-day or site-day. Wealth uses 1000 per level.",
+  "Pilot": {
+    "pilot-full": {
+      "completed": 2,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 8.4177219,
+      "CpuSeconds": 16.953125,
+      "PeakWorkingSet64": 186404864
+    },
+    "pilot-core": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 4.8710832,
+      "CpuSeconds": 5.5625,
+      "PeakWorkingSet64": 110297088
+    },
+    "secondpilot": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 4,
+      "Seconds": 12.6732185,
+      "CpuSeconds": 12.234375,
+      "PeakWorkingSet64": 118046720
+    }
+  },
+  "FileHashes": {
+    "data/content.json": "08286a659de9f1d2d1ebf23a399fe0406700566a8b428cc0fe0de2ffa3017862",
+    "data/content.schema.json": "87fdc50d6f85fe89fb9ce57804e63dec10beeb81f7449088ca0ff501c23679e4",
+    "data/player-help.json": "69bb0d6c13c0281ef98c703cbc852418152250843e0db5c74e3c92341cd916ef",
+    "data/player-help.schema.json": "e838bf7c82a14416d54a9fa577b7819c7ce002c90bc0b31b521ed7fc85743d78",
+    "data/world-generation.default.json": "97a88de9b634b99eb74d8ff54818fd9e5d4785a1e07819210c4de3d460cd8ccf",
+    "data/world-generation.schema.json": "20e3abfd3f2a0cf2d0503b347c57ec1ea242d5288268763a4462846dc05fedc1",
+    "samples/SaltAndLedger.Demo/AdaptiveCompanyWitness.cs": "ca34816944df565e4b226c9d2764cc403fa09b8d5b1e587d7e526c07b05abc08",
+    "samples/SaltAndLedger.Demo/AdaptiveLogisticsWitness.cs": "af91d5a731c5a0b8b42a2ea64c87920ba5f9f9bee17ba238e9776fb21596eb2b",
+    "samples/SaltAndLedger.Demo/AdaptiveReport.cs": "a9c0446b5c8a5d928b608680b215cbd6de2618bd83aec169bfdb9b2b71f65424",
+    "samples/SaltAndLedger.Demo/EconomicCirculationExperiments.cs": "9d0b3f5f4cca6dbae291e725b309388fb47e50b5a9802408641358b3c2b4945c",
+    "samples/SaltAndLedger.Demo/Economy35.cs": "47502d3a1cbe72af69b8c2193eafe23b498f0c8ade59ec04bff7620ea896d041",
+    "samples/SaltAndLedger.Demo/Economy35Metrics.cs": "37438e794cadef6fa970e053cb5abf743f1eabe1bfecf15135bf62110784f89c",
+    "samples/SaltAndLedger.Demo/Economy35Policy.cs": "3b47a776202c0e921b931858cbcdd38a1037b25e4f8337ad41e926a69f249976",
+    "samples/SaltAndLedger.Demo/ExpandingEconomyExperiments.cs": "cde2dd3904bb8f87bfaab09911a81ad18837923e287b12cd0981857db7fc0a4e",
+    "samples/SaltAndLedger.Demo/ExperimentWarehousePolicies.cs": "8a9d6cde8fbbb83098a8b0ae909791ef600710969489ac1131cbc1e46235669d",
+    "samples/SaltAndLedger.Demo/GrandCommissionWitness.cs": "42c805677cf548e84435eb220b5933d0608c0f6dd16766717c6abec4abeba275",
+    "samples/SaltAndLedger.Demo/Program.cs": "b4485e64f57efd415a459db9a9ee6bb509a04326c5c051a51f426842672847e4",
+    "samples/SaltAndLedger.Demo/WorldGenerationReport.cs": "4afc30201b7d9a3b51b6afd9fe68f89804a4ae42a3c272327a508346f35e2c34",
+    "src/SaltAndLedger.Simulation/Accounting.cs": "16b06f1c7c94c81f9454c05b670a5350c8bccfd5019547caae2dbc4d688e511e",
+    "src/SaltAndLedger.Simulation/AssemblyInfo.cs": "c1015695b4efd2b83f624fa9fbfa17974900c3b357e4732b93548da5a3a04f87",
+    "src/SaltAndLedger.Simulation/AutomationDecision.cs": "66a966e43e6fd56d24a4beda5320418b78e09e499e303bb76710e0dae81d0518",
+    "src/SaltAndLedger.Simulation/BuildingInstance.cs": "7f33a64129f4a9deb7258f18049c380ddf27cc14731d18ef3bd6ae949077ef44",
+    "src/SaltAndLedger.Simulation/CargoItineraryEvaluator.cs": "1c4f0f3bae297324a0aa3db815e779ea62b8bcd31872a5f0950d1a326c260dac",
+    "src/SaltAndLedger.Simulation/CargoItineraryPolicy.cs": "fa07d5bd507de2790fc5828fd9e349f7324b36d2f5803c94a6a9d5fca7ab4418",
+    "src/SaltAndLedger.Simulation/CargoItineraryPresets.cs": "be40c2970235819533c185ec4c9cdac98b4d8e2b41798194e3d4f10367699ab5",
+    "src/SaltAndLedger.Simulation/Challenge.cs": "55b653e133c32909c515149faf556302e341a8354eee3aab91e9f2d1619c7402",
+    "src/SaltAndLedger.Simulation/Circulation.cs": "07835c0b2db90e8fb3322b0f6d3cfb24c221e6db8dd9ec6467f6a2a6e12713ee",
+    "src/SaltAndLedger.Simulation/CommissionHistory.cs": "f758924531d7fedbc3bf856caf1f6d7d41adeffe41e98b91513481a0080e8124",
+    "src/SaltAndLedger.Simulation/CommodityFlowSignals.cs": "811a22dfc6b3689a8904c67f4974f9970082d6c5e003a1c91e5a4322512b2ead",
+    "src/SaltAndLedger.Simulation/CompanyStockpile.cs": "5ab11241f8ea513803c166eb919ca627cb38e7c7668d2db07f5c0c1164b20b79",
+    "src/SaltAndLedger.Simulation/ConstructionBills.cs": "d9815739d17f2e000c89bf801463dcf0d4f5461d36388b1f9957093e7c28636e",
+    "src/SaltAndLedger.Simulation/ContentDefinitions.cs": "de4d7ea20545df56e020861e004a50a7567c41a59506c8f80872925805537e55",
+    "src/SaltAndLedger.Simulation/ContentLoader.cs": "407c067bb6d9198d8dfddd3b461a883885c92c7219b7a49a56aea26f07921a23",
+    "src/SaltAndLedger.Simulation/DailyCatalog.cs": "7d1d82fca5f0c76283c133654ae004c806ebedb6eb86c6e8a5ff48f896759d3c",
+    "src/SaltAndLedger.Simulation/DailyProduction.cs": "6c732fefab4f47d81423afb77c0a3bd7f399d269feddde39877c955d7b4ccaec",
+    "src/SaltAndLedger.Simulation/DailyRetail.cs": "cfc23883cf3ea8c322c5a5ea990cacd999f4abcc0e981c0e03feef4e5c843284",
+    "src/SaltAndLedger.Simulation/EconomicSignals.cs": "ac9ff96bd4ce0c8322cee848d417f11623833372ba3af831ac7c704dddb5fd98",
+    "src/SaltAndLedger.Simulation/EconomicUnits.cs": "560efcf44bdf863182bfe71f59e9c2a9433f0edecf180b76d1a058ac1e9ee720",
+    "src/SaltAndLedger.Simulation/ExpandingAudit.cs": "120b3d36efa76cd6459e92fe76c05b786c57e8cb141b28cbc5474bdd10c8d349",
+    "src/SaltAndLedger.Simulation/ExpandingEconomy.cs": "4013f300ce54b540521b54a82a914aea7e78b49c5f2d98d557565356d6a37b14",
+    "src/SaltAndLedger.Simulation/ExpandingEconomyGeneration.cs": "b84ad5d3a0f73b63785089e4f0a92d8ee60b5bc1f13dd927482e9fb8528c1556",
+    "src/SaltAndLedger.Simulation/ExpandingEconomyScenario.cs": "7a21574bd1c5620c3acb0b0a068b17ccfe245a57f6320a9ebe59c85fea3ee5ca",
+    "src/SaltAndLedger.Simulation/FactoryProduction.cs": "44167bd3eeeec29adc1f8112ea10afb7a9c5b284442abace5f6f0f88a6406a78",
+    "src/SaltAndLedger.Simulation/GenerationEconomics.cs": "cdf6a4cdac42b5b70e19055dece227b9ff838d79662d79366654e3be3ad02ded",
+    "src/SaltAndLedger.Simulation/GrandCommissionDraft.cs": "eb14bf69f3c296b2282b219cde626273e7b4fb9da228e44b8bc025a2782df3e7",
+    "src/SaltAndLedger.Simulation/GrandCommissionProgress.cs": "d38a48853f93fe7b7419199c4445e04c6b43cb9a26f5677c04e5f6286854b49d",
+    "src/SaltAndLedger.Simulation/IndustrialRouteEvaluator.cs": "e47f0bbc7392fd02c2d95c3c489f436b8b06015fe961b7425e6d8b130068c6d9",
+    "src/SaltAndLedger.Simulation/IndustrialRoutePolicy.cs": "8dc8dd06ba519baa2788f29bd275f5ab715ebc891bad80efca93269b911c53ab",
+    "src/SaltAndLedger.Simulation/Industry.cs": "31a4a7d8e3dcace5b2ccd4af097b39ed4a6380c1578fa42a5ef9f893a750e3b6",
+    "src/SaltAndLedger.Simulation/Inventory.cs": "6b13f6caae029244359067500a8a9e26855564fd5b78acdada4c93f1dc2fe36a",
+    "src/SaltAndLedger.Simulation/InventoryChange.cs": "964aa39cb42affddfbc5c16621054d3ac786e7c0732ddf8732e93bd1eaefb90f",
+    "src/SaltAndLedger.Simulation/InventoryPricing.cs": "292ec6671ffaec62c7365930c4806fed198ae51cedbaa155e8ed05f43c9abad1",
+    "src/SaltAndLedger.Simulation/LivingCity.cs": "97cda5fe4bbb57203a05ba776b37ead93d5808dcc49c8387a44919ba4df6e386",
+    "src/SaltAndLedger.Simulation/LivingCityGeneration.cs": "db58351b17aac043d076a064fca6cff19f4e27eba0697ecf44f86e9d2bb07429",
+    "src/SaltAndLedger.Simulation/LivingCityPricing.cs": "6225d38155db1f512c688d789b6a014ebe9df8ed2efa729dead227bf3ee8084c",
+    "src/SaltAndLedger.Simulation/LivingRetail.cs": "6f12a0f1618bb5fe485c20b5b8799771c9d845acd30563ee564f79d356a2612f",
+    "src/SaltAndLedger.Simulation/LoadQuote.cs": "0dfbbafd680c7ebc80c75e08db8c97d103f7b8c1ac4c3d57df4623dd5ce25ab5",
+    "src/SaltAndLedger.Simulation/MaritimeCommands.cs": "443127627c6cb82e1e9fce055d6f8703780388e5c80d6e42f84af4eaccb7353e",
+    "src/SaltAndLedger.Simulation/MaritimeWorldSnapshot.cs": "8131931f16f414b4aa91efb3614065daf1da1a37cfca0fcd79fc639ff644215e",
+    "src/SaltAndLedger.Simulation/MarketPrice.cs": "b40f098597691466f7eddfacf9900b5ec9d95485d554a378dcf15af6df65b4be",
+    "src/SaltAndLedger.Simulation/MarketQuote.cs": "f37fc44de9a88843d05e4ca3dfff362eb8412495b3644edd71c7b2babffe5c8c",
+    "src/SaltAndLedger.Simulation/NpcBusiness.cs": "43e6191e61ae0e12346a80d38d5df6363e13660a69fb6d81e235ade308953f3a",
+    "src/SaltAndLedger.Simulation/NpcCompany.cs": "76a852ea3a0f136c71a42cc3c7a7587b547968c3e2dabfc987d95b9bec21faf4",
+    "src/SaltAndLedger.Simulation/NpcLogistics.cs": "35999d23621e989ba24ddc1fe5d9290c2a51bb1d73784d49fcccbd3788a3494e",
+    "src/SaltAndLedger.Simulation/Opportunities.cs": "e98b239c569f4aa8c515cbfd8d2bf56b0fb892861daeb527169d8efdc14937ae",
+    "src/SaltAndLedger.Simulation/PortConfiguration.cs": "9ac1ba2fef0b88111701e0094f6b3beb8ef0b14948cdd0b4b1d291d3bea0b98b",
+    "src/SaltAndLedger.Simulation/PrivateFacilityConfiguration.cs": "3d0c1e8b22ba9602305f254f5c6c9a2664b4595f18ce7cbc5cebc59e0a184f93",
+    "src/SaltAndLedger.Simulation/PrivateProductionRules.cs": "814e31ec338c2353daf9fc58c45b3079968643cc1a993303e34b944a5449978d",
+    "src/SaltAndLedger.Simulation/Production.cs": "e37e0a9c6f1731c404e4d6f8620572b1be8574bbf2a19de7d5961c519690f807",
+    "src/SaltAndLedger.Simulation/ProductionSpecialization.cs": "2775445d7762481f2b7388619d0180c8d7c324f96db8b5df88c084d5d3a7f091",
+    "src/SaltAndLedger.Simulation/RegionalAdaptiveEconomy.cs": "6f8b4f1ab057bd9a477f3c7e5ebb2f34a381b37fb4de8722112a3e4eaa5fc45b",
+    "src/SaltAndLedger.Simulation/RegionalAdaptiveFreight.cs": "ce1ed78dbdc8be057e5e3aa31247a6443fcf3bfc03b30c51876542c295bf9b9b",
+    "src/SaltAndLedger.Simulation/RegionalAdaptiveIndustry.cs": "16202d153dfc2759b9c2188d2a6e9a4f3fca41ed071f80959969517b03c42647",
+    "src/SaltAndLedger.Simulation/RegionalAdaptiveLogistics.cs": "a01dc01b946dcb1cdee67a3f20571dcc41f18b454367eabbba96f08fbb2d0c16",
+    "src/SaltAndLedger.Simulation/RegionalAdaptiveTrade.cs": "addbf0325b72e0d228e73d35bdeaa8ba3da9e25e3b527d2542e6751547266bec",
+    "src/SaltAndLedger.Simulation/RegionalAutomation.cs": "397acfd61b174befd0c48c01c777e9336e2040f4c43cb559dc94e2195d170575",
+    "src/SaltAndLedger.Simulation/RegionalCirculation.cs": "48d55c3a3d09a0135ed4e4d327a3f682637727fc4d745413555231a4f9dc7b85",
+    "src/SaltAndLedger.Simulation/RegionalCompanies.cs": "badeb3b3dbec71376661387c3489fc427ad546e4334b6a393864e9cbab2e742d",
+    "src/SaltAndLedger.Simulation/RegionalConfiguration.cs": "c466da94ade9e7253031b0a4816aa00ea4d725abcd947b39d0a3c5e70de3f55e",
+    "src/SaltAndLedger.Simulation/RegionalDailyProduction.cs": "f2ad9a6184429f941e64d4b6d34664ee49bb4e4208610a6cb18449996ac77301",
+    "src/SaltAndLedger.Simulation/RegionalDevelopment.cs": "7d3bc98d86c518cc6ace1d3627188eb15148feb621155b8328bd7eb5e747355b",
+    "src/SaltAndLedger.Simulation/RegionalEconomicAnalysis.cs": "d7abb9afe98f8a96a77e3165938c454c235927991ee9bf65c8a2a16733753d2d",
+    "src/SaltAndLedger.Simulation/RegionalEconomicHistory.cs": "34654bf54a017108cce99ea2771889c05313cbaadb76abf65c38f3f385f2a0bc",
+    "src/SaltAndLedger.Simulation/RegionalHouseholds.cs": "a951d074a8d1905950a58d24da63a44be72aae31ed66e1132ebe6e48a1f6648b",
+    "src/SaltAndLedger.Simulation/RegionalItinerary.cs": "a9ff297e7ac7e97092ea363d42e4ca7451a775a52e9599f3ddd0aa16cfa49087",
+    "src/SaltAndLedger.Simulation/RegionalLogisticsExecution.cs": "c7a3f5124caf967631017c9752212d3649ba4013d7b5b3aad54e205e5c2ac6b5",
+    "src/SaltAndLedger.Simulation/RegionalOpportunities.cs": "65b567a4e4ff284d70fabb7bee8c17ceb959c1d4629a1c128644650cb2e5d3b6",
+    "src/SaltAndLedger.Simulation/RegionalProjects.cs": "5ca19d38ec24c30a7f82e7c27634abf493b01cf41b7a8bc68abcc489723e3196",
+    "src/SaltAndLedger.Simulation/RegionalResult.cs": "ccc254a26267328ce32f88d14252de575f2f48da8a2c2682be81c2ebc113b3f1",
+    "src/SaltAndLedger.Simulation/RegionalSaveCapture.cs": "31d379e606758d8ee823ad3d8bb01f9ab8d3d055678412a13416d2ea62f0b997",
+    "src/SaltAndLedger.Simulation/RegionalSaveData.cs": "97af28b16e1bed76a41b84caa13d0e35538e41999a8f82033616a5efe66a7e72",
+    "src/SaltAndLedger.Simulation/RegionalSaveEconomy.cs": "5ae37443383d54ec65fcf239141ebd3b6d8be11f46f3b61b3c68da116830444c",
+    "src/SaltAndLedger.Simulation/RegionalSaveOpportunities.cs": "21c126076866590845e0e9445694b568833fac9e92e7fd56d68d7f37f51edba6",
+    "src/SaltAndLedger.Simulation/RegionalSaveRestore.Circulation.cs": "6c405d7ce3ef79f31bfc161a55ef6ad93848c31b2fe4f64115cc80a8b2b7dfbd",
+    "src/SaltAndLedger.Simulation/RegionalSaveRestore.Commission.cs": "5a2fb8fa1453d771a4c5242ac22316552c9f143e20822efebb8d215d6d53e3b6",
+    "src/SaltAndLedger.Simulation/RegionalSaveRestore.Companies.cs": "4c8d2ede345088ce8d173ec2b9b7f92b08d94967f8c030f4c0880e26263a69bd",
+    "src/SaltAndLedger.Simulation/RegionalSaveRestore.cs": "10779566cf37be9fd074b37e5c92f69530f896e49e4dba7198585bce4ecba8ef",
+    "src/SaltAndLedger.Simulation/RegionalSaveRestore.Daily.cs": "d4f1494ddb7257995b98eafb05f7ee4b21229441f84a32e461b1171a58a01151",
+    "src/SaltAndLedger.Simulation/RegionalSaveRestore.Itinerary.cs": "888c00ce2469573ff13b71f877433a7187da383c3ca2e86580988b7a616bfad7",
+    "src/SaltAndLedger.Simulation/RegionalSaveRestore.Opportunities.cs": "9d9a303da15399f3ce89f416f7519178476a4038e7094dd2feb7229e45ada1e5",
+    "src/SaltAndLedger.Simulation/RegionalWorldSnapshot.cs": "3673646cb90e39dc17b50d74ddbd4425b51aaadbf96d886898b7ba9fceb7eaba",
+    "src/SaltAndLedger.Simulation/RegionalWorldState.cs": "c16297ebe1d301b98a407c8a8da1db80377c4e5ced3277913ce8c156a9adced7",
+    "src/SaltAndLedger.Simulation/RoutePolicyEvaluator.cs": "bec31c0ebb65f4f94d5070f42ecc88e2b31ca4a80c60779dbd58902297f90410",
+    "src/SaltAndLedger.Simulation/RunDiagnosticReport.cs": "a9686160d56edab3546717d4aa2ecdde1015a370d90990cba7af393914d9a769",
+    "src/SaltAndLedger.Simulation/RunIdentity.cs": "64c659358278c1653cd19d31bd4257f42b3c26d4c5c770407f26942655f14b0b",
+    "src/SaltAndLedger.Simulation/RunScenario.cs": "6597443720ac804145ac75c5f15c17877c4d2bee4badc956dbe52459a229e920",
+    "src/SaltAndLedger.Simulation/RuntimeIdentifier.cs": "85134c8982fef4e08838ccadbafd686ea46fad1ee4edb27a772d52afbf378999",
+    "src/SaltAndLedger.Simulation/SeaNavigation.cs": "8c59131f1b7e797cefb835e211894131386e892059d092f9acf8bd63c4f0f089",
+    "src/SaltAndLedger.Simulation/SeededArchipelago.cs": "e963c5742c4893fba0e932705b343246400de2df784a91d8f699cb0a5a54c8a4",
+    "src/SaltAndLedger.Simulation/ShipConfiguration.cs": "858b36faad7e6c2c9a2128f25051213b2930a272a5872a7c4db10f930bc41203",
+    "src/SaltAndLedger.Simulation/ShipMovementKind.cs": "ec0b3a605518226132028e8064c5b3e20ccc890c23ffbfeff1a851ffa3832a1d",
+    "src/SaltAndLedger.Simulation/TradeAttempt.cs": "9e0ae7b09b1f65ae26cfab0c41dc04f4dc5ebf6ee7ff572f2b4d06fc47cc29c6",
+    "src/SaltAndLedger.Simulation/TradeCalculator.cs": "6ed6758ae56e5269f81ee3958d997f5a5a3d352f2f000cc038f51198fcff3379",
+    "src/SaltAndLedger.Simulation/TradeCommand.cs": "bee62b3d48462d37146f985e37f0ae1d6c13fe4c0ccdd7d0351929d20c152d34",
+    "src/SaltAndLedger.Simulation/TradePrice.cs": "399c5f316b382d07a61a6619bdcaaa2bfb413a582a57a94f72781cc33410aafb",
+    "src/SaltAndLedger.Simulation/TradeRoutePolicy.cs": "716aaf5bb4044943400d0df4fd8b71969cf7891bf37dd4525b1f79fc5225433a",
+    "src/SaltAndLedger.Simulation/WarehousePolicy.cs": "91e6a75930d1d8549613ea9818b0c632a62817fc1e49ccc3600efcb81f1040e1",
+    "src/SaltAndLedger.Simulation/WorldGenerationConfiguration.cs": "220fc9342d029e8c3f10592ecdf5e36a0f9fea8ddc7825d7e6532c75d495d5f7",
+    "src/SaltAndLedger.Simulation/WorldGenerationQuality.cs": "e3289aede593cb79bdfb2d03d95e08199cfdbcef0b7d8745da8fb92f30bfef11",
+    "src/SaltAndLedger.Simulation/WorldIds.cs": "56b98bf5f28a00972a090511a410355d23cb90c41f2c09526ed6a5917e9aeffa",
+    "src/SaltAndLedger.Simulation/WorldSaveCodec.cs": "f1da41242f1012a2af0afc4fe2d63f6027c2d66ca5aa8f4bc95b3e64aab80d7b"
+  },
+  "Performance": {
+    "completed": 150,
+    "failures": 0,
+    "degree": 6,
+    "Seconds": 1039.3822237,
+    "CpuSeconds": 2309.125,
+    "PeakWorkingSet64": 481873920
+  },
+  "MetricsSHA256": "0cfa605b485eed1daef5561f21d555e44085ae7286ba8aa59a8c418d1db0df0b"
+}

@@ -1,0 +1,2552 @@
+[
+  {
+    "model": "A",
+    "site": "town_004",
+    "day": 68,
+    "bill": {
+      "Owner": "player",
+      "Port": "town_004",
+      "Kit": "kit_light",
+      "Cash": 1100000,
+      "Lines": [
+        {
+          "Good": "planks",
+          "Owned": 0,
+          "Bought": 40000,
+          "Missing": 0,
+          "Cost": 1620000
+        },
+        {
+          "Good": "tools",
+          "Owned": 0,
+          "Bought": 10000,
+          "Missing": 0,
+          "Cost": 920066
+        }
+      ]
+    },
+    "payment": 3640066,
+    "completed": true,
+    "industry": {
+      "Owner": "player",
+      "Id": "freight_camp",
+      "Building": "lumber_camp",
+      "Port": "town_004",
+      "Built": 68,
+      "PreCash": 18804029,
+      "Payment": 3640066,
+      "FirstWork": 69,
+      "FirstPoolSale": -1,
+      "FirstCashRecovery": -1,
+      "Wages": 15163962,
+      "Output": 360000
+    },
+    "checkpoints": [
+      {
+        "Day": 7,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 30,
+        "cash": 18284388,
+        "value": 23284388
+      },
+      {
+        "Day": 60,
+        "cash": 16412764,
+        "value": 23762764
+      },
+      {
+        "Day": 90,
+        "cash": 14211295,
+        "value": 26720295
+      },
+      {
+        "Day": 140,
+        "cash": 12100992,
+        "value": 25950992
+      },
+      {
+        "Day": 180,
+        "cash": 10577864,
+        "value": 24427864
+      },
+      {
+        "Day": 360,
+        "cash": 3881859,
+        "value": 17731859
+      },
+      {
+        "Day": 365,
+        "cash": 3687770,
+        "value": 17537770
+      },
+      {
+        "Day": 500,
+        "cash": 1,
+        "value": 13850001
+      },
+      {
+        "Day": 540,
+        "cash": 1,
+        "value": 13850001
+      },
+      {
+        "Day": 660,
+        "cash": 1,
+        "value": 13850001
+      },
+      {
+        "Day": 720,
+        "cash": 1,
+        "value": 13850001
+      }
+    ],
+    "traded": {
+      "iron_ore": {
+        "Buy": 50000,
+        "Sell": 50000
+      },
+      "iron": {
+        "Buy": 20000,
+        "Sell": 20000
+      },
+      "tools": {
+        "Buy": 10000,
+        "Sell": 10000
+      },
+      "planks": {
+        "Buy": 40000,
+        "Sell": 40000
+      }
+    },
+    "processing": [
+      {
+        "day": 18,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 50000,
+            "After": 48061,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 170000,
+            "After": 168984,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 0,
+            "After": 1476,
+            "Delta": 1476
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 19,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 48061,
+            "After": 46123,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 168984,
+            "After": 167969,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 1476,
+            "After": 2953,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 20,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 46123,
+            "After": 44184,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 167969,
+            "After": 166953,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 2953,
+            "After": 4430,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 21,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 44184,
+            "After": 42246,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 166953,
+            "After": 165938,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 4430,
+            "After": 5907,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 22,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 42246,
+            "After": 40307,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 165938,
+            "After": 164923,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 5907,
+            "After": 7384,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 23,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 40307,
+            "After": 38369,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 164923,
+            "After": 163907,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 7384,
+            "After": 8861,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 24,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 38369,
+            "After": 36430,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 163907,
+            "After": 162892,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 8861,
+            "After": 10338,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 25,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 36430,
+            "After": 34492,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 162892,
+            "After": 161876,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 10338,
+            "After": 11815,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 26,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 34492,
+            "After": 32553,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 161876,
+            "After": 160861,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 11815,
+            "After": 13292,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 27,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 32553,
+            "After": 30615,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 160861,
+            "After": 159846,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 13292,
+            "After": 14769,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 28,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 30615,
+            "After": 28676,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 159846,
+            "After": 158830,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 14769,
+            "After": 16246,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 29,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 28676,
+            "After": 26738,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 158830,
+            "After": 157815,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 16246,
+            "After": 17723,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 30,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 26738,
+            "After": 24800,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 217815,
+            "After": 216800,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 17723,
+            "After": 19199,
+            "Delta": 1476
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 31,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 24800,
+            "After": 22861,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 216800,
+            "After": 215784,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 19199,
+            "After": 20676,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 32,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 22861,
+            "After": 20923,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 215784,
+            "After": 214769,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 676,
+            "After": 2153,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 33,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 20923,
+            "After": 18984,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 214769,
+            "After": 213753,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 2153,
+            "After": 3630,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 34,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 18984,
+            "After": 17046,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 213753,
+            "After": 212738,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 3630,
+            "After": 5107,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 35,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 17046,
+            "After": 15107,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 212738,
+            "After": 211723,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 5107,
+            "After": 6584,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 36,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 15107,
+            "After": 13169,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 211723,
+            "After": 210707,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 6584,
+            "After": 8061,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 37,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 13169,
+            "After": 11760,
+            "Delta": -1409
+          },
+          {
+            "GoodId": "logs",
+            "Before": 210707,
+            "After": 209969,
+            "Delta": -738
+          },
+          {
+            "GoodId": "iron",
+            "Before": 8061,
+            "After": 9134,
+            "Delta": 1073
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 38,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 11760,
+            "After": 11368,
+            "Delta": -392
+          },
+          {
+            "GoodId": "logs",
+            "Before": 209969,
+            "After": 209764,
+            "Delta": -205
+          },
+          {
+            "GoodId": "iron",
+            "Before": 9134,
+            "After": 9433,
+            "Delta": 299
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 39,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 11368,
+            "After": 10968,
+            "Delta": -400
+          },
+          {
+            "GoodId": "logs",
+            "Before": 209764,
+            "After": 209555,
+            "Delta": -209
+          },
+          {
+            "GoodId": "iron",
+            "Before": 9433,
+            "After": 9737,
+            "Delta": 304
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 40,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 10968,
+            "After": 9775,
+            "Delta": -1193
+          },
+          {
+            "GoodId": "logs",
+            "Before": 209555,
+            "After": 208930,
+            "Delta": -625
+          },
+          {
+            "GoodId": "iron",
+            "Before": 9737,
+            "After": 10646,
+            "Delta": 909
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 41,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 9775,
+            "After": 9353,
+            "Delta": -422
+          },
+          {
+            "GoodId": "logs",
+            "Before": 208930,
+            "After": 208708,
+            "Delta": -222
+          },
+          {
+            "GoodId": "iron",
+            "Before": 10646,
+            "After": 10968,
+            "Delta": 322
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 41,
+        "PortId": "town_004",
+        "RecipeId": "forge_tools",
+        "Changes": [
+          {
+            "GoodId": "iron",
+            "Before": 20000,
+            "After": 13900,
+            "Delta": -6100
+          },
+          {
+            "GoodId": "tools",
+            "Before": 0,
+            "After": 5500,
+            "Delta": 5500
+          }
+        ],
+        "Limit": "None"
+      },
+      {
+        "day": 42,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 9353,
+            "After": 8926,
+            "Delta": -427
+          },
+          {
+            "GoodId": "logs",
+            "Before": 208708,
+            "After": 208485,
+            "Delta": -223
+          },
+          {
+            "GoodId": "iron",
+            "Before": 10968,
+            "After": 11294,
+            "Delta": 326
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 42,
+        "PortId": "town_004",
+        "RecipeId": "forge_tools",
+        "Changes": [
+          {
+            "GoodId": "iron",
+            "Before": 13900,
+            "After": 7800,
+            "Delta": -6100
+          },
+          {
+            "GoodId": "tools",
+            "Before": 5500,
+            "After": 11000,
+            "Delta": 5500
+          }
+        ],
+        "Limit": "None"
+      },
+      {
+        "day": 43,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 8926,
+            "After": 8462,
+            "Delta": -464
+          },
+          {
+            "GoodId": "logs",
+            "Before": 208485,
+            "After": 208242,
+            "Delta": -243
+          },
+          {
+            "GoodId": "iron",
+            "Before": 11294,
+            "After": 11647,
+            "Delta": 353
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 43,
+        "PortId": "town_004",
+        "RecipeId": "forge_tools",
+        "Changes": [
+          {
+            "GoodId": "iron",
+            "Before": 7800,
+            "After": 1700,
+            "Delta": -6100
+          },
+          {
+            "GoodId": "tools",
+            "Before": 1000,
+            "After": 6500,
+            "Delta": 5500
+          }
+        ],
+        "Limit": "None"
+      },
+      {
+        "day": 44,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 8462,
+            "After": 7269,
+            "Delta": -1193
+          },
+          {
+            "GoodId": "logs",
+            "Before": 208242,
+            "After": 207617,
+            "Delta": -625
+          },
+          {
+            "GoodId": "iron",
+            "Before": 11647,
+            "After": 12556,
+            "Delta": 909
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 44,
+        "PortId": "town_004",
+        "RecipeId": "forge_tools",
+        "Changes": [
+          {
+            "GoodId": "iron",
+            "Before": 1700,
+            "After": 0,
+            "Delta": -1700
+          },
+          {
+            "GoodId": "tools",
+            "Before": 6500,
+            "After": 8032,
+            "Delta": 1532
+          }
+        ],
+        "Limit": "Input iron"
+      },
+      {
+        "day": 45,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 7269,
+            "After": 6785,
+            "Delta": -484
+          },
+          {
+            "GoodId": "logs",
+            "Before": 207617,
+            "After": 207363,
+            "Delta": -254
+          },
+          {
+            "GoodId": "iron",
+            "Before": 12556,
+            "After": 12925,
+            "Delta": 369
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 46,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 6785,
+            "After": 6314,
+            "Delta": -471
+          },
+          {
+            "GoodId": "logs",
+            "Before": 207363,
+            "After": 207116,
+            "Delta": -247
+          },
+          {
+            "GoodId": "iron",
+            "Before": 12925,
+            "After": 13284,
+            "Delta": 359
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 47,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 6314,
+            "After": 5820,
+            "Delta": -494
+          },
+          {
+            "GoodId": "logs",
+            "Before": 207116,
+            "After": 206858,
+            "Delta": -258
+          },
+          {
+            "GoodId": "iron",
+            "Before": 13284,
+            "After": 13660,
+            "Delta": 376
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 48,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 5820,
+            "After": 4627,
+            "Delta": -1193
+          },
+          {
+            "GoodId": "logs",
+            "Before": 206858,
+            "After": 206233,
+            "Delta": -625
+          },
+          {
+            "GoodId": "iron",
+            "Before": 13660,
+            "After": 14569,
+            "Delta": 909
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 49,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 4627,
+            "After": 4113,
+            "Delta": -514
+          },
+          {
+            "GoodId": "logs",
+            "Before": 206233,
+            "After": 205963,
+            "Delta": -270
+          },
+          {
+            "GoodId": "iron",
+            "Before": 14569,
+            "After": 14961,
+            "Delta": 392
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 50,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 4113,
+            "After": 3568,
+            "Delta": -545
+          },
+          {
+            "GoodId": "logs",
+            "Before": 205963,
+            "After": 205678,
+            "Delta": -285
+          },
+          {
+            "GoodId": "iron",
+            "Before": 14961,
+            "After": 15376,
+            "Delta": 415
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 51,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 3568,
+            "After": 3021,
+            "Delta": -547
+          },
+          {
+            "GoodId": "logs",
+            "Before": 205678,
+            "After": 205392,
+            "Delta": -286
+          },
+          {
+            "GoodId": "iron",
+            "Before": 15376,
+            "After": 15793,
+            "Delta": 417
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 52,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 3021,
+            "After": 1828,
+            "Delta": -1193
+          },
+          {
+            "GoodId": "logs",
+            "Before": 205392,
+            "After": 204767,
+            "Delta": -625
+          },
+          {
+            "GoodId": "iron",
+            "Before": 15793,
+            "After": 16702,
+            "Delta": 909
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 53,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 1828,
+            "After": 1243,
+            "Delta": -585
+          },
+          {
+            "GoodId": "logs",
+            "Before": 204767,
+            "After": 204461,
+            "Delta": -306
+          },
+          {
+            "GoodId": "iron",
+            "Before": 16702,
+            "After": 17147,
+            "Delta": 445
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 54,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 1243,
+            "After": 0,
+            "Delta": -1243
+          },
+          {
+            "GoodId": "logs",
+            "Before": 204461,
+            "After": 203809,
+            "Delta": -652
+          },
+          {
+            "GoodId": "iron",
+            "Before": 17147,
+            "After": 18095,
+            "Delta": 948
+          }
+        ],
+        "Limit": "Input iron_ore"
+      }
+    ]
+  },
+  {
+    "model": "B",
+    "site": "town_008",
+    "day": 46,
+    "bill": {
+      "Owner": "player",
+      "Port": "town_008",
+      "Kit": "kit_light",
+      "Cash": 1100000,
+      "Lines": [
+        {
+          "Good": "planks",
+          "Owned": 0,
+          "Bought": 40000,
+          "Missing": 0,
+          "Cost": 1660000
+        },
+        {
+          "Good": "tools",
+          "Owned": 0,
+          "Bought": 10000,
+          "Missing": 0,
+          "Cost": 966085
+        }
+      ]
+    },
+    "payment": 3726085,
+    "completed": true,
+    "industry": {
+      "Owner": "player",
+      "Id": "freight_camp",
+      "Building": "lumber_camp",
+      "Port": "town_008",
+      "Built": 46,
+      "PreCash": 18663072,
+      "Payment": 3726085,
+      "FirstWork": 47,
+      "FirstPoolSale": -1,
+      "FirstCashRecovery": -1,
+      "Wages": 14936987,
+      "Output": 360000
+    },
+    "checkpoints": [
+      {
+        "Day": 7,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 30,
+        "cash": 18284388,
+        "value": 23284388
+      },
+      {
+        "Day": 60,
+        "cash": 14320840,
+        "value": 24062340
+      },
+      {
+        "Day": 90,
+        "cash": 11947399,
+        "value": 25797399
+      },
+      {
+        "Day": 140,
+        "cash": 9824351,
+        "value": 23674351
+      },
+      {
+        "Day": 180,
+        "cash": 7841999,
+        "value": 21691999
+      },
+      {
+        "Day": 360,
+        "cash": 1,
+        "value": 13850001
+      },
+      {
+        "Day": 365,
+        "cash": 1,
+        "value": 13850001
+      },
+      {
+        "Day": 500,
+        "cash": 1,
+        "value": 13850001
+      },
+      {
+        "Day": 540,
+        "cash": 1,
+        "value": 13850001
+      },
+      {
+        "Day": 660,
+        "cash": 0,
+        "value": 13850000
+      },
+      {
+        "Day": 720,
+        "cash": 0,
+        "value": 13850000
+      }
+    ],
+    "traded": {
+      "iron_ore": {
+        "Buy": 50000,
+        "Sell": 50000
+      },
+      "iron": {
+        "Buy": 20000,
+        "Sell": 20000
+      },
+      "tools": {
+        "Buy": 10000,
+        "Sell": 10000
+      },
+      "planks": {
+        "Buy": 0,
+        "Sell": 0
+      }
+    },
+    "processing": [
+      {
+        "day": 18,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 50000,
+            "After": 48061,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 170000,
+            "After": 168984,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 0,
+            "After": 1476,
+            "Delta": 1476
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 19,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 48061,
+            "After": 46123,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 168984,
+            "After": 167969,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 1476,
+            "After": 2953,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 20,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 46123,
+            "After": 44184,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 167969,
+            "After": 166953,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 2953,
+            "After": 4430,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 21,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 44184,
+            "After": 42246,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 166953,
+            "After": 165938,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 4430,
+            "After": 5907,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 22,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 42246,
+            "After": 40307,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 165938,
+            "After": 164923,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 5907,
+            "After": 7384,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 23,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 40307,
+            "After": 38369,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 164923,
+            "After": 163907,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 7384,
+            "After": 8861,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 24,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 38369,
+            "After": 36430,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 163907,
+            "After": 162892,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 8861,
+            "After": 10338,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 25,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 36430,
+            "After": 34492,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 162892,
+            "After": 161876,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 10338,
+            "After": 11815,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 26,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 34492,
+            "After": 32553,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 161876,
+            "After": 160861,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 11815,
+            "After": 13292,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 27,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 32553,
+            "After": 30615,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 160861,
+            "After": 159846,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 13292,
+            "After": 14769,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 28,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 30615,
+            "After": 28676,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 159846,
+            "After": 158830,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 14769,
+            "After": 16246,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 29,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 28676,
+            "After": 26738,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 158830,
+            "After": 157815,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 16246,
+            "After": 17723,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 30,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 26738,
+            "After": 24800,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 217815,
+            "After": 216800,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 17723,
+            "After": 19199,
+            "Delta": 1476
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 31,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 24800,
+            "After": 22861,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 216800,
+            "After": 215784,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 19199,
+            "After": 20676,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 32,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 22861,
+            "After": 20923,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 215784,
+            "After": 214769,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 676,
+            "After": 2153,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 33,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 20923,
+            "After": 18984,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 214769,
+            "After": 213753,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 2153,
+            "After": 3630,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 34,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 18984,
+            "After": 17046,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 213753,
+            "After": 212738,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 3630,
+            "After": 5107,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 35,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 17046,
+            "After": 15107,
+            "Delta": -1939
+          },
+          {
+            "GoodId": "logs",
+            "Before": 212738,
+            "After": 211723,
+            "Delta": -1015
+          },
+          {
+            "GoodId": "iron",
+            "Before": 5107,
+            "After": 6584,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 36,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 15107,
+            "After": 13169,
+            "Delta": -1938
+          },
+          {
+            "GoodId": "logs",
+            "Before": 211723,
+            "After": 210707,
+            "Delta": -1016
+          },
+          {
+            "GoodId": "iron",
+            "Before": 6584,
+            "After": 8061,
+            "Delta": 1477
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 37,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 13169,
+            "After": 11760,
+            "Delta": -1409
+          },
+          {
+            "GoodId": "logs",
+            "Before": 210707,
+            "After": 209969,
+            "Delta": -738
+          },
+          {
+            "GoodId": "iron",
+            "Before": 8061,
+            "After": 9134,
+            "Delta": 1073
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 38,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 11760,
+            "After": 11368,
+            "Delta": -392
+          },
+          {
+            "GoodId": "logs",
+            "Before": 209969,
+            "After": 209764,
+            "Delta": -205
+          },
+          {
+            "GoodId": "iron",
+            "Before": 9134,
+            "After": 9433,
+            "Delta": 299
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 39,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 11368,
+            "After": 10968,
+            "Delta": -400
+          },
+          {
+            "GoodId": "logs",
+            "Before": 209764,
+            "After": 209555,
+            "Delta": -209
+          },
+          {
+            "GoodId": "iron",
+            "Before": 9433,
+            "After": 9737,
+            "Delta": 304
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 40,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 10968,
+            "After": 9775,
+            "Delta": -1193
+          },
+          {
+            "GoodId": "logs",
+            "Before": 209555,
+            "After": 208930,
+            "Delta": -625
+          },
+          {
+            "GoodId": "iron",
+            "Before": 9737,
+            "After": 10646,
+            "Delta": 909
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 41,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 9775,
+            "After": 9353,
+            "Delta": -422
+          },
+          {
+            "GoodId": "logs",
+            "Before": 208930,
+            "After": 208708,
+            "Delta": -222
+          },
+          {
+            "GoodId": "iron",
+            "Before": 10646,
+            "After": 10968,
+            "Delta": 322
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 41,
+        "PortId": "town_004",
+        "RecipeId": "forge_tools",
+        "Changes": [
+          {
+            "GoodId": "iron",
+            "Before": 20000,
+            "After": 13900,
+            "Delta": -6100
+          },
+          {
+            "GoodId": "tools",
+            "Before": 0,
+            "After": 5500,
+            "Delta": 5500
+          }
+        ],
+        "Limit": "None"
+      },
+      {
+        "day": 42,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 9353,
+            "After": 9300,
+            "Delta": -53
+          },
+          {
+            "GoodId": "logs",
+            "Before": 208708,
+            "After": 208681,
+            "Delta": -27
+          },
+          {
+            "GoodId": "iron",
+            "Before": 10968,
+            "After": 11009,
+            "Delta": 41
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 42,
+        "PortId": "town_004",
+        "RecipeId": "forge_tools",
+        "Changes": [
+          {
+            "GoodId": "iron",
+            "Before": 13900,
+            "After": 7800,
+            "Delta": -6100
+          },
+          {
+            "GoodId": "tools",
+            "Before": 5500,
+            "After": 11000,
+            "Delta": 5500
+          }
+        ],
+        "Limit": "None"
+      },
+      {
+        "day": 43,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 9300,
+            "After": 8832,
+            "Delta": -468
+          },
+          {
+            "GoodId": "logs",
+            "Before": 208681,
+            "After": 208435,
+            "Delta": -246
+          },
+          {
+            "GoodId": "iron",
+            "Before": 11009,
+            "After": 11366,
+            "Delta": 357
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 43,
+        "PortId": "town_004",
+        "RecipeId": "forge_tools",
+        "Changes": [
+          {
+            "GoodId": "iron",
+            "Before": 7800,
+            "After": 1700,
+            "Delta": -6100
+          },
+          {
+            "GoodId": "tools",
+            "Before": 1000,
+            "After": 6500,
+            "Delta": 5500
+          }
+        ],
+        "Limit": "None"
+      },
+      {
+        "day": 44,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 8832,
+            "After": 7639,
+            "Delta": -1193
+          },
+          {
+            "GoodId": "logs",
+            "Before": 208435,
+            "After": 207811,
+            "Delta": -624
+          },
+          {
+            "GoodId": "iron",
+            "Before": 11366,
+            "After": 12274,
+            "Delta": 908
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 44,
+        "PortId": "town_004",
+        "RecipeId": "forge_tools",
+        "Changes": [
+          {
+            "GoodId": "iron",
+            "Before": 1700,
+            "After": 0,
+            "Delta": -1700
+          },
+          {
+            "GoodId": "tools",
+            "Before": 6500,
+            "After": 8032,
+            "Delta": 1532
+          }
+        ],
+        "Limit": "Input iron"
+      },
+      {
+        "day": 45,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 7639,
+            "After": 7172,
+            "Delta": -467
+          },
+          {
+            "GoodId": "logs",
+            "Before": 207811,
+            "After": 207566,
+            "Delta": -245
+          },
+          {
+            "GoodId": "iron",
+            "Before": 12274,
+            "After": 12630,
+            "Delta": 356
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 46,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 7172,
+            "After": 6683,
+            "Delta": -489
+          },
+          {
+            "GoodId": "logs",
+            "Before": 207566,
+            "After": 207310,
+            "Delta": -256
+          },
+          {
+            "GoodId": "iron",
+            "Before": 12630,
+            "After": 13002,
+            "Delta": 372
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 47,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 6683,
+            "After": 6185,
+            "Delta": -498
+          },
+          {
+            "GoodId": "logs",
+            "Before": 207310,
+            "After": 207049,
+            "Delta": -261
+          },
+          {
+            "GoodId": "iron",
+            "Before": 13002,
+            "After": 13382,
+            "Delta": 380
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 48,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 6185,
+            "After": 4992,
+            "Delta": -1193
+          },
+          {
+            "GoodId": "logs",
+            "Before": 207049,
+            "After": 206424,
+            "Delta": -625
+          },
+          {
+            "GoodId": "iron",
+            "Before": 13382,
+            "After": 14291,
+            "Delta": 909
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 49,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 4992,
+            "After": 4477,
+            "Delta": -515
+          },
+          {
+            "GoodId": "logs",
+            "Before": 206424,
+            "After": 206155,
+            "Delta": -269
+          },
+          {
+            "GoodId": "iron",
+            "Before": 14291,
+            "After": 14683,
+            "Delta": 392
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 50,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 4477,
+            "After": 3921,
+            "Delta": -556
+          },
+          {
+            "GoodId": "logs",
+            "Before": 206155,
+            "After": 205863,
+            "Delta": -292
+          },
+          {
+            "GoodId": "iron",
+            "Before": 14683,
+            "After": 15107,
+            "Delta": 424
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 51,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 3921,
+            "After": 3370,
+            "Delta": -551
+          },
+          {
+            "GoodId": "logs",
+            "Before": 205863,
+            "After": 205574,
+            "Delta": -289
+          },
+          {
+            "GoodId": "iron",
+            "Before": 15107,
+            "After": 15527,
+            "Delta": 420
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 52,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 3370,
+            "After": 2177,
+            "Delta": -1193
+          },
+          {
+            "GoodId": "logs",
+            "Before": 205574,
+            "After": 204950,
+            "Delta": -624
+          },
+          {
+            "GoodId": "iron",
+            "Before": 15527,
+            "After": 16436,
+            "Delta": 909
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 53,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 2177,
+            "After": 1592,
+            "Delta": -585
+          },
+          {
+            "GoodId": "logs",
+            "Before": 204950,
+            "After": 204643,
+            "Delta": -307
+          },
+          {
+            "GoodId": "iron",
+            "Before": 16436,
+            "After": 16882,
+            "Delta": 446
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 54,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 1592,
+            "After": 973,
+            "Delta": -619
+          },
+          {
+            "GoodId": "logs",
+            "Before": 204643,
+            "After": 204319,
+            "Delta": -324
+          },
+          {
+            "GoodId": "iron",
+            "Before": 16882,
+            "After": 17353,
+            "Delta": 471
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 55,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 973,
+            "After": 357,
+            "Delta": -616
+          },
+          {
+            "GoodId": "logs",
+            "Before": 204319,
+            "After": 203996,
+            "Delta": -323
+          },
+          {
+            "GoodId": "iron",
+            "Before": 17353,
+            "After": 17823,
+            "Delta": 470
+          }
+        ],
+        "Limit": "Staff or rate"
+      },
+      {
+        "day": 56,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 357,
+            "After": 0,
+            "Delta": -357
+          },
+          {
+            "GoodId": "logs",
+            "Before": 203996,
+            "After": 203809,
+            "Delta": -187
+          },
+          {
+            "GoodId": "iron",
+            "Before": 17823,
+            "After": 18095,
+            "Delta": 272
+          }
+        ],
+        "Limit": "Input iron_ore"
+      }
+    ]
+  },
+  {
+    "model": "C",
+    "site": "town_005",
+    "day": 63,
+    "bill": {
+      "Owner": "player",
+      "Port": "town_005",
+      "Kit": "kit_light",
+      "Cash": 1100000,
+      "Lines": [
+        {
+          "Good": "planks",
+          "Owned": 0,
+          "Bought": 20000,
+          "Missing": 20000,
+          "Cost": 990000
+        },
+        {
+          "Good": "tools",
+          "Owned": 0,
+          "Bought": 0,
+          "Missing": 10000,
+          "Cost": 0
+        }
+      ]
+    },
+    "payment": 2090000,
+    "completed": false,
+    "industry": null,
+    "checkpoints": [
+      {
+        "Day": 7,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 30,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 60,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 90,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 140,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 180,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 360,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 365,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 500,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 540,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 660,
+        "cash": 18000000,
+        "value": 23000000
+      },
+      {
+        "Day": 720,
+        "cash": 18000000,
+        "value": 23000000
+      }
+    ],
+    "traded": {
+      "iron_ore": {
+        "Buy": 0,
+        "Sell": 0
+      },
+      "iron": {
+        "Buy": 0,
+        "Sell": 0
+      },
+      "tools": {
+        "Buy": 0,
+        "Sell": 0
+      },
+      "planks": {
+        "Buy": 0,
+        "Sell": 0
+      }
+    },
+    "processing": [
+      {
+        "day": 35,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 10000,
+            "After": 0,
+            "Delta": -10000
+          },
+          {
+            "GoodId": "logs",
+            "Before": 170000,
+            "After": 164761,
+            "Delta": -5239
+          },
+          {
+            "GoodId": "iron",
+            "Before": 0,
+            "After": 7619,
+            "Delta": 7619
+          }
+        ],
+        "Limit": "Input iron_ore"
+      },
+      {
+        "day": 46,
+        "PortId": "town_002",
+        "RecipeId": "smelt_iron",
+        "Changes": [
+          {
+            "GoodId": "iron_ore",
+            "Before": 10000,
+            "After": 0,
+            "Delta": -10000
+          },
+          {
+            "GoodId": "logs",
+            "Before": 164761,
+            "After": 159523,
+            "Delta": -5238
+          },
+          {
+            "GoodId": "iron",
+            "Before": 7619,
+            "After": 15238,
+            "Delta": 7619
+          }
+        ],
+        "Limit": "Input iron_ore"
+      }
+    ]
+  }
+]

@@ -1,0 +1,545 @@
+[
+  {
+    "label": "A",
+    "binaries": [
+      "06FEE89059B88C20FCDC2AB4D7BCD17B9268BF271837AF78B56384275DB7D05A",
+      "479672AA620BC44057F541BDEB7A46E1D3C8D98DBA9FC896A013516A6BEED79C"
+    ],
+    "command": [
+      "--suite",
+      "panel",
+      "--model",
+      "A",
+      "--days",
+      "720",
+      "--workers",
+      "5",
+      "--out",
+      "work/35b/panel/A"
+    ],
+    "cost": {
+      "completed": 20,
+      "failures": 0,
+      "degree": 5,
+      "Seconds": 511.4246824,
+      "CpuSeconds": 380.53125,
+      "PeakWorkingSet64": 277237760
+    },
+    "final": {
+      "full-merchant--42": "BE112DA0B81C30182A0A0159719A81962CD992774AAA96B30408F446060E5265",
+      "full-merchant--734282136": "266FCEA0D63EBCA6896C87C97232313B985109CC3FE72BAC2326446520EC0098",
+      "full-merchant-1": "B076E9C64022F7A43D4DAEA6B8DDE7114BE98CEFB34831963EA88FDE2D300196",
+      "full-merchant-2": "4057B2E0A8905A719D472DC5AE17070393B2E9C4DC6ED92FBC0706BB3D6358C0",
+      "full-merchant-3": "C2068C3661251DDAB342386561A2D2C97C33349270F819AFBC31EA65BC250E1A",
+      "full-merchant-4": "48023138C3ADA0F2E883A8D854D1AC3146A14DCDF9200F4108BD6F638F027EC4",
+      "full-merchant-42": "EAA97A16B347D1E91A7DA45364940D892FF89390F7EDA1161F2FF13801109A0F",
+      "full-merchant-5": "75F06BEA4BA9B1FA9E10E4CD60DC73298D5C366CD85E015ED4ABC50FC5E21255",
+      "full-merchant-6": "663A75AC620AA8E7F319D0CA14BDB9701544009458FAB787E9CF97C41DFF5342",
+      "full-merchant-99": "47914DD5DCF9FCD12694CF08F3099F1A50A11B9E48607D04817C610850E6B2D0",
+      "full-neutral--42": "907052CB4A63EBE2E10DB94B0959F213CB8520FEA487189C9B230E8AE68C5060",
+      "full-neutral--734282136": "20CF1DD9475A7811A09D04BB91E63ACE0569E335486E85FA1B0193297D609337",
+      "full-neutral-1": "E93F9B0C9816161D9EDDDC1D0AD3DF4F106783B2C27EC2766E9A81C795520B67",
+      "full-neutral-2": "4B16B0B3FAD74A57C0786E2A383C505C1E4E70C3E67F148D0DFE33E41E23FAFF",
+      "full-neutral-3": "D6AF65B219081F52B2E082C72ADB6EDA4668DA146E53BFE225386BBD8E2BBFB4",
+      "full-neutral-4": "F43068F57C72A418296A1A4D6782BC89D179A7E43DDB8292CBFCC29CCC21E32E",
+      "full-neutral-42": "EE2F11117158F37F13D138B42D8193162CDB956FF97BDC34CFB7FE31B092903E",
+      "full-neutral-5": "88F19E5043CB5F0DE051BF25DDB89EBF13FD38875C39596F5AFF3554860E81E2",
+      "full-neutral-6": "78134747D46809196AE3BD2184EA971E8CC1EDD1D108437E6E896302FCDAF96F",
+      "full-neutral-99": "C6735274F84858749186B609861EE833949B432004587A35922AD4CEFA574C3B"
+    }
+  },
+  {
+    "label": "B",
+    "binaries": [
+      "06FEE89059B88C20FCDC2AB4D7BCD17B9268BF271837AF78B56384275DB7D05A",
+      "479672AA620BC44057F541BDEB7A46E1D3C8D98DBA9FC896A013516A6BEED79C"
+    ],
+    "command": [
+      "--suite",
+      "panel",
+      "--model",
+      "B",
+      "--days",
+      "720",
+      "--workers",
+      "5",
+      "--out",
+      "work/35b/panel/B"
+    ],
+    "cost": {
+      "completed": 20,
+      "failures": 0,
+      "degree": 5,
+      "Seconds": 770.5290677,
+      "CpuSeconds": 527.734375,
+      "PeakWorkingSet64": 306450432
+    },
+    "final": {
+      "full-merchant--42": "CBB60798AB5EF7B96BCD38C26B2118C7ED8C6D839D83310BC2C6022134750ACB",
+      "full-merchant--734282136": "DD905C71F52C42B0055014BFB54A33748BB3B399390467861EA828206F0A39AF",
+      "full-merchant-1": "56F419930259AA1A882776D5DF6A7CDD2013166FD09EB665867E63822B7D01E7",
+      "full-merchant-2": "A8BB64BE8D3459B22E3BFC769D514EB17F35586F423C1BA53579306979A40E5B",
+      "full-merchant-3": "F12AD3D009629EE67776A057034DB1CC2DC0447A8A9930DB360390A74B9A434E",
+      "full-merchant-4": "5CAF94AF3D0697F27214B299540B36D59FE362D7432F55EA44F56615B9A83864",
+      "full-merchant-42": "3194F085DD8FF55ADBDEDB8BBBB2F8DB617B0DDA31DD1A59FE9A3262C43DE383",
+      "full-merchant-5": "C9E23E8FDADC938B736E1805A25966C2B786FAEC79303CC174E8EE856958FEA2",
+      "full-merchant-6": "7E2386DDDC59864DF9A1B411A65D9180BA928C88B022539446430F58917FD544",
+      "full-merchant-99": "4D3A1B4EB53ED35A5985DD9419B6CF80C3D2CF698B90AF0197BC1934FEFF9B9D",
+      "full-neutral--42": "9A70852CCD4F17F20FE2992E6CBA8F57D6F7037B5E477609460FB2218EAC3568",
+      "full-neutral--734282136": "57513F5E4D27AF55CD7DFE69B14022A5131F549611EAD461313EFB2AA3E086CD",
+      "full-neutral-1": "0C17186B76A24B5CE33217D940F93E9E08661C630AE2195B23472803B5A4BB4F",
+      "full-neutral-2": "D3E6F4A3DDF14AE2671EE1EB70EBCE05D6B7C94CAC6AE9607ACC444669EC3618",
+      "full-neutral-3": "11FC49CBFCCD9F5299D89CEDD76FA7FE3778309AE9C179078BA23B59FF815094",
+      "full-neutral-4": "E3BDE609EE61FADC82FA3808741EF32C36AD699861A981D43C64F7C37C256721",
+      "full-neutral-42": "06E97E7A3D8A8F756245C36BD19BBCDAF2C64380C83DED7FD5D85E3E3B7304BC",
+      "full-neutral-5": "3D2D343E826AD7289B2DCC167DAD182FA9A7E40861EC0B36A3B9C78CB4AAEE61",
+      "full-neutral-6": "6DF185872388DEF86388E8B7475409FDB80F035B83ACF4E4059EA563695BEB2A",
+      "full-neutral-99": "6A994C23F7D450AA6B982EF9A1DDF9FDBB27DDE8F72BD5C4D129A5C57D14F708"
+    }
+  },
+  {
+    "label": "campaign",
+    "binaries": [
+      "06FEE89059B88C20FCDC2AB4D7BCD17B9268BF271837AF78B56384275DB7D05A",
+      "479672AA620BC44057F541BDEB7A46E1D3C8D98DBA9FC896A013516A6BEED79C"
+    ],
+    "command": [
+      "--suite",
+      "campaign",
+      "--model",
+      "C",
+      "--out",
+      "work/35b/panel/campaign"
+    ],
+    "cost": {
+      "code": 0,
+      "Seconds": 508.9916512,
+      "CpuSeconds": 298.640625,
+      "PeakWorkingSet64": 182407168
+    },
+    "final": [
+      "B04428697832EDABE522D5E4CA991343DB47E0652CEF886BA2F62BBA47B14B9E",
+      "73F6AF14381DFB5DDBEF1DD51841BE72E008788960F52275881FA0C657158BC6",
+      "CA5BA1FE84673DB1D86DF5347661BADC17388AE53CC28C54B9171224FE55AE05",
+      "370FA8D0A57991B99752257E32B46585BAC55CFDEC474CDC5750EB5BDF6861A8",
+      "2552869282DDD4104BE94AB211CC7204694CED82D9605CA914BF6FFFEBA7F5C2",
+      "140C38EF427CE7EECA99FA198F7407DA489D2BB5BBDCDF7B6F0CE1EF3609D3C5",
+      "E5DDC295640941366C12796436304A29C8521E399818EE3E371BE5CFA1CD5148",
+      "0EF7C612DE7AC123212ADE500EEC69BEAEEC25C53ED9ECAF43F438F782D42819",
+      "F3DF05C256BB14E6A2BAA7EBA98E5BE0237EE490B3A97B8229CBEECDC0464612",
+      "0A385CD7F71CAF42EF88F3542EA5867404DCE00A3983FC0E1F920DC3523FACD2",
+      "65B99D843777AABC3EAB7E4DF37DA210BD027BED5764FA590134FE36DDCA0F8C",
+      "1E138B9A0E09547FA8FFC9124F1E3DED8C607DA589A36AA37C35F9D1E7455639"
+    ]
+  },
+  {
+    "label": "focus-A",
+    "binaries": [
+      "06FEE89059B88C20FCDC2AB4D7BCD17B9268BF271837AF78B56384275DB7D05A",
+      "479672AA620BC44057F541BDEB7A46E1D3C8D98DBA9FC896A013516A6BEED79C"
+    ],
+    "command": [
+      "--suite",
+      "focus",
+      "--model",
+      "A",
+      "--out",
+      "work/35b/panel/focus-A"
+    ],
+    "cost": {
+      "code": 0,
+      "Seconds": 78.7690291,
+      "CpuSeconds": 55.8125,
+      "PeakWorkingSet64": 144089088
+    },
+    "final": {
+      "partial": "CF1A58F0943011A4B7967FC1E448FE990027F18F340999F1D2D468D0D88F751F",
+      "pottery": "4CD25978891B7322BBDAAE2018438FECEC3EE90A16E538E8CAF4285AE9590FEF",
+      "timber": "8E898A11D21088FF9E5DAD361C0D0DC899FD162EBE37C665DC93FFBFF87C5A7C"
+    }
+  },
+  {
+    "label": "focus-B",
+    "binaries": [
+      "06FEE89059B88C20FCDC2AB4D7BCD17B9268BF271837AF78B56384275DB7D05A",
+      "479672AA620BC44057F541BDEB7A46E1D3C8D98DBA9FC896A013516A6BEED79C"
+    ],
+    "command": [
+      "--suite",
+      "focus",
+      "--model",
+      "B",
+      "--out",
+      "work/35b/panel/focus-B"
+    ],
+    "cost": {
+      "code": 0,
+      "Seconds": 92.0549227,
+      "CpuSeconds": 68.359375,
+      "PeakWorkingSet64": 148443136
+    },
+    "final": {
+      "partial": "63A3860FE26FA982DE36C461E401E307B197DC9E22E3C5A9DB8FC473A0FE7286",
+      "pottery": "412540042C2A6A704E4CA9BF9AC0BC00D10A86263726AEEAA513FBE8A9D896D0",
+      "timber": "7ABF1EC005470D9EFC7203C82112F24312989F33D4DC73E1021E0E153210B148"
+    }
+  },
+  {
+    "label": "focus-C",
+    "binaries": [
+      "06FEE89059B88C20FCDC2AB4D7BCD17B9268BF271837AF78B56384275DB7D05A",
+      "479672AA620BC44057F541BDEB7A46E1D3C8D98DBA9FC896A013516A6BEED79C"
+    ],
+    "command": [
+      "--suite",
+      "focus",
+      "--model",
+      "C",
+      "--out",
+      "work/35b/panel/focus-C"
+    ],
+    "cost": {
+      "code": 0,
+      "Seconds": 275.0328555,
+      "CpuSeconds": 132.59375,
+      "PeakWorkingSet64": 145883136
+    },
+    "final": {
+      "bakery": "FF8EECC9A35C41FD30C6D9E298ECC55C6E891211766E15C8A17CF72DC4FD7487",
+      "dump": "BF86850A9B16BEE4B283F4C69BF7406E06235BDFA8BD69B343B8B38F60B57EB6",
+      "partial": "46A75C88DE3AE2FE054B090E6C24DAF7DF4A27E05615A6B229ABF31047791B73",
+      "pottery": "493015DD9477166B225D80D847B8262BA412AC0BA7B5EE7AE3AEF1F1DAE9A6AA",
+      "timber": "32D8C2E7705ECD00E23986A1E8077112D5EAE4A3A215BFC94A7AE097C800A003"
+    }
+  },
+  {
+    "label": "original-merchant",
+    "binaries": [
+      "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+      "5D7B0EEBC2D9458FAE4491885FDFD91D782CC28B1CFEEA71898A9308C8D739A8"
+    ],
+    "command": [
+      "--suite",
+      "matched",
+      "--policy",
+      "merchant",
+      "--research",
+      "--days",
+      "720",
+      "--workers",
+      "3",
+      "--out",
+      "work/35b/panel/original-merchant"
+    ],
+    "cost": {
+      "completed": 10,
+      "failures": 0,
+      "degree": 3,
+      "Seconds": 107.2326093,
+      "CpuSeconds": 181.21875,
+      "PeakWorkingSet64": 216518656
+    }
+  },
+  {
+    "label": "original-neutral",
+    "binaries": [
+      "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+      "5D7B0EEBC2D9458FAE4491885FDFD91D782CC28B1CFEEA71898A9308C8D739A8"
+    ],
+    "command": [
+      "--suite",
+      "matched",
+      "--policy",
+      "neutral",
+      "--research",
+      "--days",
+      "720",
+      "--workers",
+      "3",
+      "--out",
+      "work/35b/panel/original-neutral"
+    ],
+    "cost": {
+      "completed": 10,
+      "failures": 0,
+      "degree": 3,
+      "Seconds": 108.6148554,
+      "CpuSeconds": 177.046875,
+      "PeakWorkingSet64": 220803072
+    }
+  },
+  {
+    "label": "pilot-1-A",
+    "binaries": [
+      "B967988DEA8C88D613365F6D134577A8818B850C3B9D5AC565276E8B276E7FFF",
+      "1B11F513456EF2B2C322BBBBD4FDFF773BF158732C0D3131D05B83F407E1EADD"
+    ],
+    "command": [
+      "--suite",
+      "panel",
+      "--model",
+      "A",
+      "--seed",
+      "42",
+      "--replay",
+      "--days",
+      "720",
+      "--workers",
+      "2",
+      "--out",
+      "work/35b/panel/pilot-1-A"
+    ],
+    "cost": {
+      "completed": 2,
+      "failures": 0,
+      "degree": 2,
+      "Seconds": 39.8213032,
+      "CpuSeconds": 66.6875,
+      "PeakWorkingSet64": 195686400
+    }
+  },
+  {
+    "label": "pilot-1-B",
+    "binaries": [
+      "B967988DEA8C88D613365F6D134577A8818B850C3B9D5AC565276E8B276E7FFF",
+      "1B11F513456EF2B2C322BBBBD4FDFF773BF158732C0D3131D05B83F407E1EADD"
+    ],
+    "command": [
+      "--suite",
+      "panel",
+      "--model",
+      "B",
+      "--seed",
+      "42",
+      "--replay",
+      "--days",
+      "720",
+      "--workers",
+      "2",
+      "--out",
+      "work/35b/panel/pilot-1-B"
+    ],
+    "cost": {
+      "completed": 2,
+      "failures": 0,
+      "degree": 2,
+      "Seconds": 55.30161,
+      "CpuSeconds": 85.90625,
+      "PeakWorkingSet64": 206901248
+    }
+  },
+  {
+    "label": "pilot-2-A-focus",
+    "binaries": [
+      "BD7058B960C72E1F830994627C406D36F4D46E673D53F87D831E587F72DC08B0",
+      "3D0D54FBC75138CC2AF05525485F846634D123E13326131C5270681FB3EE640D"
+    ],
+    "command": [
+      "--suite",
+      "focus",
+      "--model",
+      "A",
+      "--out",
+      "work/35b/panel/pilot-2-A-focus"
+    ],
+    "cost": {
+      "code": 0,
+      "Seconds": 69.7049831,
+      "CpuSeconds": 54.6875,
+      "PeakWorkingSet64": 149381120
+    },
+    "final": {
+      "partial": "CF1A58F0943011A4B7967FC1E448FE990027F18F340999F1D2D468D0D88F751F",
+      "pottery": "4CD25978891B7322BBDAAE2018438FECEC3EE90A16E538E8CAF4285AE9590FEF",
+      "timber": "8E898A11D21088FF9E5DAD361C0D0DC899FD162EBE37C665DC93FFBFF87C5A7C"
+    }
+  },
+  {
+    "label": "pilot-2-C",
+    "binaries": [
+      "BD7058B960C72E1F830994627C406D36F4D46E673D53F87D831E587F72DC08B0",
+      "3D0D54FBC75138CC2AF05525485F846634D123E13326131C5270681FB3EE640D"
+    ],
+    "command": [
+      "--suite",
+      "panel",
+      "--model",
+      "C",
+      "--seed",
+      "42",
+      "--replay",
+      "--days",
+      "180",
+      "--workers",
+      "3",
+      "--out",
+      "work/35b/panel/pilot-2-C"
+    ],
+    "cost": {
+      "completed": 6,
+      "failures": 0,
+      "degree": 3,
+      "Seconds": 78.4537684,
+      "CpuSeconds": 103.796875,
+      "PeakWorkingSet64": 207638528
+    }
+  },
+  {
+    "label": "pilot-2-C-focus",
+    "binaries": [
+      "BD7058B960C72E1F830994627C406D36F4D46E673D53F87D831E587F72DC08B0",
+      "3D0D54FBC75138CC2AF05525485F846634D123E13326131C5270681FB3EE640D"
+    ],
+    "command": [
+      "--suite",
+      "focus",
+      "--model",
+      "C",
+      "--out",
+      "work/35b/panel/pilot-2-C-focus"
+    ],
+    "cost": {
+      "code": 0,
+      "Seconds": 174.2768593,
+      "CpuSeconds": 113.765625,
+      "PeakWorkingSet64": 162287616
+    },
+    "final": {
+      "dump": "BF86850A9B16BEE4B283F4C69BF7406E06235BDFA8BD69B343B8B38F60B57EB6",
+      "partial": "F172082258DF68365BE646837F4340980EA5281E27592BB833DAE201DE8D6C8E",
+      "pottery": "866384457BEC4DAFD0794DFE18D458B96B52B0270171D57B8BAFAD6C12638352",
+      "timber": "32D8C2E7705ECD00E23986A1E8077112D5EAE4A3A215BFC94A7AE097C800A003"
+    }
+  },
+  {
+    "label": "pilot-2-campaign",
+    "binaries": [
+      "BD7058B960C72E1F830994627C406D36F4D46E673D53F87D831E587F72DC08B0",
+      "3D0D54FBC75138CC2AF05525485F846634D123E13326131C5270681FB3EE640D"
+    ],
+    "command": [
+      "--suite",
+      "campaign",
+      "--model",
+      "C",
+      "--out",
+      "work/35b/panel/pilot-2-campaign"
+    ],
+    "cost": {
+      "code": 0,
+      "Seconds": 241.8857667,
+      "CpuSeconds": 273.171875,
+      "PeakWorkingSet64": 208052224
+    },
+    "final": [
+      "B04428697832EDABE522D5E4CA991343DB47E0652CEF886BA2F62BBA47B14B9E",
+      "73F6AF14381DFB5DDBEF1DD51841BE72E008788960F52275881FA0C657158BC6",
+      "CA5BA1FE84673DB1D86DF5347661BADC17388AE53CC28C54B9171224FE55AE05",
+      "370FA8D0A57991B99752257E32B46585BAC55CFDEC474CDC5750EB5BDF6861A8",
+      "2552869282DDD4104BE94AB211CC7204694CED82D9605CA914BF6FFFEBA7F5C2",
+      "140C38EF427CE7EECA99FA198F7407DA489D2BB5BBDCDF7B6F0CE1EF3609D3C5",
+      "7B94CD4DE67014F7D1A552CCB4D3976DE7A4BB645D997EE41C8808C18F1AFA1D",
+      "0EF7C612DE7AC123212ADE500EEC69BEAEEC25C53ED9ECAF43F438F782D42819",
+      "F3DF05C256BB14E6A2BAA7EBA98E5BE0237EE490B3A97B8229CBEECDC0464612",
+      "0A385CD7F71CAF42EF88F3542EA5867404DCE00A3983FC0E1F920DC3523FACD2",
+      "65B99D843777AABC3EAB7E4DF37DA210BD027BED5764FA590134FE36DDCA0F8C",
+      "1E138B9A0E09547FA8FFC9124F1E3DED8C607DA589A36AA37C35F9D1E7455639"
+    ]
+  },
+  {
+    "label": "pilot-A",
+    "binaries": [
+      "06FEE89059B88C20FCDC2AB4D7BCD17B9268BF271837AF78B56384275DB7D05A",
+      "479672AA620BC44057F541BDEB7A46E1D3C8D98DBA9FC896A013516A6BEED79C"
+    ],
+    "command": [
+      "--suite",
+      "baseline",
+      "--model",
+      "A",
+      "--seed",
+      "42",
+      "--days",
+      "30",
+      "--trace",
+      "1",
+      "--replay",
+      "--workers",
+      "1",
+      "--out",
+      "work/35b/panel/pilot-A"
+    ],
+    "cost": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 1,
+      "Seconds": 20.9191852,
+      "CpuSeconds": 13.515625,
+      "PeakWorkingSet64": 134434816
+    }
+  },
+  {
+    "label": "pilot-B",
+    "binaries": [
+      "06FEE89059B88C20FCDC2AB4D7BCD17B9268BF271837AF78B56384275DB7D05A",
+      "479672AA620BC44057F541BDEB7A46E1D3C8D98DBA9FC896A013516A6BEED79C"
+    ],
+    "command": [
+      "--suite",
+      "baseline",
+      "--model",
+      "B",
+      "--seed",
+      "42",
+      "--days",
+      "30",
+      "--trace",
+      "1",
+      "--replay",
+      "--workers",
+      "1",
+      "--out",
+      "work/35b/panel/pilot-B"
+    ],
+    "cost": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 1,
+      "Seconds": 17.6456059,
+      "CpuSeconds": 12.640625,
+      "PeakWorkingSet64": 138760192
+    }
+  },
+  {
+    "label": "pilot-C",
+    "binaries": [
+      "06FEE89059B88C20FCDC2AB4D7BCD17B9268BF271837AF78B56384275DB7D05A",
+      "479672AA620BC44057F541BDEB7A46E1D3C8D98DBA9FC896A013516A6BEED79C"
+    ],
+    "command": [
+      "--suite",
+      "baseline",
+      "--model",
+      "C",
+      "--seed",
+      "42",
+      "--days",
+      "30",
+      "--trace",
+      "1",
+      "--replay",
+      "--workers",
+      "1",
+      "--out",
+      "work/35b/panel/pilot-C"
+    ],
+    "cost": {
+      "completed": 1,
+      "failures": 0,
+      "degree": 1,
+      "Seconds": 26.9204052,
+      "CpuSeconds": 15.421875,
+      "PeakWorkingSet64": 133087232
+    }
+  }
+]

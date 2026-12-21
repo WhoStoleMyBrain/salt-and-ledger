@@ -1,0 +1,815 @@
+{
+  "contract": {
+    "Version": 2,
+    "research": true,
+    "source": "bb646341140f2e73d4dccaa2cd783abf8e7b8f1b",
+    "binaries": [
+      "590777FF55D05CE8822A58A43A5D37405473B97007202B319110F71AEAE9DF9F",
+      "40069B6A9CF810E8171558DB6E5F242F504F2154A9E967C2C2D906CC96BA75D5"
+    ],
+    "charter": "merchant_company",
+    "difficulty": 0,
+    "pricing": 0,
+    "days": 720,
+    "Trace": -1,
+    "Replay": false,
+    "Shards": 1,
+    "Core": "71169dccdb3c5d81945e3502f43ff7338ff2525dbec29a0fbca41e6ba81db51f",
+    "Full": "452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80",
+    "Catalog": "600ae5bb673ca857b17b2839f1c41c1ec337d87cefd18b4e2b7d74aa78ea3ae4",
+    "RawContent": "08286A659DE9F1D2D1EBF23A399FE0406700566A8B428CC0FE0DE2FFA3017862",
+    "Checkpoints": [
+      7,
+      30,
+      60,
+      90,
+      140,
+      180,
+      360,
+      365,
+      500,
+      540,
+      660,
+      720
+    ]
+  },
+  "key": "B7F849C3400089EC97C185085832952CC4BAC986FE9999CEEF2407DBC7B5BB85",
+  "Command": [
+    "--suite",
+    "all",
+    "--research",
+    "--days",
+    "720",
+    "--workers",
+    "5",
+    "--out",
+    "work/35a/confirmation"
+  ],
+  "SDK": "10.0.402",
+  "SourceDiff": "7113A72326BDF30CFD2CD4C93D091335B95EDD035299F3DFD203556D7E493EAC",
+  "Platform": "Microsoft Windows NT 10.0.26300.0",
+  "Runtime": "10.0.13",
+  "Cases": [
+    {
+      "Seed": -734282136,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": -734282136,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": -734282136,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": -734282136,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": -734282136,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": -734282136,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": -42,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": -42,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": -42,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": -42,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": -42,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": -42,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 42,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 42,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 42,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 42,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 42,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 42,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 99,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 99,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 99,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 99,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 99,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 99,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 1,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 1,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 1,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 1,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 1,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 1,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 2,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 2,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 2,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 2,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 2,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 2,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 3,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 3,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 3,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 3,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 3,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 3,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 4,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 4,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 4,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 4,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 4,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 4,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 5,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 5,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 5,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 5,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 5,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 5,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 6,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 6,
+      "Profile": "core",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 6,
+      "Profile": "full",
+      "Policy": "merchant"
+    },
+    {
+      "Seed": 6,
+      "Profile": "full",
+      "Policy": "specialist"
+    },
+    {
+      "Seed": 6,
+      "Profile": "full",
+      "Policy": "integrated"
+    },
+    {
+      "Seed": 6,
+      "Profile": "full",
+      "Policy": "value"
+    },
+    {
+      "Seed": 7,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 8,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 9,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 10,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 11,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 12,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 13,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 14,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 15,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 16,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 17,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 18,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 19,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 20,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 21,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 22,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 23,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 24,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 25,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 26,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 27,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 28,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 29,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 30,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 31,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 32,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 33,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 34,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 35,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 36,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 37,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 38,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 39,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 40,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 41,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 43,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 44,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 45,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 46,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 47,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 48,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 49,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 50,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 51,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 52,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 53,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 54,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 55,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 56,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 57,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 58,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 59,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 60,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 61,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 62,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 63,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 64,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 65,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 66,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 67,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 68,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 69,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 70,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 71,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 72,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 73,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 74,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 75,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 76,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 77,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 78,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 79,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 80,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 81,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 82,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 83,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 84,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 85,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 86,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 87,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 88,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 89,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 90,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 91,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 92,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 93,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 94,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 95,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 96,
+      "Profile": "full",
+      "Policy": "neutral"
+    },
+    {
+      "Seed": 97,
+      "Profile": "full",
+      "Policy": "neutral"
+    }
+  ],
+  "Units": "10000 per coin, crate or reference satisfaction. Hired and BaseTicks use 1e6 per worker-day or site-day. Wealth uses 1000 per level.",
+  "Pilot": {},
+  "Performance": {
+    "completed": 150,
+    "failures": 0,
+    "degree": 5,
+    "Seconds": 2057.6612764,
+    "CpuSeconds": 2496.390625,
+    "PeakWorkingSet64": 341135360
+  },
+  "MetricsSHA256": "f05ac415342ba15959e3dd8255c805b65186719a50303b3e699be7ec354a7a7e"
+}

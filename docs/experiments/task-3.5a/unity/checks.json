@@ -1,0 +1,217 @@
+{
+  "assertions": [
+    "main menu",
+    "start Industrial Sandbox",
+    "computed text size",
+    "approvedFleetAlert body visible",
+    "approvedGoalAlert body visible",
+    "day and pause",
+    "save slot",
+    "exact reload",
+    "household gaps",
+    "reference coverage distinct from baskets",
+    "trade blocks map",
+    "39 goods",
+    "scroll and select 39 goods passively",
+    "trade focus",
+    "paid fractional stock",
+    "whole load blocked",
+    "modal cancel",
+    "next cancel pauses",
+    "insufficient kit rejected",
+    "paid top-up preview",
+    "applied top-up order",
+    "whole cargo executed",
+    "daily rate identified",
+    "queued recipe",
+    "next-day switch"
+  ],
+  "measurementsExample": {
+    "unity": "6000.6.6f1",
+    "platform": "WindowsPlayer",
+    "graphics": "Direct3D11",
+    "playFont": 14.0,
+    "panelWidth": 1366.0,
+    "panelHeight": 768.0,
+    "household": [
+      {
+        "basket": "Food",
+        "Basic": 87996,
+        "Floor": 88000,
+        "StockGap": 0,
+        "CashGap": 0,
+        "Paid": 62050
+      },
+      {
+        "basket": "Everyday",
+        "Basic": 0,
+        "Floor": 22000,
+        "StockGap": 22000,
+        "CashGap": 0,
+        "Paid": 0
+      },
+      {
+        "basket": "Comfort",
+        "Basic": 0,
+        "Floor": 0,
+        "StockGap": 0,
+        "CashGap": 0,
+        "Paid": 0
+      },
+      {
+        "basket": "Luxury",
+        "Basic": 0,
+        "Floor": 0,
+        "StockGap": 0,
+        "CashGap": 0,
+        "Paid": 0
+      }
+    ],
+    "goodsSelected": 39,
+    "scrollY": 1760.0,
+    "stockSubunits": 8000,
+    "purchaseCost": 80000,
+    "missingTools": 10000,
+    "buildRejection": "Missing materials",
+    "topUp": "CURRENT DOCK QUOTE\nMarket 12.478 · hold 0 · warehouse 0.8\nTown buying power 1195.0115 coins · company 1190.6936\nLoad 2 grain from 0.8 owned and 1.2 bought for 12.722 coins.\nCurrent holdings only; earlier draft orders are not simulated. Prices and availability can change.",
+    "cargo": 20000,
+    "topUpCost": 127220,
+    "modeBefore": "dye_fine_garments",
+    "modePending": "sew_silk_garments",
+    "modeAfter": "sew_silk_garments"
+  },
+  "playerExitCodes": {
+    "1366x768": 0,
+    "1920x1080": 0
+  },
+  "runs": [
+    {
+      "label": "1366x768-Compact",
+      "failure": null,
+      "errors": [],
+      "concerns": []
+    },
+    {
+      "label": "1366x768-Default",
+      "failure": null,
+      "errors": [],
+      "concerns": []
+    },
+    {
+      "label": "1366x768-Large",
+      "failure": null,
+      "errors": [],
+      "concerns": []
+    },
+    {
+      "label": "1366x768-ExtraLarge",
+      "failure": null,
+      "errors": [],
+      "concerns": []
+    },
+    {
+      "label": "1920x1080-Compact",
+      "failure": null,
+      "errors": [],
+      "concerns": []
+    },
+    {
+      "label": "1920x1080-Default",
+      "failure": null,
+      "errors": [],
+      "concerns": []
+    },
+    {
+      "label": "1920x1080-Large",
+      "failure": null,
+      "errors": [],
+      "concerns": []
+    },
+    {
+      "label": "1920x1080-ExtraLarge",
+      "failure": null,
+      "errors": [],
+      "concerns": []
+    }
+  ],
+  "renderComparison": {
+    "before": "runtime5",
+    "after": "runtime6",
+    "identicalPngCount": 48,
+    "totalPngCount": 56,
+    "bySize": [
+      {
+        "label": "1366x768-Compact",
+        "identicalRenderCount": 6,
+        "changedRenders": [
+          "last"
+        ],
+        "selectedWoolBeforeSha256": "F1EE7AE4C175DA553582252B97CC90ED41D1AEB7E63FC9CD1D79EBAA4CE4BAB7",
+        "selectedWoolAfterSha256": "D3B1179EEFE30481B2B501827F1D50C42DD378BF3E111EE03596A57F1EA1A147"
+      },
+      {
+        "label": "1366x768-Default",
+        "identicalRenderCount": 6,
+        "changedRenders": [
+          "last"
+        ],
+        "selectedWoolBeforeSha256": "75C8CA1AF66EDD9F6B2D57B546F47DF34184514C5C5BE4C785A3D307F37E5A26",
+        "selectedWoolAfterSha256": "8FABCA6944013412EC030B140AE92C38FBC4AC86BA391E4DC785D30ED84B350C"
+      },
+      {
+        "label": "1366x768-Large",
+        "identicalRenderCount": 6,
+        "changedRenders": [
+          "last"
+        ],
+        "selectedWoolBeforeSha256": "D2DBC6C1B3CEF866FDE3ABA0F15C0DB992F006E258846210D58568EDA8376788",
+        "selectedWoolAfterSha256": "25C5A550C6A1FC5A089026C5EC281532D35FF457E6AAE3E563634F36B5222121"
+      },
+      {
+        "label": "1366x768-ExtraLarge",
+        "identicalRenderCount": 6,
+        "changedRenders": [
+          "last"
+        ],
+        "selectedWoolBeforeSha256": "6C15BAE4106B3CB57E685ED2614ED483809BB2E6BD4D21A7BFC9D4EA3A5273A8",
+        "selectedWoolAfterSha256": "38D1C6D703CB7C4C1D99F8F22EFF34A44140CEB8A2EC6DCED7F5F7F25EA40E63"
+      },
+      {
+        "label": "1920x1080-Compact",
+        "identicalRenderCount": 6,
+        "changedRenders": [
+          "last"
+        ],
+        "selectedWoolBeforeSha256": "3378DD1CC323A073051373A6A688E642040EAAC64F466179410A0E23F653B504",
+        "selectedWoolAfterSha256": "189877467810B36FAD8292B837C47A4D969EC2C44E5A4B6747557A5537FA6542"
+      },
+      {
+        "label": "1920x1080-Default",
+        "identicalRenderCount": 6,
+        "changedRenders": [
+          "last"
+        ],
+        "selectedWoolBeforeSha256": "96EE3EF33CCE65129994CF7902700FCCAE088A93DAAE51F9A331C22C94B98720",
+        "selectedWoolAfterSha256": "4E62840D22C73C1AFF3904FF9A348219FFDAE57BEC0A80C28F1AD88969728571"
+      },
+      {
+        "label": "1920x1080-Large",
+        "identicalRenderCount": 6,
+        "changedRenders": [
+          "last"
+        ],
+        "selectedWoolBeforeSha256": "9B1FEF6F169D876F672B8AEC6521705301EC41101038E2A21624E591771DDD81",
+        "selectedWoolAfterSha256": "385B68338FCC247E2F441D12D8EEC422A60011F3F7B9393CFDDE1FFC78CDAB4C"
+      },
+      {
+        "label": "1920x1080-ExtraLarge",
+        "identicalRenderCount": 6,
+        "changedRenders": [
+          "last"
+        ],
+        "selectedWoolBeforeSha256": "3898F17B2114061BAB7330BCF956C29F492C5125786B4593E425C61828E8D17D",
+        "selectedWoolAfterSha256": "5A05E2E29BF20F9A334A923F40AF45CFC65C72A52E3826FC42CCB477B413FCD8"
+      }
+    ]
+  }
+}

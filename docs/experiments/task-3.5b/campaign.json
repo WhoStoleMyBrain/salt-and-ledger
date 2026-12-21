@@ -1,0 +1,146 @@
+[
+  {
+    "ComparisonGroup": "grand_commission/merchant_company/ascension0/expanding-v4-seed42-stockonly-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+    "choices": [
+      "second_command",
+      "artisan_guild",
+      "royal_exporter",
+      "royal_institution"
+    ],
+    "day": 720,
+    "final": "B04428697832EDABE522D5E4CA991343DB47E0652CEF886BA2F62BBA47B14B9E",
+    "error": null
+  },
+  {
+    "ComparisonGroup": "grand_commission/merchant_company/ascension0/expanding-v4-seed42-coverage-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+    "choices": [
+      "second_command",
+      "artisan_guild",
+      "royal_exporter",
+      "royal_institution"
+    ],
+    "day": 720,
+    "final": "73F6AF14381DFB5DDBEF1DD51841BE72E008788960F52275881FA0C657158BC6",
+    "error": null
+  },
+  {
+    "ComparisonGroup": "grand_commission/merchant_company/ascension1/expanding-v4-seed42-stockonly-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+    "choices": [
+      "second_command",
+      "artisan_guild",
+      "royal_exporter",
+      "royal_institution"
+    ],
+    "day": 720,
+    "final": "CA5BA1FE84673DB1D86DF5347661BADC17388AE53CC28C54B9171224FE55AE05",
+    "error": null
+  },
+  {
+    "ComparisonGroup": "grand_commission/merchant_company/ascension1/expanding-v4-seed42-coverage-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+    "choices": [
+      "second_command",
+      "artisan_guild",
+      "royal_exporter",
+      "royal_institution"
+    ],
+    "day": 720,
+    "final": "370FA8D0A57991B99752257E32B46585BAC55CFDEC474CDC5750EB5BDF6861A8",
+    "error": null
+  },
+  {
+    "ComparisonGroup": "grand_commission/industrial_consortium/ascension0/expanding-v4-seed42-stockonly-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+    "choices": [
+      "second_command",
+      "artisan_guild",
+      "royal_exporter",
+      "royal_institution"
+    ],
+    "day": 720,
+    "final": "2552869282DDD4104BE94AB211CC7204694CED82D9605CA914BF6FFFEBA7F5C2",
+    "error": null
+  },
+  {
+    "ComparisonGroup": "grand_commission/industrial_consortium/ascension0/expanding-v4-seed42-coverage-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+    "choices": [
+      "second_command",
+      "artisan_guild",
+      "royal_exporter",
+      "royal_institution"
+    ],
+    "day": 720,
+    "final": "140C38EF427CE7EECA99FA198F7407DA489D2BB5BBDCDF7B6F0CE1EF3609D3C5",
+    "error": null
+  },
+  {
+    "ComparisonGroup": "grand_commission/industrial_consortium/ascension1/expanding-v4-seed42-stockonly-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+    "choices": [
+      "second_command",
+      "artisan_guild",
+      "royal_exporter",
+      "royal_institution"
+    ],
+    "day": 720,
+    "final": "E5DDC295640941366C12796436304A29C8521E399818EE3E371BE5CFA1CD5148",
+    "error": null
+  },
+  {
+    "ComparisonGroup": "grand_commission/industrial_consortium/ascension1/expanding-v4-seed42-coverage-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+    "choices": [
+      "second_command",
+      "artisan_guild",
+      "royal_exporter",
+      "royal_institution"
+    ],
+    "day": 720,
+    "final": "0EF7C612DE7AC123212ADE500EEC69BEAEEC25C53ED9ECAF43F438F782D42819",
+    "error": null
+  },
+  {
+    "ComparisonGroup": "grand_commission/independent_traders/ascension0/expanding-v4-seed42-stockonly-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+    "choices": [
+      "second_command",
+      "artisan_guild",
+      "royal_exporter",
+      "royal_institution"
+    ],
+    "day": 720,
+    "final": "F3DF05C256BB14E6A2BAA7EBA98E5BE0237EE490B3A97B8229CBEECDC0464612",
+    "error": null
+  },
+  {
+    "ComparisonGroup": "grand_commission/independent_traders/ascension0/expanding-v4-seed42-coverage-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+    "choices": [
+      "second_command",
+      "artisan_guild",
+      "royal_exporter",
+      "royal_institution"
+    ],
+    "day": 720,
+    "final": "0A385CD7F71CAF42EF88F3542EA5867404DCE00A3983FC0E1F920DC3523FACD2",
+    "error": null
+  },
+  {
+    "ComparisonGroup": "grand_commission/independent_traders/ascension1/expanding-v4-seed42-stockonly-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+    "choices": [
+      "second_command",
+      "artisan_guild",
+      "royal_exporter",
+      "royal_institution"
+    ],
+    "day": 720,
+    "final": "65B99D843777AABC3EAB7E4DF37DA210BD027BED5764FA590134FE36DDCA0F8C",
+    "error": null
+  },
+  {
+    "ComparisonGroup": "grand_commission/independent_traders/ascension1/expanding-v4-seed42-coverage-content4-value2-daily1-full/config-452be510f5228bf57f4d9984cf9fa3f12ae8fa8ee205f6a9ccaab9bf839a8f80/commission-v2-2a2f977e9b022f1d9fe35921fcc6356a12f43889aa496bd6bc576f0e8c44b94e/storage-v2/itinerary-v1/economy-v1/companies-v3/model-C-v1-days10",
+    "choices": [
+      "second_command",
+      "artisan_guild",
+      "royal_exporter",
+      "royal_institution"
+    ],
+    "day": 720,
+    "final": "1E138B9A0E09547FA8FFC9124F1E3DED8C607DA589A36AA37C35F9D1E7455639",
+    "error": null
+  }
+]

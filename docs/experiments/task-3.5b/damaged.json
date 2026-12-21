@@ -1,0 +1,72 @@
+{
+  "model": "C",
+  "profile": "full",
+  "policy": "merchant",
+  "seed": 3,
+  "day": 500,
+  "source": "0DCFB40D67EECA8A14B3D7D64DE525959379CF156B22D45F8FA311C7D9F2CAB4",
+  "checks": {
+    "shipyard labour omitted": {
+      "path": [
+        "Trade",
+        "Sellers",
+        "merchant_company_002",
+        "ShipOrders"
+      ],
+      "before": 1,
+      "after": 0,
+      "expected_rejection": "Unmatched wages D500"
+    },
+    "dropped market payment": {
+      "path": [
+        "Towns",
+        0,
+        "Flows",
+        "MarketPayouts"
+      ],
+      "before": 25008241,
+      "after": 25008240,
+      "expected_rejection": "Money mismatch D500"
+    },
+    "dropped inventory": {
+      "path": [
+        "Goods",
+        "tools",
+        "Market"
+      ],
+      "before": 41149,
+      "after": 41148,
+      "expected_rejection": "Goods mismatch D500 in tools"
+    },
+    "false inventory cost": {
+      "path": [
+        "Companies",
+        0,
+        "HeldInventoryCost"
+      ],
+      "before": 230221,
+      "after": 230220,
+      "expected_rejection": "FIFO mismatch D500 at merchant_company_001"
+    },
+    "unreported fee": {
+      "path": [
+        "Trade",
+        "TradedNet"
+      ],
+      "before": 259345235,
+      "after": 259345234,
+      "expected_rejection": "Fee mismatch D500"
+    },
+    "missing NPC payment": {
+      "path": [
+        "Trade",
+        "Sellers",
+        "merchant_company_002",
+        "Gross"
+      ],
+      "before": 13281333,
+      "after": 13281332,
+      "expected_rejection": "Ship settlement mismatch D500 for NpcGross"
+    }
+  }
+}

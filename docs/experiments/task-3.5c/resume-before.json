@@ -1,0 +1,28 @@
+{
+  "command": [
+    "dotnet",
+    "work/35c/panel/locked/SaltAndLedger.Demo.dll",
+    "data/content.json",
+    "--economy-35",
+    "--suite",
+    "income",
+    "--income",
+    "C0",
+    "--workers",
+    "4",
+    "--out",
+    "work/35c/panel/resume-before",
+    "--resume"
+  ],
+  "binaries": [
+    "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+    "3B9A61E95F81B4BECC45DB37948A5F476FA7A871D737793118C0C7955A89A56F"
+  ],
+  "case": "full-neutral-42.json",
+  "old": "original-1",
+  "damaged": "obsolete-test",
+  "status": 0,
+  "post": "obsolete-test",
+  "unchanged": true,
+  "output": ""
+}

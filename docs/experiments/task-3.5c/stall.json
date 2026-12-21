@@ -1,0 +1,630 @@
+{
+  "command": [
+    "--suite",
+    "baseline",
+    "--seed",
+    "-42",
+    "--income",
+    "C3",
+    "--trace",
+    "195",
+    "--days",
+    "208",
+    "--workers",
+    "1",
+    "--out",
+    "work/35c/panel/stall"
+  ],
+  "binaries": [
+    "F4709670BD3808A48161FEEDE316A72E86BE8A7E521BD766C3CB118EEC4E8F43",
+    "3B9A61E95F81B4BECC45DB37948A5F476FA7A871D737793118C0C7955A89A56F"
+  ],
+  "cost": {
+    "completed": 1,
+    "failures": 0,
+    "degree": 1,
+    "Seconds": 23.3321492,
+    "CpuSeconds": 21.9375,
+    "PeakWorkingSet64": 140484608
+  },
+  "initial": "C3EF83C5505330EBEBB40330EB0831AAAC3B28A2B2C19D503D1D152CBA5034F3",
+  "final": "AE7786845E3FC6618700EAEEC7CE01A90ED2ACD34ADF4394D8F563B46A935EE5",
+  "matching": [
+    0,
+    7,
+    30,
+    60,
+    90,
+    140,
+    180
+  ],
+  "checks": "cd7f44ee382ef57b09aac79d4d995bc8de155f64c1b848cc92cb7df09ada64bd",
+  "trace": [
+    {
+      "day": 195,
+      "hired": 0,
+      "paid_food": 40014,
+      "trades": 0,
+      "wages": 0,
+      "savings": 132905338
+    },
+    {
+      "day": 196,
+      "hired": 0,
+      "paid_food": 40001,
+      "trades": 0,
+      "wages": 0,
+      "savings": 133328769
+    },
+    {
+      "day": 197,
+      "hired": 0,
+      "paid_food": 40001,
+      "trades": 0,
+      "wages": 0,
+      "savings": 133752200
+    },
+    {
+      "day": 198,
+      "hired": 0,
+      "paid_food": 40001,
+      "trades": 0,
+      "wages": 0,
+      "savings": 134175631
+    },
+    {
+      "day": 199,
+      "hired": 0,
+      "paid_food": 39988,
+      "trades": 0,
+      "wages": 0,
+      "savings": 134594727
+    },
+    {
+      "day": 200,
+      "hired": 0,
+      "paid_food": 13143,
+      "trades": 0,
+      "wages": 0,
+      "savings": 135046088
+    },
+    {
+      "day": 201,
+      "hired": 0,
+      "paid_food": 0,
+      "trades": 0,
+      "wages": 0,
+      "savings": 135513288
+    },
+    {
+      "day": 202,
+      "hired": 0,
+      "paid_food": 0,
+      "trades": 0,
+      "wages": 0,
+      "savings": 135980488
+    },
+    {
+      "day": 203,
+      "hired": 0,
+      "paid_food": 0,
+      "trades": 0,
+      "wages": 0,
+      "savings": 136447688
+    },
+    {
+      "day": 204,
+      "hired": 0,
+      "paid_food": 0,
+      "trades": 0,
+      "wages": 0,
+      "savings": 136914888
+    },
+    {
+      "day": 205,
+      "hired": 0,
+      "paid_food": 0,
+      "trades": 0,
+      "wages": 0,
+      "savings": 137382088
+    },
+    {
+      "day": 206,
+      "hired": 0,
+      "paid_food": 0,
+      "trades": 0,
+      "wages": 0,
+      "savings": 137849288
+    },
+    {
+      "day": 207,
+      "hired": 0,
+      "paid_food": 0,
+      "trades": 0,
+      "wages": 0,
+      "savings": 138316488
+    },
+    {
+      "day": 208,
+      "hired": 0,
+      "paid_food": 0,
+      "trades": 0,
+      "wages": 0,
+      "savings": 138783688
+    }
+  ],
+  "D208": {
+    "town_001": {
+      "food": {
+        "Category": "Food",
+        "Target": 100000,
+        "Floor": 80000,
+        "Basic": 0,
+        "Met": 0,
+        "Paid": 0,
+        "BasicPaid": 0,
+        "Allocation": 0,
+        "StockGap": 80000,
+        "CashGap": 0,
+        "BasicCarry": 0,
+        "ExtraCarry": 0,
+        "Covered": false
+      },
+      "stock": {},
+      "wallet": 27390937,
+      "income": 80000
+    },
+    "town_002": {
+      "food": {
+        "Category": "Food",
+        "Target": 104000,
+        "Floor": 83200,
+        "Basic": 0,
+        "Met": 0,
+        "Paid": 0,
+        "BasicPaid": 0,
+        "Allocation": 0,
+        "StockGap": 83200,
+        "CashGap": 0,
+        "BasicCarry": 0,
+        "ExtraCarry": 0,
+        "Covered": false
+      },
+      "stock": {
+        "bricks": 30000,
+        "clay": 5200,
+        "iron_ore": 60000,
+        "logs": 166800
+      },
+      "wallet": 23657987,
+      "income": 83200
+    },
+    "town_003": {
+      "food": {
+        "Category": "Food",
+        "Target": 62000,
+        "Floor": 49600,
+        "Basic": 0,
+        "Met": 0,
+        "Paid": 0,
+        "BasicPaid": 0,
+        "Allocation": 0,
+        "StockGap": 49600,
+        "CashGap": 0,
+        "BasicCarry": 0,
+        "ExtraCarry": 0,
+        "Covered": false
+      },
+      "stock": {
+        "flour": 40000,
+        "furniture": 20000,
+        "logs": 3800,
+        "salt": 30000
+      },
+      "wallet": 14058698,
+      "income": 49600
+    },
+    "town_004": {
+      "food": {
+        "Category": "Food",
+        "Target": 84000,
+        "Floor": 67200,
+        "Basic": 0,
+        "Met": 0,
+        "Paid": 0,
+        "BasicPaid": 0,
+        "Allocation": 0,
+        "StockGap": 67200,
+        "CashGap": 0,
+        "BasicCarry": 0,
+        "ExtraCarry": 0,
+        "Covered": false
+      },
+      "stock": {
+        "flour": 30000,
+        "furniture": 20000,
+        "logs": 130000
+      },
+      "wallet": 25377600,
+      "income": 67200
+    },
+    "town_005": {
+      "food": {
+        "Category": "Food",
+        "Target": 58000,
+        "Floor": 46400,
+        "Basic": 0,
+        "Met": 0,
+        "Paid": 0,
+        "BasicPaid": 0,
+        "Allocation": 0,
+        "StockGap": 46400,
+        "CashGap": 0,
+        "BasicCarry": 0,
+        "ExtraCarry": 0,
+        "Covered": false
+      },
+      "stock": {
+        "clay": 40000,
+        "flour": 20000,
+        "logs": 160000
+      },
+      "wallet": 12404533,
+      "income": 46400
+    },
+    "town_006": {
+      "food": {
+        "Category": "Food",
+        "Target": 52000,
+        "Floor": 41600,
+        "Basic": 0,
+        "Met": 0,
+        "Paid": 0,
+        "BasicPaid": 0,
+        "Allocation": 0,
+        "StockGap": 41600,
+        "CashGap": 0,
+        "BasicCarry": 0,
+        "ExtraCarry": 0,
+        "Covered": false
+      },
+      "stock": {
+        "flour": 40000
+      },
+      "wallet": 12524295,
+      "income": 41600
+    },
+    "town_007": {
+      "food": {
+        "Category": "Food",
+        "Target": 74000,
+        "Floor": 59200,
+        "Basic": 0,
+        "Met": 0,
+        "Paid": 0,
+        "BasicPaid": 0,
+        "Allocation": 0,
+        "StockGap": 59200,
+        "CashGap": 0,
+        "BasicCarry": 0,
+        "ExtraCarry": 0,
+        "Covered": false
+      },
+      "stock": {
+        "flour": 60000,
+        "furniture": 20000,
+        "hides": 10000,
+        "logs": 180000,
+        "planks": 30000
+      },
+      "wallet": 16880289,
+      "income": 59200
+    },
+    "town_008": {
+      "food": {
+        "Category": "Food",
+        "Target": 50000,
+        "Floor": 40000,
+        "Basic": 0,
+        "Met": 0,
+        "Paid": 0,
+        "BasicPaid": 0,
+        "Allocation": 0,
+        "StockGap": 40000,
+        "CashGap": 0,
+        "BasicCarry": 0,
+        "ExtraCarry": 0,
+        "Covered": false
+      },
+      "stock": {
+        "flour": 37573,
+        "hides": 40000,
+        "logs": 50000
+      },
+      "wallet": 6489349,
+      "income": 40000
+    }
+  },
+  "sites": {
+    "merchant_company_002_starter_site_1": {
+      "recipe": "bake_bread",
+      "limit": "Payroll",
+      "ticks": 0
+    },
+    "merchant_company_003_starter_site_1": {
+      "recipe": "make_cheese",
+      "limit": "Payroll",
+      "ticks": 0
+    },
+    "town_001_bake_bread": {
+      "recipe": "bake_bread",
+      "limit": "Input flour",
+      "ticks": 0
+    },
+    "town_001_blend_perfume": {
+      "recipe": "blend_perfume",
+      "limit": "Input olive_oil",
+      "ticks": 0
+    },
+    "town_001_brew_beer": {
+      "recipe": "brew_beer",
+      "limit": "Input grain",
+      "ticks": 0
+    },
+    "town_001_make_fish_soap": {
+      "recipe": "make_fish_soap",
+      "limit": "Input fish",
+      "ticks": 0
+    },
+    "town_001_make_shoes": {
+      "recipe": "make_shoes",
+      "limit": "Input leather",
+      "ticks": 0
+    },
+    "town_001_mine_silver": {
+      "recipe": "mine_silver",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_001_saw_planks": {
+      "recipe": "saw_planks",
+      "limit": "Input logs",
+      "ticks": 0
+    },
+    "town_001_smelt_iron": {
+      "recipe": "smelt_iron",
+      "limit": "Input iron_ore",
+      "ticks": 0
+    },
+    "town_002_bake_bread": {
+      "recipe": "bake_bread",
+      "limit": "Input flour",
+      "ticks": 0
+    },
+    "town_002_fire_bricks": {
+      "recipe": "fire_bricks",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_002_grow_hemp": {
+      "recipe": "grow_hemp",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_002_mine_iron_ore": {
+      "recipe": "mine_iron_ore",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_003_forge_tools": {
+      "recipe": "forge_tools",
+      "limit": "Input iron",
+      "ticks": 0
+    },
+    "town_003_grow_dyes": {
+      "recipe": "grow_dyes",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_003_harvest_logs": {
+      "recipe": "harvest_logs",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_003_harvest_salt": {
+      "recipe": "harvest_salt",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_003_make_shoes": {
+      "recipe": "make_shoes",
+      "limit": "Input leather",
+      "ticks": 0
+    },
+    "town_003_tap_resin": {
+      "recipe": "tap_resin",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_003_weave_hemp": {
+      "recipe": "weave_hemp",
+      "limit": "Input hemp",
+      "ticks": 0
+    },
+    "town_004_grow_olives": {
+      "recipe": "grow_olives",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_004_make_cheese": {
+      "recipe": "make_cheese",
+      "limit": "Input milk",
+      "ticks": 0
+    },
+    "town_004_shear_sheep": {
+      "recipe": "shear_sheep",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_004_throw_pottery": {
+      "recipe": "throw_pottery",
+      "limit": "Input clay",
+      "ticks": 0
+    },
+    "town_005_brew_beer": {
+      "recipe": "brew_beer",
+      "limit": "Input grain",
+      "ticks": 0
+    },
+    "town_005_dig_clay": {
+      "recipe": "dig_clay",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_005_dye_fine_garments": {
+      "recipe": "dye_fine_garments",
+      "limit": "Input cloth",
+      "ticks": 0
+    },
+    "town_005_forge_tools": {
+      "recipe": "forge_tools",
+      "limit": "Input iron",
+      "ticks": 0
+    },
+    "town_005_make_wine": {
+      "recipe": "make_wine",
+      "limit": "Input grapes",
+      "ticks": 0
+    },
+    "town_005_set_jewelry": {
+      "recipe": "set_jewelry",
+      "limit": "Input silver",
+      "ticks": 0
+    },
+    "town_006_dye_fine_garments": {
+      "recipe": "dye_fine_garments",
+      "limit": "Input cloth",
+      "ticks": 0
+    },
+    "town_006_fire_bricks": {
+      "recipe": "fire_bricks",
+      "limit": "Input clay",
+      "ticks": 0
+    },
+    "town_006_grow_grapes": {
+      "recipe": "grow_grapes",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_006_harvest_grain": {
+      "recipe": "harvest_grain",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_006_mine_iron_ore": {
+      "recipe": "mine_iron_ore",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_006_saw_planks": {
+      "recipe": "saw_planks",
+      "limit": "Input logs",
+      "ticks": 0
+    },
+    "town_007_catch_fish": {
+      "recipe": "catch_fish",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_007_collect_milk": {
+      "recipe": "collect_milk",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_007_dig_clay": {
+      "recipe": "dig_clay",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_007_grow_spices": {
+      "recipe": "grow_spices",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_007_make_furniture": {
+      "recipe": "make_furniture",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_007_press_oil": {
+      "recipe": "press_oil",
+      "limit": "Input olives",
+      "ticks": 0
+    },
+    "town_007_raise_cattle": {
+      "recipe": "raise_cattle",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_007_twist_rope": {
+      "recipe": "twist_rope",
+      "limit": "Input hemp",
+      "ticks": 0
+    },
+    "town_007_weave_hemp": {
+      "recipe": "weave_hemp",
+      "limit": "Input hemp",
+      "ticks": 0
+    },
+    "town_008_grow_olives": {
+      "recipe": "grow_olives",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_008_make_fish_soap": {
+      "recipe": "make_fish_soap",
+      "limit": "Input fish",
+      "ticks": 0
+    },
+    "town_008_make_furniture": {
+      "recipe": "make_furniture",
+      "limit": "Input planks",
+      "ticks": 0
+    },
+    "town_008_mill_flour": {
+      "recipe": "mill_flour",
+      "limit": "Input grain",
+      "ticks": 0
+    },
+    "town_008_reel_silk": {
+      "recipe": "reel_silk",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_008_set_jewelry": {
+      "recipe": "set_jewelry",
+      "limit": "Input silver",
+      "ticks": 0
+    },
+    "town_008_tan_hides": {
+      "recipe": "tan_hides",
+      "limit": "Input salt",
+      "ticks": 0
+    },
+    "town_008_tap_resin": {
+      "recipe": "tap_resin",
+      "limit": "No current demand",
+      "ticks": 0
+    },
+    "town_008_throw_pottery": {
+      "recipe": "throw_pottery",
+      "limit": "Input clay",
+      "ticks": 0
+    },
+    "town_008_twist_rope": {
+      "recipe": "twist_rope",
+      "limit": "Input hemp",
+      "ticks": 0
+    }
+  }
+}
