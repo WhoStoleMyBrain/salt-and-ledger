@@ -7,7 +7,8 @@ namespace SaltAndLedger.Simulation
         InsufficientTraderInventory,
         InsufficientTraderFunds,
         InsufficientMarketFunds,
-        InsufficientCargoCapacity
+        InsufficientCargoCapacity,
+        InsufficientDemand
     }
 
     public sealed class CashChange

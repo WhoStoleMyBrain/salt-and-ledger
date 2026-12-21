@@ -22,7 +22,7 @@ public sealed class CargoItinerarySaveTests
             charter, RunWorldMode.ExpandingEconomy, 42,
             RunDifficulty.SlowFoundations, livingPricingMode: LivingPricingMode.Coverage,
             commission: commission ? draft.Resolve(draft.Rounds.Select(r => r.Offers[0].TemplateId)) : null,
-            companyStorageRules: CompanyStorageRules.Pooled, itineraryVersion: itineraryVersion));
+            companyStorageRules: CompanyStorageRules.Pooled, itineraryVersion: itineraryVersion, model: SettlementModel.A));
     }
 
     private static CargoItineraryPolicy Policy(RegionalWorldState world, bool wait = true)
@@ -58,7 +58,7 @@ public sealed class CargoItinerarySaveTests
         var world = World(commission);
         var saved = WorldSaveCodec.Save(world);
         var data = JObject.Parse(saved);
-        Assert.Equal(WorldSaveCodec.SchemaVersion, (int)data["SchemaVersion"]!);
+        Assert.Equal(12, (int)data["SchemaVersion"]!);
         Assert.Equal(1, (int)data["Identity"]!["ItineraryVersion"]!);
         Assert.Contains("/itinerary-v1", world.Snapshot().RunIdentity!.ComparisonGroup);
         var restored = WorldSaveCodec.Load(Content(), saved);
@@ -87,7 +87,13 @@ public sealed class CargoItinerarySaveTests
         Assert.Equal(Events(world.RunAutomation(Ship)), Events(restored.RunAutomation(Ship)));
         Assert.Equal(WorldSaveCodec.Save(world), WorldSaveCodec.Save(restored));
         Assert.Equal(2, restored.Snapshot().Ships[Ship].ItineraryProgress!.ActionIndex);
-        for (var day = 0; day < 16; day++) AdvanceBoth(world, restored);
+        // Resume the waiting command with a paid Bread delivery. The remaining
+        // Flour need not complete a whole Bread before the ship's next call.
+        foreach (var active in new[] { world, restored })
+            Assert.Equal(TradeOutcome.Traded, active.ExecuteWarehouseTrade(WorldIds.PlayerOwnerId,
+                RunScenario.StarterBakery, new TradeCommand(TradeDirection.Buy, "bread", 10000)).WarehouseTrades.Single().Trade.Outcome);
+        for (var day = 0; day < 60 && restored.Snapshot().Ships[Ship].ItineraryProgress!.Cycle == 0; day++)
+            AdvanceBoth(world, restored);
         Assert.True(restored.Snapshot().Ships[Ship].ItineraryProgress!.Cycle > 0);
     }
 
@@ -213,8 +219,8 @@ public sealed class CargoItinerarySaveTests
         CargoItineraryCommandKind kind, RunDifficulty difficulty)
     {
         var world = RunScenario.Create(Content(), new RunIdentity(null, RunScenario.MerchantCharter,
-            RunWorldMode.ExpandingEconomy, 99, difficulty,
-            companyStorageRules: CompanyStorageRules.Pooled, itineraryVersion: 1));
+            RunWorldMode.ExpandingEconomy, 99, difficulty, generationConfiguration: DailyFixture.Stocked(),
+            companyStorageRules: CompanyStorageRules.Pooled, itineraryVersion: 1, model: SettlementModel.A));
         var dock = world.Snapshot().Ships[Ship].DockedPortId!;
         var other = world.Snapshot().Ports.Keys.First(p => p != dock);
         var policy = new CargoItineraryPolicy("planned_warehouse", new[]

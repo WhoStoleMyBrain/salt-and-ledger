@@ -167,7 +167,7 @@ namespace SaltAndLedger.Simulation
 
         private static bool IsFeasible(GrandCommissionGoal goal, ExpandingEconomyGeneration generation)
         {
-            var content = GenerationContent.Catalog.ForExpandingEconomy();
+            var content = GenerationContent.Catalog.Scope(generation.Configuration);
             var horizon = generation.Configuration.DeadlineDays;
             var availableRecipes = content.Recipes.Where(r => generation.PublicPorts(r.Id).Count > 0 ||
                 generation.EligiblePorts(r.Id).Count > 0).ToArray();
@@ -201,11 +201,11 @@ namespace SaltAndLedger.Simulation
                     foreach (var recipe in availableRecipes.Where(r => r.Outputs.Any(o => o.GoodId == good) &&
                         ((!excludeLocalStock || town.Id != destination) && generation.PublicPorts(r.Id).Contains(town.Id) || generation.EligiblePorts(r.Id).Contains(town.Id))))
                     {
-                        var output = checked(recipe.Outputs.Where(o => o.GoodId == good).Sum(o => (long)o.Quantity) * EconomicUnits.QuantityScale);
+                        var output = checked(recipe.Outputs.Where(o => o.GoodId == good).Sum(o => (long)o.Units(EconomicUnits.QuantityScale)));
                         var batches = checked((quantity - stock + output - 1) / output);
                         var inputReady = 0;
                         foreach (var input in recipe.Inputs)
-                            inputReady = Math.Max(inputReady, SupplyAt(input.GoodId, checked(batches * input.Quantity * EconomicUnits.QuantityScale),
+                            inputReady = Math.Max(inputReady, SupplyAt(input.GoodId, checked(batches * input.Units(EconomicUnits.QuantityScale)),
                                 town.Id, new HashSet<string>(chain, StringComparer.Ordinal)));
                         if (inputReady == unreachable) continue;
                         var intervals = town.Facilities.Where(f => f.Instance.RecipeId == recipe.Id && (!excludeLocalStock || town.Id != destination)).Select(f => (long)f.IntervalDays * batches)
@@ -225,7 +225,7 @@ namespace SaltAndLedger.Simulation
                 if (blueprint == null) return false;
                 var recipe = content.GetRecipe(recipeId);
                 return blueprint.EligiblePortIds.Any(port => recipe.Inputs.Select(i => SupplyAt(i.GoodId,
-                    checked(batches * i.Quantity * EconomicUnits.QuantityScale), port, new HashSet<string>(StringComparer.Ordinal)))
+                    checked(batches * i.Units(EconomicUnits.QuantityScale)), port, new HashSet<string>(StringComparer.Ordinal)))
                     .DefaultIfEmpty(0).Max() + checked(2L + blueprint.IntervalDays * batches) <= horizon);
             }
             long VisitLowerBound(IEnumerable<string> requested)
@@ -270,7 +270,7 @@ namespace SaltAndLedger.Simulation
             {
                 if (condition.RecipeId != null && !Private(condition.RecipeId)) return false;
                 if (condition.Rule == CommissionRule.PrivateProduction && !generation.Blueprints.Any(b => content.GetRecipe(b.RecipeId).Outputs.Any(o =>
-                    o.GoodId == condition.GoodId && Private(b.RecipeId, checked((condition.Target + (long)o.Quantity * EconomicUnits.QuantityScale - 1) / ((long)o.Quantity * EconomicUnits.QuantityScale)))))) return false;
+                    o.GoodId == condition.GoodId && Private(b.RecipeId, checked((condition.Target + (long)o.Units(EconomicUnits.QuantityScale) - 1) / ((long)o.Units(EconomicUnits.QuantityScale))))))) return false;
                 if (condition.Rule == CommissionRule.VisitedPorts && checked((condition.Target - 1) * minimumLeg) > horizon) return false;
                 if (condition.Rule == CommissionRule.NamedVisits && VisitLowerBound(condition.PortIds) > horizon) return false;
                 if (condition.Rule == CommissionRule.FoodObservations && horizon < condition.Target * 4) return false;

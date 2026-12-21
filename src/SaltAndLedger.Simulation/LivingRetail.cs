@@ -12,7 +12,7 @@ namespace SaltAndLedger.Simulation
             IReadOnlyDictionary<string, MarketQuote> quotes, IReadOnlyDictionary<string, int> inventory,
             int remainder = 0)
         {
-            var rule = configuration.Consumption.Single(c => c.Kind == ConsumptionKind.Essential);
+            var rule = configuration.Consumption.Single(c => c.GoodId == "bread");
             var desired = LivingCityPricing.DesiredQuantity(rule, population, remainder);
             if (desired == 0) return BigInteger.Zero;
             var quote = quotes[rule.GoodId];

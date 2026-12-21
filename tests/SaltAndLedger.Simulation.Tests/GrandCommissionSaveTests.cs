@@ -16,12 +16,13 @@ public sealed class GrandCommissionSaveTests
     private static ContentCatalog Content() => ContentLoader.Load(ContentLoaderTests.CanonicalJson());
     private static RegionalWorldState World(int seed = 42, RunDifficulty difficulty = RunDifficulty.Normal, WorldGenerationConfiguration? configuration = null)
     {
+        configuration ??= DailyFixture.Stocked("flour", "logs", "grain");
         var draft = GrandCommissionDraft.Generate(seed, configuration: configuration);
         var ids = draft.Rounds.Select(r => r.Offers[0].TemplateId).ToArray();
         ids[2] = draft.Rounds[2].Offers.First(g => g.Conditions.Any(c => c.Rule == CommissionRule.NetMarketSales)).TemplateId;
         return RunScenario.Create(Content(), new RunIdentity(GrandCommission.ChallengeId,
             RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, seed, difficulty,
-            commission: draft.Resolve(ids), generationConfiguration: configuration));
+            commission: draft.Resolve(ids), generationConfiguration: configuration, model: SettlementModel.A));
     }
 
 
@@ -42,7 +43,7 @@ public sealed class GrandCommissionSaveTests
         var visitedEarlier = world.Snapshot().CommissionHistory!.Ships.Single(s => s.ShipId == Ship)
             .Visits.TryGetValue(target, out var originalVisitDay);
         var saved = WorldSaveCodec.Save(world);
-        Assert.Equal(WorldSaveCodec.SchemaVersion, (int)JObject.Parse(saved)["SchemaVersion"]!);
+        Assert.Equal(12, (int)JObject.Parse(saved)["SchemaVersion"]!);
         var restored = WorldSaveCodec.Load(Content(), saved);
         Assert.Equal(saved, WorldSaveCodec.Save(restored));
         Assert.Null(restored.Snapshot().Ships[Ship].DockedPortId);

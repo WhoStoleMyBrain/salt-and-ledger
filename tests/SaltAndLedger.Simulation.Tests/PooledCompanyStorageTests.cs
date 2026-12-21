@@ -12,7 +12,7 @@ public sealed class PooledCompanyStorageTests
 {
     private const string Owner = "owner", Rival = "rival", Ship = "ship", North = "north", South = "south";
     private const int Unit = EconomicUnits.QuantityScale;
-    private static ContentCatalog Content() => ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForExpandingEconomy();
+    private static ContentCatalog Content() => ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForBatchFixtures();
     private static Dictionary<string, int> Stock(params (string Id, int Quantity)[] values) => values.ToDictionary(v => v.Id, v => v.Quantity);
     private static IndustryBlueprint Plan(string id, string building, string recipe, string port, int capacity = 8 * Unit,
         int? ceiling = 4 * Unit, long wage = Unit) => new(id, building, recipe, 10 * Unit, 1, capacity, new[] { port }, ceiling, wage);
@@ -45,7 +45,7 @@ public sealed class PooledCompanyStorageTests
             industryBlueprints: plans ?? Plans(), initialFacilities: sites,
             difficulty: difficulty, runIdentity: new RunIdentity(null, RunScenario.MerchantCharter,
                 RunWorldMode.ExpandingEconomy, 42, difficulty, companyStorageRules: CompanyStorageRules.Pooled, economicRulesVersion: 0,
-                generationConfiguration: DiagnosticGenerationSettings.AllowLocalSupplyChains),
+                generationConfiguration: DiagnosticGenerationSettings.AllowLocalSupplyChains, model: SettlementModel.A),
             economy: ExpandingEconomyConfiguration.CreateDefault(South, North));
     }
 
@@ -90,7 +90,7 @@ public sealed class PooledCompanyStorageTests
         Assert.Equal(0, after.Ships[Ship].CargoUnits);
         Assert.False(after.Accounting.Stores.ContainsKey("facility:a_mill"));
         Assert.False(after.Accounting.Stores.ContainsKey("facility:b_bakery"));
-        Assert.Equal(4L * Unit * 30, after.CompanyValue(Owner).Goods);
+        Assert.Equal(4L * Unit * after.Economy!.Configuration.GoodsReferencePrices["bread"], after.CompanyValue(Owner).Goods);
         Assert.Equal(after.Accounting.Companies[Owner].InventoryPurchases, after.Accounting.Companies[Owner].HeldInventoryCost);
     }
 

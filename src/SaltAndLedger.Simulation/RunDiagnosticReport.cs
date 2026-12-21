@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Numerics;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 
@@ -31,6 +32,7 @@ namespace SaltAndLedger.Simulation
                 Culture = CultureInfo.InvariantCulture,
                 Converters = { new StringEnumConverter() }
             };
+            var localIncome = snapshot.Ports.Values.Aggregate(BigInteger.Zero, (sum, p) => sum + p.Flows.LocalIncome);
             var text = JsonConvert.SerializeObject(new
             {
                 FormatVersion,
@@ -55,6 +57,11 @@ namespace SaltAndLedger.Simulation
                 {
                     RegionalCash = snapshot.RegionalCash.ToString(CultureInfo.InvariantCulture),
                     AllAccountCash = snapshot.TotalCash.ToString(CultureInfo.InvariantCulture),
+                    Settlement = snapshot.Model.ToString(),
+                    NetMarketAndPayrollIssuance = (snapshot.NetIssuance - localIncome).ToString(CultureInfo.InvariantCulture),
+                    LocalIncome = localIncome.ToString(CultureInfo.InvariantCulture),
+                    NetIssuance = snapshot.NetIssuance.ToString(CultureInfo.InvariantCulture),
+                    IncomePerResident = snapshot.RunIdentity?.LocalIncomeRate ?? 0,
                     Note = "Company accounts include NPCs once. Ship cash is a compatibility projection and is deliberately excluded from account totals.",
                     Companies = snapshot.Companies.Values.Select(c => new
                     {
@@ -63,7 +70,8 @@ namespace SaltAndLedger.Simulation
                         ReferenceValue = snapshot.Economy == null ? null : snapshot.CompanyValue(c.Id),
                         Financials = snapshot.Accounting.Companies[c.Id]
                     }).ToArray(),
-                    Towns = snapshot.Ports.Values.Select(p => new { p.Id, p.Name, p.MarketCash, HouseholdCash = p.City?.HouseholdCash }).ToArray(),
+                    Towns = snapshot.Ports.Values.Select(p => new { p.Id, p.Name, p.MarketCash,
+                        BalancePurpose = snapshot.Model == SettlementModel.C ? "Civic" : "Market", p.Flows, HouseholdCash = p.City?.HouseholdCash }).ToArray(),
                     PublicTreasury = snapshot.Economy?.TreasuryCash,
                     ExternalAuthority = snapshot.Economy?.ExternalCash,
                     ExternalContractReservations = snapshot.Opportunities?.ReservedCash,
@@ -73,6 +81,12 @@ namespace SaltAndLedger.Simulation
                 Towns = snapshot.Ports.Values.Select(p => new
                 {
                     p.Id, p.Name, p.Role, p.Inventory, p.City,
+                    Households = snapshot.Towns.TryGetValue(p.Id, out var day) ? new
+                    {
+                        day.LocalIncome, Wages = day.Window.LastOrDefault()?.Pay ?? 0,
+                        day.Wealth, WagesOnlyWealth = snapshot.RunIdentity?.LocalIncomeRate > 0 ? day.WagesOnlyWealth : day.Wealth,
+                        Note = "Wages-only wealth uses the same observed trajectory, including savings and coverage."
+                    } : null,
                     Consumption = p.Consumption,
                     Prices = p.Quotes.OrderBy(q => q.Key, StringComparer.Ordinal).Select(q => new
                     {
@@ -80,12 +94,13 @@ namespace SaltAndLedger.Simulation
                         CurrentMarginal = snapshot.GetMarketQuote(p.Id, q.Key),
                         Model = q.Value.Pricing,
                         TargetStock = q.Value.Pricing?.TargetStock,
-                        Detail = "Bid is paid by the town to a seller; ask is paid by a buyer to the town. Exact bulk execution uses the shared trade preview, not marginal price times quantity."
+                        Demand = snapshot.Model == SettlementModel.C ? snapshot.PurchaseDemandAt(p.Id, q.Key) : (PurchaseDemand?)null,
+                        Detail = "A marginal bid does not guarantee a buyer. Use an exact trade preview for current volume, prices and fees."
                     }).ToArray(),
                     PublicFacilities = p.Facilities.Select(f => new
                     {
                         f.Configuration, f.Enabled, f.NextDueDay, f.LastOutcome,
-                        EmployerCash = p.MarketCash,
+                        EmployerCash = snapshot.Model == SettlementModel.C ? (long?)null : p.MarketCash,
                         Inputs = RecipeInputs(content, f.Configuration.Instance.RecipeId, p.Inventory, snapshot.QuantityScale),
                         Outputs = RecipeOutputs(content, f.Configuration.Instance.RecipeId, p.Inventory, snapshot.QuantityScale)
                     }).ToArray()
@@ -187,8 +202,8 @@ namespace SaltAndLedger.Simulation
 
         private static object[] RecipeInputs(ContentCatalog content, string recipeId,
             IReadOnlyDictionary<string, int> inventory, int scale) => content.GetRecipe(recipeId).Inputs.Select(input =>
-            (object)new { input.GoodId, RequiredForBatch = checked(input.Quantity * scale), Available = inventory[input.GoodId],
-                EnoughNow = inventory[input.GoodId] >= checked(input.Quantity * scale) }).ToArray();
+            (object)new { input.GoodId, RequiredForBatch = checked(input.Units(scale)), Available = inventory[input.GoodId],
+                EnoughNow = inventory[input.GoodId] >= checked(input.Units(scale)) }).ToArray();
 
         private static object RouteStatus(RegionalWorldSnapshot snapshot, string shipId)
         {
@@ -198,6 +213,6 @@ namespace SaltAndLedger.Simulation
 
         private static object[] RecipeOutputs(ContentCatalog content, string recipeId,
             IReadOnlyDictionary<string, int> inventory, int scale) => content.GetRecipe(recipeId).Outputs.Select(output =>
-            (object)new { output.GoodId, PerBatch = checked(output.Quantity * scale), CurrentlyStored = inventory[output.GoodId] }).ToArray();
+            (object)new { output.GoodId, PerBatch = checked(output.Units(scale)), CurrentlyStored = inventory[output.GoodId] }).ToArray();
     }
 }

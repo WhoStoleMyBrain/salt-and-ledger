@@ -40,6 +40,11 @@ namespace SaltAndLedger.Simulation
                 throw new ArgumentException("Circulation requires the v3 economy.", nameof(circulation));
             if (runIdentity != null && runIdentity.EconomicRulesVersion != (circulation?.Version ?? 0))
                 throw new ArgumentException("Run identity and circulation rules must agree.", nameof(circulation));
+            // Both settlement ledgers reconcile against the per-town gross sales prefix.
+            if (runIdentity != null && runIdentity.Model != SettlementModel.A && circulation?.FeesEnabled != true)
+                throw new ArgumentException("Models B and C require commercial fees. Use Model A for fee-disabled diagnostics.", nameof(circulation));
+            if (runIdentity != null && runIdentity.Model != SettlementModel.A && content.Daily == null)
+                throw new ArgumentException("Models B and C require daily production and household demand. Use Model A for batch fixtures.", nameof(content));
             if (pooledStorage && economy == null)
                 throw new ArgumentException("Pooled storage requires the v3 economy.", nameof(economy));
             if (challenge?.Kind == ChallengeKind.GrandCommission &&
@@ -191,7 +196,7 @@ namespace SaltAndLedger.Simulation
                 economy == null ? null : ExpandingEconomySnapshot.Initial(economy),
                 runIdentity?.Commission == null ? null : CommissionHistory.Initial(vessels, challenge!.OwnerId, initialDay),
                 stockpiles.Values.Select(s => s.Snapshot()),
-                circulation == null ? null : CirculationSnapshot.Initial(circulation, accounts.Keys, locations.Select(p => p.Id), initialDay));
+                circulation == null ? null : CirculationSnapshot.Initial(circulation, accounts.Keys, locations.Select(p => p.Id), initialDay), catalog: content);
             if (economy != null)
             {
                 ValidateExpandingConfiguration(economy);
@@ -226,8 +231,8 @@ namespace SaltAndLedger.Simulation
                 work.Trade(shipId, portId, command);
             });
 
-        public RegionalResult ConstructFacility(string ownerId, string portId, string blueprintId, string facilityId) =>
-            Mutate(work => work.Construct(ownerId, portId, blueprintId, facilityId));
+        public RegionalResult ConstructFacility(string ownerId, string portId, string blueprintId, string facilityId, RegionalWorldSnapshot? expectedSnapshot = null) =>
+            Mutate(work => { EnsureCurrent(expectedSnapshot); work.Construct(ownerId, portId, blueprintId, facilityId); });
 
         public RegionalResult SetFacilityEnabled(string ownerId, string facilityId, bool enabled) =>
             Mutate(work =>
@@ -430,8 +435,8 @@ namespace SaltAndLedger.Simulation
                 work.RunDailyShip(shipId);
             work.Procure();
             work.ReviewMunicipalBudgets(nextDay);
-            work.Produce(nextDay);
-            work.ProducePrivate(nextDay);
+            work.CreditLocalIncome();
+            work.RunProduction(nextDay);
             work.SellPrivate();
             work.Consume(nextDay);
             work.FinishCityDay(nextDay);
@@ -465,8 +470,8 @@ namespace SaltAndLedger.Simulation
                 work.ObserveEconomy();
                 work.EvaluateChallenge();
                 var after = work.Changed ? work.View(checked(before.Revision + 1)) : before;
-                if (after.TotalCash != initialCombinedCash + (after.Economy?.MintedCurrency ?? 0))
-                    throw new InvalidOperationException("Market, household and company cash must remain conserved.");
+                if (after.TotalCash != initialCombinedCash + after.NetIssuance + (after.Economy?.MintedCurrency ?? 0))
+                    throw new InvalidOperationException("All finite accounts must reconcile with recorded sources and sinks.");
                 foreach (var company in after.Companies.Values)
                 {
                     var finance = after.Accounting.Companies[company.Id];
@@ -493,6 +498,9 @@ namespace SaltAndLedger.Simulation
         {
             internal RegionalPortConfiguration Configuration { get; }
             internal Inventory Inventory { get; }
+            internal SettlementFlows Flows { get; set; }
+            internal int IncomeResidents { get; set; }
+            internal long IncomeToday { get; set; }
             internal long Cash { get; set; }
             internal ScheduledFacilitySnapshot[] Facilities { get; set; }
             internal ConsumptionSnapshot[] Consumption { get; }
@@ -503,6 +511,7 @@ namespace SaltAndLedger.Simulation
                 Configuration = before.Configuration;
                 Inventory = new Inventory(content, before.Inventory, before.City?.Configuration.QuantityScale ?? 1);
                 Cash = before.MarketCash;
+                Flows = before.Flows;
                 Facilities = before.Facilities.ToArray();
                 Consumption = before.Consumption.ToArray();
                 City = before.City == null ? null : new WorkingCity(before.City);
@@ -511,7 +520,7 @@ namespace SaltAndLedger.Simulation
             internal RegionalPortSnapshot Snapshot() => new RegionalPortSnapshot(Configuration,
                 new PortSnapshot(Configuration.Id, Inventory.Snapshot(), Cash, Quotes,
                     Facilities.Select(f => f.Configuration.Instance.WithProductionEnabled(f.Enabled))),
-                Facilities, Consumption, City?.Snapshot());
+                Facilities, Consumption, City?.Snapshot(), Flows);
         }
 
         private sealed class WorkingShip
@@ -699,6 +708,9 @@ namespace SaltAndLedger.Simulation
                 Commission = before.CommissionHistory == null ? null : new WorkingCommissionHistory(before.CommissionHistory);
                 Circulation = before.Circulation;
                 Opportunities = before.Opportunities;
+                foreach (var p in before.Investments) Investments.Add(p.Key, p.Value);
+                foreach (var p in before.Sites) Sites.Add(p.Key, p.Value);
+                foreach (var p in before.Towns) Towns.Add(p.Key, p.Value);
             }
             internal RegionalWorldSnapshot View(long? revision = null) => new RegionalWorldSnapshot(Day,
                 revision ?? before.Revision, Ports.Values.Select(p => p.Snapshot()),
@@ -706,7 +718,7 @@ namespace SaltAndLedger.Simulation
                 Companies.Values.Select(c => c.Snapshot()), before.IndustryBlueprints.Values,
                 PrivateFacilities.Values.Select(f => f.Snapshot(Day)), Challenge, Accounting.Snapshot(),
                 before.Difficulty, before.RunIdentity, Economy?.Snapshot(), Commission?.Snapshot(),
-                CompanyStockpiles.Values.Select(s => s.Snapshot()), Circulation, Opportunities, CurrentEconomicHistory);
+                CompanyStockpiles.Values.Select(s => s.Snapshot()), Circulation, Opportunities, CurrentEconomicHistory, Sites, Towns, Investments, content);
 
             internal void EvaluateChallenge()
             {
@@ -717,18 +729,22 @@ namespace SaltAndLedger.Simulation
                 if (!ReferenceEquals(Challenge, after)) { Challenge = after; Changed = true; }
             }
 
-            internal TradeAttempt Trade(string shipId, string portId, TradeCommand command)
+            internal TradeAttempt Trade(string shipId, string portId, TradeCommand command, bool completingLoad = false)
             {
                 if (command == null) throw new ArgumentNullException(nameof(command));
-                before.ValidateWholeCargo(command.Quantity);
+                if (!completingLoad) before.ValidateWholeCargo(command.Quantity);
                 var ship = Ships[shipId];
                 var port = Ports[portId];
                 var company = Companies[ship.Configuration.OwnerId];
                 if (ship.Dock == null || ship.Dock != portId)
                     throw new InvalidOperationException("Trade requires the ship to be docked at the selected port.");
+                var demand = before.Model == SettlementModel.C && command.Direction == TradeDirection.Sell
+                    ? PurchaseDemandAt(port.Configuration.Id, command.GoodId) : (PurchaseDemand?)null;
                 var attempt = PreviewLocalTrade(company.Id, port, TradeCalculator.Preview(port.Quotes[command.GoodId], command,
                     port.Inventory.GetQuantity(command.GoodId), ship.Cargo.GetQuantity(command.GoodId),
-                    port.Cash, company.Cash, ship.Configuration.Ship.CargoCapacity - ship.CargoUnits));
+                    port.Cash, company.Cash, ship.Configuration.Ship.CargoCapacity - ship.CargoUnits, before.Model,
+                    demand?.WholeLimit ?? int.MaxValue));
+                Settle(port, attempt, demand?.Remaining ?? int.MaxValue);
                 TradeCalculator.Apply(attempt, port.Inventory, ship.Cargo);
                 ship.CargoUnits = checked(ship.CargoUnits + attempt.TraderInventoryChange.Delta);
                 port.Cash = attempt.MarketCashChange.After;
@@ -780,13 +796,28 @@ namespace SaltAndLedger.Simulation
                     throw new ArgumentException("A facility with this ID already exists.");
                 if (Economy == null && PrivateFacilities.Values.Any(f => f.OwnerId == ownerId && f.PortId == portId && f.Blueprint.Id == blueprintId))
                     throw new InvalidOperationException("This company already owns that industry at this port.");
-                if (company.Cash < blueprint.ConstructionCost)
+                BuildBill? bill = null;
+                if (before.DailyContent != null)
+                {
+                    CompanyStockpiles.TryGetValue(CompanyStockpileSnapshot.StoreId(ownerId, portId), out var store);
+                    bill = BuildBill.Calculate(ownerId, portId, content.GetBuilding(blueprint.BuildingId).Kit!, blueprint.ConstructionCost,
+                        g => store?.Inventory.GetQuantity(g) ?? 0, port.Inventory.GetQuantity, port.Quotes);
+                    if (!bill.Available)
+                    {
+                        Construction.Add(new RegionalConstruction(facilityId, ownerId, portId, blueprintId,
+                            ConstructionOutcome.InsufficientMaterials, 0, Day));
+                        return;
+                    }
+                }
+                var payment = bill?.Payment ?? blueprint.ConstructionCost;
+                if (company.Cash < payment)
                 {
                     Construction.Add(new RegionalConstruction(facilityId, ownerId, portId, blueprintId,
                         ConstructionOutcome.InsufficientFunds, 0, Day));
                     return;
                 }
-                var nextCash = checked(port.Cash + blueprint.ConstructionCost);
+                if (bill != null) ConsumeBill(facilityId, bill);
+                var nextCash = checked(port.Cash + CivicReceipt(port, bill, payment));
                 var schedule = before.PreviewConstructionSchedule(ownerId, blueprintId);
                 var completionDay = schedule.CompletionDay;
                 var due = schedule.FirstProductionDay;
@@ -814,12 +845,12 @@ namespace SaltAndLedger.Simulation
                 }
                 else Accounting.RegisterStore("facility:" + facilityId, ownerId);
                 PrivateFacilities.Add(facilityId, new WorkingFacility(content, facility, before.QuantityScale, sharedStore));
-                Accounting.Construct(ownerId, facilityId, portId, blueprint.ConstructionCost, PrivateFacilities[facilityId].StoreId);
-                company.Cash -= blueprint.ConstructionCost;
+                Accounting.Construct(ownerId, facilityId, portId, payment, PrivateFacilities[facilityId].StoreId);
+                company.Cash -= payment;
                 port.Cash = nextCash;
                 Construction.Add(new RegionalConstruction(facilityId, ownerId, portId, blueprintId,
                     pending ? ConstructionOutcome.Started : ConstructionOutcome.Built,
-                    blueprint.ConstructionCost, Day, completionDay, due));
+                    payment, Day, completionDay, due));
                 Changed = true;
             }
 
@@ -885,9 +916,13 @@ namespace SaltAndLedger.Simulation
                 if (command == null) throw new ArgumentNullException(nameof(command));
                 var port = Ports[facility.PortId];
                 var company = Companies[facility.OwnerId];
+                var demand = before.Model == SettlementModel.C && command.Direction == TradeDirection.Sell
+                    ? PurchaseDemandAt(port.Configuration.Id, command.GoodId) : (PurchaseDemand?)null;
                 var attempt = PreviewLocalTrade(company.Id, port, TradeCalculator.Preview(port.Quotes[command.GoodId], command,
                     port.Inventory.GetQuantity(command.GoodId), facility.Inventory.GetQuantity(command.GoodId),
-                    port.Cash, company.Cash, facility.Capacity - facility.StoredUnits));
+                    port.Cash, company.Cash, facility.Capacity - facility.StoredUnits, before.Model,
+                    demand?.Remaining ?? int.MaxValue));
+                Settle(port, attempt, demand?.Remaining ?? int.MaxValue);
                 TradeCalculator.Apply(attempt, port.Inventory, facility.Inventory);
                 facility.StoredUnits = checked(facility.StoredUnits + attempt.TraderInventoryChange.Delta);
                 port.Cash = attempt.MarketCashChange.After;
@@ -911,9 +946,13 @@ namespace SaltAndLedger.Simulation
                 if (command == null) throw new ArgumentNullException(nameof(command));
                 var port = Ports[store.PortId];
                 var company = Companies[store.OwnerId];
+                var demand = before.Model == SettlementModel.C && command.Direction == TradeDirection.Sell
+                    ? PurchaseDemandAt(port.Configuration.Id, command.GoodId) : (PurchaseDemand?)null;
                 var attempt = PreviewLocalTrade(company.Id, port, TradeCalculator.Preview(port.Quotes[command.GoodId], command,
                     port.Inventory.GetQuantity(command.GoodId), store.Inventory.GetQuantity(command.GoodId),
-                    port.Cash, company.Cash, store.Capacity - store.StoredUnits));
+                    port.Cash, company.Cash, store.Capacity - store.StoredUnits, before.Model,
+                    demand?.Remaining ?? int.MaxValue));
+                Settle(port, attempt, demand?.Remaining ?? int.MaxValue);
                 TradeCalculator.Apply(attempt, port.Inventory, store.Inventory);
                 store.StoredUnits = checked(store.StoredUnits + attempt.TraderInventoryChange.Delta);
                 port.Cash = attempt.MarketCashChange.After;
@@ -953,12 +992,14 @@ namespace SaltAndLedger.Simulation
                             procurement = new WarehouseCommodityRule(rule.GoodId, rule.BuyEnabled, target, rule.MaximumBuyPrice,
                                 rule.SellEnabled, rule.SellReserve, rule.MinimumSellPrice);
                         }
+                        var available = buy || before.Model != SettlementModel.C || store.Inventory.GetQuantity(rule.GoodId) <= rule.SellReserve
+                            ? int.MaxValue : PurchaseDemandAt(store.PortId, rule.GoodId).Remaining;
                         var selection = WarehouseTradeRules.Preview(store.Policy, procurement, rule.GoodId, direction,
                             quote, port.Inventory.GetQuantity(rule.GoodId), store.Inventory.GetQuantity(rule.GoodId),
                             port.Cash, company.Cash, store.Capacity - store.StoredUnits,
                             command => PreviewLocalTrade(company.Id, port, TradeCalculator.Preview(quote, command,
                                 port.Inventory.GetQuantity(rule.GoodId), store.Inventory.GetQuantity(rule.GoodId),
-                                port.Cash, company.Cash, store.Capacity - store.StoredUnits)));
+                                port.Cash, company.Cash, store.Capacity - store.StoredUnits, before.Model, available)), before.Model, available);
                         if (selection.Quantity > 0)
                             WarehouseTrade(store, new TradeCommand(direction, rule.GoodId, selection.Quantity));
                         // Preserve the first ordinal real blocker; otherwise report successful work or the retained threshold.
@@ -1095,9 +1136,9 @@ namespace SaltAndLedger.Simulation
                             Accounting.Produce(facility.StoreId, facility.PortId, recipe, scale, facility.Id);
                             facility.BatchesProduced = checked(facility.BatchesProduced + 1);
                             foreach (var input in recipe.Inputs)
-                                facility.Consumed[input.GoodId] = checked(facility.Consumed[input.GoodId] + checked(input.Quantity * scale));
+                                facility.Consumed[input.GoodId] = checked(facility.Consumed[input.GoodId] + checked(input.Units(scale)));
                             foreach (var output in recipe.Outputs)
-                                facility.Produced[output.GoodId] = checked(facility.Produced[output.GoodId] + checked(output.Quantity * scale));
+                                facility.Produced[output.GoodId] = checked(facility.Produced[output.GoodId] + checked(output.Units(scale)));
                             facility.StoredUnits = checked((int)facility.Inventory.Snapshot().Values.Sum(v => (long)v));
                             facility.ProductionCredit -= 100;
                             facility.NextProductionDay = checked(nextDay + facility.Blueprint.IntervalDays);
@@ -1242,7 +1283,9 @@ namespace SaltAndLedger.Simulation
             {
                 if (amount == 0) return;
                 var city = port.City ?? throw new InvalidOperationException("A wage requires local households.");
-                if (ownerId == null) port.Cash = checked(port.Cash - amount);
+                if (ownerId == null && before.Model == SettlementModel.C)
+                    port.Flows = port.Flows.Add(wages: amount);
+                else if (ownerId == null) port.Cash = checked(port.Cash - amount);
                 else
                 {
                     Companies[ownerId].Cash = checked(Companies[ownerId].Cash - amount);
@@ -1250,7 +1293,7 @@ namespace SaltAndLedger.Simulation
                 }
                 city.ReceiveWage(amount);
                 CashTransfers.Add(new CityCashTransfer(CityCashTransferKind.Wage,
-                    ownerId == null ? "market:" + port.Configuration.Id : "company:" + ownerId,
+                    ownerId == null ? (before.Model == SettlementModel.C ? "public:" : "market:") + port.Configuration.Id : "company:" + ownerId,
                     "households:" + port.Configuration.Id, port.Configuration.Id, amount, facilityId));
             }
 
@@ -1298,6 +1341,7 @@ namespace SaltAndLedger.Simulation
 
             internal void FinishCityDay(long nextDay)
             {
+                if (before.DailyContent != null) { ReviewTowns(nextDay); return; }
                 foreach (var port in Ports.Values)
                 {
                     var city = port.City;
@@ -1324,6 +1368,7 @@ namespace SaltAndLedger.Simulation
                 foreach (var entry in Ports)
                 {
                     var port = entry.Value;
+                    if (before.DailyContent != null) { Retail(port, nextDay); continue; }
                     if (port.City != null) { ConsumeLiving(port, nextDay); continue; }
                     for (var index = 0; index < port.Consumption.Length; index++)
                     {

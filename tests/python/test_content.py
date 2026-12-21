@@ -33,6 +33,9 @@ class ContentValidationTests(unittest.TestCase):
 
     def test_v3_catalog_is_explicit_and_preserves_original_definitions(self):
         content = load_content()
+        live = expanding_content(content)
+        self.assertEqual((39, 38, 41), tuple(len(live[k]) for k in ("goods", "buildings", "recipes")))
+        content.pop("daily")
         expanded = expanding_content(content)
         self.assertEqual(6, len(content["goods"]))
         self.assertEqual(7, len(expanded["goods"]))
@@ -53,6 +56,9 @@ class ContentValidationTests(unittest.TestCase):
 
     def test_legacy_document_without_extension_remains_valid(self):
         self.content.pop("expandingEconomy")
+        with self.assertRaises(ContentError):
+            validate_content(self.content)
+        self.content.pop("daily")
         self.assertIs(self.content, expanding_content(validate_content(self.content)))
 
     def test_required_collections_are_nonempty(self):

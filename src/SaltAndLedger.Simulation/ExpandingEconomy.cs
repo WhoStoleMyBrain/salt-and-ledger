@@ -35,8 +35,8 @@ namespace SaltAndLedger.Simulation
     public sealed class ExpandingEconomyConfiguration
     {
         public const int RulesetVersion = 3;
-        public const int ContentVersion = 3;
-        public const int ValuationVersion = 1;
+        public const int ContentVersion = 4;
+        public const int ValuationVersion = 2;
         public const string ShipMaterialGoodId = "planks";
         public const string MintInputGoodId = "silver";
         public string MintPortId { get; }
@@ -48,13 +48,13 @@ namespace SaltAndLedger.Simulation
         public int MintConstructionDays => 4;
         public int MintIntervalDays => 4;
         public int SilverPerBatch => 10000;
-        public long CurrencyPerBatch => 800000;
-        public long SupplierSharePerBatch => 600000;
+        public long CurrencyPerBatch => 1200000;
+        public long SupplierSharePerBatch => 950000;
         public long TreasurySharePerBatch => CurrencyPerBatch - SupplierSharePerBatch;
-        public int MaximumMintBatches => 24;
-        public long ShipCost => 5000000;
+        public int MaximumMintBatches => 16;
+        public long ShipCost => GenerationContent.Catalog.Daily!.Bills["kit_small_ship"].Cash;
         public long ShipLaborPayment => 400000;
-        public int ShipPlanks => 40000;
+        public int ShipPlanks => GenerationContent.Catalog.Daily!.Bills["kit_small_ship"].Materials[0].Quantity;
         public int ShipConstructionDays => 4;
         public int ShipCapacity => 100000;
         public int ShipSpeed => 100;
@@ -95,8 +95,7 @@ namespace SaltAndLedger.Simulation
                 new ExternalContractConfiguration("royal_planks", mintPortId, "planks", 100000, 25, 0, Math.Min(120, deadlineDays)),
                 new ExternalContractConfiguration("royal_furniture", mintPortId, "furniture", 40000, 100, 0, Math.Min(180, deadlineDays)),
                 new ExternalContractConfiguration("royal_flour", mintPortId, "flour", 120000, 20, 0, Math.Min(240, deadlineDays))
-            }.Where(contract => enabledGoods == null || enabledGoods.Contains(contract.GoodId, StringComparer.Ordinal)), new Dictionary<string, long>(StringComparer.Ordinal)
-            { ["grain"] = 6, ["logs"] = 10, ["flour"] = 15, ["planks"] = 20, ["bread"] = 30, ["furniture"] = 80, ["silver"] = 40 },
+            }.Where(contract => enabledGoods == null || enabledGoods.Contains(contract.GoodId, StringComparer.Ordinal)), GenerationContent.Catalog.Goods.ToDictionary(g => g.Id, g => (long)g.Price, StringComparer.Ordinal),
                 shipwrightPortId: shipwrightPortId, maximumPlayerShips: maximumPlayerShips);
     }
 
@@ -209,18 +208,28 @@ namespace SaltAndLedger.Simulation
             BigInteger goods = 0, ships = 0, facilities = 0, pending = 0;
             foreach (var ship in Ships.Values.Where(s => s.OwnerId == ownerId))
             {
-                ships += (BigInteger)ship.CargoCapacity * 50;
+                ships += Investments.TryGetValue(ship.Id, out var build)
+                    ? build.Cash + GenerationContent.Catalog.Daily!.Bills[build.Kit].Reference : (BigInteger)ship.CargoCapacity * 50;
                 foreach (var stock in ship.Cargo) goods += (BigInteger)stock.Value * economy.Configuration.GoodsReferencePrices[stock.Key];
             }
             foreach (var facility in PrivateFacilities.Values.Where(f => f.OwnerId == ownerId))
             {
                 foreach (var stock in facility.Inventory) goods += (BigInteger)stock.Value * economy.Configuration.GoodsReferencePrices[stock.Key];
-                if (facility.ConstructionStatus == FacilityConstructionStatus.UnderConstruction) pending += facility.Blueprint.ConstructionCost;
-                else facilities += facility.Blueprint.ConstructionCost;
+                var replacement = RunIdentity == null ? facility.Blueprint.ConstructionCost :
+                    GenerationContent.Catalog.GetBuilding(facility.Blueprint.BuildingId).Outlay;
+                if (facility.ConstructionStatus == FacilityConstructionStatus.UnderConstruction)
+                    pending += Investments.TryGetValue(facility.Id, out var paid) ? paid.Payment +
+                        paid.Lines.Sum(l => l.Owned * economy.Configuration.GoodsReferencePrices[l.Good]) : replacement;
+                else facilities += replacement;
             }
             foreach (var store in CompanyStockpiles.Values.Where(s => s.OwnerId == ownerId))
                 foreach (var stock in store.Inventory) goods += (BigInteger)stock.Value * economy.Configuration.GoodsReferencePrices[stock.Key];
-            foreach (var order in economy.ShipOrders.Where(o => o.OwnerId == ownerId)) pending += order.PaidCapital;
+            foreach (var order in economy.ShipOrders.Where(o => o.OwnerId == ownerId))
+            {
+                pending += order.PaidCapital;
+                if (Investments.TryGetValue(order.ShipId, out var paid))
+                    pending += paid.Lines.Sum(l => l.Owned * economy.Configuration.GoodsReferencePrices[l.Good]);
+            }
             foreach (var project in (Opportunities?.Entries ?? Array.Empty<OpportunitySnapshot>()).Where(p => p.OwnerId == ownerId && p.Kind == OpportunityKind.TradingDepot))
             {
                 var invested = DevelopmentProjects.DepotInvestedValue(project, economy.Configuration);

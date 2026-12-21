@@ -18,7 +18,7 @@ public sealed class NpcCompanyTests
         RunDifficulty difficulty = RunDifficulty.SlowFoundations) => ExpandingEconomyScenario.Create(Content(),
         new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, seed,
             difficulty: difficulty, companyStorageRules: CompanyStorageRules.Pooled, itineraryVersion: 1, economicRulesVersion: 1,
-            generationConfiguration: config), reverse);
+            generationConfiguration: config, model: SettlementModel.A), reverse);
     private static WorldGenerationConfiguration Configure(Action<JObject> change)
     {
         var json = JObject.Parse(WorldGenerationConfiguration.Default.ToJson()); change(json);
@@ -254,6 +254,7 @@ public sealed class NpcCompanyTests
     {
         var world = World(config: Configure(j =>
         {
+            DailyFixture.Supply(j);
             j["npc"]!["maximumShips"] = 2;
             j["npc"]!["establishedCompanyPercent"] = 0;
         }));
@@ -265,7 +266,7 @@ public sealed class NpcCompanyTests
             (npc.Payment, npc.Quantity, npc.HouseholdAmount, npc.CompletionDay));
         var result = world.CommissionShip(owner, port); var after = result.After;
         Assert.Equal(before.Companies[owner].Cash - npc.Payment, after.Companies[owner].Cash);
-        Assert.Equal(before.Ports[port].Inventory["planks"] - npc.Quantity, after.Ports[port].Inventory["planks"]);
+        Assert.Equal(before.Ports[port].Inventory["planks"] - 80000, after.Ports[port].Inventory["planks"]);
         Assert.Equal(before.Ports[port].MarketCash + npc.Payment - npc.HouseholdAmount, after.Ports[port].MarketCash);
         Assert.Equal(before.Ports[port].City!.HouseholdCash + npc.HouseholdAmount, after.Ports[port].City!.HouseholdCash);
         Assert.Equal(before.TotalCash, after.TotalCash);

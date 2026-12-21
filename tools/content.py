@@ -1,6 +1,7 @@
 """Load the shared content format and check structural and semantic rules."""
 
 import json
+from tools.daily_content import validate_daily, reference_content
 import re
 from pathlib import Path
 
@@ -79,6 +80,10 @@ def validate_content(content: object, schema_path: Path = DEFAULT_SCHEMA) -> dic
         goods.update(good["id"] for good in scope["goods"])
         buildings.update(building["id"] for building in scope["buildings"])
         _validate_recipes(scope["recipes"], goods, buildings)
+    if "daily" in content:
+        if not extension:
+            raise ContentError("Daily rules require the base industry catalogue")
+        validate_daily(content["daily"], ContentError)
     return content
 
 
@@ -104,6 +109,8 @@ def expanding_content(content: dict) -> dict:
     extension = content.get("expandingEconomy")
     if extension is None:
         return content
+    if "daily" in content:
+        return reference_content(content)
     return {"schemaVersion": content["schemaVersion"],
             **{kind: content[kind] + extension[kind] for kind in ("goods", "buildings", "recipes")}}
 

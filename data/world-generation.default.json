@@ -16,17 +16,137 @@
     "placementAttempts": 1500
   },
   "enabledGoods": [
+    "beer",
     "bread",
+    "bricks",
+    "cheese",
+    "clay",
+    "cloth",
+    "clothing",
+    "dyes",
+    "fine_garments",
+    "fish",
     "flour",
     "furniture",
     "grain",
+    "grapes",
+    "hemp",
+    "hides",
+    "iron",
+    "iron_ore",
+    "jewelry",
+    "leather",
     "logs",
+    "meat",
+    "milk",
+    "olive_oil",
+    "olives",
+    "perfume",
     "planks",
-    "silver"
+    "pottery",
+    "resin",
+    "rope",
+    "salt",
+    "shoes",
+    "silk",
+    "silver",
+    "soap",
+    "spices",
+    "tools",
+    "wine",
+    "wool"
   ],
   "industries": [
     {
       "industryId": "bakery",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "brewery",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "brickworks",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "cattle_ranch",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "cheesemaker",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "clay_pit",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "cobbler",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "dairy_farm",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "dye_garden",
       "publicTowns": {
         "min": 1,
         "max": 2
@@ -48,7 +168,62 @@
       }
     },
     {
+      "industryId": "fishery",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
       "industryId": "furniture_workshop",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "hemp_farm",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "iron_mine",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "ironworks",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "jeweller",
       "publicTowns": {
         "min": 1,
         "max": 2
@@ -81,6 +256,83 @@
       }
     },
     {
+      "industryId": "oil_press",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "olive_grove",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "perfumer",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "pottery_shop",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "resin_camp",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "ropewalk",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "saltworks",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
       "industryId": "sawmill",
       "publicTowns": {
         "min": 1,
@@ -92,7 +344,117 @@
       }
     },
     {
+      "industryId": "sheep_farm",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "silk_estate",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
       "industryId": "silver_mine",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "soap_works",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "spice_garden",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "tailor",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "tannery",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "tool_workshop",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "vineyard",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "weavery",
+      "publicTowns": {
+        "min": 1,
+        "max": 2
+      },
+      "privateTowns": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    {
+      "industryId": "winery",
       "publicTowns": {
         "min": 1,
         "max": 2

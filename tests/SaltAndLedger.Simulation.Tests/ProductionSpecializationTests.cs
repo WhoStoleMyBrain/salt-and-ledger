@@ -64,7 +64,7 @@ public sealed class ProductionSpecializationTests
     [InlineData(true)]
     public void ConstructorRejectsPublicOrPotentialProducerBesidePotentialConsumerUnlessExplicitlyDisabled(bool publicProducer)
     {
-        var content = Content();
+        var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForBatchFixtures();
         RegionalWorldState Create(bool separation)
         {
             var json = JObject.Parse(WorldGenerationConfiguration.Default.ToJson());

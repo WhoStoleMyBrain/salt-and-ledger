@@ -10,7 +10,7 @@ namespace SaltAndLedger.Simulation.Tests;
 public sealed class EconomicSignalsTests
 {
     private const int Unit = EconomicUnits.QuantityScale;
-    private static ContentCatalog Content() => ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForExpandingEconomy();
+    private static ContentCatalog Content() => ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForBatchFixtures();
     private static string Fingerprint(object value) => JsonConvert.SerializeObject(value);
 
     [Fact]
@@ -84,7 +84,7 @@ public sealed class EconomicSignalsTests
     [InlineData(RunWorldMode.ExpandingEconomy, true)]
     public void CurrentSignalsLeaveTheWorldAndSaveUnchanged(RunWorldMode mode, bool living)
     {
-        var content = Content();
+        var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForExpandingEconomy();
         var identity = new RunIdentity(null, RunScenario.IndustrialCharter, mode,
             99);
         var world = RunScenario.Create(content, identity);
@@ -250,7 +250,7 @@ public sealed class EconomicSignalsTests
     [Fact]
     public void RepeatedModernInspectionAndExactItineraryWaitLeaveSchemaFiveSaveUnchanged()
     {
-        var content = Content();
+        var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForExpandingEconomy();
         var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter,
             RunWorldMode.ExpandingEconomy, 99, companyStorageRules: CompanyStorageRules.Pooled,
             itineraryVersion: 1, economicRulesVersion: 1));

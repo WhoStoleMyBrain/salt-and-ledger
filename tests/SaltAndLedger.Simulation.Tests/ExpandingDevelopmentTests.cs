@@ -17,6 +17,7 @@ public sealed class ExpandingDevelopmentTests
         IReadOnlyDictionary<string, int>? cargo = null, long initialDay = 0, long treasury = 0)
     {
         var json = JObject.Parse(WorldGenerationConfiguration.Default.ToJson());
+        DailyFixture.Supply(json);
         json["startingInventories"]!["planks"]!["min"] = 20;
         json["startingInventories"]!["planks"]!["max"] = 20;
         var generation = ExpandingEconomyGeneration.Generate(42,
@@ -47,12 +48,12 @@ public sealed class ExpandingDevelopmentTests
         Assert.Equal(MintStatus.Active, world.Snapshot().Economy!.MintStatus);
         var before = world.Snapshot();
         var issue = world.MintSilver(Ship, expectedSnapshot: before);
-        Assert.Equal(800000, issue.After.Economy!.MintedCurrency);
+        Assert.Equal(1200000, issue.After.Economy!.MintedCurrency);
         Assert.Equal(10000, issue.After.Economy.SilverReserve);
-        Assert.Equal(before.TotalCash + 800000, issue.After.TotalCash);
-        Assert.Equal(before.Companies[Owner].Cash + 600000, issue.After.Companies[Owner].Cash);
-        Assert.Equal(before.Economy!.TreasuryCash + 200000, issue.After.Economy.TreasuryCash);
-        Assert.Equal(600000, issue.After.Accounting.Companies[Owner].MintReceipts);
+        Assert.Equal(before.TotalCash + 1200000, issue.After.TotalCash);
+        Assert.Equal(before.Companies[Owner].Cash + 950000, issue.After.Companies[Owner].Cash);
+        Assert.Equal(before.Economy!.TreasuryCash + 250000, issue.After.Economy.TreasuryCash);
+        Assert.Equal(950000, issue.After.Accounting.Companies[Owner].MintReceipts);
         Assert.Equal(0, issue.After.Accounting.Companies[Owner].SalesRevenue);
         Assert.Equal(10000, issue.After.Accounting.Companies[Owner].SurrenderedQuantities["silver"]);
         Assert.Equal(EconomicEventKind.MintExchange, issue.EconomicEvents.Single().Kind);
@@ -65,10 +66,10 @@ public sealed class ExpandingDevelopmentTests
     [Fact]
     public void MintAuthorizationIsFiniteAndHasNoPrivateAssetOrDuplicateMetal()
     {
-        var world = Fixture(cargo: new Dictionary<string, int> { ["silver"] = 250000 });
+        var world = Fixture(cargo: new Dictionary<string, int> { ["silver"] = 170000 });
         world.CommissionMint(Owner);
         for (var i = 0; i < 4; i++) world.AdvanceDay();
-        for (var batch = 0; batch < 24; batch++)
+        for (var batch = 0; batch < 16; batch++)
         {
             Assert.Equal(DevelopmentOutcome.Completed, world.MintSilver(Ship).Development.Single().Outcome);
             for (var i = 0; i < 4; i++) world.AdvanceDay();
@@ -76,7 +77,10 @@ public sealed class ExpandingDevelopmentTests
         var before = world.Snapshot();
         Assert.Equal(DevelopmentOutcome.Exhausted, world.MintSilver(Ship).Development.Single().Outcome);
         Assert.Same(before, world.Snapshot());
-        Assert.Equal(240000, before.Economy!.SilverReserve);
+        Assert.Equal(160000, before.Economy!.SilverReserve);
+        Assert.Equal(19200000, before.Economy.MintedCurrency);
+        Assert.Equal(15200000, before.Accounting.Companies[Owner].MintReceipts);
+        Assert.Equal(4000000 + 4000000, before.Economy.TreasuryCash);
         Assert.Equal(10000, before.Ships[Ship].Cargo["silver"]);
         Assert.Empty(before.PrivateFacilities);
         Assert.Equal(0, before.CompanyValue(Owner).Facilities);
@@ -122,10 +126,12 @@ public sealed class ExpandingDevelopmentTests
         var value = before.CompanyValue(Owner).Total;
         var first = world.CommissionShip(Owner, port);
         Assert.Equal(DevelopmentOutcome.Started, first.Development.Single().Outcome);
-        Assert.Equal(before.Ports[port].Inventory["planks"] - 40000, first.After.Ports[port].Inventory["planks"]);
-        Assert.Equal(5000000, first.After.CompanyValue(Owner).PendingCapital);
+        Assert.Equal(before.Ports[port].Inventory["planks"] - 80000, first.After.Ports[port].Inventory["planks"]);
+        Assert.Equal(30000, before.Ports[port].Inventory["rope"] - first.After.Ports[port].Inventory["rope"]);
+        Assert.Equal(30000, before.Ports[port].Inventory["cloth"] - first.After.Ports[port].Inventory["cloth"]);
+        Assert.Equal(first.Development.Single().Payment, first.After.CompanyValue(Owner).PendingCapital);
         Assert.Equal(value, first.After.CompanyValue(Owner).Total);
-        world.CommissionShip(Owner, port);
+        var second = world.CommissionShip(Owner, port);
         Assert.Equal(DevelopmentOutcome.FleetLimit, world.CommissionShip(Owner, port).Development.Single().Outcome);
         for (var day = 0; day < 3; day++) world.AdvanceDay();
         Assert.Single(world.Snapshot().Ships);
@@ -134,7 +140,9 @@ public sealed class ExpandingDevelopmentTests
         Assert.Empty(completed.After.Economy!.ShipOrders);
         Assert.All(completed.After.Ships.Values, ship => Assert.Equal(0, ship.CargoUnits));
         Assert.Equal(0, completed.After.CompanyValue(Owner).PendingCapital);
-        Assert.Equal(10000000, completed.After.Accounting.Companies[Owner].ConstructionExpenditure);
+        Assert.Equal(first.Development.Single().Payment + second.Development.Single().Payment,
+            completed.After.Accounting.Companies[Owner].ConstructionExpenditure);
+        Assert.Equal(EconomicUnits.Coins(2 * 711) + before.CompanyValue(Owner).Ships, completed.After.CompanyValue(Owner).Ships);
         var destination = completed.After.Ports.Keys.First(id => id != port);
         world.Depart("player_ship_2", destination);
         Assert.Equal(port, world.Snapshot().Ships["player_ship_3"].DockedPortId);

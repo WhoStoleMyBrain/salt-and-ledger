@@ -17,8 +17,8 @@ public sealed class WorldSaveCodecTests
     private static ContentCatalog Content() => ContentLoader.Load(ContentLoaderTests.CanonicalJson());
     private static RunIdentity Identity(RunWorldMode mode, string charter = RunScenario.MerchantCharter,
         string? challenge = null, RunDifficulty difficulty = RunDifficulty.Normal,
-        LivingPricingMode pricing = LivingPricingMode.StockOnly) =>
-        new(challenge, charter, mode, -42, difficulty, livingPricingMode: pricing);
+        LivingPricingMode pricing = LivingPricingMode.StockOnly, SettlementModel model = SettlementModel.C) =>
+        new(challenge, charter, mode, -42, difficulty, livingPricingMode: pricing, generationConfiguration: DailyFixture.Stocked(), model: model);
 
     [Theory]
     [InlineData(RunWorldMode.ExpandingEconomy)]
@@ -46,11 +46,13 @@ public sealed class WorldSaveCodecTests
     [InlineData(RunDifficulty.SlowFoundations)]
     public void PendingIndustryAndWarehouseFifoContinueExactly(RunDifficulty difficulty)
     {
-        var world = RunScenario.Create(Content(), Identity(RunWorldMode.ExpandingEconomy, difficulty: difficulty));
+        var world = RunScenario.Create(Content(), new RunIdentity(null, RunScenario.MerchantCharter, seed: -42,
+            difficulty: difficulty, generationConfiguration: DailyFixture.Stocked("flour", "logs")));
         world.ConstructFacility(Owner, ExpandingEconomyGeneration.Generate(-42).EligiblePorts("bake_bread")[0], WorldIds.BakeryBlueprint, "saved_bakery");
         world.ConfigureWarehouse(Owner, world.Snapshot().PrivateFacilities["saved_bakery"].PortId,
             ExpandingEconomyScenario.BakeryWarehousePolicy(), world.Snapshot());
-        world.ExecuteWarehouseTrade(Owner, "saved_bakery", new TradeCommand(TradeDirection.Buy, "flour", EconomicUnits.FromWhole(3)));
+        Assert.Equal(TradeOutcome.Traded, world.ExecuteWarehouseTrade(Owner, "saved_bakery", new TradeCommand(TradeDirection.Buy, "flour", EconomicUnits.FromWhole(3))).WarehouseTrades.Single().Trade.Outcome);
+        world.ExecuteWarehouseTrade(Owner, "saved_bakery", new TradeCommand(TradeDirection.Buy, "logs", EconomicUnits.FromWhole(1)));
         world.Depart(Ship, ExpandingEconomyGeneration.Generate(-42).ProcessingPortId);
         var resumed = WorldSaveCodec.Load(Content(), WorldSaveCodec.Save(world));
         for (var day = 0; day < 25; day++)
@@ -117,7 +119,8 @@ public sealed class WorldSaveCodecTests
         Assert.Equal(MintStatus.UnderConstruction, world.Snapshot().Economy!.MintStatus);
         Assert.Equal(FacilityConstructionStatus.UnderConstruction, world.Snapshot().PrivateFacilities["save_silver_mine"].ConstructionStatus);
         var resumed = WorldSaveCodec.Load(Content(), WorldSaveCodec.Save(world));
-        while (world.Snapshot().Day < 8 || world.Snapshot().Ships[Ship].DockedPortId == null)
+        while (world.Snapshot().Day < 60 && (world.Snapshot().Day < 8 || world.Snapshot().Ships[Ship].DockedPortId == null ||
+            world.Snapshot().GetFacilityStorage("save_silver_mine").Inventory["silver"] < 10000))
         {
             AdvanceBoth(world, resumed);
             if (world.Snapshot().Day == 4)
@@ -169,7 +172,8 @@ public sealed class WorldSaveCodecTests
     [Fact]
     public void FractionalAcquisitionIntervalsKeepExactBasisAcrossSaveAndWholeCargoTransfer()
     {
-        var world = RunScenario.Create(Content(), Identity(RunWorldMode.ExpandingEconomy));
+        // This legacy interval test needs an unconditional return sale into a full town.
+        var world = RunScenario.Create(Content(), Identity(RunWorldMode.ExpandingEconomy, model: SettlementModel.A));
         var port = world.Snapshot().Ships[Ship].DockedPortId!;
         world.ConstructFacility(Owner, port, WorldIds.BakeryBlueprint, "fractional_store");
         world.ExecuteWarehouseTrade(Owner, "fractional_store", new TradeCommand(TradeDirection.Buy, "flour", 12501));
@@ -185,11 +189,13 @@ public sealed class WorldSaveCodecTests
         Assert.Equal(WorldSaveCodec.Save(world), WorldSaveCodec.Save(resumed));
     }
 
-    [Fact]
-    public void FactoryRatesPrioritiesAndTownTradingResumeTheSameWholeBatchesAndFifo()
+    [Theory]
+    [InlineData(SettlementModel.A)]
+    [InlineData(SettlementModel.C)]
+    public void FactoryRatesPrioritiesAndTownTradingResumeTheSameWholeBatchesAndFifo(SettlementModel model)
     {
         var world = RunScenario.Create(Content(), new RunIdentity(null, RunScenario.IndustrialCharter, seed: -42,
-            generationConfiguration: CommissionTestSettings.FiniteFood()));
+            generationConfiguration: CommissionTestSettings.FiniteFood(), model: model));
         var port = world.Snapshot().PrivateFacilities[RunScenario.StarterBakery].PortId;
         world.ConstructFacility(Owner, port, WorldIds.BakeryBlueprint, "second_bakery");
         world.ConfigureProduction(Owner, RunScenario.StarterBakery, true, 75, ProductionPriority.High, world.Snapshot());
@@ -203,11 +209,15 @@ public sealed class WorldSaveCodecTests
         }), world.Snapshot());
         world.AdvanceDay();
         world.AdvanceDay();
-        Assert.Equal(75, world.Snapshot().PrivateFacilities[RunScenario.StarterBakery].ProductionCredit);
-        Assert.Equal(50, world.Snapshot().PrivateFacilities["second_bakery"].ProductionCredit);
+        foreach (var id in new[] { RunScenario.StarterBakery, "second_bakery" })
+        {
+            var site = world.Snapshot().Sites[id];
+            Assert.Equal(6 * (id == RunScenario.StarterBakery ? 750000 : 500000), site.Requested);
+            Assert.Equal(site.Hired / 6, site.BaseTicks);
+        }
         var saved = WorldSaveCodec.Save(world);
         var json = JObject.Parse(saved);
-        Assert.Equal(WorldSaveCodec.SchemaVersion, (int)json["SchemaVersion"]!);
+        Assert.Equal(model == SettlementModel.A ? 12 : 13, (int)json["SchemaVersion"]!);
         Assert.All(json["Facilities"]!, facility => Assert.Null(facility["Policy"]));
         Assert.Equal(4, json["CompanyStockpiles"]![0]!["Policy"]!["Rules"]!.Count());
         var resumed = WorldSaveCodec.Load(Content(), saved);
@@ -221,30 +231,39 @@ public sealed class WorldSaveCodecTests
         Assert.All(resumed.Snapshot().PrivateFacilities.Values, factory =>
         {
             Assert.True(factory.BatchesProduced > 0);
-            Assert.Equal(factory.BatchesProduced * factory.Blueprint.WagePerBatch, factory.WagesPaid);
+            Assert.Equal(resumed.Snapshot().Sites[factory.Id].TotalWage, factory.WagesPaid);
         });
         var warehouse = Assert.Single(resumed.Snapshot().CompanyStockpiles.Values);
         Assert.True(warehouse.ProcurementCost > 0);
-        Assert.True(warehouse.SalesRevenue > 0);
+        if (model == SettlementModel.A)
+            Assert.True(warehouse.SalesRevenue > 0);
+        else
+        {
+            // Stocked households never qualify for this Bakery's offers on these 34 days.
+            Assert.Equal(0, warehouse.SalesRevenue);
+            Assert.True(warehouse.Inventory["bread"] > 0);
+        }
     }
 
     [Fact]
-    public void AdmittedBlockedBatchSurvivesPausedSaveWithoutAccumulatingCredit()
+    public void PaidShortageAndPausedSaveNeverAccumulateBackdatedWork()
     {
+        // The legacy setup sells the entire flour grant into a town with no supported residual.
         var world = RunScenario.Create(Content(), new RunIdentity(null, RunScenario.IndustrialCharter, seed: -42,
-            generationConfiguration: CommissionTestSettings.FiniteFood()));
+            generationConfiguration: CommissionTestSettings.FiniteFood(), model: SettlementModel.A));
         var port = world.Snapshot().PrivateFacilities[RunScenario.StarterBakery].PortId;
         world.ExecuteWarehouseTrade(Owner, RunScenario.StarterBakery, new TradeCommand(TradeDirection.Sell, "flour", 20000));
         world.ConfigureProduction(Owner, RunScenario.StarterBakery, true, 75, ProductionPriority.High, world.Snapshot());
         for (var day = 0; day < 7; day++) world.AdvanceDay();
         var blocked = world.Snapshot().PrivateFacilities[RunScenario.StarterBakery];
-        Assert.Equal(150, blocked.ProductionCredit);
-        Assert.Equal(4, blocked.NextProductionDay);
+        Assert.Equal(0, blocked.ProductionCredit);
+        Assert.True(blocked.WagesPaid > 0);
+        Assert.Equal(8, blocked.NextProductionDay);
         Assert.Equal(0, blocked.BatchesProduced);
         world.ConfigureProduction(Owner, blocked.Id, true, 0, ProductionPriority.Normal, world.Snapshot());
         var resumed = WorldSaveCodec.Load(Content(), WorldSaveCodec.Save(world));
         for (var day = 0; day < 5; day++) AdvanceBoth(world, resumed);
-        Assert.Equal(150, resumed.Snapshot().PrivateFacilities[blocked.Id].ProductionCredit);
+        Assert.Equal(blocked.WagesPaid, resumed.Snapshot().PrivateFacilities[blocked.Id].WagesPaid);
         Assert.Equal(WorldSaveCodec.Save(world), WorldSaveCodec.Save(resumed));
         foreach (var current in new[] { world, resumed })
         {
@@ -255,8 +274,10 @@ public sealed class WorldSaveCodecTests
         AdvanceBoth(world, resumed);
         var produced = resumed.Snapshot().PrivateFacilities[blocked.Id];
         Assert.Equal(1, produced.BatchesProduced);
-        Assert.Equal(50, produced.ProductionCredit);
-        Assert.Equal(produced.Blueprint.WagePerBatch, produced.WagesPaid);
+        Assert.Equal(0, produced.ProductionCredit);
+        Assert.Equal(3000000, resumed.Snapshot().Sites[blocked.Id].Requested);
+        Assert.Equal(resumed.Snapshot().Sites[blocked.Id].Hired / 6, resumed.Snapshot().Sites[blocked.Id].BaseTicks);
+        Assert.Equal(blocked.WagesPaid + resumed.Snapshot().Sites[blocked.Id].Wage, produced.WagesPaid);
         Assert.Equal(WorldSaveCodec.Save(world), WorldSaveCodec.Save(resumed));
     }
 

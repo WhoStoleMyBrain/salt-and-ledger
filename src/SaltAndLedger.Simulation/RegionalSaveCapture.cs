@@ -20,6 +20,11 @@ namespace SaltAndLedger.Simulation
                     ContentVersion = identity.ContentVersion, ValuationVersion = identity.ValuationVersion,
                     CompanyStorageRules = identity.CompanyStorageRules, ItineraryVersion = identity.ItineraryVersion,
                     EconomicRulesVersion = identity.EconomicRulesVersion,
+                    Model = identity.Model == SettlementModel.A ? (SettlementModel?)null : identity.Model,
+                    SettlementVersion = identity.Model == SettlementModel.A ? (int?)null : identity.SettlementVersion,
+                    IncomeVersion = identity.IncomeVersion == 0 ? (int?)null : identity.IncomeVersion,
+                    LocalIncomeRate = identity.IncomeVersion == 0 ? (int?)null : identity.LocalIncomeRate,
+                    ReplenishmentDays = identity.Model == SettlementModel.C ? identity.ReplenishmentDays : (int?)null,
                     GenerationConfiguration = Newtonsoft.Json.Linq.JObject.Parse(identity.GenerationConfiguration.ToJson()),
                     GenerationConfigurationFingerprint = identity.GenerationConfigurationFingerprint,
                     Commission = identity.Commission == null ? null : new RegionalSaveCommissionPlan
@@ -32,6 +37,7 @@ namespace SaltAndLedger.Simulation
                 Day = state.Day, Revision = state.Revision,
                 Ports = state.Ports.Values.Select(port => new RegionalSavePort
                 {
+                    Flows = identity.Model == SettlementModel.A ? null : port.Flows,
                     Id = port.Id, Cash = port.MarketCash, Inventory = Copy(port.Inventory),
                     Quotes = port.Quotes.Values.Select(q => new RegionalSaveQuote { GoodId = q.GoodId,
                         Bid = q.IsFixed ? q.Bid : 0, Ask = q.IsFixed ? q.Ask : 0, Pricing = q.Pricing }).ToArray(),
@@ -109,6 +115,9 @@ namespace SaltAndLedger.Simulation
                 Economy = state.Economy == null ? null : CaptureEconomy(state.Economy),
                 Circulation = state.Circulation == null ? null : CaptureCirculation(state.Circulation),
                 EconomicHistory = state.EconomicHistory?.Capture(),
+                Investments = state.Investments.ToDictionary(p => p.Key, p => p.Value),
+                Sites = state.Sites.ToDictionary(p => p.Key, p => p.Value),
+                Towns = state.Towns.ToDictionary(p => p.Key, p => p.Value),
                 Opportunities = state.Opportunities == null ? null : CaptureOpportunities(state.Opportunities),
                 CommissionHistory = state.CommissionHistory == null ? null : new RegionalSaveCommissionHistory
                 {

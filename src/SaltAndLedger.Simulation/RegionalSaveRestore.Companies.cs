@@ -102,7 +102,7 @@ namespace SaltAndLedger.Simulation
                             facility.OwnerId == company.Id && facility.PortId == business.SourcePortId &&
                             facility.Blueprint.Id == business.BlueprintId && business.LinkedFacilityId == null &&
                             business.Route == null && business.ReplacementRoute == null && business.CargoBlockedSinceDay == null &&
-                            content.GetRecipe(facility.Blueprint.RecipeId).Outputs.Any(output => output.GoodId == business.GoodId) &&
+                            content.GetRecipe(world.Sites.TryGetValue(facility.Id, out var mode) ? mode.NextMode ?? mode.Mode : facility.Blueprint.RecipeId).Outputs.Any(output => output.GoodId == business.GoodId) &&
                             (business.SourcePortId == business.DestinationPortId || plan.Businesses.Any(route =>
                                 route.Kind == NpcBusinessKind.Distribution && route.LinkedFacilityId == business.AssetId &&
                                 route.SourcePortId == business.SourcePortId && route.DestinationPortId == business.DestinationPortId &&
@@ -185,12 +185,12 @@ namespace SaltAndLedger.Simulation
                     Require(world.CompanyStockpiles.ContainsKey(CompanyStockpileSnapshot.StoreId(owner, leg.Origin)) &&
                         (leg.SourceFacilityId == null || (world.PrivateFacilities.TryGetValue(leg.SourceFacilityId, out var source) &&
                         source.OwnerId == owner && source.PortId == leg.Origin &&
-                        content.GetRecipe(source.Blueprint.RecipeId).Outputs.Any(o => o.GoodId == leg.GoodId))),
+                        content.GetRecipe(world.Sites.TryGetValue(source.Id, out var producing) ? producing.NextMode ?? producing.Mode : source.Blueprint.RecipeId).Outputs.Any(o => o.GoodId == leg.GoodId))),
                         "NPC freight cannot load from an unowned or incompatible warehouse.");
                 if (leg.Target == NpcFreightEndpoint.Warehouse)
                     Require(world.PrivateFacilities.TryGetValue(leg.DestinationFacilityId!, out var target) &&
                         target.OwnerId == owner && target.PortId == leg.Destination &&
-                        content.GetRecipe(target.Blueprint.RecipeId).Inputs.Any(i => i.GoodId == leg.GoodId),
+                        content.GetRecipe(world.Sites.TryGetValue(target.Id, out var usingInput) ? usingInput.NextMode ?? usingInput.Mode : target.Blueprint.RecipeId).Inputs.Any(i => i.GoodId == leg.GoodId),
                         "NPC freight cannot deliver to an unowned or incompatible warehouse.");
             }
         }

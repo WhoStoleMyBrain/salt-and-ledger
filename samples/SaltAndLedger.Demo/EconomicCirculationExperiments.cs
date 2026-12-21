@@ -28,13 +28,13 @@ internal static class EconomicCirculationExperiments
         var timer = Stopwatch.StartNew();
         var report = BuildReport(content);
         var json = Json(report) + "\n";
-        path ??= "docs/experiments/economic-circulation-results.json";
-        if (check) Require(File.Exists(path) && File.ReadAllText(path).Replace("\r\n", "\n") == json,
+        path ??= "docs/experiments/task-3.5a/economic-circulation.json.gz";
+        if (check) Require(File.Exists(path) && DailyEvidence.Read(path) == json,
             "Economic circulation report is stale; regenerate with --economic-circulation.");
         else
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
-            File.WriteAllText(path, json, new UTF8Encoding(false));
+            DailyEvidence.Write(path, json);
         }
         Console.WriteLine(FormattableString.Invariant($"Circulation: {report.Runs.Count} version1 A/B worlds + {report.DiagnosticControls.Count} version0 controls; {report.PrimaryWorldDays} primary days in {timer.Elapsed.TotalSeconds:F3}s."));
         Console.WriteLine("Per-operation global/regional money, physical goods, company cash and FIFO checks passed; representative replay/culture and default-mode save continuations passed.");
@@ -45,13 +45,19 @@ internal static class EconomicCirculationExperiments
     internal static Report BuildReport(ContentCatalog content)
     {
         var report = new Report();
-        foreach (var seed in Seeds)
-        foreach (var pricing in new[] { LivingPricingMode.StockOnly, LivingPricingMode.Coverage })
-        foreach (var managed in new[] { false, true })
+        var matrix = from seed in Seeds
+                     from price in new[] { LivingPricingMode.StockOnly, LivingPricingMode.Coverage }
+                     from managed in new[] { false, true }
+                     from arm in new[] { -1, (int)CirculationMode.None, (int)CirculationMode.FeesOnly,
+                         (int)CirculationMode.MunicipalOnly, (int)CirculationMode.Combined }
+                     select (seed, price, managed, arm);
+        var results = matrix.AsParallel().AsOrdered().WithDegreeOfParallelism(4)
+            .Select(c => (control: c.arm < 0, row: RunCase(content, c.seed, c.price, c.managed,
+                c.arm < 0 ? 0 : 1, c.arm < 0 ? CirculationMode.None : (CirculationMode)c.arm, 365)));
+        foreach (var trial in results)
         {
-            report.DiagnosticControls.Add(RunCase(content, seed, pricing, managed, 0, CirculationMode.None, 365));
-            foreach (var arm in new[] { CirculationMode.None, CirculationMode.FeesOnly, CirculationMode.MunicipalOnly, CirculationMode.Combined })
-                report.Runs.Add(RunCase(content, seed, pricing, managed, 1, arm, 365));
+            if (trial.control) report.DiagnosticControls.Add(trial.row);
+            else report.Runs.Add(trial.row);
         }
         foreach (var row in report.Runs)
         {
@@ -82,11 +88,12 @@ internal static class EconomicCirculationExperiments
     }
 
     internal static Row RunCase(ContentCatalog content, int seed, LivingPricingMode pricing, bool managed,
-        int economicVersion, CirculationMode arm, int horizon, bool reverse = false)
+        int economicVersion, CirculationMode arm, int horizon, bool reverse = false,
+        WorldGenerationConfiguration? configuration = null)
     {
         var identity = new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, seed,
             livingPricingMode: pricing, companyStorageRules: CompanyStorageRules.Pooled, itineraryVersion: 1,
-            economicRulesVersion: economicVersion);
+            economicRulesVersion: economicVersion, generationConfiguration: configuration, model: SettlementModel.A);
         var world = ExpandingEconomyScenario.Create(content, identity, reverse,
             economicVersion == 0 ? null : new CirculationConfiguration(mode: arm));
         var trial = new Trial(content, world, managed);
@@ -163,6 +170,7 @@ internal static class EconomicCirculationExperiments
             if (!managed) return;
             Manage(Farm, "grain", 24); Manage(Mill, "flour", 12);
             Manage(Bakery, "bread", 24); Manage(Camp, "logs", 12);
+            if (!World.Snapshot().PrivateFacilities.ContainsKey(Bakery)) return;
             var ship = World.Snapshot().Ships[Ship];
             if (ship.AutomationEnabled || ship.DockedPortId == null) return;
             if (ship.DockedPortId != MillPort)
@@ -198,12 +206,12 @@ internal static class EconomicCirculationExperiments
             foreach (var production in result.Production)
             {
                 Increment(Row.Attempts, "public/" + production.PortId + "/" + production.RecipeId + "/" + production.Outcome, 1);
-                Flow(production.RecipeId, production.Outcome, after.QuantityScale);
+                Flow(production.RecipeId, production.Changes);
             }
             foreach (var production in result.PrivateProduction)
             {
                 Increment(Row.Attempts, "private/" + production.FacilityId + "/" + production.RecipeId + "/" + production.Outcome, 1);
-                Flow(production.RecipeId, production.Outcome, after.QuantityScale);
+                Flow(production.RecipeId, production.Changes);
             }
             foreach (var trade in result.Trades)
                 ObserveTrade(trade.OwnerId, trade.PortId, trade.Trade);
@@ -233,13 +241,15 @@ internal static class EconomicCirculationExperiments
             Increment(Row.Flows, "traded/" + key, trade.ExecutedQuantity);
         }
         private void First(string key, long day) { if (!Row.FirstProblems.ContainsKey(key)) Row.FirstProblems.Add(key, day); }
-        private void Flow(string recipeId, ScheduledProductionOutcome outcome, int scale)
+        private void Flow(string recipeId, IReadOnlyList<InventoryChange> changes)
         {
-            if (outcome != ScheduledProductionOutcome.Produced) return;
             var recipe = content.ForExpandingEconomy().GetRecipe(recipeId);
-            foreach (var input in recipe.Inputs) Increment(Row.Flows, "transformation_input/" + input.GoodId, checked((long)input.Quantity * scale));
-            foreach (var output in recipe.Outputs) Increment(Row.Flows,
-                (recipe.Kind == RecipeKind.Extraction ? "extracted/" : "transformation_output/") + output.GoodId, checked((long)output.Quantity * scale));
+            foreach (var change in changes)
+            {
+                var kind = change.Delta < 0 ? (change.GoodId == recipe.Optional?.GoodId ? "optional_input/" : "transformation_input/") :
+                    recipe.Kind == RecipeKind.Extraction ? "extracted/" : "transformation_output/";
+                Increment(Row.Flows, kind + change.GoodId, Math.Abs((long)change.Delta));
+            }
         }
 
         internal void VerifySaveContinuation()
@@ -295,16 +305,23 @@ internal static class EconomicCirculationExperiments
             var production = result.Production.SelectMany(p => p.Changes).Concat(result.PrivateProduction.SelectMany(p => p.Changes))
                 .Where(c => c.GoodId == good).Aggregate(BigInteger.Zero, (n, c) => n + c.Delta);
             var consumed = result.Consumption.Where(c => c.GoodId == good).Aggregate(BigInteger.Zero, (n, c) => n + c.ConsumedQuantity);
-            var hullMaterials = result.Development.Where(d => d.Kind == DevelopmentKind.ShipCommission &&
-                d.Outcome == DevelopmentOutcome.Started && d.GoodId == good).Sum(d => (long)d.Quantity);
-            Require(Physical(before) + production - consumed - hullMaterials == Physical(after), "Physical flow mismatch: " + good);
+            // Receipts cover both owner-supplied and purchased kit lines. A
+            // pending asset has already consumed its kit on the order date.
+            var invested = after.Investments.Where(p => !before.Investments.ContainsKey(p.Key))
+                .SelectMany(p => p.Value.Lines).Where(l => l.Good == good).Sum(l => (long)l.Owned + l.Bought);
+            long Committed(RegionalWorldSnapshot s) =>
+                (s.Opportunities?.Entries.Where(o => o.IsProject).Sum(o => (long)o.Delivered(good)) ?? 0L) +
+                (s.Opportunities?.ExportedGoods.TryGetValue(good, out var exports) == true ? exports : 0L);
+            Require(Physical(before) + production - consumed - invested == Physical(after) + Committed(after) - Committed(before),
+                "Physical flow mismatch: " + good);
         }
         foreach (var finance in after.Accounting.Companies.Values)
         {
-            Require((BigInteger)finance.InventoryPurchases == (BigInteger)finance.CostOfGoodsSold + finance.HeldInventoryCost + finance.MintMaterialCost,
+            Require((BigInteger)finance.InventoryPurchases == (BigInteger)finance.CostOfGoodsSold + finance.HeldInventoryCost + finance.MintMaterialCost + finance.ProjectMaterialCost,
                 "FIFO material basis failed.");
             Require((BigInteger)finance.InitialCash - finance.InventoryPurchases + finance.SalesRevenue - finance.ConstructionExpenditure -
-                finance.WagesPaid - finance.FeesPaid - finance.PublicCommissionExpenditure + finance.MintReceipts == after.Companies[finance.OwnerId].Cash,
+                finance.WagesPaid - finance.FeesPaid - finance.PublicCommissionExpenditure + finance.MintReceipts +
+                finance.RewardReceipts - finance.ProjectExpenditure == after.Companies[finance.OwnerId].Cash,
                 "Company cash does not reconcile with actual expenses.");
             Require(after.Companies[finance.OwnerId].Cash >= 0, "Negative company account.");
             foreach (var good in after.Ports.First().Value.Inventory.Keys)

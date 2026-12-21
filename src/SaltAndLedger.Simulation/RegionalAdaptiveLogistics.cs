@@ -35,7 +35,11 @@ namespace SaltAndLedger.Simulation
                     var times = TravelTimes(world, speed);
                     var budgetReserve = TradeWorkingReserve(company, businesses, world, reserve, ship?.Id);
                     var commitments = ReadCommercialCommitments(world, ship?.Id);
-                    var ranked = commercialProspects.OrderByDescending(p => p.Priority / (1m + times.Days(location, p.Source)))
+                    var ranked = commercialProspects.Where(p => world.DailyContent == null ||
+                            (!Companies.Values.Any(other => other.Id != company.Id && other.Npc?.ReservationId == p.Id &&
+                              other.Npc.ReservationUntilDay > Day) && company.Cash > budgetReserve &&
+                             ((decimal?)analysis[p.Source, p.Good].Ask ?? 0m) * world.QuantityScale <= company.Cash - budgetReserve))
+                        .OrderByDescending(p => p.Priority / (1m + times.Days(location, p.Source)))
                         .ThenBy(p => p.Source == plan.HomePortId ? 0 : 1).ThenBy(p => p.Id, StringComparer.Ordinal)
                         .Take(settings.CandidateLimit);
                     var seeds = ranked.Select(p => ForecastCommercialVoyage(company, world, analysis, settings, budgetReserve,
@@ -161,14 +165,16 @@ namespace SaltAndLedger.Simulation
                     // debits each purchase before using any proceeds at later stops.
                     var sourceStock = source.Inventory[leg.GoodId];
                     var targetStock = target.Inventory[leg.GoodId];
-                    var quantity = leg.Quantity;
+                    var quantity = leg.Target == NpcFreightEndpoint.Market ?
+                        Math.Min(leg.Quantity, world.SaleLimit(target.Id, leg.GoodId, TradeDirection.Sell, true)) : leg.Quantity;
+                    if (quantity == 0) return null;
                     var purchase = 0L;
                     var sale = 0L;
                     if (leg.Source == NpcFreightEndpoint.Market)
                     {
                         var availableFunds = (long)Math.Min(long.MaxValue, funds);
                         var limit = TradeQuantityCalculator.Maximum(source.Quotes[leg.GoodId], TradeDirection.Buy, sourceStock,
-                            0, source.MarketCash, availableFunds, quantity, quantity, leg.BuyCeiling);
+                            0, source.MarketCash, availableFunds, quantity, quantity, leg.BuyCeiling, model: world.Model);
                         quantity = WholeCargo(limit);
                         if (quantity == 0) return null;
                         purchase = BulkPrice(source, leg.GoodId, TradeDirection.Buy, quantity);
@@ -177,7 +183,7 @@ namespace SaltAndLedger.Simulation
                     }
                     if (leg.Target == NpcFreightEndpoint.Market)
                     {
-                        if (quantity > int.MaxValue - targetStock || !target.Quotes[leg.GoodId].FitsBudget(TradeDirection.Sell,
+                        if (quantity > int.MaxValue - targetStock || world.Model == SettlementModel.A && !target.Quotes[leg.GoodId].FitsBudget(TradeDirection.Sell,
                             targetStock, quantity, target.MarketCash)) return null;
                         sale = BulkPrice(target, leg.GoodId, TradeDirection.Sell, quantity);
                         sale -= fee == 0 ? 0 : sale / fee;

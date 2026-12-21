@@ -49,6 +49,13 @@ namespace SaltAndLedger.Simulation
                 throw new ContentValidationException("Invalid content JSON: " + exception.Message, exception);
             }
 
+            var daily = root["daily"] as JObject;
+            if (daily != null)
+            {
+                if (root["expandingEconomy"] == null) throw Invalid("$.daily", "requires the base industry catalogue");
+                ValidateDailyShape(daily);
+                root.Remove("daily");
+            }
             if (root.Property("expandingEconomy", StringComparison.Ordinal) == null)
                 RequireProperties(root, "$", "schemaVersion", "goods", "buildings", "recipes");
             else
@@ -64,7 +71,66 @@ namespace SaltAndLedger.Simulation
             if (RequireInteger(extension["version"], extension.Path + ".version") != 3)
                 throw Invalid(extension.Path + ".version", "must be 3");
             var expanded = ReadDefinitions(extension, ids, baseCatalog);
+            if (daily != null) expanded = DailyCatalog.Read(daily, expanded, true, DailyCatalog.Read(daily, expanded, false));
             return new ContentCatalog(baseCatalog.Goods, baseCatalog.Buildings, baseCatalog.Recipes, expanded);
+        }
+
+        // Json.NET casts strings and floating numbers to integers. Verify the
+        // physical units and closed object shapes before building either profile.
+        private static void ValidateDailyShape(JObject daily)
+        {
+            RequireProperties(daily, "$.daily", "version", "wealthDays", "goods", "kits", "industries",
+                "recipes", "orders", "optional", "curves", "labour");
+            void Count(JObject row, string field, int maximum = 10000)
+            {
+                var value = row[field]!;
+                if (field == "cash" && value.Type == JTokenType.Integer && value.ToString() == "0") return;
+                if (RequireInteger(value, value.Path) > maximum) throw Invalid(value.Path, "out of range");
+            }
+            JObject[] Rows(JObject parent, string key, params string[] fields)
+            {
+                var rows = RequireArray(parent[key], parent.Path + "." + key, key == "inputs");
+                if (rows.Count > 64) throw Invalid(rows.Path, "too many entries");
+                var result = rows.Select(RequireObject).ToArray();
+                foreach (var row in result)
+                {
+                    RequireProperties(row, row.Path, fields);
+                    foreach (var field in fields)
+                    {
+                        if (field == "inputs" || field == "outputs" || field == "materials") continue;
+                        if (field == "cash" || field == "days" || field == "bid" || field == "price" || field == "ordinal" ||
+                            field == "order" || field == "workers" || field == "quantity" && key == "materials")
+                        {
+                            Count(row, field, field == "workers" ? int.MaxValue / RecipeWork.Day : 10000);
+                            continue;
+                        }
+                        var value = Text(row, field);
+                        if (value.Length > 80) throw Invalid(row.Path, "text too long");
+                        if (field == "uplift" && !Regex.IsMatch(value, @"\A[1-9][0-9]*/[1-9][0-9]*\z"))
+                            throw Invalid(row.Path, "invalid ratio");
+                    }
+                }
+                return result;
+            }
+
+            Count(daily, "version");
+            Count(daily, "wealthDays");
+            Rows(daily, "goods", "id", "name", "ordinal", "release", "household", "price", "role");
+            Rows(daily, "industries", "id", "name", "release", "workers", "cash", "kit", "site");
+            Rows(daily, "optional", "recipeId", "goodId", "quantity", "effect", "uplift", "release", "policy");
+            foreach (var r in Rows(daily, "recipes", "id", "name", "release", "buildingId", "inputs", "outputs", "group"))
+                foreach (var direction in new[] { "inputs", "outputs" })
+                    Rows(r, direction, "goodId", "quantity");
+            foreach (var row in Rows(daily, "kits", "id", "release", "cash", "materials")
+                .Concat(Rows(daily, "orders", "id", "name", "release", "days", "bid", "materials")))
+                Rows(row, "materials", "goodId", "quantity");
+            var curves = Rows(daily, "curves", "category", "essential", "base", "threshold", "slope", "cap", "order");
+            if (!curves.Select(r => (int)r["order"]!).OrderBy(x => x).SequenceEqual(Enumerable.Range(1, 4)))
+                throw Invalid("$.daily.curves", "expected four distinct priorities");
+            RequireProperties(RequireObject(daily["labour"]!), "$.daily.labour", "base_wage", "workforce_share",
+                "minimum_wage_factor", "maximum_wage_factor", "slack_market_slope", "tight_market_slope",
+                "daily_wage_adjustment", "hiring_premium", "migration_review", "healthy_outflow_cap", "distressed_outflow_cap",
+                "maximum_growth", "food_coverage_floor", "everyday_coverage_floor", "test_wage_factor", "jobs_coverage_floor");
         }
 
         private static ContentCatalog ReadDefinitions(JObject root, HashSet<string> ids, ContentCatalog? baseline = null)

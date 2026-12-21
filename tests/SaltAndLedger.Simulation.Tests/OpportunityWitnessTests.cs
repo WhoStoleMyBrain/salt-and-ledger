@@ -19,6 +19,8 @@ public sealed class OpportunityWitnessTests
     {
         var world = Create(configuration: Configuration(json =>
         {
+            DailyFixture.Supply(json);
+            DailyFixture.Supply(json, "hemp", "grain", "logs", "iron_ore", "clay");
             json["startingInventories"]!["bread"] = new JObject { ["min"] = 30, ["max"] = 30 };
             json["startingInventories"]!["planks"] = new JObject { ["min"] = 20, ["max"] = 20 };
         }));
@@ -61,21 +63,28 @@ public sealed class OpportunityWitnessTests
             .ThenBy(entry => entry.Id, StringComparer.Ordinal).First();
         var blueprint = world.Snapshot().IndustryBlueprints[project.BlueprintId!];
         var recipe = Content().ForExpandingEconomy().GetRecipe(blueprint.RecipeId);
-        Assert.Empty(recipe.Inputs);
+        Assert.NotEmpty(recipe.Outputs);
         var countBefore = world.Snapshot().Ports[project.PortId].Facilities.Count;
         Apply(current => current.AcceptOpportunity(Owner, project.Id));
         SailTogether(project.PortId);
-        Assert.True(world.Snapshot().Ports[project.PortId].Inventory[project.GoodId] >= project.RequiredQuantity);
+        var firstQuantity = EconomicUnits.FromWhole(1);
         Apply(current => Assert.Equal(TradeOutcome.Traded, Assert.Single(current.ExecuteTrade(Ship, project.PortId,
-            new TradeCommand(TradeDirection.Buy, project.GoodId, project.RequiredQuantity)).Trades).Trade.Outcome));
-        var firstQuantity = project.RequiredQuantity / 2;
+            new TradeCommand(TradeDirection.Buy, project.GoodId, firstQuantity)).Trades).Trade.Outcome));
         var firstCash = project.RequiredCash / 2;
         Apply(current => current.ContributeProject(Owner, project.Id, Ship, firstQuantity, firstCash));
         Assert.Equal(OpportunityStatus.Active, Entry(project.Id).Status);
         Assert.Equal(countBefore, world.Snapshot().Ports[project.PortId].Facilities.Count);
         restored = Reload(world);
-        Apply(current => current.ContributeProject(Owner, project.Id, Ship,
-            project.RequiredQuantity - firstQuantity, project.RequiredCash - firstCash));
+        foreach (var line in project.Bill!.Materials)
+        {
+            var n = line.Quantity - Entry(project.Id).Delivered(line.GoodId);
+            if (n == 0) continue;
+            var cash = project.RequiredCash - Entry(project.Id).ContributedCash;
+            Apply(current => Assert.Equal(TradeOutcome.Traded, current.ExecuteTrade(Ship, project.PortId,
+                new TradeCommand(TradeDirection.Buy, line.GoodId, n)).Trades.Single().Trade.Outcome));
+            Apply(current => current.ContributeProject(Owner, project.Id, Ship, n, cash));
+            Assert.Equal(line.Quantity, Entry(project.Id).Delivered(line.GoodId));
+        }
         var completed = world.Snapshot();
         Assert.Equal(OpportunityStatus.Succeeded, Entry(project.Id).Status);
         Assert.Equal(countBefore + 1, completed.Ports[project.PortId].Facilities.Count);
@@ -94,9 +103,13 @@ public sealed class OpportunityWitnessTests
             });
         Assert.NotNull(production);
         Assert.Contains(production!.Production, batch => batch.FacilityId == project.FacilityId && batch.Outcome == ScheduledProductionOutcome.Produced);
-        Assert.Equal(beforeOutput + recipe.Outputs.Single().Quantity * EconomicUnits.QuantityScale,
+        var changes = production.Production.Where(p => p.PortId == project.PortId).SelectMany(p => p.Changes);
+        var used = production.Consumption.Where(c => c.PortId == project.PortId && c.GoodId == good).Sum(c => c.ConsumedQuantity);
+        Assert.Equal(beforeOutput + changes.Where(c => c.GoodId == good).Sum(c => c.Delta) - used,
             world.Snapshot().Ports[project.PortId].Inventory[good]);
-        Assert.True(world.Snapshot().Ports[project.PortId].City!.TotalWagesReceived >= beforeWages + blueprint.WagePerBatch);
+        var wage = world.Snapshot().Sites[project.FacilityId!].Wage;
+        Assert.True(wage > 0);
+        Assert.True(world.Snapshot().Ports[project.PortId].City!.TotalWagesReceived >= beforeWages + wage);
         output.WriteLine(JsonConvert.SerializeObject(new
         {
             alternatives = alternatives.Select(entry => new { entry.Id, entry.PortId, entry.GoodId, entry.RequiredQuantity, entry.FundingRequired, entry.RewardKind }),

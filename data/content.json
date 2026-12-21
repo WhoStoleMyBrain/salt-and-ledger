@@ -70,8 +70,18 @@
       "name": "Saw planks",
       "description": "Convert logs into planks in one sample production batch.",
       "buildingId": "sawmill",
-      "inputs": [{ "goodId": "logs", "quantity": 2 }],
-      "outputs": [{ "goodId": "planks", "quantity": 1 }]
+      "inputs": [
+        {
+          "goodId": "logs",
+          "quantity": 2
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "planks",
+          "quantity": 1
+        }
+      ]
     },
     {
       "id": "harvest_logs",
@@ -80,7 +90,12 @@
       "buildingId": "lumber_camp",
       "kind": "extraction",
       "inputs": [],
-      "outputs": [{ "goodId": "logs", "quantity": 2 }]
+      "outputs": [
+        {
+          "goodId": "logs",
+          "quantity": 2
+        }
+      ]
     },
     {
       "id": "harvest_grain",
@@ -89,15 +104,30 @@
       "buildingId": "farm",
       "kind": "extraction",
       "inputs": [],
-      "outputs": [{ "goodId": "grain", "quantity": 4 }]
+      "outputs": [
+        {
+          "goodId": "grain",
+          "quantity": 4
+        }
+      ]
     },
     {
       "id": "mill_flour",
       "name": "Mill flour",
       "description": "Mill two grain into one flour.",
       "buildingId": "mill",
-      "inputs": [{ "goodId": "grain", "quantity": 2 }],
-      "outputs": [{ "goodId": "flour", "quantity": 1 }]
+      "inputs": [
+        {
+          "goodId": "grain",
+          "quantity": 2
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "flour",
+          "quantity": 1
+        }
+      ]
     },
     {
       "id": "bake_bread",
@@ -105,18 +135,39 @@
       "description": "Bake one flour into two bread, consuming one log as fuel.",
       "buildingId": "bakery",
       "inputs": [
-        { "goodId": "flour", "quantity": 1 },
-        { "goodId": "logs", "quantity": 1 }
+        {
+          "goodId": "flour",
+          "quantity": 1
+        },
+        {
+          "goodId": "logs",
+          "quantity": 1
+        }
       ],
-      "outputs": [{ "goodId": "bread", "quantity": 2 }]
+      "outputs": [
+        {
+          "goodId": "bread",
+          "quantity": 2
+        }
+      ]
     },
     {
       "id": "make_furniture",
       "name": "Make furniture",
       "description": "Manufacture one furniture from two planks.",
       "buildingId": "furniture_workshop",
-      "inputs": [{ "goodId": "planks", "quantity": 2 }],
-      "outputs": [{ "goodId": "furniture", "quantity": 1 }]
+      "inputs": [
+        {
+          "goodId": "planks",
+          "quantity": 2
+        }
+      ],
+      "outputs": [
+        {
+          "goodId": "furniture",
+          "quantity": 1
+        }
+      ]
     }
   ],
   "expandingEconomy": {
@@ -156,5 +207,2225 @@
         ]
       }
     ]
+  },
+  "daily": {
+    "version": 4,
+    "goods": [
+      {
+        "id": "grain",
+        "name": "Grain",
+        "ordinal": 1,
+        "release": "Core",
+        "household": "Food",
+        "price": 12,
+        "role": "Staple"
+      },
+      {
+        "id": "flour",
+        "name": "Flour",
+        "ordinal": 2,
+        "release": "Core",
+        "household": "None",
+        "price": 23,
+        "role": "Milled food"
+      },
+      {
+        "id": "bread",
+        "name": "Bread",
+        "ordinal": 3,
+        "release": "Core",
+        "household": "Food",
+        "price": 39,
+        "role": "Staple"
+      },
+      {
+        "id": "fish",
+        "name": "Fish",
+        "ordinal": 4,
+        "release": "Core",
+        "household": "Food",
+        "price": 30,
+        "role": "Staple"
+      },
+      {
+        "id": "salt",
+        "name": "Salt",
+        "ordinal": 5,
+        "release": "Core",
+        "household": "None",
+        "price": 15,
+        "role": "Mineral"
+      },
+      {
+        "id": "meat",
+        "name": "Meat",
+        "ordinal": 6,
+        "release": "Core",
+        "household": "Food",
+        "price": 20,
+        "role": "Joint output"
+      },
+      {
+        "id": "hides",
+        "name": "Hides",
+        "ordinal": 7,
+        "release": "Core",
+        "household": "None",
+        "price": 24,
+        "role": "Joint output"
+      },
+      {
+        "id": "leather",
+        "name": "Leather",
+        "ordinal": 8,
+        "release": "Core",
+        "household": "None",
+        "price": 56,
+        "role": "Material"
+      },
+      {
+        "id": "shoes",
+        "name": "Shoes",
+        "ordinal": 9,
+        "release": "Core",
+        "household": "Everyday",
+        "price": 93,
+        "role": "Household good"
+      },
+      {
+        "id": "beer",
+        "name": "Beer",
+        "ordinal": 10,
+        "release": "Core",
+        "household": "Comfort",
+        "price": 28,
+        "role": "Drink"
+      },
+      {
+        "id": "logs",
+        "name": "Logs",
+        "ordinal": 11,
+        "release": "Core",
+        "household": "None",
+        "price": 15,
+        "role": "Timber and fuel"
+      },
+      {
+        "id": "planks",
+        "name": "Planks",
+        "ordinal": 12,
+        "release": "Core",
+        "household": "None",
+        "price": 35,
+        "role": "Building material"
+      },
+      {
+        "id": "furniture",
+        "name": "Furniture",
+        "ordinal": 13,
+        "release": "Core",
+        "household": "Comfort",
+        "price": 104,
+        "role": "Household good"
+      },
+      {
+        "id": "clay",
+        "name": "Clay",
+        "ordinal": 14,
+        "release": "Core",
+        "household": "None",
+        "price": 10,
+        "role": "Mineral"
+      },
+      {
+        "id": "bricks",
+        "name": "Bricks",
+        "ordinal": 15,
+        "release": "Core",
+        "household": "None",
+        "price": 25,
+        "role": "Building material"
+      },
+      {
+        "id": "pottery",
+        "name": "Pottery",
+        "ordinal": 16,
+        "release": "Core",
+        "household": "Everyday",
+        "price": 36,
+        "role": "Household good"
+      },
+      {
+        "id": "iron_ore",
+        "name": "Iron Ore",
+        "ordinal": 17,
+        "release": "Core",
+        "household": "None",
+        "price": 20,
+        "role": "Mineral"
+      },
+      {
+        "id": "iron",
+        "name": "Iron",
+        "ordinal": 18,
+        "release": "Core",
+        "household": "None",
+        "price": 60,
+        "role": "Metal"
+      },
+      {
+        "id": "tools",
+        "name": "Tools",
+        "ordinal": 19,
+        "release": "Core",
+        "household": "None",
+        "price": 95,
+        "role": "Equipment"
+      },
+      {
+        "id": "hemp",
+        "name": "Hemp",
+        "ordinal": 20,
+        "release": "Core",
+        "household": "None",
+        "price": 16,
+        "role": "Fibre"
+      },
+      {
+        "id": "wool",
+        "name": "Wool",
+        "ordinal": 21,
+        "release": "Core",
+        "household": "None",
+        "price": 24,
+        "role": "Fibre"
+      },
+      {
+        "id": "cloth",
+        "name": "Cloth",
+        "ordinal": 22,
+        "release": "Core",
+        "household": "None",
+        "price": 42,
+        "role": "Textile"
+      },
+      {
+        "id": "rope",
+        "name": "Rope",
+        "ordinal": 23,
+        "release": "Core",
+        "household": "None",
+        "price": 35,
+        "role": "Rigging"
+      },
+      {
+        "id": "clothing",
+        "name": "Clothing",
+        "ordinal": 24,
+        "release": "Core",
+        "household": "Everyday",
+        "price": 85,
+        "role": "Household good"
+      },
+      {
+        "id": "dyes",
+        "name": "Dyes",
+        "ordinal": 25,
+        "release": "Core",
+        "household": "None",
+        "price": 65,
+        "role": "Regional specialty"
+      },
+      {
+        "id": "fine_garments",
+        "name": "Fine Garments",
+        "ordinal": 26,
+        "release": "Core",
+        "household": "Luxury",
+        "price": 180,
+        "role": "Fine textile"
+      },
+      {
+        "id": "silver",
+        "name": "Silver",
+        "ordinal": 27,
+        "release": "Core",
+        "household": "None",
+        "price": 90,
+        "role": "Precious metal"
+      },
+      {
+        "id": "jewelry",
+        "name": "Jewelry",
+        "ordinal": 28,
+        "release": "Core",
+        "household": "Luxury",
+        "price": 240,
+        "role": "Luxury craft"
+      },
+      {
+        "id": "olives",
+        "name": "Olives",
+        "ordinal": 29,
+        "release": "Core",
+        "household": "Food",
+        "price": 18,
+        "role": "Orchard crop"
+      },
+      {
+        "id": "olive_oil",
+        "name": "Olive Oil",
+        "ordinal": 30,
+        "release": "Core",
+        "household": "Everyday",
+        "price": 45,
+        "role": "Household good"
+      },
+      {
+        "id": "grapes",
+        "name": "Grapes",
+        "ordinal": 31,
+        "release": "Later",
+        "household": "Food",
+        "price": 24,
+        "role": "Orchard crop"
+      },
+      {
+        "id": "wine",
+        "name": "Wine",
+        "ordinal": 32,
+        "release": "Later",
+        "household": "Comfort",
+        "price": 66,
+        "role": "Drink"
+      },
+      {
+        "id": "milk",
+        "name": "Milk",
+        "ordinal": 33,
+        "release": "Core",
+        "household": "Food",
+        "price": 14,
+        "role": "Dairy staple"
+      },
+      {
+        "id": "cheese",
+        "name": "Cheese",
+        "ordinal": 34,
+        "release": "Core",
+        "household": "Food",
+        "price": 52,
+        "role": "Processed food"
+      },
+      {
+        "id": "soap",
+        "name": "Soap",
+        "ordinal": 35,
+        "release": "Later",
+        "household": "Everyday",
+        "price": 57,
+        "role": "Household good"
+      },
+      {
+        "id": "silk",
+        "name": "Silk",
+        "ordinal": 36,
+        "release": "Later",
+        "household": "None",
+        "price": 110,
+        "role": "Regional specialty"
+      },
+      {
+        "id": "spices",
+        "name": "Spices",
+        "ordinal": 37,
+        "release": "Later",
+        "household": "Luxury",
+        "price": 135,
+        "role": "Regional specialty"
+      },
+      {
+        "id": "resin",
+        "name": "Resin",
+        "ordinal": 38,
+        "release": "Later",
+        "household": "None",
+        "price": 24,
+        "role": "Forest product"
+      },
+      {
+        "id": "perfume",
+        "name": "Perfume",
+        "ordinal": 39,
+        "release": "Later",
+        "household": "Luxury",
+        "price": 194,
+        "role": "Luxury craft"
+      }
+    ],
+    "kits": [
+      {
+        "id": "kit_light",
+        "cash": 0,
+        "materials": [
+          {
+            "goodId": "planks",
+            "quantity": 4
+          },
+          {
+            "goodId": "tools",
+            "quantity": 1
+          }
+        ],
+        "release": "Core"
+      },
+      {
+        "id": "kit_workshop",
+        "cash": 0,
+        "materials": [
+          {
+            "goodId": "planks",
+            "quantity": 4
+          },
+          {
+            "goodId": "bricks",
+            "quantity": 3
+          },
+          {
+            "goodId": "tools",
+            "quantity": 1
+          }
+        ],
+        "release": "Core"
+      },
+      {
+        "id": "kit_heavy_shop",
+        "cash": 0,
+        "materials": [
+          {
+            "goodId": "planks",
+            "quantity": 6
+          },
+          {
+            "goodId": "bricks",
+            "quantity": 5
+          },
+          {
+            "goodId": "tools",
+            "quantity": 2
+          }
+        ],
+        "release": "Core"
+      },
+      {
+        "id": "kit_mine",
+        "cash": 0,
+        "materials": [
+          {
+            "goodId": "planks",
+            "quantity": 6
+          },
+          {
+            "goodId": "bricks",
+            "quantity": 4
+          },
+          {
+            "goodId": "tools",
+            "quantity": 2
+          },
+          {
+            "goodId": "rope",
+            "quantity": 2
+          }
+        ],
+        "release": "Core"
+      },
+      {
+        "id": "kit_foundry",
+        "cash": 0,
+        "materials": [
+          {
+            "goodId": "planks",
+            "quantity": 8
+          },
+          {
+            "goodId": "bricks",
+            "quantity": 8
+          },
+          {
+            "goodId": "tools",
+            "quantity": 3
+          },
+          {
+            "goodId": "iron",
+            "quantity": 2
+          }
+        ],
+        "release": "Core"
+      },
+      {
+        "id": "kit_fine_shop",
+        "cash": 0,
+        "materials": [
+          {
+            "goodId": "planks",
+            "quantity": 5
+          },
+          {
+            "goodId": "bricks",
+            "quantity": 4
+          },
+          {
+            "goodId": "tools",
+            "quantity": 2
+          }
+        ],
+        "release": "Core"
+      },
+      {
+        "id": "kit_warehouse",
+        "cash": 150,
+        "materials": [
+          {
+            "goodId": "planks",
+            "quantity": 6
+          },
+          {
+            "goodId": "bricks",
+            "quantity": 4
+          },
+          {
+            "goodId": "tools",
+            "quantity": 1
+          }
+        ],
+        "release": "Core"
+      },
+      {
+        "id": "kit_small_ship",
+        "cash": 200,
+        "materials": [
+          {
+            "goodId": "planks",
+            "quantity": 8
+          },
+          {
+            "goodId": "cloth",
+            "quantity": 3
+          },
+          {
+            "goodId": "rope",
+            "quantity": 3
+          }
+        ],
+        "release": "Core"
+      },
+      {
+        "id": "kit_large_ship",
+        "cash": 450,
+        "materials": [
+          {
+            "goodId": "planks",
+            "quantity": 16
+          },
+          {
+            "goodId": "iron",
+            "quantity": 4
+          },
+          {
+            "goodId": "cloth",
+            "quantity": 6
+          },
+          {
+            "goodId": "rope",
+            "quantity": 6
+          }
+        ],
+        "release": "Core"
+      },
+      {
+        "id": "kit_ocean_ship",
+        "cash": 777,
+        "materials": [
+          {
+            "goodId": "planks",
+            "quantity": 22
+          },
+          {
+            "goodId": "iron",
+            "quantity": 6
+          },
+          {
+            "goodId": "cloth",
+            "quantity": 8
+          },
+          {
+            "goodId": "rope",
+            "quantity": 9
+          },
+          {
+            "goodId": "resin",
+            "quantity": 5
+          },
+          {
+            "goodId": "logs",
+            "quantity": 1
+          }
+        ],
+        "release": "Later"
+      }
+    ],
+    "industries": [
+      {
+        "id": "farm",
+        "name": "Grain Farm",
+        "release": "Core",
+        "workers": 8,
+        "cash": 275,
+        "kit": "kit_light",
+        "site": "Fertile plains"
+      },
+      {
+        "id": "mill",
+        "name": "Mill",
+        "release": "Core",
+        "workers": 5,
+        "cash": 280,
+        "kit": "kit_workshop",
+        "site": "Wind or river"
+      },
+      {
+        "id": "bakery",
+        "name": "Bakery",
+        "release": "Core",
+        "workers": 6,
+        "cash": 425,
+        "kit": "kit_workshop",
+        "site": "Market town"
+      },
+      {
+        "id": "fishery",
+        "name": "Fishery",
+        "release": "Core",
+        "workers": 7,
+        "cash": 285,
+        "kit": "kit_light",
+        "site": "Fishing banks"
+      },
+      {
+        "id": "saltworks",
+        "name": "Saltworks",
+        "release": "Core",
+        "workers": 4,
+        "cash": 110,
+        "kit": "kit_light",
+        "site": "Salt flats"
+      },
+      {
+        "id": "cattle_ranch",
+        "name": "Cattle Ranch",
+        "release": "Core",
+        "workers": 8,
+        "cash": 180,
+        "kit": "kit_light",
+        "site": "Pasture"
+      },
+      {
+        "id": "tannery",
+        "name": "Tannery",
+        "release": "Core",
+        "workers": 6,
+        "cash": 190,
+        "kit": "kit_heavy_shop",
+        "site": "River district"
+      },
+      {
+        "id": "cobbler",
+        "name": "Cobbler",
+        "release": "Core",
+        "workers": 5,
+        "cash": 210,
+        "kit": "kit_workshop",
+        "site": "Market town"
+      },
+      {
+        "id": "brewery",
+        "name": "Brewery",
+        "release": "Core",
+        "workers": 5,
+        "cash": 170,
+        "kit": "kit_workshop",
+        "site": "Fresh water"
+      },
+      {
+        "id": "lumber_camp",
+        "name": "Lumber Camp",
+        "release": "Core",
+        "workers": 9,
+        "cash": 110,
+        "kit": "kit_light",
+        "site": "Forest"
+      },
+      {
+        "id": "sawmill",
+        "name": "Sawmill",
+        "release": "Core",
+        "workers": 7,
+        "cash": 105,
+        "kit": "kit_heavy_shop",
+        "site": "River district"
+      },
+      {
+        "id": "furniture_workshop",
+        "name": "Furniture Shop",
+        "release": "Core",
+        "workers": 6,
+        "cash": 395,
+        "kit": "kit_heavy_shop",
+        "site": "Craft district"
+      },
+      {
+        "id": "clay_pit",
+        "name": "Clay Pit",
+        "release": "Core",
+        "workers": 7,
+        "cash": 125,
+        "kit": "kit_light",
+        "site": "Clay beds"
+      },
+      {
+        "id": "brickworks",
+        "name": "Brickworks",
+        "release": "Core",
+        "workers": 6,
+        "cash": 115,
+        "kit": "kit_heavy_shop",
+        "site": "Kiln district"
+      },
+      {
+        "id": "pottery_shop",
+        "name": "Pottery Shop",
+        "release": "Core",
+        "workers": 6,
+        "cash": 185,
+        "kit": "kit_workshop",
+        "site": "Kiln district"
+      },
+      {
+        "id": "iron_mine",
+        "name": "Iron Mine",
+        "release": "Core",
+        "workers": 10,
+        "cash": 200,
+        "kit": "kit_mine",
+        "site": "Ore deposit"
+      },
+      {
+        "id": "ironworks",
+        "name": "Ironworks",
+        "release": "Core",
+        "workers": 10,
+        "cash": 145,
+        "kit": "kit_foundry",
+        "site": "Foundry district"
+      },
+      {
+        "id": "tool_workshop",
+        "name": "Tool Workshop",
+        "release": "Core",
+        "workers": 6,
+        "cash": 240,
+        "kit": "kit_heavy_shop",
+        "site": "Craft district"
+      },
+      {
+        "id": "hemp_farm",
+        "name": "Hemp Farm",
+        "release": "Core",
+        "workers": 7,
+        "cash": 145,
+        "kit": "kit_light",
+        "site": "Alluvial plain"
+      },
+      {
+        "id": "sheep_farm",
+        "name": "Sheep Farm",
+        "release": "Core",
+        "workers": 8,
+        "cash": 165,
+        "kit": "kit_light",
+        "site": "Dry uplands"
+      },
+      {
+        "id": "weavery",
+        "name": "Weavery",
+        "release": "Core",
+        "workers": 6,
+        "cash": 190,
+        "kit": "kit_workshop",
+        "site": "Textile district"
+      },
+      {
+        "id": "ropewalk",
+        "name": "Ropewalk",
+        "release": "Core",
+        "workers": 5,
+        "cash": 150,
+        "kit": "kit_workshop",
+        "site": "Waterfront"
+      },
+      {
+        "id": "tailor",
+        "name": "Tailor",
+        "release": "Core",
+        "workers": 5,
+        "cash": 425,
+        "kit": "kit_workshop",
+        "site": "Textile district"
+      },
+      {
+        "id": "dye_garden",
+        "name": "Dye Garden",
+        "release": "Core",
+        "workers": 8,
+        "cash": 235,
+        "kit": "kit_light",
+        "site": "Warm river valley"
+      },
+      {
+        "id": "silver_mine",
+        "name": "Silver Mine",
+        "release": "Core",
+        "workers": 8,
+        "cash": 240,
+        "kit": "kit_mine",
+        "site": "Silver vein"
+      },
+      {
+        "id": "jeweller",
+        "name": "Jeweller",
+        "release": "Core",
+        "workers": 4,
+        "cash": 350,
+        "kit": "kit_fine_shop",
+        "site": "Craft district"
+      },
+      {
+        "id": "olive_grove",
+        "name": "Olive Grove",
+        "release": "Core",
+        "workers": 7,
+        "cash": 150,
+        "kit": "kit_light",
+        "site": "Sunny slopes"
+      },
+      {
+        "id": "oil_press",
+        "name": "Oil Press",
+        "release": "Core",
+        "workers": 5,
+        "cash": 170,
+        "kit": "kit_workshop",
+        "site": "Orchard district"
+      },
+      {
+        "id": "vineyard",
+        "name": "Vineyard",
+        "release": "Later",
+        "workers": 7,
+        "cash": 155,
+        "kit": "kit_light",
+        "site": "Sunny slopes"
+      },
+      {
+        "id": "winery",
+        "name": "Winery",
+        "release": "Later",
+        "workers": 5,
+        "cash": 200,
+        "kit": "kit_workshop",
+        "site": "Orchard district"
+      },
+      {
+        "id": "dairy_farm",
+        "name": "Dairy Farm",
+        "release": "Core",
+        "workers": 7,
+        "cash": 150,
+        "kit": "kit_light",
+        "site": "Wet pasture"
+      },
+      {
+        "id": "cheesemaker",
+        "name": "Cheesemaker",
+        "release": "Core",
+        "workers": 5,
+        "cash": 170,
+        "kit": "kit_workshop",
+        "site": "Market town"
+      },
+      {
+        "id": "soap_works",
+        "name": "Soap Works",
+        "release": "Later",
+        "workers": 6,
+        "cash": 200,
+        "kit": "kit_workshop",
+        "site": "Workshop district"
+      },
+      {
+        "id": "silk_estate",
+        "name": "Silk Estate",
+        "release": "Later",
+        "workers": 10,
+        "cash": 330,
+        "kit": "kit_light",
+        "site": "Mulberry groves"
+      },
+      {
+        "id": "spice_garden",
+        "name": "Spice Garden",
+        "release": "Later",
+        "workers": 9,
+        "cash": 320,
+        "kit": "kit_light",
+        "site": "Warm islands"
+      },
+      {
+        "id": "resin_camp",
+        "name": "Resin Camp",
+        "release": "Later",
+        "workers": 6,
+        "cash": 140,
+        "kit": "kit_light",
+        "site": "Pine woodland"
+      },
+      {
+        "id": "perfumer",
+        "name": "Perfumer",
+        "release": "Later",
+        "workers": 5,
+        "cash": 365,
+        "kit": "kit_fine_shop",
+        "site": "Craft district"
+      }
+    ],
+    "recipes": [
+      {
+        "id": "harvest_grain",
+        "name": "Grow grain",
+        "release": "Core",
+        "buildingId": "farm",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "grain",
+            "quantity": "1.2"
+          }
+        ],
+        "group": "Agriculture"
+      },
+      {
+        "id": "mill_flour",
+        "name": "Mill flour",
+        "release": "Core",
+        "buildingId": "mill",
+        "inputs": [
+          {
+            "goodId": "grain",
+            "quantity": "1"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "flour",
+            "quantity": "1"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "bake_bread",
+        "name": "Bake bread",
+        "release": "Core",
+        "buildingId": "bakery",
+        "inputs": [
+          {
+            "goodId": "flour",
+            "quantity": "1"
+          },
+          {
+            "goodId": "logs",
+            "quantity": "0.15"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "bread",
+            "quantity": "1"
+          }
+        ],
+        "group": "Manufacturing"
+      },
+      {
+        "id": "catch_fish",
+        "name": "Catch fish",
+        "release": "Core",
+        "buildingId": "fishery",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "fish",
+            "quantity": "0.55"
+          }
+        ],
+        "group": "Agriculture"
+      },
+      {
+        "id": "harvest_salt",
+        "name": "Harvest salt",
+        "release": "Core",
+        "buildingId": "saltworks",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "salt",
+            "quantity": "0.8"
+          }
+        ],
+        "group": "Extraction"
+      },
+      {
+        "id": "raise_cattle",
+        "name": "Raise cattle",
+        "release": "Core",
+        "buildingId": "cattle_ranch",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "meat",
+            "quantity": "0.6"
+          },
+          {
+            "goodId": "hides",
+            "quantity": "0.2"
+          }
+        ],
+        "group": "Agriculture"
+      },
+      {
+        "id": "tan_hides",
+        "name": "Tan hides",
+        "release": "Core",
+        "buildingId": "tannery",
+        "inputs": [
+          {
+            "goodId": "hides",
+            "quantity": "0.45"
+          },
+          {
+            "goodId": "salt",
+            "quantity": "0.25"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "leather",
+            "quantity": "0.5"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "make_shoes",
+        "name": "Make shoes",
+        "release": "Core",
+        "buildingId": "cobbler",
+        "inputs": [
+          {
+            "goodId": "leather",
+            "quantity": "0.5"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "shoes",
+            "quantity": "0.45"
+          }
+        ],
+        "group": "Manufacturing"
+      },
+      {
+        "id": "brew_beer",
+        "name": "Brew beer",
+        "release": "Core",
+        "buildingId": "brewery",
+        "inputs": [
+          {
+            "goodId": "grain",
+            "quantity": "1.4"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "beer",
+            "quantity": "1"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "harvest_logs",
+        "name": "Fell timber",
+        "release": "Core",
+        "buildingId": "lumber_camp",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "logs",
+            "quantity": "1.23"
+          }
+        ],
+        "group": "Extraction"
+      },
+      {
+        "id": "saw_planks",
+        "name": "Saw planks",
+        "release": "Core",
+        "buildingId": "sawmill",
+        "inputs": [
+          {
+            "goodId": "logs",
+            "quantity": "1.5"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "planks",
+            "quantity": "1"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "make_furniture",
+        "name": "Make furniture",
+        "release": "Core",
+        "buildingId": "furniture_workshop",
+        "inputs": [
+          {
+            "goodId": "planks",
+            "quantity": "0.9"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "furniture",
+            "quantity": "0.45"
+          }
+        ],
+        "group": "Manufacturing"
+      },
+      {
+        "id": "dig_clay",
+        "name": "Dig clay",
+        "release": "Core",
+        "buildingId": "clay_pit",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "clay",
+            "quantity": "1.5"
+          }
+        ],
+        "group": "Extraction"
+      },
+      {
+        "id": "fire_bricks",
+        "name": "Fire bricks",
+        "release": "Core",
+        "buildingId": "brickworks",
+        "inputs": [
+          {
+            "goodId": "clay",
+            "quantity": "1.45"
+          },
+          {
+            "goodId": "logs",
+            "quantity": "0.3"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "bricks",
+            "quantity": "1.25"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "throw_pottery",
+        "name": "Throw pottery",
+        "release": "Core",
+        "buildingId": "pottery_shop",
+        "inputs": [
+          {
+            "goodId": "clay",
+            "quantity": "1.03"
+          },
+          {
+            "goodId": "logs",
+            "quantity": "0.3"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "pottery",
+            "quantity": "0.8"
+          }
+        ],
+        "group": "Manufacturing"
+      },
+      {
+        "id": "mine_iron_ore",
+        "name": "Mine iron ore",
+        "release": "Core",
+        "buildingId": "iron_mine",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "iron_ore",
+            "quantity": "1"
+          }
+        ],
+        "group": "Extraction"
+      },
+      {
+        "id": "smelt_iron",
+        "name": "Smelt iron",
+        "release": "Core",
+        "buildingId": "ironworks",
+        "inputs": [
+          {
+            "goodId": "iron_ore",
+            "quantity": "1.05"
+          },
+          {
+            "goodId": "logs",
+            "quantity": "0.55"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "iron",
+            "quantity": "0.8"
+          }
+        ],
+        "group": "Manufacturing"
+      },
+      {
+        "id": "forge_tools",
+        "name": "Forge tools",
+        "release": "Core",
+        "buildingId": "tool_workshop",
+        "inputs": [
+          {
+            "goodId": "iron",
+            "quantity": "0.61"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "tools",
+            "quantity": "0.55"
+          }
+        ],
+        "group": "Manufacturing"
+      },
+      {
+        "id": "grow_hemp",
+        "name": "Grow hemp",
+        "release": "Core",
+        "buildingId": "hemp_farm",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "hemp",
+            "quantity": "1"
+          }
+        ],
+        "group": "Agriculture"
+      },
+      {
+        "id": "shear_sheep",
+        "name": "Shear sheep",
+        "release": "Core",
+        "buildingId": "sheep_farm",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "wool",
+            "quantity": "0.7"
+          }
+        ],
+        "group": "Agriculture"
+      },
+      {
+        "id": "weave_hemp",
+        "name": "Weave hemp",
+        "release": "Core",
+        "buildingId": "weavery",
+        "inputs": [
+          {
+            "goodId": "hemp",
+            "quantity": "1.25"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "cloth",
+            "quantity": "0.8"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "weave_wool",
+        "name": "Weave wool",
+        "release": "Core",
+        "buildingId": "weavery",
+        "inputs": [
+          {
+            "goodId": "wool",
+            "quantity": "1"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "cloth",
+            "quantity": "0.9"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "twist_rope",
+        "name": "Twist rope",
+        "release": "Core",
+        "buildingId": "ropewalk",
+        "inputs": [
+          {
+            "goodId": "hemp",
+            "quantity": "1.05"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "rope",
+            "quantity": "0.8"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "sew_clothing",
+        "name": "Sew clothing",
+        "release": "Core",
+        "buildingId": "tailor",
+        "inputs": [
+          {
+            "goodId": "cloth",
+            "quantity": "0.69"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "clothing",
+            "quantity": "0.5"
+          }
+        ],
+        "group": "Manufacturing"
+      },
+      {
+        "id": "grow_dyes",
+        "name": "Grow dyes",
+        "release": "Core",
+        "buildingId": "dye_garden",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "dyes",
+            "quantity": "0.26"
+          }
+        ],
+        "group": "Agriculture"
+      },
+      {
+        "id": "dye_fine_garments",
+        "name": "Dye fine garments",
+        "release": "Core",
+        "buildingId": "tailor",
+        "inputs": [
+          {
+            "goodId": "cloth",
+            "quantity": "0.67"
+          },
+          {
+            "goodId": "dyes",
+            "quantity": "0.17"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "fine_garments",
+            "quantity": "0.32"
+          }
+        ],
+        "group": "Luxury"
+      },
+      {
+        "id": "mine_silver",
+        "name": "Mine silver",
+        "release": "Core",
+        "buildingId": "silver_mine",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "silver",
+            "quantity": "0.21"
+          }
+        ],
+        "group": "Extraction"
+      },
+      {
+        "id": "set_jewelry",
+        "name": "Set jewelry",
+        "release": "Core",
+        "buildingId": "jeweller",
+        "inputs": [
+          {
+            "goodId": "silver",
+            "quantity": "0.23"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "jewelry",
+            "quantity": "0.16"
+          }
+        ],
+        "group": "Luxury"
+      },
+      {
+        "id": "grow_olives",
+        "name": "Grow olives",
+        "release": "Core",
+        "buildingId": "olive_grove",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "olives",
+            "quantity": "0.9"
+          }
+        ],
+        "group": "Agriculture"
+      },
+      {
+        "id": "press_oil",
+        "name": "Press oil",
+        "release": "Core",
+        "buildingId": "oil_press",
+        "inputs": [
+          {
+            "goodId": "olives",
+            "quantity": "1.1"
+          },
+          {
+            "goodId": "pottery",
+            "quantity": "0.14"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "olive_oil",
+            "quantity": "0.8"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "grow_grapes",
+        "name": "Grow grapes",
+        "release": "Later",
+        "buildingId": "vineyard",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "grapes",
+            "quantity": "0.68"
+          }
+        ],
+        "group": "Agriculture"
+      },
+      {
+        "id": "make_wine",
+        "name": "Make wine",
+        "release": "Later",
+        "buildingId": "winery",
+        "inputs": [
+          {
+            "goodId": "grapes",
+            "quantity": "1.1"
+          },
+          {
+            "goodId": "pottery",
+            "quantity": "0.16"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "wine",
+            "quantity": "0.65"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "collect_milk",
+        "name": "Collect milk",
+        "release": "Core",
+        "buildingId": "dairy_farm",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "milk",
+            "quantity": "1.1"
+          }
+        ],
+        "group": "Agriculture"
+      },
+      {
+        "id": "make_cheese",
+        "name": "Make cheese",
+        "release": "Core",
+        "buildingId": "cheesemaker",
+        "inputs": [
+          {
+            "goodId": "milk",
+            "quantity": "1.3"
+          },
+          {
+            "goodId": "salt",
+            "quantity": "0.12"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "cheese",
+            "quantity": "0.6"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "make_olive_soap",
+        "name": "Make olive soap",
+        "release": "Later",
+        "buildingId": "soap_works",
+        "inputs": [
+          {
+            "goodId": "olive_oil",
+            "quantity": "0.58"
+          },
+          {
+            "goodId": "salt",
+            "quantity": "0.16"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "soap",
+            "quantity": "0.7"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "reel_silk",
+        "name": "Reel silk",
+        "release": "Later",
+        "buildingId": "silk_estate",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "silk",
+            "quantity": "0.16"
+          }
+        ],
+        "group": "Agriculture"
+      },
+      {
+        "id": "sew_silk_garments",
+        "name": "Sew silk garments",
+        "release": "Later",
+        "buildingId": "tailor",
+        "inputs": [
+          {
+            "goodId": "silk",
+            "quantity": "0.34"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "fine_garments",
+            "quantity": "0.3"
+          }
+        ],
+        "group": "Luxury"
+      },
+      {
+        "id": "grow_spices",
+        "name": "Grow spices",
+        "release": "Later",
+        "buildingId": "spice_garden",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "spices",
+            "quantity": "0.125"
+          }
+        ],
+        "group": "Agriculture"
+      },
+      {
+        "id": "tap_resin",
+        "name": "Tap resin",
+        "release": "Later",
+        "buildingId": "resin_camp",
+        "inputs": [],
+        "outputs": [
+          {
+            "goodId": "resin",
+            "quantity": "0.64"
+          }
+        ],
+        "group": "Extraction"
+      },
+      {
+        "id": "make_fish_soap",
+        "name": "Make fish soap",
+        "release": "Later",
+        "buildingId": "soap_works",
+        "inputs": [
+          {
+            "goodId": "fish",
+            "quantity": "0.88"
+          },
+          {
+            "goodId": "salt",
+            "quantity": "0.16"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "soap",
+            "quantity": "0.7"
+          }
+        ],
+        "group": "Processing"
+      },
+      {
+        "id": "blend_perfume",
+        "name": "Blend perfume",
+        "release": "Later",
+        "buildingId": "perfumer",
+        "inputs": [
+          {
+            "goodId": "olive_oil",
+            "quantity": "0.2"
+          },
+          {
+            "goodId": "spices",
+            "quantity": "0.1"
+          },
+          {
+            "goodId": "resin",
+            "quantity": "0.23"
+          }
+        ],
+        "outputs": [
+          {
+            "goodId": "perfume",
+            "quantity": "0.24"
+          }
+        ],
+        "group": "Luxury"
+      }
+    ],
+    "optional": [
+      {
+        "recipeId": "harvest_grain",
+        "goodId": "tools",
+        "quantity": "0.03",
+        "effect": "Yield",
+        "uplift": "1/4",
+        "release": "Core",
+        "policy": "Auto"
+      },
+      {
+        "recipeId": "mill_flour",
+        "goodId": "tools",
+        "quantity": "0.022",
+        "effect": "Throughput",
+        "uplift": "1/5",
+        "release": "Core",
+        "policy": "Auto"
+      },
+      {
+        "recipeId": "catch_fish",
+        "goodId": "rope",
+        "quantity": "0.07",
+        "effect": "Yield",
+        "uplift": "1/4",
+        "release": "Core",
+        "policy": "Auto"
+      },
+      {
+        "recipeId": "raise_cattle",
+        "goodId": "grain",
+        "quantity": "0.4",
+        "effect": "Yield",
+        "uplift": "2/3",
+        "release": "Core",
+        "policy": "Auto"
+      },
+      {
+        "recipeId": "harvest_logs",
+        "goodId": "tools",
+        "quantity": "0.045",
+        "effect": "Yield",
+        "uplift": "3/10",
+        "release": "Core",
+        "policy": "Auto"
+      },
+      {
+        "recipeId": "dig_clay",
+        "goodId": "tools",
+        "quantity": "0.03",
+        "effect": "Yield",
+        "uplift": "1/4",
+        "release": "Core",
+        "policy": "Auto"
+      },
+      {
+        "recipeId": "mine_iron_ore",
+        "goodId": "tools",
+        "quantity": "0.04",
+        "effect": "Yield",
+        "uplift": "1/4",
+        "release": "Core",
+        "policy": "Auto"
+      },
+      {
+        "recipeId": "smelt_iron",
+        "goodId": "leather",
+        "quantity": "0.06",
+        "effect": "Throughput",
+        "uplift": "1/5",
+        "release": "Core",
+        "policy": "Auto"
+      },
+      {
+        "recipeId": "mine_silver",
+        "goodId": "tools",
+        "quantity": "0.04",
+        "effect": "Yield",
+        "uplift": "1/5",
+        "release": "Core",
+        "policy": "Auto"
+      },
+      {
+        "recipeId": "tan_hides",
+        "goodId": "fish",
+        "quantity": "0.15",
+        "effect": "Yield",
+        "uplift": "3/20",
+        "release": "Core",
+        "policy": "Auto"
+      },
+      {
+        "recipeId": "bake_bread",
+        "goodId": "milk",
+        "quantity": "0.4",
+        "effect": "Yield",
+        "uplift": "3/20",
+        "release": "Core",
+        "policy": "Auto"
+      },
+      {
+        "recipeId": "make_furniture",
+        "goodId": "resin",
+        "quantity": "0.13",
+        "effect": "Yield",
+        "uplift": "1/15",
+        "release": "Later",
+        "policy": "Auto"
+      }
+    ],
+    "orders": [
+      {
+        "id": "order_naval_expedition",
+        "name": "Naval expedition",
+        "release": "Core",
+        "days": 14,
+        "bid": 749,
+        "materials": [
+          {
+            "goodId": "fish",
+            "quantity": 4
+          },
+          {
+            "goodId": "bread",
+            "quantity": 8
+          },
+          {
+            "goodId": "salt",
+            "quantity": 2
+          },
+          {
+            "goodId": "rope",
+            "quantity": 3
+          },
+          {
+            "goodId": "cloth",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "id": "order_mining_settlement",
+        "name": "Mining settlement",
+        "release": "Core",
+        "days": 35,
+        "bid": 1168,
+        "materials": [
+          {
+            "goodId": "tools",
+            "quantity": 3
+          },
+          {
+            "goodId": "rope",
+            "quantity": 2
+          },
+          {
+            "goodId": "bricks",
+            "quantity": 5
+          },
+          {
+            "goodId": "planks",
+            "quantity": 8
+          },
+          {
+            "goodId": "clothing",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "id": "order_royal_coronation",
+        "name": "Royal coronation",
+        "release": "Later",
+        "days": 60,
+        "bid": 2070,
+        "materials": [
+          {
+            "goodId": "fine_garments",
+            "quantity": 4
+          },
+          {
+            "goodId": "jewelry",
+            "quantity": 2
+          },
+          {
+            "goodId": "wine",
+            "quantity": 3
+          },
+          {
+            "goodId": "furniture",
+            "quantity": 2
+          },
+          {
+            "goodId": "perfume",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "id": "order_famine_relief",
+        "name": "Famine relief",
+        "release": "Core",
+        "days": 10,
+        "bid": 759,
+        "materials": [
+          {
+            "goodId": "grain",
+            "quantity": 10
+          },
+          {
+            "goodId": "bread",
+            "quantity": 6
+          },
+          {
+            "goodId": "fish",
+            "quantity": 5
+          },
+          {
+            "goodId": "cheese",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "id": "order_royal_banquet",
+        "name": "Royal banquet",
+        "release": "Later",
+        "days": 28,
+        "bid": 781,
+        "materials": [
+          {
+            "goodId": "spices",
+            "quantity": 1
+          },
+          {
+            "goodId": "wine",
+            "quantity": 3
+          },
+          {
+            "goodId": "meat",
+            "quantity": 4
+          },
+          {
+            "goodId": "cheese",
+            "quantity": 2
+          },
+          {
+            "goodId": "fish",
+            "quantity": 3
+          },
+          {
+            "goodId": "pottery",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "id": "order_merchant_guild",
+        "name": "Merchant Guild",
+        "release": "Core",
+        "days": 40,
+        "bid": 827,
+        "materials": [
+          {
+            "goodId": "furniture",
+            "quantity": 3
+          },
+          {
+            "goodId": "bricks",
+            "quantity": 5
+          },
+          {
+            "goodId": "planks",
+            "quantity": 6
+          },
+          {
+            "goodId": "pottery",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "id": "order_equip_the_guard",
+        "name": "Equip the guard",
+        "release": "Core",
+        "days": 21,
+        "bid": 1291,
+        "materials": [
+          {
+            "goodId": "clothing",
+            "quantity": 5
+          },
+          {
+            "goodId": "shoes",
+            "quantity": 5
+          },
+          {
+            "goodId": "leather",
+            "quantity": 2
+          },
+          {
+            "goodId": "iron",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "id": "order_harbour_expansion",
+        "name": "Harbour expansion",
+        "release": "Core",
+        "days": 45,
+        "bid": 1231,
+        "materials": [
+          {
+            "goodId": "bricks",
+            "quantity": 8
+          },
+          {
+            "goodId": "planks",
+            "quantity": 12
+          },
+          {
+            "goodId": "rope",
+            "quantity": 6
+          },
+          {
+            "goodId": "iron",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "id": "order_hospital",
+        "name": "Hospital",
+        "release": "Later",
+        "days": 35,
+        "bid": 1155,
+        "materials": [
+          {
+            "goodId": "soap",
+            "quantity": 4
+          },
+          {
+            "goodId": "cloth",
+            "quantity": 6
+          },
+          {
+            "goodId": "pottery",
+            "quantity": 3
+          },
+          {
+            "goodId": "furniture",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "id": "order_agricultural_recovery",
+        "name": "Agricultural recovery",
+        "release": "Core",
+        "days": 21,
+        "bid": 508,
+        "materials": [
+          {
+            "goodId": "grain",
+            "quantity": 8
+          },
+          {
+            "goodId": "tools",
+            "quantity": 3
+          },
+          {
+            "goodId": "logs",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "id": "order_royal_uniforms",
+        "name": "Royal uniforms",
+        "release": "Core",
+        "days": 30,
+        "bid": 1057,
+        "materials": [
+          {
+            "goodId": "clothing",
+            "quantity": 6
+          },
+          {
+            "goodId": "dyes",
+            "quantity": 2
+          },
+          {
+            "goodId": "shoes",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "id": "order_overseas_mission",
+        "name": "Overseas mission",
+        "release": "Later",
+        "days": 60,
+        "bid": 1794,
+        "materials": [
+          {
+            "goodId": "jewelry",
+            "quantity": 2
+          },
+          {
+            "goodId": "spices",
+            "quantity": 4
+          },
+          {
+            "goodId": "fine_garments",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "id": "order_customs_office",
+        "name": "Customs office",
+        "release": "Core",
+        "days": 36,
+        "bid": 1026,
+        "materials": [
+          {
+            "goodId": "clothing",
+            "quantity": 4
+          },
+          {
+            "goodId": "dyes",
+            "quantity": 1
+          },
+          {
+            "goodId": "shoes",
+            "quantity": 3
+          },
+          {
+            "goodId": "furniture",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "id": "order_town_administration",
+        "name": "Town administration",
+        "release": "Core",
+        "days": 42,
+        "bid": 755,
+        "materials": [
+          {
+            "goodId": "furniture",
+            "quantity": 4
+          },
+          {
+            "goodId": "bricks",
+            "quantity": 4
+          },
+          {
+            "goodId": "planks",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "id": "order_royal_trading_house",
+        "name": "Royal Trading House",
+        "release": "Core",
+        "days": 55,
+        "bid": 1339,
+        "materials": [
+          {
+            "goodId": "furniture",
+            "quantity": 6
+          },
+          {
+            "goodId": "tools",
+            "quantity": 2
+          },
+          {
+            "goodId": "planks",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "id": "order_governor_s_residence",
+        "name": "Governor’s residence",
+        "release": "Core",
+        "days": 60,
+        "bid": 1410,
+        "materials": [
+          {
+            "goodId": "furniture",
+            "quantity": 8
+          },
+          {
+            "goodId": "pottery",
+            "quantity": 4
+          },
+          {
+            "goodId": "bricks",
+            "quantity": 10
+          }
+        ]
+      }
+    ],
+    "curves": [
+      {
+        "category": "Food",
+        "essential": "0.16",
+        "base": "0.2",
+        "threshold": "0",
+        "slope": "0.05",
+        "cap": "0.5",
+        "order": 1
+      },
+      {
+        "category": "Everyday",
+        "essential": "0.04",
+        "base": "0.05",
+        "threshold": "0",
+        "slope": "0.03",
+        "cap": "0.15",
+        "order": 2
+      },
+      {
+        "category": "Comfort",
+        "essential": "0",
+        "base": "0",
+        "threshold": "1",
+        "slope": "0.05",
+        "cap": "0.25",
+        "order": 3
+      },
+      {
+        "category": "Luxury",
+        "essential": "0",
+        "base": "0",
+        "threshold": "2",
+        "slope": "0.03",
+        "cap": "0.12",
+        "order": 4
+      }
+    ],
+    "labour": {
+      "base_wage": "0.5",
+      "workforce_share": "0.5",
+      "minimum_wage_factor": "0.6",
+      "maximum_wage_factor": "2.5",
+      "slack_market_slope": "0.4",
+      "tight_market_slope": "1.5",
+      "daily_wage_adjustment": "0.05",
+      "hiring_premium": "0.2",
+      "migration_review": "7",
+      "healthy_outflow_cap": "0.001",
+      "distressed_outflow_cap": "0.02",
+      "maximum_growth": "0.001",
+      "food_coverage_floor": "0.95",
+      "everyday_coverage_floor": "0.85",
+      "test_wage_factor": "1",
+      "jobs_coverage_floor": "0.9"
+    },
+    "wealthDays": 28
   }
 }

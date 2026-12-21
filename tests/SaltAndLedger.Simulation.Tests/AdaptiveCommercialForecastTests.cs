@@ -41,7 +41,7 @@ public sealed class AdaptiveCommercialForecastTests
     public void StrongRecentPricesAndStockNeedLongerEvidenceAndFundedFlowsForRecurringShipping()
     {
         var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson());
-        var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter)).Snapshot();
+        var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter, model: SettlementModel.A)).Snapshot();
         var source = world.Ports.Values.First();
         var destination = world.Ports.Values.Skip(1).First();
         var settings = new NpcGenerationSettings(shortObservationDays: 4, mediumObservationDays: 8,

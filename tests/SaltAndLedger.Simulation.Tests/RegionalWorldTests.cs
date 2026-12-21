@@ -398,7 +398,7 @@ public sealed class RegionalWorldTests
     [Fact]
     public void CashAndCargoStayFiniteAcrossRepeatedNpcDeliveries()
     {
-        var world = RunScenario.Create(Content(), new RunIdentity(null, RunScenario.MerchantCharter));
+        var world = RunScenario.Create(Content(), new RunIdentity(null, RunScenario.MerchantCharter, model: SettlementModel.A));
         var cash = Cash(world.Snapshot());
         var deliveries = new Dictionary<string, int>();
         for (var day = 0; day < 60; day++)

@@ -72,6 +72,13 @@ namespace SaltAndLedger.Simulation
             visits.Add(portId, day);
             ships[index] = new CommissionShipVisits(shipId, ships[index].AcquisitionOrder, visits);
         }
+        internal void BuyMaterial(string portId, string good, int quantity)
+        {
+            var key = portId + ":" + good;
+            markets.TryGetValue(key, out var previous);
+            markets[key] = new CommissionMarketBalance(portId, good, checked((previous?.PurchasedQuantity ?? 0) + quantity),
+                previous?.SoldQuantity ?? 0);
+        }
         internal void Trade(string portId, TradeAttempt trade)
         {
             if (trade.Outcome != TradeOutcome.Traded) return;

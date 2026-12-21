@@ -26,26 +26,29 @@ namespace SaltAndLedger.Simulation
             internal GoodSpec(int reference, int target, int sensitivity, int maximum)
             { Reference = reference; Target = target; Sensitivity = sensitivity; Maximum = maximum; }
         }
-        private static readonly IReadOnlyDictionary<string, IndustrySpec> Industries = new Dictionary<string, IndustrySpec>(StringComparer.Ordinal)
+        internal static IndustrySpec Industry(BuildingDefinition building)
         {
-            ["farm"] = new IndustrySpec(240, 2, 60, 48, 8, 12),
-            ["lumber_camp"] = new IndustrySpec(220, 2, 40, 36, 6, 10),
-            ["mill"] = new IndustrySpec(260, 2, 40, 24, 6, 10),
-            ["sawmill"] = new IndustrySpec(280, 2, 40, 20, 6, 10),
-            ["bakery"] = new IndustrySpec(300, 2, 40, 30, 6, 10),
-            ["furniture_workshop"] = new IndustrySpec(360, 3, 40, 15, 8, 16),
-            ["silver_mine"] = new IndustrySpec(320, 4, 20, 8, 12, 12)
-        };
-        private static readonly IReadOnlyDictionary<string, GoodSpec> Goods = new Dictionary<string, GoodSpec>(StringComparer.Ordinal)
+            // Preserve existing ceilings and warehouse space. New workshops use the Mill envelope.
+            var limit = building.Id switch
+            {
+                "farm" => 48, "lumber_camp" => 36, "sawmill" => 20, "bakery" => 30,
+                "furniture_workshop" => 15, "silver_mine" => 8, _ => 24
+            };
+            return new IndustrySpec(building.Cash, 1, building.Id == "farm" ? 60 : building.Id == "silver_mine" ? 20 : 40,
+                limit, 0, 0);
+        }
+
+        internal static GoodSpec Good(GoodDefinition good)
         {
-            ["logs"] = new GoodSpec(12, 16, 6, 60), ["planks"] = new GoodSpec(24, 8, 8, 70),
-            ["grain"] = new GoodSpec(12, 16, 4, 30), ["flour"] = new GoodSpec(22, 8, 6, 50),
-            ["bread"] = new GoodSpec(32, 8, 8, 80), ["furniture"] = new GoodSpec(64, 4, 12, 120),
-            ["silver"] = new GoodSpec(40, 4, 10, 100)
-        };
-        internal static IndustrySpec Industry(string id) => Industries.TryGetValue(id, out var value) ? value :
-            throw new WorldGenerationException("Industry " + id + " has no canonical generation economic specification.");
-        internal static GoodSpec Good(string id) => Goods.TryGetValue(id, out var value) ? value :
-            throw new WorldGenerationException("Good " + id + " has no canonical generation price specification.");
+            var p = good.Price;
+            return good.Id switch
+            {
+                "logs" => new GoodSpec(p, 16, 6, 60), "planks" => new GoodSpec(p, 8, 8, 70),
+                "grain" => new GoodSpec(p, 16, 4, 30), "flour" => new GoodSpec(p, 8, 6, 50),
+                "bread" => new GoodSpec(p, 8, 8, 80), "furniture" => new GoodSpec(p, 4, 12, 120),
+                "silver" => new GoodSpec(p, 4, 10, 100),
+                _ => new GoodSpec(p, 4, Math.Max(1, p / 4), checked(p * 2))
+            };
+        }
     }
 }

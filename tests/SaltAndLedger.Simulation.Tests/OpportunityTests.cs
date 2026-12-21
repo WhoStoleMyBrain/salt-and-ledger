@@ -71,9 +71,10 @@ public sealed class OpportunityTests
     {
         var configuration = Configuration(json =>
         {
-            json["enabledGoods"] = new JArray(((JArray)json["enabledGoods"]!).Where(good => (string?)good != "silver" && (string?)good != "furniture"));
+            json["enabledGoods"] = new JArray(((JArray)json["enabledGoods"]!).Where(good => (string?)good != "silver" && (string?)good != "furniture" && (string?)good != "jewelry"));
             json["industries"] = new JArray(((JArray)json["industries"]!).Where(industry =>
-                (string?)industry["industryId"] != "silver_mine" && (string?)industry["industryId"] != "furniture_workshop"));
+                (string?)industry["industryId"] != "silver_mine" && (string?)industry["industryId"] != "furniture_workshop" &&
+                (string?)industry["industryId"] != "jeweller"));
             ((JObject)json["startingInventories"]!).Remove("silver");
             ((JObject)json["startingInventories"]!).Remove("furniture");
         });
@@ -177,7 +178,11 @@ public sealed class OpportunityTests
         Assert.NotNull(ordinary[0].CompetitionGroupId);
         Assert.Equal(ordinary[0].CompetitionGroupId, ordinary[1].CompetitionGroupId);
         var normal = Create().Snapshot().Opportunities!.Entries.Where(entry => !entry.IsProject && entry.Status == OpportunityStatus.Available).ToArray();
-        Assert.True(normal.Count(entry => entry.Kind != OpportunityKind.BulkProcurement) > normal.Count(entry => entry.Kind == OpportunityKind.BulkProcurement));
+        // A7 lots have a multi-line bill. Only one ordinary bulk order may
+        // compete with the tenders in addition to the three Royal exports.
+        Assert.Single(normal, e => e.Kind == OpportunityKind.BulkProcurement && e.BillId != null);
+        Assert.True(normal.Count(e => e.Kind != OpportunityKind.BulkProcurement) >
+            normal.Count(e => e.Kind == OpportunityKind.BulkProcurement && e.BillId == null));
     }
 
     [Fact]
@@ -243,6 +248,7 @@ public sealed class OpportunityTests
     {
         var world = Create(configuration: Configuration(json =>
         {
+            json["startingInventories"]!["grain"] = new JObject { ["min"] = 40, ["max"] = 40 };
             json["startingInventories"]!["bread"] = new JObject { ["min"] = 30, ["max"] = 30 };
             json["startingInventories"]!["planks"] = new JObject { ["min"] = 30, ["max"] = 30 };
         }));
@@ -282,7 +288,8 @@ public sealed class OpportunityTests
     [Fact]
     public void IndustrialAgreementRequiresPlayerInputsAndActualPaidCanonicalBatches()
     {
-        var world = Create();
+        var world = Create(configuration: Configuration(json =>
+            DailyFixture.Supply(json, "grain", "hemp", "wool", "leather", "cloth", "iron", "silver", "logs")));
         var contract = world.Snapshot().Opportunities!.Entries.First(entry => entry.Kind == OpportunityKind.IndustrialSupply);
         var recipe = Content().ForExpandingEconomy().GetRecipe(world.Snapshot().Ports[contract.PortId].Facilities
             .Single(facility => facility.Configuration.Instance.Id == contract.FacilityId).Configuration.Instance.RecipeId);
@@ -313,7 +320,12 @@ public sealed class OpportunityTests
             if (batch != null)
             {
                 observed++;
-                Assert.Contains(batch.Changes, change => change.GoodId == contract.GoodId && change.Delta == -recipe.Inputs.Single().Quantity * EconomicUnits.QuantityScale);
+                var input = Assert.Single(batch.Changes, change => change.GoodId == contract.GoodId);
+                var site = result.After.Sites[contract.FacilityId!];
+                Assert.True(site.Hired > 0 && site.Wage > 0 && input.Delta < 0);
+                Assert.InRange(-input.Delta, 1, recipe.Inputs.Single().Units(EconomicUnits.QuantityScale));
+                Assert.Equal(EntryFrom(result.Before).ContributionCredit + input.Delta, EntryFrom(result.After).ContributionCredit);
+                OpportunitySnapshot EntryFrom(RegionalWorldSnapshot s) => s.Opportunities!.Entries.Single(e => e.Id == contract.Id);
                 Assert.True(result.After.Ports[contract.PortId].City!.TotalWagesReceived > result.Before.Ports[contract.PortId].City!.TotalWagesReceived);
             }
             Audit(result.After, initialCash);
@@ -327,7 +339,8 @@ public sealed class OpportunityTests
     [Fact]
     public void IndustrialEvidenceOnInclusiveDeadlineSucceedsButOneDayLateFailsWithoutBonus()
     {
-        var world = Create();
+        var world = Create(configuration: Configuration(json =>
+            DailyFixture.Supply(json, "grain", "hemp", "wool", "leather", "cloth", "iron", "silver", "logs")));
         var contract = world.Snapshot().Opportunities!.Entries.First(entry => entry.Kind == OpportunityKind.IndustrialSupply);
         world.SetProductionEnabled(contract.PortId, contract.FacilityId!, false);
         world.AcceptOpportunity(Owner, contract.Id);
@@ -369,6 +382,7 @@ public sealed class OpportunityTests
     {
         var world = Create(configuration: Configuration(json =>
         {
+            json["startingInventories"]!["grain"] = new JObject { ["min"] = 0, ["max"] = 0 };
             json["startingInventories"]!["bread"] = new JObject { ["min"] = 0, ["max"] = 0 };
             json["startingInventories"]!["flour"] = new JObject { ["min"] = 50, ["max"] = 50 };
             json["startingInventories"]!["logs"] = new JObject { ["min"] = 50, ["max"] = 50 };
@@ -376,6 +390,18 @@ public sealed class OpportunityTests
             json["householdCashPerResident"] = new JObject { ["min"] = 100, ["max"] = 100 };
         }));
         var initialCash = world.Snapshot().TotalCash;
+        // Isolate actual Food recovery from cheap local substitutes. Keep
+        // production at the sources and disable local supply at the recipient.
+        var catalog = Content().ForExpandingEconomy();
+        var recipient = world.Snapshot().Opportunities!.Entries.First(e => e.Kind == OpportunityKind.EmergencyRelief);
+        foreach (var f in world.Snapshot().Ports[recipient.PortId].Facilities)
+            if (catalog.GetRecipe(f.Configuration.Instance.RecipeId).Outputs.Any(o => catalog.GetGood(o.GoodId).Household == "Food"))
+                world.SetProductionEnabled(recipient.PortId, f.Configuration.Instance.Id, false);
+        // Release labour at the source without creating Bread or credit.
+        foreach (var port in world.Snapshot().Ports.Values.Where(p => p.Id != recipient.PortId &&
+            p.Facilities.Any(f => f.Configuration.Instance.RecipeId == "bake_bread")))
+            foreach (var f in port.Facilities.Where(f => f.Configuration.Instance.RecipeId != "bake_bread"))
+                world.SetProductionEnabled(port.Id, f.Configuration.Instance.Id, false);
         OpportunitySnapshot? relief = null;
         while (world.Snapshot().Day < 96 && relief == null)
         {
@@ -387,9 +413,12 @@ public sealed class OpportunityTests
         Assert.True(world.Snapshot().Ports[contract.PortId].Consumption.Any(need => need.Configuration.GoodId == contract.GoodId && need.LastUnmetQuantity > 0) ||
             world.Snapshot().Ports[contract.PortId].Inventory[contract.GoodId] < EconomicUnits.FromWhole(1));
         world.AcceptOpportunity(Owner, contract.Id);
-        Supply(false);
+        // Use the hold for both consignments. Only the second is dedicated.
+        var cargo = checked(contract.RequiredQuantity * 2);
+        Assert.True(cargo <= world.Snapshot().Ships[Ship].CargoCapacity);
+        Supply();
         var paidWithoutContract = 0;
-        for (var day = 0; day < 8; day++)
+        for (var day = 0; day < 8 && paidWithoutContract == 0; day++)
         {
             var result = world.AdvanceDay();
             paidWithoutContract += result.Consumption.Count(need => need.PortId == contract.PortId && need.GoodId == contract.GoodId && need.Payment > 0);
@@ -398,7 +427,7 @@ public sealed class OpportunityTests
         Assert.Equal(0, Entry(world, contract.Id).DeliveredQuantity);
         Assert.Equal(0, Entry(world, contract.Id).EvidenceCount);
         Assert.Equal(OpportunityStatus.Active, Entry(world, contract.Id).Status);
-        Supply(true);
+        world.DeliverContract(Ship, contract.Id, contract.RequiredQuantity);
         Assert.Equal(OpportunityStatus.Active, Entry(world, contract.Id).Status);
         Assert.Equal(0, Entry(world, contract.Id).EvidenceCount);
         var paidRecovery = 0;
@@ -415,23 +444,24 @@ public sealed class OpportunityTests
         Assert.Equal(contract.EvidenceRequired, Entry(world, contract.Id).EvidenceCount);
         Assert.Equal(contract.EvidenceRequired, paidRecovery);
 
-        void Supply(bool dedicated)
+        void Supply()
         {
             var origin = world.Snapshot().Ships[Ship].DockedPortId!;
             int Travel(string from, string to) => from == to ? 0 : SeaNavigation.FindPath(world.Snapshot().Routes, from, to, world.Snapshot().Ships[Ship].Configuration.Speed).DurationDays;
             RegionalPortSnapshot? source = null;
             while (source == null)
             {
-                source = world.Snapshot().Ports.Values.Where(port => port.Id != contract.PortId && port.Inventory[contract.GoodId] >= contract.RequiredQuantity)
+                source = world.Snapshot().Ports.Values.Where(port => port.Id != contract.PortId && port.Inventory[contract.GoodId] >= cargo)
                     .OrderBy(port => Travel(origin, port.Id) + Travel(port.Id, contract.PortId)).FirstOrDefault();
                 if (source != null) break;
-                Assert.Equal(OpportunityStatus.Active, Entry(world, contract.Id).Status);
+                Assert.True(Entry(world, contract.Id).Status == OpportunityStatus.Active,
+                    $"Day {world.Snapshot().Day}, requested {cargo} {contract.GoodId}, available " +
+                    string.Join(", ", world.Snapshot().Ports.Values.Select(p => p.Inventory[contract.GoodId])));
                 world.AdvanceDay();
             }
-            Buy(world, source.Id, contract.GoodId, contract.RequiredQuantity);
+            Buy(world, source.Id, contract.GoodId, cargo);
             Sail(world, contract.PortId);
-            if (dedicated) world.DeliverContract(Ship, contract.Id, contract.RequiredQuantity);
-            else Assert.Equal(TradeOutcome.Traded, Assert.Single(world.ExecuteTrade(Ship, contract.PortId,
+            Assert.Equal(TradeOutcome.Traded, Assert.Single(world.ExecuteTrade(Ship, contract.PortId,
                 new TradeCommand(TradeDirection.Sell, contract.GoodId, contract.RequiredQuantity)).Trades).Trade.Outcome);
         }
     }
@@ -441,6 +471,9 @@ public sealed class OpportunityTests
     {
         var world = Create(configuration: Configuration(json =>
         {
+            // Reserve the first sequence numbers for the competing tenders.
+            json["opportunities"]!["maximumAvailableContracts"] = 2;
+            json["startingInventories"]!["grain"] = new JObject { ["min"] = 40, ["max"] = 40 };
             json["startingInventories"]!["bread"] = new JObject { ["min"] = 30, ["max"] = 30 };
             json["startingInventories"]!["planks"] = new JObject { ["min"] = 30, ["max"] = 30 };
         }));

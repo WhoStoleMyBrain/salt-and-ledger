@@ -17,6 +17,7 @@ internal static class CommissionTestSettings
         json["startingInventories"]!["bread"] = new JObject { ["min"] = 12, ["max"] = 12 };
         json["startingInventories"]!["planks"] = new JObject { ["min"] = 8, ["max"] = 8 };
         json["startingInventories"]!["flour"] = new JObject { ["min"] = 16, ["max"] = 16 };
+        DailyFixture.Supply(json);
         return WorldGenerationConfiguration.Parse(json.ToString());
     }
 }

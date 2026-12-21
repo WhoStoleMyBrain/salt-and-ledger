@@ -71,6 +71,7 @@ namespace SaltAndLedger.Simulation
             var ids = generation.Ports.Select(p => p.Id).ToArray();
             var capabilities = ids.ToDictionary(id => id, id => generation.Ports.Single(p => p.Id == id).Facilities.Select(f => f.Instance.RecipeId)
                 .Concat(generation.Blueprints.Where(b => b.EligiblePortIds.Contains(id)).Select(b => b.RecipeId))
+                .SelectMany(r => content.Recipes.Where(m => m.BuildingId == content.GetRecipe(r).BuildingId).Select(m => m.Id))
                 .Distinct(StringComparer.Ordinal).OrderBy(x => x, StringComparer.Ordinal).ToArray(), StringComparer.Ordinal);
             var totals = ids.ToDictionary(id => id, id => 0L, StringComparer.Ordinal);
             // All-pairs integer closure keeps quality evaluation bounded at O(towns^3).

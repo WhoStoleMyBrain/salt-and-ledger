@@ -36,6 +36,8 @@ def main() -> int:
         extension = content["expandingEconomy"]
         print(f"Validated v3 extension: {len(extension['goods'])} good, "
               f"{len(extension['buildings'])} buildings, {len(extension['recipes'])} recipe.")
+    if "daily" in content:
+        print("Validated daily Core and Full profiles, 39 goods, 37 industries, 41 modes and 12 boosters.")
     return 0
 
 

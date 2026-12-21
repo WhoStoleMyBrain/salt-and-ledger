@@ -82,10 +82,10 @@ namespace SaltAndLedger.Simulation
                     {
                         var output = recipe.Outputs.FirstOrDefault(o => o.GoodId == good);
                         if (output == null) continue;
-                        var outputQuantity = (BigInteger)output.Quantity * before.QuantityScale;
+                        var outputQuantity = (BigInteger)output.Units(before.QuantityScale);
                         var batches = (required - stock + outputQuantity - 1) / outputQuantity;
                         if (recipe.Inputs.All(input => Obtainable(input.GoodId,
-                            batches * input.Quantity * before.QuantityScale)))
+                            batches * input.Units(before.QuantityScale))))
                         {
                             visiting.Remove(good);
                             return true;
@@ -100,10 +100,10 @@ namespace SaltAndLedger.Simulation
             {
                 var recipe = content.GetRecipe(recipeId);
                 var output = recipe.Outputs.First(o => o.GoodId == goodId);
-                var outputQuantity = (BigInteger)output.Quantity * before.QuantityScale;
+                var outputQuantity = (BigInteger)output.Units(before.QuantityScale);
                 var batches = (quantity + outputQuantity - 1) / outputQuantity;
                 return recipe.Inputs.All(input => CanSupplyOpportunityGood(input.GoodId,
-                    batches * input.Quantity * before.QuantityScale));
+                    batches * input.Units(before.QuantityScale)));
             }
             internal void InitializeOpportunities()
             {
@@ -127,13 +127,14 @@ namespace SaltAndLedger.Simulation
                 var current = board.Entries.Single(e => e.Id == id);
                 if (current.Status != OpportunityStatus.Available || Day < current.CreatedDay || (!current.IsProject && Day > current.ExpiresDay)) return;
                 if (!current.IsProject && board.Entries.Count(e => !e.IsProject && e.Status == OpportunityStatus.Active) >= board.Configuration.ActiveContractLimit) return;
+                if (!current.IsProject && current.BillId != null && Day > current.DeadlineDay) return;
                 if (!current.IsProject && Economy!.External < current.FundingRequired) return;
                 var entry = current.Copy(); entry.Status = OpportunityStatus.Active; entry.OwnerId = ownerId;
                 if (!entry.IsProject)
                 {
                     entry.ReservedCash = entry.FundingRequired;
                     Economy!.External = checked(Economy.External - entry.ReservedCash);
-                    if (!before.IsRoyalOpportunity(entry.Id)) entry.DeadlineDay = checked(Day + current.DeadlineDay - current.CreatedDay);
+                    if (entry.BillId == null && !before.IsRoyalOpportunity(entry.Id)) entry.DeadlineDay = checked(Day + current.DeadlineDay - current.CreatedDay);
                 }
                 ReplaceOpportunity(entry);
                 if (entry.ExclusiveGroupId != null)
@@ -171,6 +172,7 @@ namespace SaltAndLedger.Simulation
                     var old = Economy.Contracts[index];
                     Economy.Contracts[index] = new ExternalContractSnapshot(old.Configuration, entry.DeliveredQuantity, entry.PaidCash);
                 }
+                entry.SelectLine();
                 ReplaceOpportunity(entry);
                 if (entry.DeliveredQuantity == entry.RequiredQuantity && entry.EvidenceCount >= entry.EvidenceRequired)
                     CompleteOpportunity(entry, Day);
@@ -215,8 +217,9 @@ namespace SaltAndLedger.Simulation
                     {
                         var facility = Ports[entry.PortId].Facilities.Single(f => f.Configuration.Instance.Id == entry.FacilityId);
                         var input = content.GetRecipe(facility.Configuration.Instance.RecipeId).Inputs.Single(i => i.GoodId == entry.GoodId);
-                        var required = checked(input.Quantity * before.QuantityScale);
-                        if (entry.ContributionCredit >= required && Production.Any(p => p.PortId == entry.PortId && p.FacilityId == entry.FacilityId && p.Outcome == ScheduledProductionOutcome.Produced))
+                        var required = -Production.Where(p => p.PortId == entry.PortId && p.FacilityId == entry.FacilityId)
+                            .SelectMany(p => p.Changes).Where(c => c.GoodId == input.GoodId).Sum(c => c.Delta);
+                        if (required > 0 && entry.ContributionCredit >= required && Production.Any(p => p.PortId == entry.PortId && p.FacilityId == entry.FacilityId && p.Outcome == ScheduledProductionOutcome.Produced))
                         { entry.ContributionCredit -= required; entry.EvidenceCount++; }
                     }
                     if (entry.Kind == OpportunityKind.EmergencyRelief && entry.EvidenceCount < entry.EvidenceRequired)
@@ -286,15 +289,15 @@ namespace SaltAndLedger.Simulation
                         {
                             var output = content.GetRecipe(facility.Configuration.Instance.RecipeId).Outputs.FirstOrDefault(o => o.GoodId == goodId);
                             if (output != null && CanSupplyOpportunityRecipe(facility.Configuration.Instance.RecipeId, goodId, quantity))
-                                lead = Math.Min(lead, checked(travel + (int)(((long)quantity + output.Quantity * before.QuantityScale - 1) /
-                                (output.Quantity * before.QuantityScale)) * facility.Configuration.IntervalDays));
+                                lead = Math.Min(lead, checked(travel + (int)(((long)quantity + output.Units(before.QuantityScale) - 1) /
+                                (output.Units(before.QuantityScale))) * facility.Configuration.IntervalDays));
                         }
                         foreach (var blueprint in before.IndustryBlueprints.Values.Where(b => b.EligiblePortIds.Contains(sourceId)))
                         {
                             var output = content.GetRecipe(blueprint.RecipeId).Outputs.FirstOrDefault(o => o.GoodId == goodId);
                             if (output != null && CanSupplyOpportunityRecipe(blueprint.RecipeId, goodId, quantity))
-                                lead = Math.Min(lead, checked(travel + 2 + (int)(((long)quantity + output.Quantity * before.QuantityScale - 1) /
-                                (output.Quantity * before.QuantityScale)) * blueprint.IntervalDays));
+                                lead = Math.Min(lead, checked(travel + 2 + (int)(((long)quantity + output.Units(before.QuantityScale) - 1) /
+                                (output.Units(before.QuantityScale))) * blueprint.IntervalDays));
                         }
                     }
                     return lead;
@@ -309,6 +312,22 @@ namespace SaltAndLedger.Simulation
                     entry.CreatedDay = Day; entry.ExpiresDay = checked(Day + board.Configuration.OfferLifetimeDays);
                     entry.RewardKind = (OpportunityRewardKind)((sequence - 1) % 3); entry.PrivilegeDays = 24;
                     ReplaceOpportunity(entry); available++;
+                }
+                // On a two-slot board keep both competing tenders together.
+                if (content.Daily != null && board.Configuration.MaximumAvailableContracts != 2)
+                {
+                    var lots = content.Daily.Bills.Values.Where(b => b.Days > 0).OrderBy(b => b.Id, StringComparer.Ordinal).ToArray();
+                    var start = (int)(Day / board.Configuration.GenerationIntervalDays % lots.Length);
+                    foreach (var lot in lots.Skip(start).Concat(lots.Take(start)))
+                    {
+                        if (lot.Cash > Economy.External || lot.Materials.Any(m => !CanSupplyOpportunityGood(m.GoodId, m.Quantity))) continue;
+                        var offer = new OpportunitySnapshot { Kind = OpportunityKind.BulkProcurement, BillId = lot.Id,
+                            PortId = ports[0].Configuration.Id, DeadlineDay = checked(Day + lot.Days),
+                            CashReward = lot.Cash - lot.Reference };
+                        offer.SelectLine();
+                        Add(offer);
+                        break;
+                    }
                 }
                 // Two recurring agreements consume the same cargo stream in overlapping windows.
                 // On alternating rounds they are explicitly mutually exclusive tenders.
@@ -354,7 +373,7 @@ namespace SaltAndLedger.Simulation
                         var recipe = content.GetRecipe(facility.Configuration.Instance.RecipeId);
                         if (recipe.Inputs.Count != 1) continue;
                         var input = recipe.Inputs[0];
-                        var quantity = checked(input.Quantity * before.QuantityScale * 3);
+                        var quantity = checked((input.Units(before.QuantityScale) * 3 + before.QuantityScale - 1) / before.QuantityScale * before.QuantityScale);
                         var lead = Travel(port.Configuration.Id, input.GoodId, quantity); if (lead == int.MaxValue) continue;
                         var count = available;
                         Add(new OpportunitySnapshot { Kind = OpportunityKind.IndustrialSupply, PortId = port.Configuration.Id,

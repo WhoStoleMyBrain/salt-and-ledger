@@ -69,6 +69,13 @@ namespace SaltAndLedger.Simulation
                     : new AutomationDecision(snapshot, stage, AutomationAction.Wait, AutomationReason.SourceStockThreshold);
             var upper = Math.Min(Math.Max(0, leg.MaxPurchaseQuantity - carried),
                 Math.Min(port.Inventory[leg.GoodId], snapshot.Ship.CargoCapacity - snapshot.Ship.CargoUnits));
+            if (snapshot.Region?.Model == SettlementModel.C)
+            {
+                var wanted = snapshot.Region.PurchaseDemandAt(destinationPortId, leg.GoodId).WholeLimit;
+                upper = Math.Min(upper, Math.Max(0, wanted - carried));
+                if (wanted < leg.MinShipmentQuantity && carried < leg.MinShipmentQuantity)
+                    return new AutomationDecision(snapshot, stage, AutomationAction.Wait, AutomationReason.Demand);
+            }
             var budget = snapshot.TraderCash > policy.CashReserve ? snapshot.TraderCash - policy.CashReserve : 0;
             budget = Math.Min(budget, leg.MaxPurchaseExpenditure);
             var quantity = SelectQuantity(port.Quotes[leg.GoodId], TradeDirection.Buy,
@@ -96,7 +103,9 @@ namespace SaltAndLedger.Simulation
             var stock = port.Inventory[leg.GoodId];
             var upper = Math.Min(snapshot.Ship.Cargo[leg.GoodId], int.MaxValue - stock);
             var quote = port.Quotes[leg.GoodId];
-            var quantity = SelectQuantity(quote, TradeDirection.Sell, stock, upper, leg.MinSellPrice, port.MarketCash, quantityStep);
+            var quantity = snapshot.Region?.QuoteSale(snapshot.TraderId, portId, leg.GoodId, upper, true,
+                minimumBid: leg.MinSellPrice).Accepted ??
+                SelectQuantity(quote, TradeDirection.Sell, stock, upper, leg.MinSellPrice, port.MarketCash, quantityStep);
             if (quantity > 0)
             {
                 var command = new PortTradeCommand(portId, TradeDirection.Sell, leg.GoodId, quantity);
@@ -105,7 +114,7 @@ namespace SaltAndLedger.Simulation
             }
             var reason = upper < quantityStep ? AutomationReason.MarketInventoryFull :
                 !MeetsPriceLimit(quote, TradeDirection.Sell, stock, quantityStep, leg.MinSellPrice) ? AutomationReason.SellPriceLimit :
-                AutomationReason.InsufficientMarketFunds;
+                snapshot.Region?.Model == SettlementModel.C ? AutomationReason.Demand : AutomationReason.InsufficientMarketFunds;
             return new AutomationDecision(snapshot, stage, AutomationAction.Wait, reason);
         }
 

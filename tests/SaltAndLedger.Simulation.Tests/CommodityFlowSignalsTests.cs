@@ -10,7 +10,7 @@ namespace SaltAndLedger.Simulation.Tests;
 public sealed class CommodityFlowSignalsTests
 {
     private const int Unit = EconomicUnits.QuantityScale;
-    private static ContentCatalog Content() => ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForExpandingEconomy();
+    private static ContentCatalog Content() => ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForBatchFixtures();
 
     [Fact]
     public void PublicScheduledPotentialMatchesActualResourcedBatchesAndPaidNeeds()
@@ -270,7 +270,7 @@ public sealed class CommodityFlowSignalsTests
     [Fact]
     public void EveryModernCommodityScopeIsDeterministicAndLeavesSnapshotAndSaveBytesUnchanged()
     {
-        var content = Content();
+        var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForExpandingEconomy();
         var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.IndustrialCharter,
             RunWorldMode.ExpandingEconomy, 99));
         var snapshot = world.Snapshot();

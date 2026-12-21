@@ -13,7 +13,9 @@ namespace SaltAndLedger.Simulation
             if (economy == null) return;
             var config = economy.Configuration;
             AuditCirculationCommit(result);
-            if (after.RegionalCash != initialCombinedCash - config.InitialExternalCash + economy.MintedCurrency + economy.ExternalNetInflow ||
+            if (!after.SettlementReconciles())
+                throw new InvalidOperationException("Town settlement, wages, fiscal receipts or market purchases do not reconcile.");
+            if (after.RegionalCash != initialCombinedCash + after.NetIssuance - config.InitialExternalCash + economy.MintedCurrency + economy.ExternalNetInflow ||
                 (BigInteger)economy.ExternalCash + (after.Opportunities?.ReservedCash ?? 0) + economy.ExternalNetInflow != config.InitialExternalCash ||
                 (BigInteger)economy.MintedCurrency != (BigInteger)economy.MintBatches * config.CurrencyPerBatch ||
                 (BigInteger)economy.SupplierIssuance != (BigInteger)economy.MintBatches * config.SupplierSharePerBatch ||
@@ -60,9 +62,15 @@ namespace SaltAndLedger.Simulation
                     var royal = result.Development.Where(d => d.GoodId == good.Id && d.Kind == DevelopmentKind.ExternalExport && d.Outcome == DevelopmentOutcome.Completed)
                         .Aggregate(BigInteger.Zero, (sum, d) => sum + d.Quantity);
                     development = development - royal + Exports(after.Opportunities) - Exports(result.Before.Opportunities);
-                    var projectBefore = result.Before.Opportunities?.Entries.Where(e => e.IsProject && e.GoodId == good.Id).Sum(e => (long)e.DeliveredQuantity) ?? 0;
-                    var projectAfter = after.Opportunities.Entries.Where(e => e.IsProject && e.GoodId == good.Id).Sum(e => (long)e.DeliveredQuantity);
+                    var projectBefore = result.Before.Opportunities?.Entries.Where(e => e.IsProject).Sum(e => (long)e.Delivered(good.Id)) ?? 0;
+                    var projectAfter = after.Opportunities.Entries.Where(e => e.IsProject).Sum(e => (long)e.Delivered(good.Id));
                     development += projectAfter - projectBefore;
+                }
+                foreach (var asset in after.Investments.Where(p => !result.Before.Investments.ContainsKey(p.Key)))
+                {
+                    var ship = after.Economy!.ShipOrders.Any(s => s.ShipId == asset.Key);
+                    foreach (var line in asset.Value.Lines.Where(l => l.Good == good.Id))
+                        if (!ship || good.Id != ExpandingEconomyConfiguration.ShipMaterialGoodId) development += line.Bought + line.Owned;
                 }
                 if (current != initial + production - consumed - development)
                     throw new InvalidOperationException("Physical flow does not reconcile for " + good.Id + ".");
@@ -138,8 +146,12 @@ namespace SaltAndLedger.Simulation
                     (BigInteger)town.TotalRelief - prior.TotalRelief != Sum(CityCashTransferKind.FoodRelief) ||
                     (BigInteger)circulation.MarketFeesReceived(port.Id) - before.MarketFeesReceived(port.Id) != Sum(CityCashTransferKind.ServiceFeeMarket) ||
                     (BigInteger)circulation.HouseholdFeesReceived(port.Id) - before.HouseholdFeesReceived(port.Id) != Sum(CityCashTransferKind.ServiceFeeHouseholds) ||
-                    (BigInteger)city.HouseholdCash != (BigInteger)city.Configuration.InitialHouseholdCash + city.TotalWagesReceived -
-                    city.TotalRetailSpend + circulation.HouseholdFeesReceived(port.Id) + town.TotalRelief - town.TotalLevy)
+                    (BigInteger)port.Flows.LocalIncome - result.Before.Ports[port.Id].Flows.LocalIncome != Sum(CityCashTransferKind.LocalIncome) ||
+                    Sum(CityCashTransferKind.LocalIncome) != (result.Before.Day == after.Day ? 0 :
+                        after.RunIdentity?.DailyLocalIncome(result.Before.Ports[port.Id].City!.Population) ?? 0L) ||
+                    (BigInteger)city.HouseholdCash != (BigInteger)city.Configuration.InitialHouseholdCash +
+                    port.Flows.LocalIncome + city.TotalWagesReceived -
+                    city.TotalRetailSpend + circulation.HouseholdFeesReceived(port.Id) + town.TotalRelief - town.TotalLevy + (after.Towns.TryGetValue(port.Id, out var daily) ? daily.MigrationCash : 0))
                     throw new InvalidOperationException("Town fiscal/service payments do not reconcile with real accounts.");
                 if (town.LastLevy > CirculationConfiguration.MaximumFiscalTransfer || town.LastRelief > CirculationConfiguration.MaximumFiscalTransfer ||
                     (town.LastLevy != 0 && town.LastRelief != 0) || town.NextReviewDay <= after.Day || town.DuePayroll > town.PayrollReserve)

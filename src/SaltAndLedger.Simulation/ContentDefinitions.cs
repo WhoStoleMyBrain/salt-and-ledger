@@ -10,8 +10,12 @@ namespace SaltAndLedger.Simulation
         public string Name { get; }
         public string Description { get; }
 
-        internal GoodDefinition(string id, string name, string description)
+        public int Price { get; }
+        public string Household { get; }
+        public int Ordinal { get; }
+        internal GoodDefinition(string id, string name, string description, int ordinal = 0, int price = 0, string household = "None")
         {
+            Ordinal = ordinal; Price = price; Household = household;
             Id = id;
             Name = name;
             Description = description;
@@ -24,8 +28,13 @@ namespace SaltAndLedger.Simulation
         public string Name { get; }
         public string Description { get; }
 
-        internal BuildingDefinition(string id, string name, string description)
+        public int Workers { get; }
+        public int Cash { get; }
+        public MaterialBill? Kit { get; }
+        public long Outlay => checked(Cash * 10000L + (Kit?.Reference ?? 0));
+        internal BuildingDefinition(string id, string name, string description, int workers = 0, int cash = 0, MaterialBill? kit = null)
         {
+            Workers = workers; Cash = cash; Kit = kit;
             Id = id;
             Name = name;
             Description = description;
@@ -37,8 +46,11 @@ namespace SaltAndLedger.Simulation
         public string GoodId { get; }
         public int Quantity { get; }
 
-        internal RecipeQuantity(string goodId, int quantity)
+        private readonly bool raw;
+        public int Units(int scale) => raw ? Quantity : checked(Quantity * scale);
+        internal RecipeQuantity(string goodId, int quantity, bool raw = false)
         {
+            this.raw = raw;
             GoodId = goodId;
             Quantity = quantity;
         }
@@ -60,9 +72,11 @@ namespace SaltAndLedger.Simulation
         public IReadOnlyList<RecipeQuantity> Inputs { get; }
         public IReadOnlyList<RecipeQuantity> Outputs { get; }
 
+        public OptionalInput? Optional { get; }
         internal RecipeDefinition(string id, string name, string description,
-            string buildingId, RecipeKind kind, IEnumerable<RecipeQuantity> inputs, IEnumerable<RecipeQuantity> outputs)
+            string buildingId, RecipeKind kind, IEnumerable<RecipeQuantity> inputs, IEnumerable<RecipeQuantity> outputs, OptionalInput? optional = null)
         {
+            Optional = optional;
             Id = id;
             Name = name;
             Description = description;
@@ -80,6 +94,14 @@ namespace SaltAndLedger.Simulation
         private readonly Dictionary<string, RecipeDefinition> recipesById;
         private readonly ContentCatalog? expandingCatalog;
 
+        private readonly ContentCatalog? core;
+        private readonly ContentCatalog? fixture;
+        public DailyCatalog? Daily { get; }
+        public ContentCatalog ForCore() => ForExpandingEconomy().core ?? ForExpandingEconomy();
+        public ContentCatalog ForBatchFixtures() => ForExpandingEconomy().fixture ?? ForExpandingEconomy();
+        internal ContentCatalog Scope(WorldGenerationConfiguration settings) =>
+            settings.IsCore ? ForCore() : ForExpandingEconomy();
+
         public int SchemaVersion => 1;
         public IReadOnlyList<GoodDefinition> Goods { get; }
         public IReadOnlyList<BuildingDefinition> Buildings { get; }
@@ -89,8 +111,9 @@ namespace SaltAndLedger.Simulation
 
         internal ContentCatalog(IEnumerable<GoodDefinition> goods, IEnumerable<BuildingDefinition> buildings,
             IEnumerable<RecipeDefinition> recipes, ContentCatalog? expandingCatalog = null,
-            bool isExpandingEconomy = false)
+            bool isExpandingEconomy = false, DailyCatalog? daily = null, ContentCatalog? core = null, ContentCatalog? fixture = null)
         {
+            Daily = daily; this.core = core; this.fixture = fixture;
             this.expandingCatalog = expandingCatalog;
             IsExpandingEconomy = isExpandingEconomy;
             Goods = Array.AsReadOnly(goods.ToArray());
@@ -105,7 +128,18 @@ namespace SaltAndLedger.Simulation
         public BuildingDefinition GetBuilding(string id) => buildingsById[id];
         public RecipeDefinition GetRecipe(string id) => recipesById[id];
 
-        /// <summary>Select the validated v3 extension without changing historical catalog enumeration.</summary>
+        /// <summary>Maximum optional unit cost at flat reference prices before freight and fees.</summary>
+        public decimal? ReferenceBreakEven(string recipeId)
+        {
+            var r = GetRecipe(recipeId);
+            var boost = r.Optional;
+            if (boost == null) return null;
+            decimal Value(RecipeQuantity q) => (decimal)GetGood(q.GoodId).Price * q.Quantity;
+            var gross = boost.Throughput ? r.Outputs.Sum(Value) - r.Inputs.Sum(Value) : Value(r.Outputs[0]);
+            return gross * boost.Numerator / (boost.Denominator * (decimal)boost.Maximum);
+        }
+
+        /// <summary>Select the active economy without changing low-level fixture enumeration.</summary>
         public ContentCatalog ForExpandingEconomy() => IsExpandingEconomy ? this : expandingCatalog
             ?? throw new InvalidOperationException("The canonical Expanding Economy content extension is missing.");
     }

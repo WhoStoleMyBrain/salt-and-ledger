@@ -57,7 +57,7 @@ public sealed class OpportunitySourceTests
         Assert.DoesNotContain(world.Snapshot().Opportunities!.Entries, entry => entry.Status == OpportunityStatus.Available &&
             (entry.GoodId == "logs" || entry.GoodId == "planks" || entry.GoodId == "furniture"));
         Assert.Contains(world.Snapshot().Opportunities!.Entries, entry => entry.Status == OpportunityStatus.Available &&
-            entry.Kind == OpportunityKind.RecurringSupply && entry.GoodId == "bread");
+            entry.Kind == OpportunityKind.RecurringSupply && entry.GoodId == "grain");
         Reload(world);
     }
 }

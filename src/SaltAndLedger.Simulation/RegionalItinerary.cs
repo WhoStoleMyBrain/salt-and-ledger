@@ -69,6 +69,30 @@ namespace SaltAndLedger.Simulation
                 if (operation && (!ship.AutomationEnabled || used >= CargoItineraryPolicy.MaximumDailyOperations ||
                     ship.Dock != policy.Stops[progress.StopIndex].PortId))
                     throw new InvalidOperationException("This itinerary action is not permitted at this dock or within today's budget.");
+                if (decision.Load != null)
+                {
+                    var quote = decision.Load;
+                    var good = decision.Command!.GoodId;
+                    var owner = ship.Configuration.OwnerId;
+                    var dock = policy.Stops[progress.StopIndex].PortId;
+                    before.ValidateWholeCargo(quote.Quantity);
+                    if (quote.PrivateQuantity > 0)
+                    {
+                        TransferStockpile(owner, decision.ShipId, CompanyStockpileSnapshot.StoreId(owner, dock),
+                            TransferDirection.WarehouseToShip, good, quote.PrivateQuantity, completingLoad: true);
+                        if (Transfers[Transfers.Count - 1].Outcome != TransferOutcome.Transferred)
+                            throw new InvalidOperationException("The private load no longer matches the preview.");
+                    }
+                    if (quote.MarketQuantity > 0)
+                    {
+                        var actual = Trade(decision.ShipId, dock, new TradeCommand(TradeDirection.Buy, good, quote.MarketQuantity),
+                            completingLoad: true);
+                        if (actual.Outcome != TradeOutcome.Traded || actual.ExecutedAmount != quote.Cost ||
+                            actual.ExecutedQuantity != quote.MarketQuantity)
+                            throw new InvalidOperationException("The market top-up no longer matches the preview.");
+                    }
+                    before.ValidateWholeCargo(ship.Cargo.GetQuantity(good));
+                }
                 if (decision.Trade != null)
                 {
                     var command = decision.Trade;

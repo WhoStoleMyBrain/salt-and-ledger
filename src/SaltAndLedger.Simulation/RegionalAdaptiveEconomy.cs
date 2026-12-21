@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
 
 namespace SaltAndLedger.Simulation
 {
@@ -90,16 +91,17 @@ namespace SaltAndLedger.Simulation
                     else Add(need.PortId, need.GoodId, EconomicObservation.InstitutionalConsumed, need.ConsumedQuantity);
                 }
 
-                void ObserveBatch(string portId, string recipeId, ScheduledProductionOutcome outcome, bool isPublic)
+                void ObserveBatch(string portId, string recipeId, ScheduledProductionOutcome outcome, IReadOnlyList<InventoryChange> changes, bool isPublic)
                 {
                     var recipe = content.GetRecipe(recipeId);
-                    if (outcome == ScheduledProductionOutcome.Produced)
+                    if (outcome == ScheduledProductionOutcome.Produced || outcome == ScheduledProductionOutcome.FractionalWork)
                     {
-                        foreach (var input in recipe.Inputs)
-                            Add(portId, input.GoodId, EconomicObservation.IndustrialConsumed, checked(input.Quantity * before.QuantityScale));
+                        foreach (var input in changes.Where(c => c.Delta < 0))
+                            Add(portId, input.GoodId, EconomicObservation.IndustrialConsumed, -input.Delta);
                         foreach (var output in recipe.Outputs)
                         {
-                            var quantity = checked(output.Quantity * before.QuantityScale);
+                            var quantity = changes.Where(c => c.GoodId == output.GoodId).Sum(c => c.Delta);
+                            if (quantity == 0) continue;
                             Add(portId, output.GoodId, EconomicObservation.Output, quantity);
                             Add(portId, output.GoodId, EconomicObservation.SuccessfulBatches, 1);
                             if (isPublic) Add(portId, output.GoodId, EconomicObservation.PublicOutput, quantity);
@@ -119,8 +121,8 @@ namespace SaltAndLedger.Simulation
                     }
                 }
 
-                foreach (var batch in Production) ObserveBatch(batch.PortId, batch.RecipeId, batch.Outcome, isPublic: true);
-                foreach (var batch in PrivateProduction) ObserveBatch(batch.PortId, batch.RecipeId, batch.Outcome, isPublic: false);
+                foreach (var batch in Production) ObserveBatch(batch.PortId, batch.RecipeId, batch.Outcome, batch.Changes, isPublic: true);
+                foreach (var batch in PrivateProduction) ObserveBatch(batch.PortId, batch.RecipeId, batch.Outcome, batch.Changes, isPublic: false);
 
                 foreach (var arrival in Movements.Where(m => m.Kind == ShipMovementKind.Arrival))
                     foreach (var good in Ports[arrival.DestinationPortId].Quotes.Keys)

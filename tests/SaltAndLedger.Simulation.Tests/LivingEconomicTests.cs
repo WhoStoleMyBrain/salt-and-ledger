@@ -144,7 +144,7 @@ public sealed class LivingEconomicTests
     {
         var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson());
         var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter,
-            RunWorldMode.ExpandingEconomy, seed, livingPricingMode: pricing));
+            RunWorldMode.ExpandingEconomy, seed, livingPricingMode: pricing, model: SettlementModel.A));
         var cash = world.Snapshot().TotalCash;
         for (var day = 0; day < 365; day++)
         {
@@ -173,7 +173,7 @@ public sealed class LivingEconomicTests
         var config = Newtonsoft.Json.Linq.JObject.Parse(WorldGenerationConfiguration.Default.ToJson());
         config["npc"]!["minimumCount"] = 0; config["npc"]!["maximumCount"] = 0;
         var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter,
-            RunWorldMode.ExpandingEconomy, 42, generationConfiguration: WorldGenerationConfiguration.Parse(config.ToString())));
+            RunWorldMode.ExpandingEconomy, 42, generationConfiguration: WorldGenerationConfiguration.Parse(config.ToString()), model: SettlementModel.A));
         var port = world.Snapshot().Ports.Values.First(p => p.Facilities.Any(f => f.Configuration.Instance.RecipeId == "make_furniture"));
         Assert.Contains(port.Facilities, facility => facility.Configuration.Instance.BuildingId == "furniture_workshop");
         Assert.DoesNotContain(port.Facilities, facility => facility.Configuration.Instance.BuildingId == "sawmill");

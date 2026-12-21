@@ -289,7 +289,7 @@ public sealed class EconomicCirculationTests
     {
         var template = World(marketCash: M(2), householdCash: M(200), bread: 0, publicLogs: Q(2), publicWage: M(12)).Snapshot();
         var content = ContentLoader.Load(ContentLoaderTests.Change(root =>
-            root["recipes"]!.Single(r => (string?)r["id"] == "bake_bread")["outputs"]![0]!["quantity"] = int.MaxValue)).ForExpandingEconomy();
+            root["recipes"]!.Single(r => (string?)r["id"] == "bake_bread")["outputs"]![0]!["quantity"] = int.MaxValue)).ForBatchFixtures();
         var world = new RegionalWorldState(content, template.Ports.Values.Select(p => p.Configuration), template.Routes,
             template.Ships.Values.Select(s => s.Configuration),
             companies: template.Companies.Values.Select(c => new CompanyConfiguration(c.Id, c.Cash)),
@@ -313,7 +313,7 @@ public sealed class EconomicCirculationTests
         long foodFirstDue = 4, long localBid = 10, CirculationMode mode = CirculationMode.Combined, bool reverse = false,
         bool dynamicLogs = false)
     {
-        var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForExpandingEconomy();
+        var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForBatchFixtures();
         RegionalPortConfiguration Port(string id)
         {
             var scheduled = id == "town" && publicWage > 0 ? new[] { new ScheduledFacilityConfiguration(

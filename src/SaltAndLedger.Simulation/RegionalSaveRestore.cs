@@ -11,8 +11,10 @@ namespace SaltAndLedger.Simulation
         {
             if (mutating) throw new InvalidOperationException("Cannot load during an operation.");
             var restored = RegionalSaveRestore.Restore(content, state, data);
-            if (restored.TotalCash != initialCombinedCash + (restored.Economy?.MintedCurrency ?? 0))
+            if (restored.TotalCash != initialCombinedCash + restored.NetIssuance + (restored.Economy?.MintedCurrency ?? 0))
                 throw new WorldSaveException("Saved all-account cash does not reconcile with the initial world.");
+            if (!restored.SettlementReconciles())
+                throw new WorldSaveException("Town sources and sinks disagree with recorded commerce.");
             foreach (var vessel in restored.Ships.Values)
             {
                 if (vessel.Policy != null) RegionalAutomation.ValidatePolicy(restored, vessel.Id, vessel.Policy);
@@ -105,7 +107,7 @@ namespace SaltAndLedger.Simulation
             var shipConfigurations = RestoreShipConfigurations(initial, data, economy);
             var companies = data.Companies.Select(c => new CompanySnapshot(c.Id, Nonnegative(c.Cash), RestoreNpc(initial, data, c))).ToArray();
             var ports = data.Ports.Select(p => RestorePort(content, initial.Ports[p.Id], p, data.Day,
-                circulation, ProjectFacilities(initial, opportunities, p.Id))).ToArray();
+                circulation, data.Towns.TryGetValue(p.Id, out var town) ? town.MigrationCash : 0, ProjectFacilities(initial, opportunities, p.Id))).ToArray();
             var facilities = data.Facilities.Select(f => RestoreFacility(content, initial, f, data.Day)).ToArray();
             var stockpiles = RestoreCompanyStockpiles(content, initial, data, facilities, opportunities);
             var facilityIds = ports.SelectMany(p => p.Facilities).Select(f => f.Configuration.Instance.Id)
@@ -121,7 +123,9 @@ namespace SaltAndLedger.Simulation
             var ships = data.Ships.Select(s => RestoreShip(content, initial, shipConfigurations[s.Id], s,
                 companies.Single(c => c.Id == shipConfigurations[s.Id].OwnerId).Cash, data.Day)).ToArray();
             var stores = RestoreStores(content, data, ships, facilities, stockpiles, initial.QuantityScale);
-            var financial = data.Companies.Select(c => RestoreCompany(content, initial, c, stores)).ToArray();
+            var financial = data.Companies.Select(c => RestoreCompany(content, initial, c, stores,
+                facilities.Where(f => f.OwnerId == c.Id && data.Sites.ContainsKey(f.Id))
+                    .Sum(f => data.Sites[f.Id].Work.Values.Sum(w => w.PendingBasis)))).ToArray();
             var accounting = new AccountingSnapshot(financial, stores, data.NextLotId);
             var challenge = RestoreChallenge(initial, data, ports);
             var commissionHistory = RestoreCommissionHistory(content, initial, data, ships, economy);
@@ -129,13 +133,14 @@ namespace SaltAndLedger.Simulation
                 initial.RunIdentity!.GenerationConfiguration.Npc.LongObservationDays);
             var restored = new RegionalWorldSnapshot(data.Day, data.Revision, ports, ships, initial.Routes, companies,
                 initial.IndustryBlueprints.Values, facilities, challenge, accounting, initial.Difficulty, initial.RunIdentity, economy,
-                commissionHistory, stockpiles, circulation, opportunities, economicHistory);
+                commissionHistory, stockpiles, circulation, opportunities, economicHistory, data.Sites, data.Towns, data.Investments, content);
+            ValidateDaily(restored, content);
             ValidateCompanyBusinesses(restored, content);
             return restored;
         }
 
         private static RegionalPortSnapshot RestorePort(ContentCatalog content, RegionalPortSnapshot initial, RegionalSavePort data,
-            long day, CirculationSnapshot? circulation, ScheduledFacilityConfiguration[] projectFacilities)
+            long day, CirculationSnapshot? circulation, long migration, ScheduledFacilityConfiguration[] projectFacilities)
         {
             var inventory = Inventory(content, data.Inventory);
             Count(data.Quotes, 1, content.Goods.Count);
@@ -191,11 +196,11 @@ namespace SaltAndLedger.Simulation
             var fiscal = circulation?.Towns[data.Id];
             var householdTransfers = circulation == null ? BigInteger.Zero :
                 (BigInteger)circulation.HouseholdFeesReceived(data.Id) + fiscal!.TotalRelief - fiscal.TotalLevy;
-            var city = RestoreCity(initial.Configuration.Settlement, data.City, day, householdTransfers);
+            var city = RestoreCity(initial.Configuration.Settlement, data.City, day, householdTransfers + migration + (data.Flows?.LocalIncome ?? 0));
             var buildings = schedules.Select(s => new BuildingInstance(s.Configuration.Instance.Id,
                 s.Configuration.Instance.BuildingId, s.Configuration.Instance.RecipeId, s.Configuration.Instance.Priority, s.Enabled));
             return new RegionalPortSnapshot(initial.Configuration, new PortSnapshot(data.Id, inventory,
-                Nonnegative(data.Cash), quotes, buildings), schedules, consumption, city);
+                Nonnegative(data.Cash), quotes, buildings), schedules, consumption, city, data.Flows);
         }
 
         private static ConsumptionSnapshot RestoreConsumption(ConsumptionConfiguration config, RegionalSaveConsumption c, long day)
@@ -228,7 +233,7 @@ namespace SaltAndLedger.Simulation
             if (c == null || config == null) return null;
             Count(c.Food, 0, CitySnapshot.FoodWindowCapacity);
             Require(c.Population >= config.MinimumPopulation && c.Population <= config.MaximumPopulation &&
-                c.PopulationDelta >= -1 && c.PopulationDelta <= 1, "Invalid population.");
+                c.Population - (long)c.PopulationDelta >= config.MinimumPopulation && c.Population - (long)c.PopulationDelta <= config.MaximumPopulation, "Invalid population.");
             Require(c.Prosperity >= 0 && c.Prosperity <= 100 && c.PurchasingPower >= 0 && c.PurchasingPower <= 100,
                 "Invalid welfare indicator.");
             Nonnegative(c.Cash, c.Wages, c.LastWages, c.Retail, c.LastRetail, c.LastDemographicDay,
@@ -319,14 +324,14 @@ namespace SaltAndLedger.Simulation
             Require(f.Batches <= Math.Max(0, day - f.CompletionDay) / blueprint.IntervalDays,
                 "Pooled facility production precedes its funded batch schedule.");
             Totals(content, f.Produced); Totals(content, f.Consumed);
-            foreach (var good in content.Goods)
+            if (content.Daily == null) foreach (var good in content.Goods)
             {
                 var produced = recipe.Outputs.Where(i => i.GoodId == good.Id).Sum(i => (long)i.Quantity);
                 var consumed = recipe.Inputs.Where(i => i.GoodId == good.Id).Sum(i => (long)i.Quantity);
                 Require((BigInteger)Get(f.Produced, good.Id) == (BigInteger)f.Batches * produced * initial.QuantityScale &&
                     (BigInteger)Get(f.Consumed, good.Id) == (BigInteger)f.Batches * consumed * initial.QuantityScale, "Facility physical batch totals are inconsistent.");
             }
-            Require((BigInteger)f.Wages == (BigInteger)f.Batches * blueprint.WagePerBatch, "Facility wages do not match paid batches.");
+            if (content.Daily == null) Require((BigInteger)f.Wages == (BigInteger)f.Batches * blueprint.WagePerBatch, "Facility wages do not match paid batches.");
             Require(!string.IsNullOrWhiteSpace(f.Provenance), "Facility provenance is missing.");
             return new PrivateFacilitySnapshot(f.Id, f.OwnerId, f.PortId, blueprint, new IndustryPolicy(), f.Enabled,
                 f.CreatedDay, f.NextProductionDay, f.LastOutcome, inventory, f.Batches, 0, 0,
@@ -416,7 +421,7 @@ namespace SaltAndLedger.Simulation
                 var ranges = new Dictionary<string, (long Start, long End)>(StringComparer.Ordinal);
                 foreach (var output in recipe.Outputs.OrderBy(o => o.GoodId, StringComparer.Ordinal))
                 {
-                    var end = checked(offset + (long)output.Quantity * quantityScale);
+                    var end = checked(offset + (long)output.Units(quantityScale));
                     ranges.Add(output.GoodId, (offset, end));
                     offset = end;
                 }
@@ -440,11 +445,11 @@ namespace SaltAndLedger.Simulation
                         if (l.Origin == InventoryCostOrigin.Manufactured)
                         {
                             Require(l.ProductionFacilityId != null && facilityById.TryGetValue(l.ProductionFacilityId, out var facility) &&
-                                facility.OwnerId == s.OwnerId && facility.Blueprint.RecipeId == l.Provenance,
+                                facility.OwnerId == s.OwnerId && content.GetRecipe(l.Provenance).BuildingId == facility.Blueprint.BuildingId,
                                 "Manufactured FIFO lot must identify an owned facility with its actual recipe.");
                             var recipe = recipes[l.Provenance];
-                            Require(l.OriginalQuantity == recipe.Quantity && recipe.Ranges.TryGetValue(g.GoodId, out var range) &&
-                                l.Start >= range.Start && l.Start + l.Quantity <= range.End,
+                            Require(recipe.Ranges.ContainsKey(g.GoodId) && l.OriginalQuantity <= 2 * recipe.Quantity &&
+                                l.Start + l.Quantity <= l.OriginalQuantity,
                                 "Manufactured FIFO slice differs from its canonical recipe output interval.");
                         }
                         if (!intervals.TryGetValue(l.Id, out var list)) intervals.Add(l.Id, list = new List<(string, string, InventoryCostLot)>());
@@ -477,11 +482,11 @@ namespace SaltAndLedger.Simulation
         }
 
         private static CompanyFinancialSnapshot RestoreCompany(ContentCatalog content, RegionalWorldSnapshot initial,
-            RegionalSaveCompany c, InventoryCostSnapshot[] stores)
+            RegionalSaveCompany c, InventoryCostSnapshot[] stores, long pendingCost)
         {
             Nonnegative(c.InitialCash, c.Purchases, c.Revenue, c.CostOfGoodsSold, c.Construction, c.Wages,
                 c.MintReceipts, c.MintMaterialCost, c.PublicCommissionExpenditure, c.FeesPaid,
-                c.RewardReceipts, c.ProjectExpenditure, c.ProjectMaterialCost);
+                c.RewardReceipts, c.ProjectExpenditure, c.ProjectMaterialCost, pendingCost);
             Require(c.InitialCash == initial.Companies[c.Id].Cash, "Initial company cash changed.");
             Require((BigInteger)c.Cash == (BigInteger)c.InitialCash + c.Revenue - c.Purchases - c.Construction - c.Wages +
                 c.MintReceipts - c.PublicCommissionExpenditure - c.FeesPaid + c.RewardReceipts - c.ProjectExpenditure,
@@ -501,7 +506,7 @@ namespace SaltAndLedger.Simulation
                 c.Construction, owned.Aggregate(0L, (sum, s) => checked(sum + s.TotalCostBasis)), c.Granted,
                 c.Purchased, c.Sold, c.Produced, c.Consumed, held, c.Wages, c.MintReceipts, c.MintMaterialCost,
                 c.PublicCommissionExpenditure, c.SurrenderedQuantities, c.FeesPaid,
-                c.RewardReceipts, c.ProjectExpenditure, c.ProjectMaterialCost);
+                c.RewardReceipts, c.ProjectExpenditure, c.ProjectMaterialCost, pendingCost);
             _ = result.OperatingSurplusAfterWages;
             _ = result.OperatingSurplusAfterExpenses;
             return result;

@@ -17,11 +17,19 @@ internal static class GrandCommissionWitness
         }
         foreach (var seed in new[] { 99, 42 })
         {
+            var opening = Create(content, seed).Snapshot();
+            var unavailable = opening.IndustryBlueprints.Values.Count(b =>
+                b.EligiblePortIds.All(p => !opening.PreviewBill(WorldIds.PlayerOwnerId, p, b.Id).Available));
+            Console.WriteLine($"Default seed {seed} has {unavailable}/{opening.IndustryBlueprints.Count} industries without a complete opening kit.");
+            Console.WriteLine("Controlled victory fixture with finite materials for paid purchase. This does not establish a default win.");
             var world = Victory(content, seed, Console.WriteLine);
             Console.WriteLine(JsonConvert.SerializeObject(Summary(world.Snapshot()), Formatting.Indented));
         }
         var automated = Victory(content, 99, Console.WriteLine, itinerary: true);
         Console.WriteLine("Itinerary commission: " + JsonConvert.SerializeObject(Summary(automated.Snapshot())));
+        Console.WriteLine("Model C active commission with controlled paid materials and a finite Crown export.");
+        var active = Victory(content, 42, Console.WriteLine, model: SettlementModel.C);
+        Console.WriteLine(JsonConvert.SerializeObject(Summary(active.Snapshot())));
         var idle = Create(content, 99);
         while (idle.Snapshot().Challenge!.Status == ChallengeStatus.Active) idle.AdvanceDay();
         Require(idle.Snapshot().Challenge!.Status == ChallengeStatus.Failed, "Idle control must fail.");
@@ -29,21 +37,32 @@ internal static class GrandCommissionWitness
         return 0;
     }
 
-    internal static RegionalWorldState Create(ContentCatalog content, int seed)
+    internal static RegionalWorldState Create(ContentCatalog content, int seed, WorldGenerationConfiguration? configuration = null, SettlementModel model = SettlementModel.C)
     {
         var goals = seed == 99 ? new[] { "all_harbors", "new_industry", "flour_for_bakers", "royal_institution" } :
             new[] { "all_harbors", "timber_chain", "royal_exporter", "royal_institution" };
-        var plan = GrandCommissionDraft.Generate(seed).Resolve(goals);
+        var plan = GrandCommissionDraft.Generate(seed, configuration: configuration).Resolve(goals);
         return RunScenario.Create(content, new RunIdentity(GrandCommission.ChallengeId,
-            seed == 99 ? RunScenario.MerchantCharter : RunScenario.IndependentCharter,
-            RunWorldMode.ExpandingEconomy, seed, commission: plan));
+            seed == 99 || model == SettlementModel.C ? RunScenario.MerchantCharter : RunScenario.IndependentCharter,
+            RunWorldMode.ExpandingEconomy, seed, commission: plan, generationConfiguration: configuration, model: model));
     }
 
     /// <summary>Two short prescribed journeys. Every state change uses an ordinary world command.</summary>
-    internal static RegionalWorldState Victory(ContentCatalog content, int seed, Action<string>? observe = null, bool itinerary = false, long? finalArrivalDay = null)
+    internal static RegionalWorldState Victory(ContentCatalog content, int seed, Action<string>? observe = null, bool itinerary = false, long? finalArrivalDay = null, SettlementModel model = SettlementModel.A)
     {
-        var world = Create(content, seed);
-        var g = ExpandingEconomyGeneration.Generate(seed);
+        // The default opening has no Tools. Keep this isolated positive control
+        // distinct from the ordinary campaign sweep and charge every material.
+        var settings = Newtonsoft.Json.Linq.JObject.Parse(WorldGenerationConfiguration.Default.ToJson());
+        foreach (var id in new[] { "tools", "bricks", "planks", "rope", "grain", "logs", "flour" })
+            settings["startingInventories"]![id] = new Newtonsoft.Json.Linq.JObject { ["min"] = 20, ["max"] = 20 };
+        if (model == SettlementModel.C)
+        {
+            // The Crown buys physical Furniture even when ordinary merchants have no use for it.
+            settings["startingInventories"]!["furniture"] = new Newtonsoft.Json.Linq.JObject { ["min"] = 2, ["max"] = 2 };
+        }
+        var fixture = WorldGenerationConfiguration.Parse(settings.ToString());
+        var world = Create(content, seed, fixture, model);
+        var g = ExpandingEconomyGeneration.Generate(seed, configuration: fixture);
         const string owner = WorldIds.PlayerOwnerId, ship = WorldIds.PlayerShipId;
         var stopAfter = new Dictionary<string, long>(StringComparer.Ordinal);
         void Apply(string text, Func<RegionalWorldState, RegionalResult> operation)
@@ -71,7 +90,7 @@ internal static class GrandCommissionWitness
             Apply(direction + " " + whole + " " + good + " at " + world.Snapshot().Ships[ship].DockedPortId, w =>
             {
                 var result = w.ExecuteTrade(ship, w.Snapshot().Ships[ship].DockedPortId!, new TradeCommand(direction, good, whole * 10000));
-                Require(result.Trades.Single().Trade.Outcome == TradeOutcome.Traded, "Ship market order rejected.");
+                Require(result.Trades.Single().Trade.Outcome == TradeOutcome.Traded, $"Ship order for {good} rejected at {world.Snapshot().Ships[ship].DockedPortId} with {world.Snapshot().Companies[owner].Cash} cash. {result.Trades.Single().Trade.Outcome}");
                 return result;
             });
         }
@@ -81,7 +100,7 @@ internal static class GrandCommissionWitness
             if (world.Snapshot().Challenge!.Status != ChallengeStatus.Active) return;
             foreach (var pair in stopAfter)
                 if (world.Snapshot().PrivateFacilities[pair.Key].Enabled &&
-                    world.Snapshot().PrivateFacilities[pair.Key].BatchesProduced >= pair.Value)
+                    world.Snapshot().PrivateFacilities[pair.Key].ProducedQuantities.Values.Sum() >= pair.Value * 10000L)
                     Apply("Disable completed production at " + pair.Key, w => w.SetFacilityEnabled(owner, pair.Key, false));
         }
         void Sail(string port, bool save = false)
@@ -104,8 +123,11 @@ internal static class GrandCommissionWitness
             .ThenBy(id => id, StringComparer.Ordinal).First();
         if (seed == 42)
         {
-            Trade(TradeDirection.Sell, "grain", 4);
-            Trade(TradeDirection.Sell, "logs", 2);
+            if (model == SettlementModel.A)
+            {
+                Trade(TradeDirection.Sell, "grain", 4);
+                Trade(TradeDirection.Sell, "logs", 2);
+            }
             Build("witness_camp", Site("harvest_logs"), ExpandingEconomyGeneration.LumberBlueprint, 1);
             Build("witness_sawmill", Site("saw_planks", "logs"), WorldIds.SawmillBlueprint, 4);
             BuyInput("witness_sawmill", "logs", 8);
@@ -119,7 +141,17 @@ internal static class GrandCommissionWitness
             BuyInput("witness_bakery", "logs", 1);
         }
         var minePort = Site("mine_silver");
-        Build("witness_mine", minePort, ExpandingEconomyGeneration.SilverMineBlueprint, 1);
+        // Public mining is a legal source. Purchase a whole Silver at the real dock
+        // if the company cannot fund a private mine and the public Mint together.
+        var mine = world.Snapshot().PreviewBill(owner, minePort, ExpandingEconomyGeneration.SilverMineBlueprint);
+        var ownMine = mine.Available && mine.Payment + EconomicUnits.Coins(750) <= world.Snapshot().Companies[owner].Cash;
+        if (ownMine) Build("witness_mine", minePort, ExpandingEconomyGeneration.SilverMineBlueprint, 1);
+        else
+        {
+            // A designated Silver port may only be licensed for a private mine.
+            // Find actual, funded stock before sailing to a supplier.
+            minePort = g.PublicPorts("mine_silver").FirstOrDefault() ?? g.SilverPortId;
+        }
         Apply("Commission public Mint", w => w.CommissionMint(owner));
         if (itinerary)
         {
@@ -145,7 +177,7 @@ internal static class GrandCommissionWitness
             Require(world.Snapshot().Ships[ship].CargoUnits == 0, "Itinerary must sell the actual delivery.");
             Apply("Pause itinerary for the remaining commission", w => w.SetAutomationEnabled(ship, false));
         }
-        else
+        else if (model == SettlementModel.A)
         {
             Trade(TradeDirection.Buy, "bread", 1);
             var destination = world.Snapshot().Ports.Keys.First(id => id != world.Snapshot().Ships[ship].DockedPortId);
@@ -174,9 +206,25 @@ internal static class GrandCommissionWitness
             Sail(g.MintPortId);
             Apply("Fulfill finite Furniture contract", w => w.FulfillExternalContract(ship, "royal_furniture", 10000));
         }
+        if (!ownMine)
+        {
+            string? Supplier() => world.Snapshot().Ports.Keys.Where(p =>
+                world.Snapshot().MaximumTradeQuantity(ship, p, TradeDirection.Buy, "silver") >= 10000)
+                .OrderByDescending(p => world.Snapshot().Ports[p].Inventory["silver"]).FirstOrDefault();
+            while (Supplier() == null && world.Snapshot().Day < 100) Step();
+            minePort = Supplier() ?? minePort;
+        }
         Sail(minePort);
-        while (world.Snapshot().PrivateFacilities["witness_mine"].BatchesProduced == 0) Step();
-        Apply("Load one physically produced Silver", w => w.TransferGoods(owner, ship, "witness_mine", TransferDirection.WarehouseToShip, "silver", 10000));
+        if (ownMine)
+        {
+            while (world.Snapshot().GetFacilityStorage("witness_mine").Inventory["silver"] < 10000 && world.Snapshot().Day < 120) Step();
+            Apply("Load one physically produced Silver", w => w.TransferGoods(owner, ship, "witness_mine", TransferDirection.WarehouseToShip, "silver", 10000));
+        }
+        else
+        {
+            while (world.Snapshot().Ports[minePort].Inventory["silver"] < 10000 && world.Snapshot().Day < 120) Step();
+            Trade(TradeDirection.Buy, "silver", 1);
+        }
         Sail(g.MintPortId);
         Apply("Issue coins against physical Silver", w => w.MintSilver(ship));
         foreach (var port in world.Snapshot().Ports.Keys)

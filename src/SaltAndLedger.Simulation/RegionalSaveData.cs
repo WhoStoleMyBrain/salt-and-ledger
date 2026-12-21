@@ -30,6 +30,9 @@ namespace SaltAndLedger.Simulation
         public RegionalSaveCompanyStockpile[]? CompanyStockpiles { get; set; }
         public RegionalSaveCirculation? Circulation { get; set; }
         public RegionalSaveOpportunities? Opportunities { get; set; }
+        public Dictionary<string, BuildBill> Investments { get; set; } = null!;
+        public Dictionary<string, SiteDay> Sites { get; set; } = null!;
+        public Dictionary<string, TownDay> Towns { get; set; } = null!;
         public RegionalSaveEconomicHistory? EconomicHistory { get; set; }
     }
 
@@ -53,6 +56,21 @@ namespace SaltAndLedger.Simulation
         public CompanyStorageRules CompanyStorageRules { get; set; }
         public int ItineraryVersion { get; set; }
         public int EconomicRulesVersion { get; set; }
+        [JsonProperty(Required = Required.Default)]
+        public SettlementModel? Model { get; set; }
+        public bool ShouldSerializeModel() => Model.HasValue;
+        [JsonProperty(Required = Required.Default)]
+        public int? SettlementVersion { get; set; }
+        public bool ShouldSerializeSettlementVersion() => SettlementVersion.HasValue;
+        [JsonProperty(Required = Required.Default)]
+        public int? ReplenishmentDays { get; set; }
+        public bool ShouldSerializeReplenishmentDays() => ReplenishmentDays.HasValue;
+        [JsonProperty(Required = Required.Default)]
+        public int? IncomeVersion { get; set; }
+        public bool ShouldSerializeIncomeVersion() => IncomeVersion.HasValue;
+        [JsonProperty(Required = Required.Default)]
+        public int? LocalIncomeRate { get; set; }
+        public bool ShouldSerializeLocalIncomeRate() => LocalIncomeRate.HasValue;
     }
 
     [JsonObject(ItemRequired = Required.AllowNull)]
@@ -100,6 +118,9 @@ namespace SaltAndLedger.Simulation
     [JsonObject(ItemRequired = Required.AllowNull)]
     internal sealed class RegionalSavePort
     {
+        [JsonProperty(Required = Required.Default)]
+        public SettlementFlows? Flows { get; set; }
+        public bool ShouldSerializeFlows() => Flows != null;
         public string Id { get; set; } = "";
         public long Cash { get; set; }
         public Dictionary<string, int> Inventory { get; set; } = null!;

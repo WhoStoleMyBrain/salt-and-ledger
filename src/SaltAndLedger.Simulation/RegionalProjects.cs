@@ -22,7 +22,7 @@ namespace SaltAndLedger.Simulation
     public static class DevelopmentProjects
     {
         public const int DepotCapacity = 40 * EconomicUnits.QuantityScale;
-        public const long DepotCost = 120 * EconomicUnits.MoneyScale;
+        public static long DepotCost => GenerationContent.Catalog.Daily!.Bills["kit_warehouse"].Cash;
         public const int DepotMaterialQuantity = 4 * EconomicUnits.QuantityScale;
         public const int IndustryMaterialQuantity = 6 * EconomicUnits.QuantityScale;
         public const int MaximumOpenProjects = 4;
@@ -38,7 +38,7 @@ namespace SaltAndLedger.Simulation
         }
 
         public static long DepotInvestedValue(OpportunitySnapshot project, ExpandingEconomyConfiguration economy) =>
-            checked(project.ContributedCash + (long)project.DeliveredQuantity * economy.GoodsReferencePrices[project.GoodId]);
+            checked(project.ContributedCash + project.Bill!.Materials.Sum(m => (long)project.Delivered(m.GoodId) * economy.GoodsReferencePrices[m.GoodId]));
     }
 
     public sealed partial class RegionalWorldSnapshot
@@ -101,7 +101,7 @@ namespace SaltAndLedger.Simulation
         {
             private void GenerateProjects()
             {
-                if (Economy == null || Opportunities == null || !before.UsesPooledCompanyStorage) return;
+                if (content.Daily == null || Economy == null || Opportunities == null || !before.UsesPooledCompanyStorage) return;
                 var view = View();
                 var material = new[] { "planks", "logs" }.FirstOrDefault(good =>
                     before.RunIdentity!.GenerationConfiguration.EnabledGoods.Contains(good) &&
@@ -126,7 +126,7 @@ namespace SaltAndLedger.Simulation
                         {
                             Id = "project_depot_" + depotPort, Kind = OpportunityKind.TradingDepot,
                             Status = OpportunityStatus.Available, PortId = depotPort, GoodId = material,
-                            RequiredQuantity = DevelopmentProjects.DepotMaterialQuantity, RequiredCash = DevelopmentProjects.DepotCost,
+                            BillId = "kit_warehouse", RequiredQuantity = content.Daily!.Bills["kit_warehouse"].Materials.Sum(m => m.Quantity), RequiredCash = DevelopmentProjects.DepotCost,
                             CreatedDay = Day, ExpiresDay = long.MaxValue, DeadlineDay = long.MaxValue,
                             StorageCapacity = DevelopmentProjects.DepotCapacity, RewardKind = OpportunityRewardKind.InfrastructureAccess
                         });
@@ -145,7 +145,8 @@ namespace SaltAndLedger.Simulation
                         ReplaceOpportunity(new OpportunitySnapshot
                         {
                             Id = id, Kind = OpportunityKind.PublicIndustryCommission, Status = OpportunityStatus.Available,
-                            PortId = port, GoodId = material, RequiredQuantity = DevelopmentProjects.IndustryMaterialQuantity,
+                            PortId = port, GoodId = material, BillId = content.GetBuilding(blueprint.BuildingId).Kit!.Id,
+                            RequiredQuantity = content.GetBuilding(blueprint.BuildingId).Kit!.Materials.Sum(m => m.Quantity),
                             RequiredCash = blueprint.ConstructionCost, CreatedDay = Day, ExpiresDay = long.MaxValue, DeadlineDay = long.MaxValue,
                             BlueprintId = blueprint.Id, FacilityId = "commissioned_" + id, RewardKind = OpportunityRewardKind.InfrastructureAccess
                         });
@@ -201,6 +202,7 @@ namespace SaltAndLedger.Simulation
                 port.Cash = checked(port.Cash + cash);
                 Accounting.ProjectContribution(ownerId, storeId, project.PortId, projectId, project.GoodId, quantity, cash);
                 project.DeliveredQuantity = checked(project.DeliveredQuantity + quantity);
+                project.SelectLine();
                 project.ContributedCash = checked(project.ContributedCash + cash);
                 if (project.DeliveredQuantity == project.RequiredQuantity && project.ContributedCash == project.RequiredCash)
                 {
@@ -234,9 +236,9 @@ namespace SaltAndLedger.Simulation
             }
 
             internal void TransferStockpile(string ownerId, string shipId, string storeId,
-                TransferDirection direction, string goodId, int quantity)
+                TransferDirection direction, string goodId, int quantity, bool completingLoad = false)
             {
-                before.ValidateWholeCargo(quantity);
+                if (!completingLoad) before.ValidateWholeCargo(quantity);
                 if (!Enum.IsDefined(typeof(TransferDirection), direction)) throw new ArgumentOutOfRangeException(nameof(direction));
                 content.GetGood(goodId);
                 var store = CompanyStockpiles[storeId];

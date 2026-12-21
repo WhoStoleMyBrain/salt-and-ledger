@@ -18,12 +18,14 @@ public sealed class ProjectTests
         settings["npc"]!["minimumCount"] = 0;
         settings["npc"]!["maximumCount"] = 0;
         settings["npc"]!["tradersPerTownPermille"] = 0;
+        DailyFixture.Supply(settings);
+        DailyFixture.Supply(settings, "hemp", "grain", "clay", "iron_ore", "milk", "salt");
         foreach (var good in new[] { "planks", "logs", "bread" })
         {
             settings["startingInventories"]![good]!["min"] = 20;
             settings["startingInventories"]![good]!["max"] = 20;
         }
-        return RunScenario.Create(Content(), new RunIdentity(null, RunScenario.MerchantCharter,
+        return RunScenario.Create(Content(), new RunIdentity(null, RunScenario.MerchantCharter, model: SettlementModel.A,
             seed: seed, generationConfiguration: WorldGenerationConfiguration.Parse(settings.ToString())));
     }
 
@@ -41,10 +43,26 @@ public sealed class ProjectTests
         var project = world.Snapshot().Opportunities!.Entries.First(e => e.Kind == kind);
         world.AcceptOpportunity(Owner, project.Id);
         var source = world.Snapshot().Ships[Ship].DockedPortId!;
-        var bought = world.ExecuteTrade(Ship, source, new TradeCommand(TradeDirection.Buy, project.GoodId, project.RequiredQuantity));
+        var bought = world.ExecuteTrade(Ship, source, new TradeCommand(TradeDirection.Buy, project.GoodId, project.RemainingQuantity));
         Assert.Equal(TradeOutcome.Traded, bought.Trades.Single().Trade.Outcome);
         Sail(world, project.PortId);
         return project;
+    }
+
+    private static void Finish(RegionalWorldState world, OpportunitySnapshot project)
+    {
+        foreach (var line in project.Bill!.Materials)
+        {
+            var next = Project(world, project.Id);
+            var remaining = line.Quantity - next.Delivered(line.GoodId);
+            if (remaining == 0) continue;
+            Assert.Equal(line.GoodId, next.GoodId);
+            int missing = remaining - world.Snapshot().Ships[Ship].Cargo[line.GoodId];
+            if (missing > 0) Assert.Equal(TradeOutcome.Traded, world.ExecuteTrade(Ship, next.PortId,
+                new TradeCommand(TradeDirection.Buy, line.GoodId, missing)).Trades.Single().Trade.Outcome);
+            world.ContributeProject(Owner, project.Id, Ship, remaining, next.RequiredCash - next.ContributedCash);
+            Assert.Equal(line.Quantity, Project(world, project.Id).Delivered(line.GoodId));
+        }
     }
 
     [Fact]
@@ -65,7 +83,7 @@ public sealed class ProjectTests
         var loaded = WorldSaveCodec.Load(Content(), WorldSaveCodec.Save(world));
         Assert.Equal(WorldSaveCodec.Save(world), WorldSaveCodec.Save(loaded));
         foreach (var current in new[] { world, loaded })
-            current.ContributeProject(Owner, project.Id, Ship, EconomicUnits.FromWhole(2), project.RequiredCash / 2);
+            Finish(current, project);
         Assert.Equal(WorldSaveCodec.Save(world), WorldSaveCodec.Save(loaded));
         var completed = world.Snapshot();
         var store = completed.CompanyStockpiles[CompanyStockpileSnapshot.StoreId(Owner, project.PortId)];
@@ -86,7 +104,7 @@ public sealed class ProjectTests
     {
         var world = World();
         var project = Prepare(world, OpportunityKind.TradingDepot);
-        world.ContributeProject(Owner, project.Id, Ship, project.RequiredQuantity, project.RequiredCash);
+        Finish(world, project);
         var id = CompanyStockpileSnapshot.StoreId(Owner, project.PortId);
         var snapshot = world.Snapshot();
         var buy = new TradeCommand(TradeDirection.Buy, "logs", EconomicUnits.FromWhole(3));
@@ -127,12 +145,15 @@ public sealed class ProjectTests
         var blueprint = before.IndustryBlueprints[project.BlueprintId!];
         var count = before.Ports[project.PortId].Facilities.Count;
         var value = before.CompanyValue(Owner).Total;
-        world.ContributeProject(Owner, project.Id, Ship, project.RequiredQuantity, project.RequiredCash);
+        Finish(world, project);
         var completed = world.Snapshot();
         Assert.Equal(count + 1, completed.Ports[project.PortId].Facilities.Count);
         Assert.Equal(before.TotalCash, completed.TotalCash);
-        Assert.Equal(value - project.RequiredCash - (long)project.RequiredQuantity * completed.Economy!.Configuration.GoodsReferencePrices[project.GoodId],
-            completed.CompanyValue(Owner).Total);
+        var materials = project.Bill!.Materials.Sum(line => (long)line.Quantity * completed.Economy!.Configuration.GoodsReferencePrices[line.GoodId]);
+        var purchases = completed.Accounting.Companies[Owner].InventoryPurchases - before.Accounting.Companies[Owner].InventoryPurchases;
+        var cargoUsed = (long)project.RemainingQuantity * completed.Economy!.Configuration.GoodsReferencePrices[project.GoodId];
+        Assert.Equal(materials, project.Bill.Materials.Sum(line => (long)Project(world, project.Id).Delivered(line.GoodId) * completed.Economy.Configuration.GoodsReferencePrices[line.GoodId]));
+        Assert.Equal(value - project.RequiredCash - purchases - cargoUsed, completed.CompanyValue(Owner).Total);
         var facility = completed.Ports[project.PortId].Facilities.Single(f => f.Configuration.Instance.Id == project.FacilityId);
         Assert.Equal(blueprint.RecipeId, facility.Configuration.Instance.RecipeId);
         Assert.Equal(completed.Day + blueprint.IntervalDays, facility.NextDueDay);
@@ -149,7 +170,7 @@ public sealed class ProjectTests
             Assert.Equal(WorldSaveCodec.Save(world), WorldSaveCodec.Save(loaded));
             produced |= advance.Production.Any(p => p.FacilityId == project.FacilityId && p.Outcome == ScheduledProductionOutcome.Produced);
         }
-        Assert.True(produced, "The commissioned facility must execute an ordinary funded canonical production batch.");
+        Assert.True(produced, $"Expected daily production from {blueprint.RecipeId}. Limit was {world.Snapshot().Sites[project.FacilityId!].Limit}.");
     }
 
     [Fact]
@@ -178,7 +199,7 @@ public sealed class ProjectTests
     {
         var world = World();
         var project = Prepare(world, OpportunityKind.TradingDepot);
-        world.ContributeProject(Owner, project.Id, Ship, project.RequiredQuantity, project.RequiredCash);
+        Finish(world, project);
         var id = CompanyStockpileSnapshot.StoreId(Owner, project.PortId);
         // Reserve one real cargo unit so the final unloading attempt has a physical source.
         world.ExecuteTrade(Ship, project.PortId, new TradeCommand(TradeDirection.Buy, "logs", EconomicUnits.FromWhole(1)));

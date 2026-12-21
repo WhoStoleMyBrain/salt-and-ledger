@@ -12,7 +12,7 @@ public sealed class ContractItineraryTests
     private const int Unit = EconomicUnits.QuantityScale;
 
     private static RegionalWorldState StockedWorld() => Create(configuration: Configuration(json =>
-        json["startingInventories"]!["planks"] = new JObject { ["min"] = 30, ["max"] = 30 }));
+        DailyFixture.Supply(json, "planks", "tools", "bricks")));
 
     private static CargoItineraryCommand Deliver(string id, int units = 1,
         CargoItineraryShortagePolicy shortage = CargoItineraryShortagePolicy.Wait) =>
@@ -173,8 +173,13 @@ public sealed class ContractItineraryTests
         var world = StockedWorld();
         var project = world.Snapshot().Opportunities!.Entries.First(entry => entry.Kind == OpportunityKind.TradingDepot);
         world.AcceptOpportunity(Owner, project.Id);
-        Buy(world, project.PortId, project.GoodId, project.RequiredQuantity + Unit);
-        world.ContributeProject(Owner, project.Id, Ship, project.RequiredQuantity, project.RequiredCash);
+        foreach (var line in project.Bill!.Materials)
+        {
+            Buy(world, project.PortId, line.GoodId, line.Quantity);
+            world.ContributeProject(Owner, project.Id, Ship, line.Quantity,
+                line.GoodId == project.GoodId ? project.RequiredCash : 0);
+        }
+        Buy(world, project.PortId, project.GoodId, Unit);
         var before = world.Snapshot();
         Assert.DoesNotContain(before.PrivateFacilities.Values, facility => facility.PortId == project.PortId);
         var storeId = CompanyStockpileSnapshot.StoreId(Owner, project.PortId);

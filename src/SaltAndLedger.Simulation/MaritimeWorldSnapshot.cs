@@ -72,10 +72,12 @@ namespace SaltAndLedger.Simulation
         public ShipSnapshot Ship { get; }
         public int TravelTicks { get; }
 
+        internal RegionalWorldSnapshot? Region { get; }
         internal MaritimeWorldSnapshot(long tick, IEnumerable<PortSnapshot> ports, string traderId,
-            long traderCash, ShipSnapshot ship, int travelTicks)
+            long traderCash, ShipSnapshot ship, int travelTicks, RegionalWorldSnapshot? region = null)
         {
             Tick = tick;
+            Region = region;
             var locations = new SortedDictionary<string, PortSnapshot>(StringComparer.Ordinal);
             foreach (var port in ports) locations.Add(port.Id, port);
             Ports = new ReadOnlyDictionary<string, PortSnapshot>(locations);
@@ -103,6 +105,7 @@ namespace SaltAndLedger.Simulation
             if (portId == null) throw new ArgumentNullException(nameof(portId));
             if (command == null) throw new ArgumentNullException(nameof(command));
             var port = Ports[portId];
+            if (Region != null) return Region.PreviewTrade(Ship.Id, portId, command);
             return TradeCalculator.Preview(port.Quotes[command.GoodId], command,
                 port.Inventory[command.GoodId], Ship.Cargo[command.GoodId], port.MarketCash, TraderCash,
                 checked(Ship.CargoCapacity - Ship.CargoUnits));

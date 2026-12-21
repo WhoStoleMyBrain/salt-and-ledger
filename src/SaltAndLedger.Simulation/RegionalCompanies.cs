@@ -46,9 +46,14 @@ namespace SaltAndLedger.Simulation
                     var withdrawal = ReviewCommercialBusinesses(company, businesses, world, analysis!, settings, reserve);
                     var focus = strategyReview ? StrategicFocus(businesses, company.Cash, reserve) : plan.Focus;
 
-                    var candidates = TradeCandidates(company, plan, businesses, world, analysis!, settings, reserve)
-                        .Take(settings.CandidateLimit)
-                        .Concat(IndustryCandidates(company, businesses, world, analysis!, settings, reserve).Take(settings.CandidateLimit))
+                    var trading = TradeCandidates(company, plan, businesses, world, analysis!, settings, reserve)
+                        .Take(settings.CandidateLimit).ToArray();
+                    var projects = IndustryCandidates(company, businesses, world, analysis!, settings, reserve)
+                        .Take(settings.CandidateLimit).ToArray();
+                    var sourcing = SupplyProjects(company, businesses, world, analysis!, settings, reserve, projects).FirstOrDefault();
+                    var candidates = (sourcing == null ? trading.AsEnumerable() : trading
+                        .Where(c => c.Id != sourcing.Id).Append(sourcing))
+                        .Concat(projects)
                         .Concat(IntegratedIndustryCandidates(company, businesses, world, analysis!, settings, reserve).Take(settings.CandidateLimit))
                         .Select(candidate => (Candidate: candidate, Evaluation: ScoreOpportunity(company, plan, candidate,
                             settings, reserve, strategyReview, focus)))
@@ -70,7 +75,8 @@ namespace SaltAndLedger.Simulation
                             : CommitCommercialBusiness(company, businesses, choice, settings, reserve);
                         if (committed)
                         {
-                            purpose = choice.Kind + " " + choice.GoodId + " at " + choice.DestinationPortId;
+                            purpose = choice.Kind + " " + choice.GoodId + " at " + choice.DestinationPortId +
+                                (choice == sourcing ? " for " + choice.BlueprintId : "");
                             reservation = choice.Id;
                         }
                         evaluations[selected] = evaluations[selected].WithResult(committed ? "Committed" : "Execution feasibility changed", committed);
@@ -88,6 +94,7 @@ namespace SaltAndLedger.Simulation
                         reservationUntilDay: reservation == null ? (long?)null : checked(Day + settings.ReservationDays),
                         clearReservation: reservation == null || settings.ReservationDays == 0);
                     ServiceCompanyFleet(company, businesses);
+                    if (strategyReview) ReviewModes(company, businesses, world, reserve);
                     foreach (var port in PrivateFacilities.Values.Where(f => f.OwnerId == company.Id).Select(f => f.PortId).Distinct(StringComparer.Ordinal))
                         ConfigureCompanyWarehouse(company.Id, port, reserve, businesses);
                     company.Npc = company.Npc.With(businesses: businesses);

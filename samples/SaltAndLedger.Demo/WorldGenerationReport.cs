@@ -61,7 +61,7 @@ internal static class WorldGenerationReport
             }
             for (var day = 0; day < days; day++) world.AdvanceDay();
             var final = world.Snapshot();
-            Require(final.TotalCash == initial.TotalCash + final.Economy!.MintedCurrency,
+            Require(final.TotalCash == initial.TotalCash + final.NetIssuance + final.Economy!.MintedCurrency,
                 "All-account monetary conservation failed.");
             var saved = WorldSaveCodec.Save(world);
             if (check)
@@ -94,7 +94,7 @@ internal static class WorldGenerationReport
                 InitialAllAccountCash = initial.TotalCash.ToString(CultureInfo.InvariantCulture),
                 Checkpoint = new
                 {
-                    final.Day, final.Revision, AllAccountCash = final.TotalCash.ToString(CultureInfo.InvariantCulture),
+                    final.Day, final.Revision, final.Model, NetIssuance = final.NetIssuance.ToString(CultureInfo.InvariantCulture), AllAccountCash = final.TotalCash.ToString(CultureInfo.InvariantCulture),
                     Population = final.Ports.Values.Sum(port => port.City!.Population),
                     PlayerCash = final.Companies[WorldIds.PlayerOwnerId].Cash,
                     StateChecksum = Hash(saved)

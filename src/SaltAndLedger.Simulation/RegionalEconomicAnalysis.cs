@@ -94,6 +94,17 @@ namespace SaltAndLedger.Simulation
             return new RegionalEconomicAnalysis(world, content);
         }
 
+        /// <summary>
+        /// Conditional gross output in stock subunits from one public mode, over at most
+        /// 30 days after selling the given inputs to this market. Compare against an
+        /// empty delivery for the incremental output. The buyer must cover the full
+        /// gross price before payroll. No future sales, levies, or deliveries are funded
+        /// here. Recheck actual stock, prices and competing buyers on arrival.
+        /// </summary>
+        public int EstimatePublicOutput(string port, string recipeId, string goodId,
+            IReadOnlyDictionary<string, int> deliveries, int days) =>
+            RegionalWorldState.ForecastPublicOutput(world, port, recipeId, goodId, deliveries, days);
+
         private RegionalEconomicAnalysis(RegionalWorldSnapshot world, ContentCatalog content)
         {
             this.world = world;
@@ -103,8 +114,8 @@ namespace SaltAndLedger.Simulation
                 .Select(quote => new RegionalCommodityEconomy(port, quote, world.EconomicHistory, settings))).ToArray();
             Markets = Array.AsReadOnly(rows);
             markets = rows.ToDictionary(r => (r.PortId, r.GoodId));
-            foreach (var port in world.Ports.Values) ObserveHouseholds(port);
-            ObserveInstitutions(settings.MaximumShips);
+            foreach (var port in world.Ports.Values) ObserveHouseholds(port, content);
+            ObserveInstitutions(settings.MaximumShips, content);
             ObserveInboundCargo();
             ObserveExportCapacity();
             ObservePlannedLogistics(content);
@@ -122,9 +133,11 @@ namespace SaltAndLedger.Simulation
             if (!world.Ports.ContainsKey(portId) || interval <= 0 || rate < 0 || rate > 100)
                 throw new ArgumentException("Invalid prospective production parameters.");
             var batches = rate / (100m * interval);
+            if (world.Towns.TryGetValue(portId, out var town) && town.Funded > 0)
+                batches *= town.Hired / (decimal)town.Funded;
             foreach (var input in recipe.Inputs)
                 batches = Math.Min(batches, marketFeed.TryGetValue((portId, input.GoodId), out var supply) ?
-                    supply / (input.Quantity * (decimal)world.QuantityScale) : 0);
+                    supply / ((decimal)input.Units(world.QuantityScale)) : 0);
             return batches;
         }
 
@@ -154,13 +167,13 @@ namespace SaltAndLedger.Simulation
                 var good = input.GoodId;
                 var key = (site.Port, good);
                 if (!marketFeed.TryGetValue(key, out var feed)) return 0;
-                var quantity = checked(input.Quantity * world.QuantityScale);
+                var quantity = checked(input.Units(world.QuantityScale));
                 allocation.Inputs.TryGetValue(good, out var own);
                 var held = 0m;
                 if (site.Store != null && !privateStocks.TryGetValue((site.Store.Id, good), out held))
                     held = OpeningPrivateFlow(site, good);
                 // A facility's own output cannot be used as extra upstream capacity for itself.
-                var selfOutput = site.Recipe.Outputs.Where(o => o.GoodId == good).Sum(o => o.Quantity * (decimal)world.QuantityScale) * allocation.Batches;
+                var selfOutput = site.Recipe.Outputs.Where(o => o.GoodId == good).Sum(o => (decimal)o.Units(world.QuantityScale)) * allocation.Batches;
                 if (site.Store == null || site.Store.Policy.Rules.Any(r => r.GoodId == good && r.SellEnabled))
                     feed = Math.Max(0, feed - selfOutput);
                 else held = Math.Max(0, held - selfOutput);
@@ -174,16 +187,57 @@ namespace SaltAndLedger.Simulation
             return delivery?.Quantity >= 0 || (delivery == null && rate > site.Rate) ? Math.Max(allocation.Batches, funded) : funded;
         }
 
-        private void ObserveHouseholds(RegionalPortSnapshot port)
+        private void ObserveHouseholds(RegionalPortSnapshot port, ContentCatalog content)
         {
             var city = port.City;
             // Income is extrapolated from recorded wages and never increases actual purchasing power in execution.
             var budget = city == null ? 0 : Math.Min(long.MaxValue,
-                city.HouseholdCash + (decimal)city.TotalWagesReceived * horizon / Math.Max(1, world.Day));
+                city.HouseholdCash + (decimal)(world.RunIdentity?.DailyLocalIncome(city.Population) ?? 0) * horizon +
+                (decimal)city.TotalWagesReceived * horizon / Math.Max(1, world.Day));
+            var daily = content.Daily != null && world.RunIdentity != null && city != null && port.Consumption.Count > 3;
+            if (daily)
+            {
+                // A single representative day's offers compete for one household purse.
+                // Potential includes unserved needs. Effective demand adds stock gaps
+                // only when the basket still has funds to pay for a substitute.
+                var old = world.Towns.TryGetValue(port.Id, out var town) ? town : new TownDay();
+                var wealth = DailyRetail.Wealth(content.Daily!, city!.Configuration.InitialProsperity * 50, old.Window,
+                    world.RunIdentity!.LocalIncomeRate);
+                var estimate = new TownDay();
+                var offers = DailyRetail.Shop(content, city.Population, wealth, (long)(budget / horizon), port.Quotes,
+                    g => port.Inventory[g], old, estimate);
+                var residual = (long)(budget / horizon) - offers.Sum(o => o.Paid);
+                foreach (var basket in estimate.Baskets)
+                {
+                    var group = offers.Where(o => o.Good.Household == basket.Category).ToArray();
+                    if (group.Length == 0) continue;
+                    var unmet = Math.Max(0, basket.Target - basket.Met);
+                    foreach (var offer in group)
+                    {
+                        var row = markets[(port.Id, offer.Good.Id)];
+                        row.HouseholdDemandPerDay += offer.Bought + unmet / (decimal)(group.Length * offer.Good.Price);
+                        decimal effective = offer.Bought;
+                        if (offer.Missing > 0 && residual > 0)
+                        {
+                            var quote = offer.Quote;
+                            var amount = TradeQuantityCalculator.Maximum(quote, TradeDirection.Buy, offer.Missing,
+                                0, 0, residual, int.MaxValue, offer.Missing);
+                            if (amount > 0)
+                            {
+                                residual -= quote.Price(new TradeCommand(TradeDirection.Buy, offer.Good.Id, amount), offer.Missing).TotalAmount;
+                                effective += amount;
+                            }
+                        }
+                        row.EffectiveDemandPerDay += effective;
+                        row.MarketDemandPerDay += effective;
+                    }
+                }
+            }
             foreach (var rule in port.Consumption.OrderBy(c => c.Configuration.Kind == ConsumptionKind.Essential ? 0 : 1)
                 .ThenBy(c => c.Configuration.Id, StringComparer.Ordinal))
             {
                 var config = rule.Configuration;
+                if (daily && config.Kind != ConsumptionKind.Municipal) continue;
                 var opportunities = EconomicSignals.ScheduledOpportunities(Math.Max(world.Day + 1, rule.NextDueDay),
                     checked(world.Day + horizon), config.IntervalDays);
                 if (opportunities == 0 || (config.Kind == ConsumptionKind.Luxury && city?.LuxuryEnabled != true) ||
@@ -215,12 +269,22 @@ namespace SaltAndLedger.Simulation
             }
         }
 
-        private void ObserveInstitutions(int maximumNpcShips)
+        private void ObserveInstitutions(int maximumNpcShips, ContentCatalog content)
         {
             if (world.Economy == null) return;
             var economy = world.Economy;
             var configuration = economy.Configuration;
-            if (markets.TryGetValue((configuration.ShipwrightPortId, ExpandingEconomyConfiguration.ShipMaterialGoodId), out var ship))
+            if (content.Daily != null && world.RunIdentity != null)
+            {
+                foreach (var line in content.Daily.Bills["kit_small_ship"].Materials)
+                    if (markets.TryGetValue((configuration.ShipwrightPortId, line.GoodId), out var material))
+                    {
+                        material.InstitutionalDemandPerDay += material.Medium.ShipbuildingPerDay;
+                        material.EffectiveDemandPerDay += material.Medium.ShipbuildingPerDay;
+                        material.MarketDemandPerDay += material.Medium.ShipbuildingPerDay;
+                    }
+            }
+            else if (markets.TryGetValue((configuration.ShipwrightPortId, ExpandingEconomyConfiguration.ShipMaterialGoodId), out var ship))
             {
                 var remainingBuyers = world.Companies.Values.Count(c =>
                     c.Cash >= configuration.ShipCost && world.Ships.Values.Count(s => s.OwnerId == c.Id) +
@@ -281,7 +345,8 @@ namespace SaltAndLedger.Simulation
                     if (!proposedStock.TryGetValue(key, out var marketStock)) marketStock = row.MarketStock;
                     var quote = world.Ports[destination].Quotes[good];
                     var amount = TradeQuantityCalculator.Maximum(quote, TradeDirection.Sell, marketStock, stock,
-                        remainingCash[destination], ship.Cash, 0, maximumQuantity, minimumPrice);
+                        remainingCash[destination], ship.Cash, 0, maximumQuantity, minimumPrice, model: world.Model,
+                        saleLimit: Math.Max(0, world.SaleLimit(destination, good, TradeDirection.Sell, true) - (marketStock - row.MarketStock)));
                     amount -= amount % world.QuantityScale;
                     if (amount == 0) return;
                     var gross = quote.Price(new TradeCommand(TradeDirection.Sell, good, amount), marketStock).TotalAmount;
@@ -290,7 +355,7 @@ namespace SaltAndLedger.Simulation
                         var net = gross - (world.Circulation?.Configuration.FeesEnabled == true ? gross / CirculationConfiguration.FeeDenominator : 0);
                         if (world.Accounting.Stores["ship:" + ship.Id].GetFifoCost(good, amount) > net) return;
                     }
-                    remainingCash[destination] -= gross;
+                    if (world.Model == SettlementModel.A) remainingCash[destination] -= gross;
                     proposedStock[key] = marketStock + amount;
                     row.ExpectedInboundPerDay += (decimal)amount / horizon;
                 }
@@ -310,8 +375,9 @@ namespace SaltAndLedger.Simulation
                 {
                     if (leg.SourceFacilityId == null || leg.DestinationKind != IndustrialEndpointKind.Market) return;
                     var market = this[destination, leg.GoodId];
-                    if (market.MarketCash == 0 || !market.Bid.HasValue || market.Bid.Value < leg.MinimumSellPrice) return;
-                    var capacity = Math.Min(ship.CargoCapacity, leg.MaximumShipmentQuantity) / days;
+                    if ((world.Model == SettlementModel.A && market.MarketCash == 0) || !market.Bid.HasValue || market.Bid.Value < leg.MinimumSellPrice) return;
+                    var capacity = Math.Min(world.SaleLimit(destination, leg.GoodId, TradeDirection.Sell, true),
+                        Math.Min(ship.CargoCapacity, leg.MaximumShipmentQuantity)) / days;
                     var key = (world.GetFacilityStorage(leg.SourceFacilityId).Id, leg.GoodId);
                     exportCapacity.TryGetValue(key, out var old);
                     exportCapacity[key] = old + Math.Min(capacity, Math.Max(market.MarketDemandPerDay, market.RecurringDeliveriesPerDay));
@@ -360,11 +426,11 @@ namespace SaltAndLedger.Simulation
                         {
                             var recipe = content.GetRecipe(facility.Blueprint.RecipeId);
                             var output = recipe.Outputs.First(o => o.GoodId == leg.GoodId);
-                            var projected = output.Quantity * (decimal)world.QuantityScale * facility.OperatingRate /
+                            var projected = (decimal)output.Units(world.QuantityScale) * facility.OperatingRate /
                                 (100m * facility.Blueprint.IntervalDays);
                             // Equipment whose inputs have actually run out cannot promise its nominal output.
                             if (recipe.Inputs.All(i => (long)store.Inventory[i.GoodId] + this[leg.Origin, i.GoodId].MarketStock >=
-                                i.Quantity * (long)world.QuantityScale))
+                                (long)i.Units(world.QuantityScale)))
                                 availability += projected;
                         }
                         var key = (storeId, leg.GoodId);
@@ -377,11 +443,13 @@ namespace SaltAndLedger.Simulation
                         var destination = CompanyStockpileSnapshot.StoreId(company.Id, leg.Destination);
                         Record(internalDeliveries, (destination, leg.GoodId), rate);
                     }
-                    else if (target.MarketCash > 0 && target.Bid.GetValueOrDefault() > 0)
+                    else if ((world.Model != SettlementModel.A || target.MarketCash > 0) && target.Bid.GetValueOrDefault() > 0)
                     {
                         var bid = target.Bid!.Value;
-                        var affordable = Math.Min(rate, marketBudgets[leg.Destination] / bid);
-                        marketBudgets[leg.Destination] -= affordable * bid;
+                        var affordable = world.Model == SettlementModel.A ? Math.Min(rate, marketBudgets[leg.Destination] / bid) :
+                            world.Model == SettlementModel.B ? rate : Math.Min(rate,
+                                Math.Max(0, world.PurchaseDemandAt(leg.Destination, leg.GoodId).WholeLimit / (decimal)route.CycleDays - target.CommittedInboundPerDay));
+                        if (world.Model == SettlementModel.A) marketBudgets[leg.Destination] -= affordable * bid;
                         target.CommittedInboundPerDay += affordable;
                     }
                 }
@@ -402,7 +470,8 @@ namespace SaltAndLedger.Simulation
                 {
                     var plan = site.Configuration;
                     facilities.Add(new FacilityForecast(null, port.Id, "market:" + port.Id,
-                        content.GetRecipe(plan.Instance.RecipeId), plan.IntervalDays, plan.WagePerBatch,
+                        content.GetRecipe(world.Model == SettlementModel.C && world.Sites.TryGetValue(plan.Instance.Id, out var current)
+                            ? current.NextMode ?? current.Mode : plan.Instance.RecipeId), plan.IntervalDays, LocalWage(port.Id, plan.WagePerBatch, 0),
                         site.NextDueDay, site.Enabled ? 100 : 0, 0, false, plan.OutputStockLimit, port.Inventory,
                         port.MarketCash, null));
                 }
@@ -412,13 +481,16 @@ namespace SaltAndLedger.Simulation
                 var plan = site.Blueprint;
                 var store = world.GetFacilityStorage(site.Id);
                 facilities.Add(new FacilityForecast(site.Id, site.PortId, "company:" + site.OwnerId,
-                    content.GetRecipe(plan.RecipeId), plan.IntervalDays, plan.WagePerBatch,
+                    content.GetRecipe(world.Sites.TryGetValue(site.Id, out var actual) ? actual.NextMode ?? actual.Mode : plan.RecipeId),
+                    plan.IntervalDays, LocalWage(site.PortId, plan.WagePerBatch, actual?.PremiumPercent ?? 0),
                     site.IsOperational ? site.NextProductionDay : site.FirstProductionDay,
                     site.Enabled ? site.OperatingRate : 0, site.ProductionCredit, !site.IsOperational,
                     site.IsOperational ? world.FacilityOutputStockLimit(site.Id) : site.Blueprint.OutputStockLimit,
                     store.Inventory, world.Companies[site.OwnerId].Cash, store));
             }
-            return facilities.OrderBy(f => f.Pending).ThenBy(f => f.Recipe.Inputs.Count != 0).ToArray();
+            return world.DailyContent == null
+                ? facilities.OrderBy(f => f.Pending).ThenBy(f => f.Recipe.Inputs.Count != 0).ToArray()
+                : facilities.OrderBy(f => f.Pending).ToArray();
         }
 
         private void ForecastIndustry(FacilityForecast[] facilities)
@@ -433,7 +505,7 @@ namespace SaltAndLedger.Simulation
                 foreach (var input in site.Recipe.Inputs)
                 {
                     if (!markets.TryGetValue((site.Port, input.GoodId), out var row)) continue;
-                    var rate = scheduled * input.Quantity * world.QuantityScale;
+                    var rate = scheduled * input.Units(world.QuantityScale);
                     if (site.Pending) row.PendingDemandPerDay += rate;
                     else row.IndustrialDemandPerDay += rate;
                     if (site.Store != null)
@@ -444,7 +516,7 @@ namespace SaltAndLedger.Simulation
                 }
                 foreach (var output in site.Recipe.Outputs)
                     if (markets.TryGetValue((site.Port, output.GoodId), out var row))
-                        row.InstalledProductionPerDay += output.Quantity * (decimal)world.QuantityScale / site.Interval;
+                        row.InstalledProductionPerDay += (decimal)output.Units(world.QuantityScale) / site.Interval;
             }
 
             foreach (var site in facilities)
@@ -460,7 +532,7 @@ namespace SaltAndLedger.Simulation
                 foreach (var input in site.Recipe.Inputs)
                 {
                     var good = input.GoodId;
-                    var quantity = input.Quantity * world.QuantityScale;
+                    var quantity = input.Units(world.QuantityScale);
                     var key = (site.Port, good);
                     var market = markets[key];
                     var held = 0m;
@@ -474,11 +546,14 @@ namespace SaltAndLedger.Simulation
                     perInput.Add(good, new InputAllocation(quantity, marketFeed[key], held, price));
                 }
 
-                var funded = AffordableBatches(Math.Min(scheduled, headroom), site.Wage, budget, perInput.Values);
+                var staffed = world.Towns.TryGetValue(site.Port, out var town) && town.Funded > 0
+                    ? scheduled * town.Hired / town.Funded : scheduled;
+                var independent = site.Store == null && world.Model == SettlementModel.C;
+                var funded = independent ? Math.Min(staffed, headroom) : AffordableBatches(Math.Min(staffed, headroom), site.Wage, budget, perInput.Values);
                 // A paying public extractor with full stock can replenish after a real shipment.
                 // Keep this counterfactual out of installed market deliveries until a route draws stock.
                 var replenishment = site.Store == null && perInput.Count == 0 && headroom < scheduled
-                    ? Math.Max(0, AffordableBatches(scheduled, site.Wage, budget, perInput.Values) - funded) : 0;
+                    ? Math.Max(0, (independent ? staffed : AffordableBatches(staffed, site.Wage, budget, perInput.Values)) - funded) : 0;
                 var achievable = funded;
                 foreach (var input in perInput.Values)
                     achievable = Math.Min(achievable, (input.Feed + input.Held) / input.Quantity);
@@ -508,7 +583,7 @@ namespace SaltAndLedger.Simulation
                 {
                     var key = (site.Port, output.GoodId);
                     if (!markets.TryGetValue(key, out var row)) continue;
-                    var rate = achievable * output.Quantity * world.QuantityScale;
+                    var rate = achievable * output.Units(world.QuantityScale);
                     var marketRate = rate;
                     if (site.Store != null)
                     {
@@ -532,7 +607,7 @@ namespace SaltAndLedger.Simulation
                     {
                         row.SustainableSupplyPerDay += rate;
                         row.SustainableMarketSupplyPerDay += marketRate;
-                        row.StockConstrainedReplenishmentPerDay += replenishment * output.Quantity * world.QuantityScale;
+                        row.StockConstrainedReplenishmentPerDay += replenishment * output.Units(world.QuantityScale);
                         if (site.Store == null)
                         {
                             creditedPublic.TryGetValue(key, out var previouslyCredited);
@@ -547,7 +622,12 @@ namespace SaltAndLedger.Simulation
             }
         }
 
-        private decimal Scheduled(FacilityForecast site, int? rate = null) => (decimal)FactoryProduction.Opportunities(
+        private long LocalWage(string port, long wage, int premium) => world.Towns.TryGetValue(port, out var t)
+            ? (long)(wage * (decimal)t.NextFactor * (100 + premium) / 100000000) : wage;
+
+        private decimal Scheduled(FacilityForecast site, int? rate = null) => world.DailyContent != null ?
+            Math.Max(0, world.Day + horizon - Math.Max(world.Day + 1, site.NextDue) + 1) * (rate ?? site.Rate) / (100m * horizon)
+            : (decimal)FactoryProduction.Opportunities(
             Math.Max(world.Day + 1, site.NextDue), checked(world.Day + horizon), site.Interval, rate ?? site.Rate, site.Credit) / horizon;
 
         private static decimal BatchCost(decimal batches, long wage, IEnumerable<InputAllocation> inputs) =>
@@ -592,7 +672,7 @@ namespace SaltAndLedger.Simulation
             foreach (var output in site.Recipe.Outputs)
             {
                 if (!markets.TryGetValue((site.Port, output.GoodId), out var row)) return 0;
-                var amount = output.Quantity * (decimal)world.QuantityScale;
+                var amount = (decimal)output.Units(world.QuantityScale);
                 var draw = site.Store == null ? Math.Max(row.Medium.ConsumptionPerDay + row.Medium.ShipPurchasesPerDay,
                     row.MarketDemandPerDay) : 0;
                 if (site.Store != null)
@@ -611,7 +691,7 @@ namespace SaltAndLedger.Simulation
                 if (site.Store != null)
                 {
                     var net = amount - site.Recipe.Inputs.Where(i => i.GoodId == output.GoodId)
-                        .Sum(i => i.Quantity * (decimal)world.QuantityScale);
+                        .Sum(i => (decimal)i.Units(world.QuantityScale));
                     if (net > 0)
                         limit = Math.Min(limit, ((decimal)(site.Store.Capacity - site.Store.StoredUnits) / horizon + draw) / net);
                 }

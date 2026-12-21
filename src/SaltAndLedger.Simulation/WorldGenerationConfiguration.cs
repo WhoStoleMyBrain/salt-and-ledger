@@ -230,6 +230,21 @@ namespace SaltAndLedger.Simulation
         private static readonly Lazy<WorldGenerationConfiguration> DefaultValue = new Lazy<WorldGenerationConfiguration>(
             () => Parse(GenerationContent.ReadResource("WorldGenerationDefault.json")));
         public static WorldGenerationConfiguration Default => DefaultValue.Value;
+        private static readonly Lazy<HashSet<string>> CoreGoods = new Lazy<HashSet<string>>(() =>
+            new HashSet<string>(GenerationContent.Catalog.ForCore().Goods.Select(g => g.Id), StringComparer.Ordinal));
+        [JsonIgnore] public bool IsCore => CoreGoods.Value.IsSupersetOf(EnabledGoods);
+        public static WorldGenerationConfiguration Core
+        {
+            get
+            {
+                var core = GenerationContent.Catalog.ForCore();
+                var json = JObject.Parse(Default.ToJson());
+                json["enabledGoods"] = new JArray(core.Goods.Select(g => g.Id));
+                json["industries"] = new JArray(json["industries"]!.Where(t =>
+                    core.Buildings.Any(b => b.Id == (string?)t["industryId"])));
+                return Parse(json.ToString());
+            }
+        }
         private string? canonicalJson;
         private string? fingerprint;
         public int SchemaVersion { get; }
@@ -431,14 +446,14 @@ namespace SaltAndLedger.Simulation
             if (Institutions.MintPortIndex.HasValue && Institutions.MintPortIndex == Institutions.SilverPortIndex)
                 throw new WorldGenerationException("Mint and Silver source require separate towns.");
             var catalog = content ?? GenerationContent.Catalog;
-            if (catalog.HasExpandingEconomy) catalog = catalog.ForExpandingEconomy();
+            if (catalog.HasExpandingEconomy) catalog = catalog.Scope(this);
             if (EnabledGoods.Count == 0 || EnabledGoods.Count > 64 || EnabledGoods.Distinct(StringComparer.Ordinal).Count() != EnabledGoods.Count)
                 throw new WorldGenerationException("enabledGoods must contain 1..64 unique canonical good IDs.");
             if (!EnabledGoods.Contains("bread")) throw new WorldGenerationException("enabledGoods must include bread: living towns require essential Bread consumption.");
             foreach (var good in EnabledGoods)
             {
                 if (!catalog.Goods.Any(x => x.Id == good)) throw new WorldGenerationException("Unknown enabled good: " + good + ".");
-                GenerationEconomics.Good(good);
+                GenerationEconomics.Good(catalog.GetGood(good));
             }
             if (Industries.Count == 0 || Industries.Count > 64 || Industries.Select(x => x.IndustryId).Distinct(StringComparer.Ordinal).Count() != Industries.Count)
                 throw new WorldGenerationException("industries must contain 1..64 unique canonical producing building IDs.");
@@ -453,7 +468,7 @@ namespace SaltAndLedger.Simulation
                     throw new WorldGenerationException("Enabled industry " + distribution.IndustryId + " must permit at least one public or private town.");
                 var recipes = catalog.Recipes.Where(x => x.BuildingId == distribution.IndustryId).ToArray();
                 if (recipes.Length == 0) throw new WorldGenerationException("Unknown producing industry: " + distribution.IndustryId + ".");
-                GenerationEconomics.Industry(distribution.IndustryId);
+                GenerationEconomics.Industry(catalog.GetBuilding(distribution.IndustryId));
                 if (EnforceProductionSeparation && recipes.Any(r => r.Outputs.Any(o => o.GoodId == ExpandingEconomyConfiguration.ShipMaterialGoodId)) &&
                     Math.Max(distribution.PublicTowns.Min, distribution.PrivateTowns.Min) >= TownCount.Min)
                     throw new WorldGenerationException("Industry " + distribution.IndustryId + " requires every town at townCount.min, leaving no shipyard without local hull-material production.");

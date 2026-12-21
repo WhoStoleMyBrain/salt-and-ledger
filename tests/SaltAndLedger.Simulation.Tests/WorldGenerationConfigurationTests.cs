@@ -175,7 +175,8 @@ public sealed class WorldGenerationConfigurationTests
         var npc = Assert.Single(snapshot.Companies.Values, company => company.Npc != null);
         Assert.NotEqual(npc.Npc!.HomePortId, npc.Npc.DestinationPortId);
         Assert.Equal(2, snapshot.Ports.Count);
-        Assert.Equal(snapshot.TotalCash, world.AdvanceDay().After.TotalCash);
+        var after = world.AdvanceDay().After;
+        Assert.Equal(snapshot.TotalCash + after.NetIssuance, after.TotalCash);
     }
 
     [Fact]

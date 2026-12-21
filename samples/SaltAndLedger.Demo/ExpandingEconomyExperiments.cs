@@ -29,14 +29,14 @@ internal static class ExpandingEconomyExperiments
         var timer = Stopwatch.StartNew();
         var report = reinvestment ? BuildReinvestmentReport(content, deep) : BuildReport(content, deep);
         var json = Json(report) + "\n";
-        path ??= reinvestment ? (deep ? ".cache/expanding-reinvestment-deep.json" : "docs/experiments/expanding-reinvestment-results.json") :
-            deep ? ".cache/expanding-economy-deep.json" : "docs/experiments/expanding-economy-results.json";
-        if (check) Require(File.Exists(path) && File.ReadAllText(path).Replace("\r\n", "\n") == json,
+        path ??= reinvestment ? (deep ? ".cache/expanding-reinvestment-deep.json" : "docs/experiments/task-3.5a/expanding-reinvestment.json.gz") :
+            deep ? ".cache/expanding-economy-deep.json" : "docs/experiments/task-3.5a/expanding-economy.json.gz";
+        if (check) Require(File.Exists(path) && DailyEvidence.Read(path) == json,
             "Expanding-economy report is stale; regenerate with --expanding-economy" + (reinvestment ? " --reinvestment" : "") + (deep ? " --deep" : "") + ".");
         else
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
-            File.WriteAllText(path, json, new UTF8Encoding(false));
+            DailyEvidence.Write(path, json);
         }
         var rows = report.Runs.ToArray();
         Console.WriteLine(FormattableString.Invariant($"Expanding generator4: {report.Seeds.Length} seeds, {report.Runs.Count} comparisons; {rows.Sum(r => r.Days)} primary world-days in {timer.Elapsed.TotalSeconds:F3}s."));
@@ -65,11 +65,14 @@ internal static class ExpandingEconomyExperiments
         var seeds = deep ? Seeds.Concat(new[] { int.MinValue, int.MaxValue, 0, 1, -1 })
             .Concat(Enumerable.Range(1, 7).Select(i => unchecked((int)(0x9E3779B9u * (uint)i)))).Distinct().OrderBy(s => s).ToArray() : new[] { 42, 99 };
         var report = new Report { Seeds = seeds, Horizon = deep ? 1095 : 180 };
-        foreach (var seed in seeds)
-        foreach (var pricing in deep ? new[] { LivingPricingMode.StockOnly, LivingPricingMode.Coverage } : new[] { LivingPricingMode.StockOnly })
-        foreach (var difficulty in deep ? new[] { RunDifficulty.Normal, RunDifficulty.SlowFoundations } : new[] { RunDifficulty.Normal })
-        foreach (var strategy in deep ? new[] { "idle", "balanced", "circulation", "network2", "fleet3", "monetary" } : Strategies)
-            report.Runs.Add(RunCase(content, seed, pricing, difficulty, strategy, report.Horizon));
+        var matrix = from seed in seeds
+                     from pricing in (deep ? new[] { LivingPricingMode.StockOnly, LivingPricingMode.Coverage } : new[] { LivingPricingMode.StockOnly })
+                     from difficulty in (deep ? new[] { RunDifficulty.Normal, RunDifficulty.SlowFoundations } : new[] { RunDifficulty.Normal })
+                     from strategy in (deep ? new[] { "idle", "balanced", "circulation", "network2", "fleet3", "monetary" } : Strategies)
+                     select (seed, pricing, difficulty, strategy);
+        foreach (var row in matrix.AsParallel().AsOrdered().WithDegreeOfParallelism(3)
+            .Select(c => RunCase(content, c.seed, c.pricing, c.difficulty, c.strategy, report.Horizon)))
+            report.Runs.Add(row);
         foreach (var charter in new[] { RunScenario.IndustrialCharter, RunScenario.IndependentCharter })
             report.Runs.Add(RunCase(content, 42, LivingPricingMode.StockOnly, RunDifficulty.Normal,
                 "industry", report.Horizon, charter: charter));
@@ -91,9 +94,10 @@ internal static class ExpandingEconomyExperiments
 
     internal static Row RunCase(ContentCatalog content, int seed, LivingPricingMode pricing, RunDifficulty difficulty,
         string strategy, int horizon, string? challenge = null, string charter = RunScenario.MerchantCharter,
-        bool reverse = false)
+        bool reverse = false, WorldGenerationConfiguration? configuration = null)
     {
-        var id = new RunIdentity(challenge, charter, RunWorldMode.ExpandingEconomy, seed, difficulty, livingPricingMode: pricing);
+        var id = new RunIdentity(challenge, charter, RunWorldMode.ExpandingEconomy, seed, difficulty,
+            livingPricingMode: pricing, generationConfiguration: configuration, model: SettlementModel.A);
         var trial = new Trial(content, RunScenario.Create(content, id, reverse), strategy);
         trial.Initialize();
         while (trial.World.Snapshot().Day < horizon && Active(trial.World.Snapshot()))
@@ -170,14 +174,14 @@ internal static class ExpandingEconomyExperiments
                 Increment(Row.Attempts, "public/" + attempt.PortId + "/" + attempt.RecipeId + "/" + attempt.Outcome, 1);
                 if (attempt.Outcome == ScheduledProductionOutcome.PayrollShortage) First("public_payroll/" + attempt.PortId, after.Day);
                 if (attempt.Outcome == ScheduledProductionOutcome.InputShortage) First("public_input/" + attempt.PortId, after.Day);
-                Flow(attempt.RecipeId, attempt.Outcome, after.QuantityScale);
+                Flow(attempt.RecipeId, attempt.Changes);
             }
             foreach (var attempt in result.PrivateProduction)
             {
                 Increment(Row.Attempts, "private/" + attempt.FacilityId + "/" + attempt.RecipeId + "/" + attempt.Outcome, 1);
                 if (attempt.Outcome == ScheduledProductionOutcome.PayrollShortage) First("private_payroll/" + attempt.FacilityId, after.Day);
                 if (attempt.Outcome == ScheduledProductionOutcome.InputShortage) First("private_input/" + attempt.FacilityId, after.Day);
-                Flow(attempt.RecipeId, attempt.Outcome, after.QuantityScale);
+                Flow(attempt.RecipeId, attempt.Changes);
             }
             foreach (var need in result.Consumption)
             {
@@ -200,13 +204,15 @@ internal static class ExpandingEconomyExperiments
                     Increment(Row.Waits, decision.ShipId + "/" + decision.Reason, 1);
         }
 
-        private void Flow(string recipeId, ScheduledProductionOutcome outcome, int scale)
+        private void Flow(string recipeId, IReadOnlyList<InventoryChange> changes)
         {
-            if (outcome != ScheduledProductionOutcome.Produced) return;
             var recipe = content.ForExpandingEconomy().GetRecipe(recipeId);
-            foreach (var input in recipe.Inputs) Increment(Row.Flows, "transformation_input/" + input.GoodId, checked((long)input.Quantity * scale));
-            foreach (var output in recipe.Outputs) Increment(Row.Flows,
-                (recipe.Kind == RecipeKind.Extraction ? "extracted/" : "transformation_output/") + output.GoodId, checked((long)output.Quantity * scale));
+            foreach (var change in changes)
+            {
+                var kind = change.Delta < 0 ? (change.GoodId == recipe.Optional?.GoodId ? "optional_input/" : "transformation_input/") :
+                    recipe.Kind == RecipeKind.Extraction ? "extracted/" : "transformation_output/";
+                Increment(Row.Flows, kind + change.GoodId, Math.Abs((long)change.Delta));
+            }
         }
         private void First(string key, long day) { if (!Row.FirstProblems.ContainsKey(key)) Row.FirstProblems.Add(key, day); }
 
@@ -316,6 +322,7 @@ internal static class ExpandingEconomyExperiments
                 Manage(Mill, "flour", 12);
                 Manage(Bakery, "bread", 24);
                 Manage(Camp, "logs", 12);
+                if (!state.PrivateFacilities.ContainsKey(Bakery)) return;
                 PositionIndustrial(Player, MillPort, new IndustrialRoutePolicy(MillPort,
                     BakeryPort, new IndustrialRouteLeg("flour", Q(4), Q(1),
                         destinationKind: IndustrialEndpointKind.Warehouse, destinationFacilityId: Bakery, maximumBuyPrice: 22),
@@ -336,6 +343,7 @@ internal static class ExpandingEconomyExperiments
             }
             else if (Industry)
             {
+                if (!state.PrivateFacilities.ContainsKey(BakeryId)) return;
                 PositionIndustrial(Player, BakeryPort, new IndustrialRoutePolicy(BakeryPort,
                     CampPort, new IndustrialRouteLeg("bread", Q(8), Q(2), IndustrialEndpointKind.Warehouse,
                         sourceFacilityId: BakeryId, minimumSourceStock: Q(2), minimumSellPrice: 1),
@@ -658,7 +666,7 @@ internal static class ExpandingEconomyExperiments
         foreach (var target in new[] { 1, 2, 3 })
         {
             var trial = new Trial(content, RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter,
-                RunWorldMode.ExpandingEconomy, 42)), "idle");
+                RunWorldMode.ExpandingEconomy, 42, model: SettlementModel.A)), "idle");
             for (var index = 1; index < target; index++)
             {
                 var state = trial.World.Snapshot();

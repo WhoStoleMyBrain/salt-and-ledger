@@ -75,7 +75,8 @@ namespace SaltAndLedger.Simulation
     {
         internal static WarehouseTradePreview Preview(WarehousePolicy policy, WarehouseCommodityRule? rule,
             string goodId, TradeDirection direction, MarketQuote quote, int marketStock, int privateStock,
-            long marketCash, long companyCash, int freeCapacity, Func<TradeCommand, TradeAttempt> preview)
+            long marketCash, long companyCash, int freeCapacity, Func<TradeCommand, TradeAttempt> preview,
+            SettlementModel model = SettlementModel.A, int saleLimit = int.MaxValue)
         {
             if (!Enum.IsDefined(typeof(TradeDirection), direction)) throw new ArgumentOutOfRangeException(nameof(direction));
             var buy = direction == TradeDirection.Buy;
@@ -86,7 +87,7 @@ namespace SaltAndLedger.Simulation
                 buy ? IndustryWaitReason.TargetSatisfied : IndustryWaitReason.ReserveRetained, null);
             var limit = buy ? rule.MaximumBuyPrice : rule.MinimumSellPrice;
             var quantity = TradeQuantityCalculator.Maximum(quote, direction, marketStock, privateStock,
-                marketCash, companyCash, freeCapacity, wanted, limit, buy ? policy.CashReserve : 0);
+                marketCash, companyCash, freeCapacity, wanted, limit, buy ? policy.CashReserve : 0, model, saleLimit);
             var reason = IndustryWaitReason.None;
             if (quantity < wanted)
             {
@@ -94,9 +95,10 @@ namespace SaltAndLedger.Simulation
                 if (buy && quantity == marketStock) reason = IndustryWaitReason.InsufficientMarketInventory;
                 else if (buy && (quantity == freeCapacity || quantity == int.MaxValue - privateStock)) reason = IndustryWaitReason.WarehouseFull;
                 else if (!buy && quantity == int.MaxValue - marketStock) reason = IndustryWaitReason.MarketInventoryFull;
+                else if (!buy && quantity == saleLimit) reason = IndustryWaitReason.Demand;
                 else if (limit > 0 && !TradeQuantityCalculator.MeetsPrice(quote, direction, marketStock, next, limit))
                     reason = buy ? IndustryWaitReason.BuyPriceLimit : IndustryWaitReason.SellPriceLimit;
-                else if (!quote.FitsBudget(direction, marketStock, next, long.MaxValue - (buy ? marketCash : companyCash)))
+                else if ((!buy || model != SettlementModel.C) && !quote.FitsBudget(direction, marketStock, next, long.MaxValue - (buy ? marketCash : companyCash)))
                     reason = IndustryWaitReason.CashAccountFull;
                 else if (!buy) reason = IndustryWaitReason.InsufficientMarketFunds;
                 else reason = quote.FitsBudget(direction, marketStock, next, companyCash)
@@ -117,15 +119,16 @@ namespace SaltAndLedger.Simulation
             selected.Validate(storage.Inventory, storage.Capacity);
             var port = Ports[portId];
             var quote = port.Quotes[goodId];
+            var available = SaleLimit(portId, goodId, direction, false);
             TradeAttempt Preview(TradeCommand command)
             {
                 var gross = TradeCalculator.Preview(quote, command, port.Inventory[goodId], storage.Inventory[goodId],
-                    port.MarketCash, Companies[ownerId].Cash, storage.Capacity - storage.StoredUnits);
+                    port.MarketCash, Companies[ownerId].Cash, storage.Capacity - storage.StoredUnits, Model, available);
                 return Circulation?.Preview(ownerId, portId, port.City!.HouseholdCash, gross, Opportunities?.HasCommercialPrivilege(ownerId, portId, Day) == true) ?? gross;
             }
             return WarehouseTradeRules.Preview(selected, selected.Rules.FirstOrDefault(r => r.GoodId == goodId),
                 goodId, direction, quote, port.Inventory[goodId], storage.Inventory[goodId], port.MarketCash,
-                Companies[ownerId].Cash, storage.Capacity - storage.StoredUnits, Preview);
+                Companies[ownerId].Cash, storage.Capacity - storage.StoredUnits, Preview, Model, available);
         }
     }
 }

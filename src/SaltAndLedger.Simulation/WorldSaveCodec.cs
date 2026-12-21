@@ -22,7 +22,7 @@ namespace SaltAndLedger.Simulation
     /// <summary>Portable state codec. The host alone chooses slots, paths and atomic file replacement.</summary>
     public static class WorldSaveCodec
     {
-        public const int SchemaVersion = 11;
+        public const int SchemaVersion = 13;
         public const int MaximumJsonCharacters = 8 * 1024 * 1024;
         internal const int MaximumFacilities = 512;
         internal const int MaximumOpenLots = 16384;
@@ -31,14 +31,16 @@ namespace SaltAndLedger.Simulation
             "-?(?:0|[1-9][0-9]*)(?=[ \\t\\r\\n,}\\]]|\\z)|true|false|null|[{}\\[\\]:,])",
             RegexOptions.CultureInvariant);
 
+        // The resolver only caches CLR type contracts. Each operation still owns its serializer.
+        private static readonly SaveContractResolver Contracts = new SaveContractResolver();
         private static JsonSerializer Serializer() => JsonSerializer.Create(new JsonSerializerSettings
         {
             TypeNameHandling = TypeNameHandling.None,
             MissingMemberHandling = MissingMemberHandling.Error,
             DateParseHandling = DateParseHandling.None,
             Culture = CultureInfo.InvariantCulture,
-            MaxDepth = 32
-            , ContractResolver = new SaveContractResolver()
+            MaxDepth = 32,
+            ContractResolver = Contracts
         });
 
         public static string Save(RegionalWorldState world)
@@ -53,7 +55,7 @@ namespace SaltAndLedger.Simulation
                 RequireSupportedIdentity(identity);
                 var initial = RunScenario.Create(world.SaveContent, identity);
                 var data = world.CaptureSave();
-                data.SchemaVersion = SchemaVersion;
+                data.SchemaVersion = identity.Model == SettlementModel.A ? 12 : SchemaVersion;
                 data.ContentFingerprint = Fingerprint(ContentShape(world.SaveContent));
                 data.ConfigurationFingerprint = Fingerprint(initial.Snapshot());
                 data.StateFingerprint = Fingerprint(data);
@@ -78,8 +80,8 @@ namespace SaltAndLedger.Simulation
                 var root = Parse(json);
                 ValidateTree(root);
                 if (root["SchemaVersion"]?.Type != JTokenType.Integer ||
-                    (long)root["SchemaVersion"]! != SchemaVersion)
-                    throw new WorldSaveException("Unsupported save format. Only current generator 4 schema " + SchemaVersion + " saves can be loaded.");
+                    ((long)root["SchemaVersion"]! != SchemaVersion && (long)root["SchemaVersion"]! != 12))
+                    throw new WorldSaveException("Unsupported save format. Expected generator 4 schema 13 or schema 12 (original economy).");
                 var data = root.ToObject<RegionalSaveData>(Serializer()) ?? throw new WorldSaveException("Save is empty.");
                 var checksum = data.StateFingerprint;
                 data.StateFingerprint = "";
@@ -91,10 +93,23 @@ namespace SaltAndLedger.Simulation
                     ?? throw new WorldSaveException("Save generation configuration is missing."));
                 if (id.GenerationConfigurationFingerprint != configuration.Fingerprint)
                     throw new WorldSaveException("Save generation configuration fingerprint does not match its settings.");
+                var legacy = data.SchemaVersion == 12;
+                if (legacy ? id.Model.HasValue || id.SettlementVersion.HasValue || id.ReplenishmentDays.HasValue :
+                    (id.Model != SettlementModel.B && id.Model != SettlementModel.C) || id.SettlementVersion != 1 ||
+                    (id.Model == SettlementModel.C) != id.ReplenishmentDays.HasValue)
+                    throw new WorldSaveException("Save settlement model, horizon or policy version is incompatible.");
+                // Absence is the exact pre-income ruleset, regardless of the current new-game default.
+                if (id.IncomeVersion.HasValue || id.LocalIncomeRate.HasValue)
+                    if (id.Model != SettlementModel.C || id.IncomeVersion != 1 || !(id.LocalIncomeRate > 0))
+                        throw new WorldSaveException("Save local income setting or revision is incompatible.");
+                foreach (var port in data.Ports)
+                    if (legacy != (port.Flows == null) || (port.Flows != null && !port.Flows.ValidFor(id.Model!.Value)))
+                        throw new WorldSaveException("Invalid market settlement ledger.");
                 var commission = RegionalSaveRestore.RestoreCommissionPlan(data, configuration);
                 var identity = new RunIdentity(id.ChallengeId, id.CharterId, id.WorldMode, id.Seed,
                     id.Difficulty, id.GeneratorVersion, id.PricingMode, id.ContentVersion, id.ValuationVersion, commission,
-                    id.CompanyStorageRules, id.ItineraryVersion, id.EconomicRulesVersion, configuration);
+                    id.CompanyStorageRules, id.ItineraryVersion, id.EconomicRulesVersion, configuration, id.Model ?? SettlementModel.A, id.ReplenishmentDays ?? 10,
+                    id.LocalIncomeRate ?? 0);
                 RequireSupportedIdentity(identity);
                 var world = RunScenario.Create(content, identity);
                 if (data.ContentFingerprint != Fingerprint(ContentShape(world.SaveContent)))
@@ -125,6 +140,7 @@ namespace SaltAndLedger.Simulation
 
         private static object ContentShape(ContentCatalog content) => new
         {
+            Daily = content.Daily?.Fingerprint,
             Goods = content.Goods.OrderBy(g => g.Id, StringComparer.Ordinal),
             Buildings = content.Buildings.OrderBy(b => b.Id, StringComparer.Ordinal),
             Recipes = content.Recipes.OrderBy(r => r.Id, StringComparer.Ordinal)

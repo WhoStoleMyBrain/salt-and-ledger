@@ -22,7 +22,7 @@ namespace SaltAndLedger.Simulation
             var generation = ExpandingEconomyGeneration.Generate(identity.Seed!.Value, identity.GeneratorVersion,
                 identity.LivingPricingMode, identity.EconomicRulesVersion, identity.GenerationConfiguration, content);
             var charter = GetCharter(generation, identity.CharterId);
-            var scopedContent = content.ForExpandingEconomy();
+            var scopedContent = content.Scope(identity.GenerationConfiguration);
             var ships = new List<RegionalShipConfiguration>();
             var companies = new List<CompanyConfiguration>();
             var initialFacilities = new List<PrivateFacilityConfiguration>(charter.Facilities);
@@ -33,7 +33,7 @@ namespace SaltAndLedger.Simulation
                 policy: charter.StartingPortId == generation.FoodSourcePortId || charter.StartingPortId == generation.RecoveryPortId
                     ? MerchantPolicy(generation) : null));
             companies.Add(new CompanyConfiguration(WorldIds.PlayerOwnerId, charter.Cash));
-            return new RegionalWorldState(content.ForExpandingEconomy(),
+            return new RegionalWorldState(scopedContent,
                 reverseConfiguration ? generation.Ports.Reverse() : generation.Ports,
                 reverseConfiguration ? generation.Geography.Routes.Reverse() : generation.Geography.Routes,
                 reverseConfiguration ? ships.AsEnumerable().Reverse() : ships,
@@ -262,10 +262,10 @@ namespace SaltAndLedger.Simulation
                 var site = sites[index];
                 var batchInput = site.Recipe.Inputs.Sum(input => (long)input.Quantity);
                 var batchOutput = site.Recipe.Outputs.Sum(output => (long)output.Quantity);
-                var available = site.Blueprint.WarehouseCapacity / EconomicUnits.QuantityScale - Math.Max(0L, batchOutput - batchInput);
+                var available = site.Blueprint.WarehouseCapacity - Math.Max(0L, batchOutput - batchInput);
                 var batches = batchInput == 0 ? 0 : Math.Min(settings.InitialSiteStockBatches, Math.Max(0L, available) / batchInput);
                 var stock = site.Recipe.Inputs.ToDictionary(input => input.GoodId,
-                    input => Q(checked((int)(input.Quantity * batches))), StringComparer.Ordinal);
+                    input => checked((int)(input.Quantity * batches)), StringComparer.Ordinal);
                 facilities.Add(new PrivateFacilityConfiguration(owner + "_starter_site_" + (index + 1).ToString(CultureInfo.InvariantCulture),
                     owner, site.Port, site.Blueprint.Id, stock, provenance: "npc_endowment_" + owner));
             }

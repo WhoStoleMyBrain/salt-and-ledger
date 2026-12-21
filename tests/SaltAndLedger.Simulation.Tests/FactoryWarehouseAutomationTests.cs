@@ -11,7 +11,7 @@ public sealed class FactoryWarehouseAutomationTests
 {
     private const int Unit = EconomicUnits.QuantityScale;
     private const string Owner = "owner", Town = "town";
-    private static ContentCatalog Content() => ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForExpandingEconomy();
+    private static ContentCatalog Content() => ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForBatchFixtures();
     private static Dictionary<string, int> Stock(params (string Id, int Quantity)[] items) => items.ToDictionary(x => x.Id, x => x.Quantity);
     private static PrivateFacilityConfiguration Site(string id, string blueprint = "bakery", bool enabled = true,
         IReadOnlyDictionary<string, int>? stock = null) => new(id, Owner, Town, blueprint, stock, enabled: enabled);
@@ -42,7 +42,7 @@ public sealed class FactoryWarehouseAutomationTests
             initialFacilities: sites, difficulty: difficulty,
             runIdentity: new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42,
                 difficulty, companyStorageRules: CompanyStorageRules.Pooled, economicRulesVersion: 0,
-                generationConfiguration: DiagnosticGenerationSettings.AllowLocalSupplyChains),
+                generationConfiguration: DiagnosticGenerationSettings.AllowLocalSupplyChains, model: SettlementModel.A),
             economy: ExpandingEconomyConfiguration.CreateDefault(Town, "other"));
     }
 

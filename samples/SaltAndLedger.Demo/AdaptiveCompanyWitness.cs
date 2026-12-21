@@ -24,9 +24,9 @@ internal static class AdaptiveCompanyWitness
         var cases = Enumerable.Range(0, 8).Select(index => Observe(content, (char)('A' + index))).ToArray();
         var text = JsonConvert.SerializeObject(new
         {
-            Format = 1,
+            Format = 2,
             Units = "Quantities and money are in raw subunits. Prices are monetary subunits per physical subunit.",
-            Fixture = "A–G use controlled ports, canonical recipes and ordinary commands. H uses a standard generated Sandbox.",
+            Fixture = "A to G retain the historical controlled batch fixtures. H uses daily Sandbox and separately identifies the paid construction control.",
             Cases = cases
         }, new JsonSerializerSettings
         {
@@ -34,7 +34,7 @@ internal static class AdaptiveCompanyWitness
             Culture = CultureInfo.InvariantCulture,
             Converters = { new StringEnumConverter() }
         }) + "\n";
-        output ??= "docs/experiments/adaptive-companies-results.json";
+        output ??= "docs/experiments/task-3.5a/adaptive-companies-results.json";
         if (check)
         {
             Require(File.Exists(output) && File.ReadAllText(output) == text, "Adaptive company report is stale: " + output);
@@ -289,7 +289,7 @@ internal static class AdaptiveCompanyWitness
         foreach (var seed in new[] { 42, -42, 99 })
         {
             var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter, seed: seed,
-                difficulty: RunDifficulty.SlowFoundations));
+                difficulty: RunDifficulty.SlowFoundations, model: SettlementModel.A));
             var cash = world.Snapshot().TotalCash;
             for (var day = 0; day < 120; day++)
             {
@@ -313,9 +313,39 @@ internal static class AdaptiveCompanyWitness
                     Fingerprint = RunDiagnosticReport.StateFingerprint(world.Snapshot()) });
             }
         }
+        // Preserve the absence of organic entry in the ordinary campaign. Exercise the
+        // pending-site boundary separately using the same paid company command as the planner.
+        var ordinary = covered.OrderBy(s => s, StringComparer.Ordinal).ToArray();
+        if (!covered.Contains("Construction"))
+        {
+            var json = JObject.Parse(WorldGenerationConfiguration.Default.ToJson());
+            foreach (var id in new[] { "tools", "planks" })
+                json["startingInventories"]![id] = new JObject { ["min"] = 10, ["max"] = 10 };
+            var config = WorldGenerationConfiguration.Parse(json.ToString());
+            var fixture = RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter,
+                seed: 42, difficulty: RunDifficulty.SlowFoundations, generationConfiguration: config, model: SettlementModel.A));
+            var state = fixture.Snapshot();
+            var firm = state.Companies.Values.Where(c => c.Npc != null).OrderByDescending(c => c.Cash).First();
+            var site = state.IndustryBlueprints[ExpandingEconomyGeneration.LumberBlueprint];
+            var order = fixture.ConstructFacility(firm.Id, site.EligiblePortIds[0], site.Id, "control_lumber", state);
+            Require(SaveCategories(order).Contains("Construction"), "H: paid NPC control did not enter construction.");
+            var saved = WorldSaveCodec.Save(fixture);
+            var reload = WorldSaveCodec.Load(content, saved);
+            Require(saved == WorldSaveCodec.Save(reload), "H: paid construction state differs.");
+            for (int i = 0; i < 3; i++)
+            {
+                fixture.AdvanceDay();
+                reload.AdvanceDay();
+                Require(WorldSaveCodec.Save(fixture) == WorldSaveCodec.Save(reload), "H: paid construction replay differs.");
+            }
+            Require(reload.Snapshot().PrivateFacilities["control_lumber"].IsOperational, "H: paid facility did not complete.");
+            notes.Add(new { Seed = 42, Day = 0, ControlledPaidOrder = true, Owner = firm.Id,
+                Paid = order.After.Investments["control_lumber"].Payment, ExactRoundTripAndThreeFurtherDays = true });
+            covered.Add("Construction");
+        }
         Require(covered.SetEquals(new[] { "Planning", "Voyage", "Reassignment", "Construction", "Production", "Reservation" }),
-            "H: one or more required adaptive save boundaries were not exercised.");
-        return new { Witness = "H", CheckedBoundaries = covered.OrderBy(value => value, StringComparer.Ordinal).ToArray(), Checkpoints = notes };
+            "H: missing save boundaries " + string.Join(", ", new[] { "Planning", "Voyage", "Reassignment", "Construction", "Production", "Reservation" }.Except(covered)));
+        return new { Witness = "H", OrdinaryBoundaries = ordinary, CheckedBoundaries = covered.OrderBy(value => value, StringComparer.Ordinal).ToArray(), Checkpoints = notes };
     }
 
     private static IEnumerable<string> SaveCategories(RegionalResult result)
@@ -347,7 +377,7 @@ internal static class AdaptiveCompanyWitness
         uint randomState = 0, bool equalDestinations = false, int playerReserveCargo = 0, bool remoteProduction = false,
         string playerReserveGood = "bread", int marketFoodPopulationPerUnit = 1, int originFoodPopulationPerUnit = 1)
     {
-        content = content.ForExpandingEconomy();
+        content = content.ForBatchFixtures();
         var json = JObject.Parse(WorldGenerationConfiguration.Default.ToJson());
         json["enforceProductionSeparation"] = false;
         var npc = json["npc"]!;
@@ -366,9 +396,9 @@ internal static class AdaptiveCompanyWitness
         npc["diagnosticLimit"] = 16;
         npc["minimumProfitPerDay"] = 1;
         npc["selectionBandPercent"] = equalDestinations ? 100 : 0;
-        var configuration = WorldGenerationConfiguration.Parse(json.ToString(), content);
+        var configuration = WorldGenerationConfiguration.Parse(json.ToString());
         var identity = new RunIdentity(null, RunScenario.MerchantCharter, seed: 42,
-            difficulty: RunDifficulty.SlowFoundations, generationConfiguration: configuration);
+            difficulty: RunDifficulty.SlowFoundations, generationConfiguration: configuration, model: SettlementModel.A);
         var producers = new List<ScheduledFacilityConfiguration>();
         if (recurringBread) producers.Add(new ScheduledFacilityConfiguration(new BuildingInstance("public_bakery", "bakery", "bake_bread"),
             1, outputStockLimit: Q(40), wagePerBatch: M(2)));
@@ -510,7 +540,7 @@ internal static class AdaptiveCompanyWitness
         internal Trace(RegionalWorldState world, ContentCatalog content, string port, string good)
         {
             World = world;
-            this.content = content.ForExpandingEconomy();
+            this.content = content.ForBatchFixtures();
             this.port = port;
             this.good = good;
             cash = State.TotalCash;

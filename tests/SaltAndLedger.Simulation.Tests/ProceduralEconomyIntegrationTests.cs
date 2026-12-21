@@ -24,7 +24,7 @@ public sealed class ProceduralEconomyIntegrationTests
     {
         var content = Content();
         var generation = ExpandingEconomyGeneration.Generate(seed, content: content);
-        var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter, seed: seed));
+        var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter, seed: seed, model: SettlementModel.A));
         var initial = world.Snapshot();
         var settings = generation.Configuration.Npc;
         var expectedCount = Math.Max(settings.MinimumCount, Math.Min(settings.MaximumCount,
@@ -82,7 +82,7 @@ public sealed class ProceduralEconomyIntegrationTests
         var configuration = WorldGenerationConfiguration.Parse(json.ToString());
         var generation = ExpandingEconomyGeneration.Generate(42, configuration: configuration);
         var world = RunScenario.Create(Content(), new RunIdentity(null, RunScenario.IndustrialCharter,
-            seed: 42, generationConfiguration: configuration));
+            seed: 42, generationConfiguration: configuration, model: SettlementModel.A));
         var policy = ExpandingEconomyScenario.IndustrialPolicy(generation);
         Assert.Equal(chosenPort, world.Snapshot().Ships[Ship].DockedPortId);
         Assert.Equal(chosenPort, world.Snapshot().PrivateFacilities[RunScenario.StarterBakery].PortId);
@@ -96,17 +96,22 @@ public sealed class ProceduralEconomyIntegrationTests
     public void IndustrialStarterResolvesActualBlueprintWhenAProductionBuildingHasAdditionalRecipes()
     {
         var json = JObject.Parse(ContentLoaderTests.CanonicalJson());
-        var recipes = (JArray)json["recipes"]!;
+        var recipes = (JArray)json["daily"]!["recipes"]!;
         var secondBakeryRecipe = recipes.Single(recipe => (string?)recipe["id"] == "bake_bread").DeepClone();
         secondBakeryRecipe["id"] = "bake_festival_bread";
-        recipes.Add(secondBakeryRecipe);
+        secondBakeryRecipe["name"] = "Festival Bread";
+        // Repurpose the second weaving mode in this synthetic catalogue to
+        // preserve the fixed profile counts and retain a source of Cloth.
+        recipes.Single(r => (string?)r["id"] == "weave_wool").Replace(secondBakeryRecipe);
         var content = ContentLoader.Load(json.ToString());
-        var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.IndustrialCharter, seed: 42));
+        var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.IndustrialCharter, seed: 42, model: SettlementModel.A));
         var starter = world.Snapshot().PrivateFacilities[RunScenario.StarterBakery];
         Assert.Equal("bake_bread", starter.Blueprint.RecipeId);
-        Assert.Equal("private_bakery_bake_bread", starter.Blueprint.Id);
+        Assert.Equal(WorldIds.BakeryBlueprint + "_bake_bread", starter.Blueprint.Id);
         Assert.Contains(starter.PortId, starter.Blueprint.EligiblePortIds);
-        Assert.Contains(world.Snapshot().IndustryBlueprints.Values, blueprint => blueprint.RecipeId == "bake_festival_bread");
+        Assert.Single(world.Snapshot().IndustryBlueprints.Values, b => b.BuildingId == "bakery");
+        world.ConfigureMode(Owner, starter.Id, "bake_festival_bread", BoostPolicy.Off, 0, world.Snapshot());
+        Assert.Equal("bake_festival_bread", world.Snapshot().Sites[starter.Id].NextMode);
     }
 
     [Theory]
@@ -122,12 +127,13 @@ public sealed class ProceduralEconomyIntegrationTests
         json["institutions"]!["shipyardPortIndex"] = 2;
         json["marketCash"]!["min"] = 1000;
         json["marketCash"]!["max"] = 1000;
+        DailyFixture.Supply(json, "rope", "cloth");
         json["startingInventories"]!["planks"]!["min"] = 40;
         json["startingInventories"]!["planks"]!["max"] = 40;
         var configuration = WorldGenerationConfiguration.Parse(json.ToString());
         var generation = ExpandingEconomyGeneration.Generate(42, configuration: configuration);
         var content = Content();
-        var identity = new RunIdentity(null, RunScenario.MerchantCharter, seed: 42, generationConfiguration: configuration);
+        var identity = new RunIdentity(null, RunScenario.MerchantCharter, seed: 42, generationConfiguration: configuration, model: SettlementModel.A);
         var world = RunScenario.Create(content, identity);
         var economy = world.Snapshot().Economy!.Configuration;
         Assert.Equal(fleetLimit, economy.MaximumPlayerShips);
@@ -160,12 +166,13 @@ public sealed class ProceduralEconomyIntegrationTests
     public void EightToTwelveTownJourneyBuildsProducesShipsAndTradesWithRealObjectiveProgress()
     {
         var content = Content();
-        var draft = Enumerable.Range(0, 64).Select(seed => GrandCommissionDraft.Generate(seed))
+        var fixture = DailyFixture.Stocked();
+        var draft = Enumerable.Range(0, 64).Select(seed => GrandCommissionDraft.Generate(seed, configuration: fixture))
             .First(value => value.Rounds[1].Offers.Any(goal => goal.TemplateId == "new_industry"));
         var choices = draft.Rounds.Select(round => round.Category == CommissionCategory.Industry
             ? "new_industry" : round.Offers[0].TemplateId).ToArray();
         var identity = new RunIdentity(GrandCommission.ChallengeId, RunScenario.MerchantCharter,
-            seed: draft.Seed, commission: draft.Resolve(choices));
+            seed: draft.Seed, commission: draft.Resolve(choices), generationConfiguration: fixture, model: SettlementModel.A);
         var generation = ExpandingEconomyGeneration.Generate(draft.Seed, content: content);
         var world = RunScenario.Create(content, identity);
         var initial = world.Snapshot();
@@ -180,22 +187,22 @@ public sealed class ProceduralEconomyIntegrationTests
         Assert.Equal(TradeOutcome.Traded, world.ExecuteWarehouseTrade(Owner, "journey_bakery",
             new TradeCommand(TradeDirection.Buy, "logs", EconomicUnits.FromWhole(1))).WarehouseTrades.Single().Trade.Outcome);
         Sail(millPort);
-        while (world.Snapshot().PrivateFacilities["journey_mill"].BatchesProduced == 0) Day();
+        while (world.Snapshot().GetFacilityStorage("journey_mill").Inventory["flour"] < 10000 && world.Snapshot().Day < 60) Day();
         world.SetFacilityEnabled(Owner, "journey_mill", false);
         var flourBefore = world.Snapshot().GetFacilityStorage("journey_mill").Inventory["flour"];
         world.TransferGoods(Owner, Ship, "journey_mill", TransferDirection.WarehouseToShip, "flour", EconomicUnits.FromWhole(1));
         Assert.Equal(flourBefore - EconomicUnits.FromWhole(1), world.Snapshot().GetFacilityStorage("journey_mill").Inventory["flour"]);
         Sail(bakeryPort);
         world.TransferGoods(Owner, Ship, "journey_bakery", TransferDirection.ShipToWarehouse, "flour", EconomicUnits.FromWhole(1));
-        while (world.Snapshot().PrivateFacilities["journey_bakery"].BatchesProduced == 0) Day();
+        while (world.Snapshot().GetFacilityStorage("journey_bakery").Inventory["bread"] < 10000 && world.Snapshot().Day < 90) Day();
         world.SetFacilityEnabled(Owner, "journey_bakery", false);
         Assert.True(GrandCommission.Progress(world.Snapshot()).Goals.Single(goal => goal.Id == "new_industry").IsMet);
-        world.TransferGoods(Owner, Ship, "journey_bakery", TransferDirection.WarehouseToShip, "bread", EconomicUnits.FromWhole(2));
+        world.TransferGoods(Owner, Ship, "journey_bakery", TransferDirection.WarehouseToShip, "bread", EconomicUnits.FromWhole(1));
         var salePort = generation.Ports.First(port => port.Id != bakeryPort && port.Id != millPort).Id;
         Sail(salePort);
-        var sold = world.ExecuteTrade(Ship, salePort, new TradeCommand(TradeDirection.Sell, "bread", EconomicUnits.FromWhole(2)));
+        var sold = world.ExecuteTrade(Ship, salePort, new TradeCommand(TradeDirection.Sell, "bread", EconomicUnits.FromWhole(1)));
         Assert.Equal(TradeOutcome.Traded, sold.Trades.Single().Trade.Outcome);
-        Assert.Equal(EconomicUnits.FromWhole(2), sold.After.Accounting.Companies[Owner].ProducedQuantities["bread"]);
+        Assert.Equal(EconomicUnits.FromWhole(1), sold.After.Accounting.Companies[Owner].ProducedQuantities["bread"]);
         Assert.True(sold.After.Accounting.Companies[Owner].WagesPaid > 0);
         Assert.True(sold.After.Accounting.Companies[Owner].InventoryPurchases > 0);
         Assert.True(sold.After.Accounting.Companies[Owner].SalesRevenue > 0);

@@ -91,13 +91,15 @@ public sealed class SparseNavigationTests
         Assert.Equal(initial.TotalCash, sale.After.TotalCash);
     }
 
-    [Fact]
-    public void GeneratedItineraryAndSaveContinuationDoNotCreditTransitDocks()
+    [Theory]
+    [InlineData(SettlementModel.A)]
+    [InlineData(SettlementModel.C)]
+    public void GeneratedItineraryAndSaveContinuationDoNotCreditTransitDocks(SettlementModel model)
     {
         var content = Content();
         var draft = GrandCommissionDraft.Generate(42);
         var identity = new RunIdentity(GrandCommission.ChallengeId, RunScenario.MerchantCharter,
-            seed: 42, commission: draft.Resolve(draft.Rounds.Select(r => r.Offers[0].TemplateId).ToArray()));
+            seed: 42, commission: draft.Resolve(draft.Rounds.Select(r => r.Offers[0].TemplateId).ToArray()), model: model);
         var world = RunScenario.Create(content, identity);
         var player = WorldIds.PlayerShipId;
         var snapshot = world.Snapshot();
@@ -137,7 +139,17 @@ public sealed class SparseNavigationTests
         Assert.Contains(path.PortIds.Last(), visits.Keys);
         var sale = world.RunAutomation(player);
         restored.RunAutomation(player);
-        Assert.Contains(sale.Trades, trade => trade.ShipId == player && trade.PortId == path.PortIds.Last());
+        if (model == SettlementModel.A)
+            Assert.Contains(sale.Trades, trade => trade.ShipId == player && trade.PortId == path.PortIds.Last());
+        else
+        {
+            // The first arbitrary stock line is already covered at the destination.
+            Assert.Equal(0, sale.Before.QuoteSale(WorldIds.PlayerOwnerId, path.PortIds.Last(), good,
+                EconomicUnits.QuantityScale, true).Accepted);
+            Assert.DoesNotContain(sale.Trades, trade => trade.ShipId == player);
+            Assert.Equal(carried, sale.After.Ships[player].Cargo.ToArray());
+            Assert.Equal(sale.Before.NetIssuance, sale.After.NetIssuance);
+        }
         Assert.Equal(WorldSaveCodec.Save(world), WorldSaveCodec.Save(restored));
     }
 

@@ -4,14 +4,14 @@ using System.Linq;
 
 namespace SaltAndLedger.Simulation
 {
-    public enum CargoItineraryCommandKind { BuyFromMarket, SellToMarket, LoadFromCompanyTownStock, UnloadToCompanyTownStock, DeliverContract }
+    public enum CargoItineraryCommandKind { BuyFromMarket, SellToMarket, LoadFromCompanyTownStock, UnloadToCompanyTownStock, DeliverContract, LoadWithMarketTopUp }
     public enum CargoItineraryShortagePolicy { Skip, Wait }
     public enum CargoItineraryDecisionKind { Execute, Skip, Wait, Depart, ContinueSailing, Paused }
     public enum CargoItineraryBlockReason
     {
         None, Disabled, WrongPort, Sailing, DailyLimit, SourceStock, CargoFull, WarehouseFull,
         WarehouseReserve, CompanyFunds, CashReserve, ExpenditureLimit, MarketFunds, PriceLimit,
-        MarketCapacity, AccountCapacity, MissingCompanyStock, ContractUnavailable, AssignmentTransition
+        MarketCapacity, AccountCapacity, MissingCompanyStock, ContractUnavailable, AssignmentTransition, Demand
     }
 
     /// <summary>One bounded order per visit. Quantities are whole-cargo multiples in physical subunits.</summary>
@@ -50,10 +50,11 @@ namespace SaltAndLedger.Simulation
                 throw new ArgumentOutOfRangeException(nameof(maximumQuantity), "Use positive whole cargo quantities; minimum cannot exceed maximum.");
             if (marginalPriceLimit < 0 || cashReserve < 0 || maximumExpenditure <= 0 || warehouseReserve < 0)
                 throw new ArgumentOutOfRangeException(nameof(marginalPriceLimit));
-            var market = kind == CargoItineraryCommandKind.BuyFromMarket || kind == CargoItineraryCommandKind.SellToMarket;
+            var topUp = kind == CargoItineraryCommandKind.LoadWithMarketTopUp;
+            var market = topUp || kind == CargoItineraryCommandKind.BuyFromMarket || kind == CargoItineraryCommandKind.SellToMarket;
             if ((!market && marginalPriceLimit != 0) ||
-                (kind != CargoItineraryCommandKind.BuyFromMarket && (cashReserve != 0 || maximumExpenditure != long.MaxValue)) ||
-                (kind != CargoItineraryCommandKind.LoadFromCompanyTownStock && warehouseReserve != 0) ||
+                (!topUp && kind != CargoItineraryCommandKind.BuyFromMarket && (cashReserve != 0 || maximumExpenditure != long.MaxValue)) ||
+                (!topUp && kind != CargoItineraryCommandKind.LoadFromCompanyTownStock && warehouseReserve != 0) ||
                 (kind != CargoItineraryCommandKind.SellToMarket && protectCostBasis) ||
                 (kind != CargoItineraryCommandKind.BuyFromMarket && resalePortId != null))
                 throw new ArgumentException("Constraints must apply to this command's actual source and paying account.");
@@ -166,17 +167,18 @@ namespace SaltAndLedger.Simulation
         public TradeAttempt? Preview { get; }
         public string? ContractId { get; }
         public int ContractQuantity { get; }
-        public int SelectedQuantity => Trade?.Trade.Quantity ?? Transfer?.Quantity ?? ContractQuantity;
+        public LoadQuote? Load { get; }
+        public int SelectedQuantity => Load?.Quantity ?? Trade?.Trade.Quantity ?? Transfer?.Quantity ?? ContractQuantity;
         internal CargoItineraryDecision(RegionalWorldSnapshot before, string shipId, CargoItineraryDecisionKind kind,
             CargoItineraryBlockReason blockReason, string reason, int stopIndex, int actionIndex,
             CargoItineraryCommand? command = null, PortTradeCommand? trade = null,
             IndustrialTransferCommand? transfer = null, SailCommand? departure = null, TradeAttempt? preview = null,
-            string? contractId = null, int contractQuantity = 0)
+            string? contractId = null, int contractQuantity = 0, LoadQuote? load = null)
         {
             Before = before; ShipId = shipId; Kind = kind; BlockReason = blockReason; Reason = reason;
             StopIndex = stopIndex; ActionIndex = actionIndex; Command = command;
             Trade = trade; Transfer = transfer; Departure = departure; Preview = preview;
-            ContractId = contractId; ContractQuantity = contractQuantity;
+            ContractId = contractId; ContractQuantity = contractQuantity; Load = load;
         }
     }
 }

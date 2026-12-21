@@ -74,6 +74,10 @@ def validate_world_generation(value: dict, content: dict | None = None) -> dict:
     goods = {g["id"] for g in content["goods"] + extension.get("goods", [])}
     recipes = content["recipes"] + extension.get("recipes", [])
     enabled = set(value["enabledGoods"])
+    if "daily" in content:
+        full = "silk" in enabled
+        goods = {g["id"] for g in content["daily"]["goods"] if full or g["release"] == "Core"}
+        recipes = [r for r in content["daily"]["recipes"] if full or r["release"] == "Core"]
     if enabled - goods:
         fail("Unknown enabled good: " + ", ".join(sorted(enabled - goods)))
     if "bread" not in enabled:

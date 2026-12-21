@@ -550,8 +550,8 @@ public sealed class IndustryTests
         var forwardContent = Content();
         var reversedContent = ContentLoader.Load(ContentLoaderTests.Change(root =>
             root["goods"] = new Newtonsoft.Json.Linq.JArray(root["goods"]!.Reverse())));
-        var forward = RunScenario.Create(forwardContent, new RunIdentity(null, RunScenario.MerchantCharter, seed: 99));
-        var reversed = RunScenario.Create(reversedContent, new RunIdentity(null, RunScenario.MerchantCharter, seed: 99));
+        var forward = RunScenario.Create(forwardContent, new RunIdentity(null, RunScenario.MerchantCharter, seed: 99, generationConfiguration: DailyFixture.Stocked(), model: SettlementModel.A));
+        var reversed = RunScenario.Create(reversedContent, new RunIdentity(null, RunScenario.MerchantCharter, seed: 99, generationConfiguration: DailyFixture.Stocked(), model: SettlementModel.A));
         foreach (var world in new[] { forward, reversed })
         {
             var bakeryPort = world.Snapshot().IndustryBlueprints[WorldIds.BakeryBlueprint].EligiblePortIds.First();

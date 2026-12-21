@@ -116,8 +116,8 @@ namespace SaltAndLedger.Simulation
             NpcBusinessStatus? status = null, long? reviewDay = null, long? realizedProfit = null,
             long? lastReviewedProfit = null, string? destinationPortId = null, long? lastMeasurementDay = null,
             NpcRoutePlan? replacementRoute = null, long? cargoBlockedSinceDay = null, bool clearCargoBlock = false,
-            bool clearReplacement = false) =>
-            new NpcBusinessState(Id, Kind, AssetId, SourcePortId, destinationPortId ?? DestinationPortId, GoodId, BlueprintId,
+            bool clearReplacement = false, string? goodId = null) =>
+            new NpcBusinessState(Id, Kind, AssetId, SourcePortId, destinationPortId ?? DestinationPortId, goodId ?? GoodId, BlueprintId,
                 StartedDay, expectedProfitPerDay ?? ExpectedProfitPerDay, observedProfitPerDay ?? ObservedProfitPerDay,
                 status ?? Status, reviewDay ?? ReviewDay, realizedProfit ?? RealizedProfit, lastReviewedProfit ?? LastReviewedProfit,
                 Duration, LinkedFacilityId, lastMeasurementDay ?? LastMeasurementDay,

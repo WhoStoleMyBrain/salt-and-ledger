@@ -24,7 +24,7 @@ public sealed class CirculationSaveTests
         var world = RunScenario.Create(Content(), identity);
         var initial = WorldSaveCodec.Save(world);
         var tree = JObject.Parse(initial);
-        Assert.Equal(WorldSaveCodec.SchemaVersion, (int)tree["SchemaVersion"]!);
+        Assert.Equal(12, (int)tree["SchemaVersion"]!);
         Assert.Equal(1, (int)tree["Identity"]!["EconomicRulesVersion"]!);
         Assert.NotNull(tree["Circulation"]);
         Assert.Equal(initial, WorldSaveCodec.Save(WorldSaveCodec.Load(Content(), initial)));
@@ -85,7 +85,7 @@ public sealed class CirculationSaveTests
         var configuration = WorldGenerationConfiguration.Parse(json.ToString());
         var identity = new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, -42,
             livingPricingMode: LivingPricingMode.StockOnly, companyStorageRules: CompanyStorageRules.Pooled,
-            itineraryVersion: 1, economicRulesVersion: 1, generationConfiguration: configuration);
+            itineraryVersion: 1, economicRulesVersion: 1, generationConfiguration: configuration, model: SettlementModel.A);
         var world = RunScenario.Create(Content(), identity);
         // A declared custom opening has wealthy households and unfunded employers; only actual fiscal transfers can fund payroll.
         for (var day = 0; day < 90; day++) world.AdvanceDay();

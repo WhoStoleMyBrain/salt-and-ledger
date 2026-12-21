@@ -120,9 +120,9 @@ namespace SaltAndLedger.Simulation
     {
         None, Disabled, TargetSatisfied, ReserveRetained, InsufficientMarketInventory,
         WarehouseFull, BuyPriceLimit, SellPriceLimit, CashReserve, InsufficientCompanyFunds,
-        InsufficientMarketFunds, MarketInventoryFull, CashAccountFull, UnderConstruction
+        InsufficientMarketFunds, MarketInventoryFull, CashAccountFull, UnderConstruction, Demand
     }
-    public enum ConstructionOutcome { Built, InsufficientFunds, Started, Completed }
+    public enum ConstructionOutcome { Built, InsufficientFunds, Started, Completed, InsufficientMaterials }
     public enum FacilityConstructionStatus { Operational, UnderConstruction }
     public enum TransferDirection { ShipToWarehouse, WarehouseToShip }
     public enum TransferOutcome { Transferred, InsufficientInventory, InsufficientCapacity }
@@ -225,15 +225,18 @@ namespace SaltAndLedger.Simulation
     {
         internal static int Maximum(MarketQuote quote, TradeDirection direction, int marketStock, int privateStock,
             long marketCash, long companyCash, int freeCapacity, int limit = int.MaxValue,
-            long marginalLimit = 0, long reserve = 0)
+            long marginalLimit = 0, long reserve = 0, SettlementModel model = SettlementModel.A,
+            int saleLimit = int.MaxValue)
         {
             if (direction != TradeDirection.Buy && direction != TradeDirection.Sell)
                 throw new ArgumentOutOfRangeException(nameof(direction));
             var buy = direction == TradeDirection.Buy;
             var upper = Math.Min(limit, buy ? Math.Min(marketStock, Math.Min(freeCapacity, int.MaxValue - privateStock))
                 : Math.Min(privateStock, int.MaxValue - marketStock));
-            var budget = buy ? Math.Min(Math.Max(0, companyCash - reserve), long.MaxValue - marketCash)
-                : Math.Min(marketCash, long.MaxValue - companyCash);
+            if (!buy) upper = Math.Min(upper, saleLimit);
+            var budget = buy ? Math.Max(0, companyCash - reserve) : long.MaxValue - companyCash;
+            if (buy && model != SettlementModel.C) budget = Math.Min(budget, long.MaxValue - marketCash);
+            if (!buy && model == SettlementModel.A) budget = Math.Min(budget, marketCash);
             var lower = 0;
             while (lower < upper)
             {

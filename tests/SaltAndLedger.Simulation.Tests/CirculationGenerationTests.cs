@@ -17,7 +17,7 @@ public sealed class CirculationGenerationTests
         return new RunIdentity(commission ? GrandCommission.ChallengeId : null, RunScenario.IndustrialCharter,
             RunWorldMode.ExpandingEconomy, seed, RunDifficulty.SlowFoundations, livingPricingMode: pricing,
             commission: commission ? draft.Resolve(draft.Rounds.Select(r => r.Offers[0].TemplateId)) : null,
-            companyStorageRules: CompanyStorageRules.Pooled, itineraryVersion: 1, economicRulesVersion: version);
+            companyStorageRules: CompanyStorageRules.Pooled, itineraryVersion: 1, economicRulesVersion: version, model: SettlementModel.A);
     }
 
     [Fact]
@@ -33,11 +33,11 @@ public sealed class CirculationGenerationTests
         Assert.Equal(historical.ContentVersion, current.ContentVersion);
         Assert.Equal(historical.ValuationVersion, current.ValuationVersion);
         Assert.Throws<ArgumentOutOfRangeException>(() => Identity(2));
-        Assert.Equal(current.EconomicRulesVersion, new RunIdentity(null, RunScenario.MerchantCharter).EconomicRulesVersion);
+        Assert.Equal(current.EconomicRulesVersion, new RunIdentity(null, RunScenario.MerchantCharter, model: SettlementModel.A).EconomicRulesVersion);
         Assert.Throws<ArgumentOutOfRangeException>(() => new RunIdentity(null, RunScenario.MerchantCharter,
-            companyStorageRules: CompanyStorageRules.Legacy));
+            companyStorageRules: CompanyStorageRules.Legacy, model: SettlementModel.A));
         Assert.Throws<ArgumentOutOfRangeException>(() => new RunIdentity(null, RunScenario.MerchantCharter,
-            itineraryVersion: 0));
+            itineraryVersion: 0, model: SettlementModel.A));
         Assert.Null(RunScenario.Create(Content(), historical).Snapshot().Circulation);
         Assert.Equal(CirculationMode.Combined, RunScenario.Create(Content(), current).Snapshot().Circulation!.Configuration.Mode);
         Assert.Equal(Identity(0, commission: true).Commission!.Signature, Identity(1, commission: true).Commission!.Signature);
@@ -65,7 +65,11 @@ public sealed class CirculationGenerationTests
                 Assert.Equal(previous.Market.InitialQuantities, port.Market.InitialQuantities);
                 foreach (var good in port.Market.InitialQuantities)
                 {
-                    var range = current.Configuration.StartingInventories[good.Key];
+                    if (!current.Configuration.StartingInventories.TryGetValue(good.Key, out var range))
+                    {
+                        Assert.Equal(0, good.Value);
+                        continue;
+                    }
                     Assert.InRange(good.Value, EconomicUnits.FromWhole(range.Minimum), EconomicUnits.FromWhole(range.Maximum));
                 }
                 Assert.InRange(port.Market.InitialMarketCash, EconomicUnits.Coins(current.Configuration.MarketCash.Minimum),

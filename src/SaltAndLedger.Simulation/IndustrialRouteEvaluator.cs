@@ -114,7 +114,7 @@ namespace SaltAndLedger.Simulation
             var effectiveReserve = ship.Cash - affordableBudget;
             quantity = TradeQuantityCalculator.Maximum(market.Quotes[leg.GoodId], TradeDirection.Buy,
                 sourceStock, cargo, market.MarketCash, ship.Cash, ship.CargoCapacity - ship.CargoUnits,
-                maximum, leg.MaximumBuyPrice, effectiveReserve);
+                maximum, leg.MaximumBuyPrice, effectiveReserve, snapshot.Model);
             quantity = WholeQuantity(snapshot, quantity);
             if ((long)cargo + quantity < leg.MinimumShipmentQuantity)
                 return AcquisitionWait(snapshot, ship, policy, outbound,
@@ -152,10 +152,11 @@ namespace SaltAndLedger.Simulation
             var market = snapshot.Ports[destination];
             var sellQuantity = TradeQuantityCalculator.Maximum(market.Quotes[leg.GoodId], TradeDirection.Sell,
                 market.Inventory[leg.GoodId], cargo, market.MarketCash, ship.Cash,
-                ship.CargoCapacity - ship.CargoUnits, cargo, leg.MinimumSellPrice);
+                ship.CargoCapacity - ship.CargoUnits, cargo, leg.MinimumSellPrice, model: snapshot.Model,
+                saleLimit: snapshot.SaleLimit(destination, leg.GoodId, TradeDirection.Sell, true));
             sellQuantity = WholeQuantity(snapshot, sellQuantity);
             if (sellQuantity == 0)
-                return Decision(snapshot, ship, IndustrialRouteAction.Wait, SaleWaitReason(market, ship, leg, snapshot.QuantityScale));
+                return Decision(snapshot, ship, IndustrialRouteAction.Wait, SaleWaitReason(market, ship, leg, snapshot.QuantityScale, snapshot));
             var command = new TradeCommand(TradeDirection.Sell, leg.GoodId, sellQuantity);
             var preview = snapshot.PreviewTrade(ship.Id, destination, command);
             return Decision(snapshot, ship, IndustrialRouteAction.Sell,
@@ -183,7 +184,7 @@ namespace SaltAndLedger.Simulation
         }
 
         private static string SaleWaitReason(RegionalPortSnapshot port, RegionalShipSnapshot ship,
-            IndustrialRouteLeg leg, int quantityStep)
+            IndustrialRouteLeg leg, int quantityStep, RegionalWorldSnapshot snapshot)
         {
             var stock = port.Inventory[leg.GoodId];
             var quote = port.Quotes[leg.GoodId];
@@ -192,7 +193,9 @@ namespace SaltAndLedger.Simulation
                 "The receiving market has no space for a whole cargo unit; cargo is retained.";
             if (!TradeQuantityCalculator.MeetsPrice(quote, TradeDirection.Sell, stock, quantityStep, leg.MinimumSellPrice))
                 return "Current marginal bids are below the selling floor; cargo is retained.";
-            if (!quote.FitsBudget(TradeDirection.Sell, stock, quantityStep, port.MarketCash))
+            if (snapshot.SaleLimit(port.Id, leg.GoodId, TradeDirection.Sell, true) < quantityStep)
+                return snapshot.PurchaseDemandAt(port.Id, leg.GoodId).Reason;
+            if (snapshot.Model == SettlementModel.A && !quote.FitsBudget(TradeDirection.Sell, stock, quantityStep, port.MarketCash))
                 return "The destination market cannot pay for another unit; cargo is retained.";
             return "The company cash account has insufficient numeric headroom; cargo is retained.";
         }

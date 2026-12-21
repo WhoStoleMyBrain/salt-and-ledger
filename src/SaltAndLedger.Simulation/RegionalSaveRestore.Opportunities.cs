@@ -86,14 +86,16 @@ namespace SaltAndLedger.Simulation
                 entries.Where(e => e.IsProject).Aggregate(BigInteger.Zero, (sum, e) => sum + e.ContributedCash) == finance.ProjectExpenditure,
                 "Company reward or project expenditure differs from opportunity accounting.");
             foreach (var company in data.Companies.Where(c => c.Id != player))
-                Require(company.RewardReceipts == 0 && company.ProjectExpenditure == 0 && company.ProjectMaterialCost == 0,
+                Require(company.RewardReceipts == 0 && company.ProjectExpenditure == 0,
                     "Non-player company contains player opportunity transactions.");
             foreach (var good in content.Goods)
             {
-                var projectQuantity = entries.Where(e => e.IsProject && e.GoodId == good.Id)
-                    .Aggregate(BigInteger.Zero, (sum, e) => sum + e.DeliveredQuantity);
+                var projectQuantity = entries.Where(e => e.IsProject).Sum(e => (long)e.Delivered(good.Id));
                 var mintQuantity = good.Id == ExpandingEconomyConfiguration.MintInputGoodId ? data.Economy!.SilverReserve : 0;
-                Require((BigInteger)Get(finance.SurrenderedQuantities, good.Id) == projectQuantity + mintQuantity,
+                foreach (var firm in data.Companies)
+                Require((BigInteger)Get(firm.SurrenderedQuantities, good.Id) == (firm.Id == player ? projectQuantity + mintQuantity : 0) +
+                    data.Investments.Values.Where(b => b.Owner == firm.Id).SelectMany(b => b.Lines)
+                        .Where(l => l.Good == good.Id).Sum(l => (long)l.Owned),
                     "Surrendered material does not reconcile with projects and the Mint.");
                 var exported = data.Economy!.Contracts.Where(c => initial.Economy!.Configuration.Contracts.Single(d => d.Id == c.Id).GoodId == good.Id)
                     .Aggregate(BigInteger.Zero, (sum, c) => sum + c.Delivered);
@@ -129,6 +131,7 @@ namespace SaltAndLedger.Simulation
                 ContributionCredit = e.ContributionCredit,
                 ReservedCash = e.ReservedCash,
                 PaidCash = e.PaidCash,
+                BillId = e.BillId,
                 CompetitionGroupId = e.CompetitionGroupId,
                 ExclusiveGroupId = e.ExclusiveGroupId,
                 BlueprintId = e.BlueprintId,
@@ -155,11 +158,12 @@ namespace SaltAndLedger.Simulation
             var fullyFunded = entry.DeliveredQuantity == entry.RequiredQuantity && entry.ContributedCash == entry.RequiredCash;
             Require((entry.Status == OpportunityStatus.Succeeded) == fullyFunded,
                 "Project completion does not match actual contributions.");
-            Require(entry.GoodId == "planks" || entry.GoodId == "logs", "Project requires an unsupported material.");
+            Require(entry.BillId != null && entry.RequiredQuantity == entry.Bill!.Materials.Sum(m => m.Quantity) &&
+                entry.GoodId == entry.CurrentLine.GoodId, "Invalid project material.");
             if (entry.Kind == OpportunityKind.TradingDepot)
             {
                 Require(entry.Id == "project_depot_" + entry.PortId && entry.BlueprintId == null && entry.FacilityId == null &&
-                    entry.RequiredQuantity == DevelopmentProjects.DepotMaterialQuantity &&
+                    entry.BillId == "kit_warehouse" &&
                     entry.RequiredCash == DevelopmentProjects.DepotCost && entry.StorageCapacity == DevelopmentProjects.DepotCapacity,
                     "Depot terms do not match canonical construction.");
             }
@@ -170,7 +174,7 @@ namespace SaltAndLedger.Simulation
                 var blueprint = initial.IndustryBlueprints[entry.BlueprintId!];
                 Require(entry.Id == "project_industry_" + entry.PortId + "_" + blueprint.Id &&
                     entry.FacilityId == "commissioned_" + entry.Id && entry.StorageCapacity == 0 &&
-                    entry.RequiredQuantity == DevelopmentProjects.IndustryMaterialQuantity &&
+                    entry.BillId == content.GetBuilding(blueprint.BuildingId).Kit!.Id &&
                     entry.RequiredCash == blueprint.ConstructionCost && (blueprint.EligiblePortIds.Contains(entry.PortId) ||
                     entries.Any(e => !e.IsProject && e.PortId == entry.PortId && e.Status == OpportunityStatus.Succeeded &&
                         e.RewardKind == OpportunityRewardKind.InfrastructureAccess && e.CompletedDay <= entry.CreatedDay)),
@@ -193,7 +197,8 @@ namespace SaltAndLedger.Simulation
             Require(entry.RequiredQuantity % initial.QuantityScale == 0 && entry.DeliveredQuantity % initial.QuantityScale == 0 &&
                 entry.UnitPrice > 0 && entry.RequiredCash == 0 && entry.ContributedCash == 0 && entry.StorageCapacity == 0 &&
                 entry.BlueprintId == null, "Invalid cargo contract terms.");
-            Require((BigInteger)entry.PaidCash == (BigInteger)entry.DeliveredQuantity * entry.UnitPrice +
+            Require((BigInteger)entry.PaidCash == (entry.Bill == null ? (BigInteger)entry.DeliveredQuantity * entry.UnitPrice :
+                entry.Bill.Materials.Sum(m => (long)entry.Delivered(m.GoodId) * content.GetGood(m.GoodId).Price)) +
                 (entry.Status == OpportunityStatus.Succeeded ? entry.CashReward : 0), "Contract payment does not match fulfillment.");
             Require(entry.ReservedCash == (entry.Status == OpportunityStatus.Active ? entry.FundingRequired - entry.PaidCash : 0),
                 "Contract escrow does not match its outstanding entitlement.");
@@ -208,7 +213,7 @@ namespace SaltAndLedger.Simulation
                 Require(facility != null && entry.EvidenceRequired > 0, "Industrial contract has no actual target facility.");
                 var inputs = content.GetRecipe(facility!.Instance.RecipeId).Inputs;
                 Require(inputs.Count == 1 && inputs[0].GoodId == entry.GoodId &&
-                    (long)entry.RequiredQuantity == (long)inputs[0].Quantity * initial.QuantityScale * entry.EvidenceRequired,
+                    (long)entry.RequiredQuantity == ((long)inputs[0].Units(initial.QuantityScale) * entry.EvidenceRequired + initial.QuantityScale - 1) / initial.QuantityScale * initial.QuantityScale,
                     "Industrial obligation does not match its canonical production inputs.");
             }
             else
@@ -249,7 +254,15 @@ namespace SaltAndLedger.Simulation
                     entry.PrivilegeDays == 24 && (int)entry.RewardKind == sequence % 3,
                     "Generated opportunity lifetime or reward category differs from its canonical terms.");
                 var reference = initial.Economy.Configuration.GoodsReferencePrices[entry.GoodId];
-                switch (entry.Kind)
+                if (entry.BillId != null)
+                {
+                    var bill = content.Daily!.Bills[entry.BillId];
+                    Require(bill.Days > 0 && entry.Kind == OpportunityKind.BulkProcurement &&
+                        entry.RequiredQuantity == bill.Materials.Sum(m => m.Quantity) && entry.GoodId == entry.CurrentLine.GoodId &&
+                        entry.UnitPrice == reference && entry.CashReward == bill.Cash - bill.Reference &&
+                        entry.DeadlineDay == entry.CreatedDay + bill.Days, "Invalid funded order.");
+                }
+                else switch (entry.Kind)
                 {
                     case OpportunityKind.BulkProcurement:
                         Require(entry.RequiredQuantity == 5 * initial.QuantityScale && entry.UnitPrice == checked(reference + 4) &&

@@ -38,7 +38,7 @@ public sealed class CargoItineraryTests
         MarketQuote? grainQuote = null, bool overflowProduction = false, long revision = 0,
         int shipCount = 1, bool reverse = false, int itineraryVersion = 1)
     {
-        var content = Content();
+        var content = Content().ForBatchFixtures();
         RegionalPortConfiguration Port(string id)
         {
             var buildings = overflowProduction && id == South
@@ -67,7 +67,7 @@ public sealed class CargoItineraryTests
                 "plan", warehouse, enabled: false) },
             runIdentity: new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 99,
                 companyStorageRules: CompanyStorageRules.Pooled, itineraryVersion: itineraryVersion, economicRulesVersion: 0,
-                generationConfiguration: DiagnosticGenerationSettings.AllowLocalSupplyChains),
+                generationConfiguration: DiagnosticGenerationSettings.AllowLocalSupplyChains, model: SettlementModel.A),
             economy: ExpandingEconomyConfiguration.CreateDefault(South, North));
     }
 
@@ -509,11 +509,31 @@ public sealed class CargoItineraryTests
         output.WriteLine(first);
     }
 
+    [Fact]
+    public void PaidTopUpIsOneActionAndPreservesThePrivateFifoPrefix()
+    {
+        var world = World(capacity: 2, cash: 30 * Unit, stock: Stock(("grain", 154000)),
+            warehouse: Stock(("grain", 8000)), grainQuote: new MarketQuote("grain", 12, 12));
+        var order = new CargoItineraryCommand(CargoItineraryCommandKind.LoadWithMarketTopUp, "grain", 2 * Unit,
+            2 * Unit, marginalPriceLimit: 15);
+        world.ConfigureItinerary(Ship, Policy(order), true);
+        var before = world.Snapshot();
+        var result = world.AdvanceDay();
+        var ship = result.After.Ships[Ship];
+        Assert.Equal(20000, ship.Cargo["grain"]);
+        Assert.Equal(142000, result.After.Ports[North].Inventory["grain"]);
+        Assert.Equal(156000, ship.Cash);
+        Assert.Equal(8000, result.Transfers.Single().TransferredQuantity);
+        Assert.Equal(12000, result.Trades.Single().Trade.ExecutedQuantity);
+        Assert.Equal(2, ship.ItineraryProgress!.OperationsUsed);
+        Assert.Equal(0, before.Ships[Ship].Cargo["grain"]);
+    }
+
     private static string RunOrdinaryWitness(bool reverse)
     {
         var content = Content();
         var identity = new RunIdentity(null, RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 99,
-            companyStorageRules: CompanyStorageRules.Pooled, itineraryVersion: 1);
+            companyStorageRules: CompanyStorageRules.Pooled, itineraryVersion: 1, generationConfiguration: DailyFixture.Stocked("logs", "flour"), model: SettlementModel.A);
         var world = RunScenario.Create(content, identity, reverse);
         var bakeryPort = world.Snapshot().IndustryBlueprints[WorldIds.BakeryBlueprint].EligiblePortIds[0];
         var owner = WorldIds.PlayerOwnerId;
@@ -551,7 +571,7 @@ public sealed class CargoItineraryTests
         Assert.True(playerTransfers.Count(t => t.Direction == TransferDirection.ShipToWarehouse && t.GoodId == "flour") >= 2);
         Assert.True(playerTransfers.Count(t => t.Direction == TransferDirection.ShipToWarehouse && t.GoodId == "logs") >= 2);
         Assert.Contains(playerTransfers, t => t.Direction == TransferDirection.WarehouseToShip && t.GoodId == "bread");
-        Assert.Equal(EconomicUnits.Coins(300), finance.ConstructionExpenditure);
+        Assert.Equal(after.Investments[bakeryId].Payment, finance.ConstructionExpenditure);
         Assert.Equal(0, after.Economy!.MintedCurrency);
         Assert.Equal(0, after.Economy.ExternalNetInflow);
         Assert.All(after.Ships.Values.Where(s => !s.IsPlayer), s => Assert.NotNull(after.Companies[s.OwnerId].Npc));
@@ -587,9 +607,9 @@ public sealed class CargoItineraryTests
             var changes = result.Production.SelectMany(p => p.Changes).Concat(result.PrivateProduction.SelectMany(p => p.Changes))
                 .Where(c => c.GoodId == good).Aggregate(BigInteger.Zero, (n, c) => n + c.Delta);
             var consumed = result.Consumption.Where(c => c.GoodId == good).Aggregate(BigInteger.Zero, (n, c) => n + c.ConsumedQuantity);
-            var hulls = result.Development.Where(d => d.Kind == DevelopmentKind.ShipCommission && d.Outcome == DevelopmentOutcome.Started &&
-                d.GoodId == good).Sum(d => (long)d.Quantity);
-            Assert.Equal(Physical(before) + changes - consumed - hulls, Physical(after));
+            var materials = after.Investments.Where(p => !before.Investments.ContainsKey(p.Key))
+                .SelectMany(p => p.Value.Lines).Where(l => l.Good == good).Sum(l => (long)l.Owned + l.Bought);
+            Assert.Equal(Physical(before) + changes - consumed - materials, Physical(after));
         }
         foreach (var finance in after.Accounting.Companies.Values)
         {

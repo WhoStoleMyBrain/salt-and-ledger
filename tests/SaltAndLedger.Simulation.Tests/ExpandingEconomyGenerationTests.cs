@@ -84,8 +84,8 @@ public sealed class ExpandingEconomyGenerationTests
     public void ChangingCanonicalRecipeAutomaticallyIntroducesNewExclusions()
     {
         var root = JObject.Parse(ContentLoaderTests.CanonicalJson());
-        var workshop = ((JArray)root["recipes"]!).Cast<JObject>().Single(r => (string)r["id"]! == "make_furniture");
-        workshop["outputs"] = new JArray(new JObject { ["goodId"] = "grain", ["quantity"] = 1 });
+        var workshop = ((JArray)root["daily"]!["recipes"]!).Cast<JObject>().Single(r => (string)r["id"]! == "make_furniture");
+        ((JArray)workshop["outputs"]!).Add(new JObject { ["goodId"] = "grain", ["quantity"] = "1" });
         var content = ContentLoader.Load(root.ToString()).ForExpandingEconomy();
         Assert.True(ProductionSpecialization.AreIncompatible(content.GetRecipe("make_furniture"), content.GetRecipe("mill_flour")));
         foreach (var seed in new[] { 0, 1, 42, -99 })
@@ -101,8 +101,9 @@ public sealed class ExpandingEconomyGenerationTests
     public void ShipyardExclusionFollowsCanonicalRecipeOutputsRatherThanIndustryNames()
     {
         var root = JObject.Parse(ContentLoaderTests.CanonicalJson());
-        var workshop = ((JArray)root["recipes"]!).Cast<JObject>().Single(r => (string)r["id"]! == "make_furniture");
-        ((JArray)workshop["outputs"]!).Add(new JObject { ["goodId"] = ExpandingEconomyConfiguration.ShipMaterialGoodId, ["quantity"] = 1 });
+        var workshop = ((JArray)root["daily"]!["recipes"]!).Cast<JObject>().Single(r => (string)r["id"]! == "make_furniture");
+        workshop["inputs"] = new JArray(new JObject { ["goodId"] = "logs", ["quantity"] = "1" });
+        ((JArray)workshop["outputs"]!).Add(new JObject { ["goodId"] = ExpandingEconomyConfiguration.ShipMaterialGoodId, ["quantity"] = "1" });
         var content = ContentLoader.Load(root.ToString()).ForExpandingEconomy();
         var json = JObject.Parse(WorldGenerationConfiguration.Default.ToJson());
         json["institutions"]!["shipyardPortIndex"] = 0;
@@ -194,7 +195,7 @@ public sealed class ExpandingEconomyGenerationTests
             Assert.Equal(Events(first.AdvanceDay()), Events(reversed.AdvanceDay()));
             Assert.Equal(WorldSaveCodec.Save(first), WorldSaveCodec.Save(reversed));
         }
-        Assert.All(first.Snapshot().Ports.Values, port => Assert.Equal(7, port.Inventory.Count));
+        Assert.All(first.Snapshot().Ports.Values, port => Assert.Equal(39, port.Inventory.Count));
         Assert.Equal(10000, first.Snapshot().QuantityScale); Assert.Equal(10000, first.Snapshot().MoneyScale);
     }
     private static string Events(RegionalResult result) => JsonConvert.SerializeObject(new
@@ -205,7 +206,7 @@ public sealed class ExpandingEconomyGenerationTests
     public void ConstructionRespectsEligibilityAndMultipleSitesRetainSeparateFacilityIdentity()
     {
         var generation = ExpandingEconomyGeneration.Generate(42);
-        var world = RunScenario.Create(Content(), Identity());
+        var world = RunScenario.Create(Content(), new RunIdentity(null, RunScenario.MerchantCharter, seed: 42, generationConfiguration: DailyFixture.Stocked()));
         var blueprint = generation.Blueprints.Single(b => b.Id == WorldIds.SawmillBlueprint);
         var excluded = generation.Ports.Select(p => p.Id).First(id => !blueprint.EligiblePortIds.Contains(id));
         var initial = world.Snapshot();
@@ -217,6 +218,6 @@ public sealed class ExpandingEconomyGenerationTests
         var snapshot = world.Snapshot();
         Assert.Equal(2, snapshot.PrivateFacilities.Values.Count(facility => facility.OwnerId == WorldIds.PlayerOwnerId));
         Assert.Equal(snapshot.PrivateFacilities["mill_one"].SharedStockpileId, snapshot.PrivateFacilities["mill_two"].SharedStockpileId);
-        Assert.Equal(12800000, snapshot.Companies[WorldIds.PlayerOwnerId].Cash);
+        Assert.Equal(initial.Companies[WorldIds.PlayerOwnerId].Cash - snapshot.Investments.Values.Sum(b => b.Payment), snapshot.Companies[WorldIds.PlayerOwnerId].Cash);
     }
 }

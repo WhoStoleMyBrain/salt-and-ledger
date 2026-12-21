@@ -14,6 +14,9 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <ProjectReference Include="../../src/SaltAndLedger.Simulation/SaltAndLedger.Simulation.csproj" />
+    <Compile Include="../../samples/SaltAndLedger.Demo/Economy35Policy.cs" Link="Experiments/Economy35Policy.cs" />
+    <Compile Include="../../samples/SaltAndLedger.Demo/Economy35aPolicy.cs" Link="Experiments/Economy35aPolicy.cs" />
+    <Compile Include="../../samples/SaltAndLedger.Demo/DailyEvidence.cs" Link="Experiments/DailyEvidence.cs" />
     <Compile Include="../../samples/SaltAndLedger.Demo/ExpandingEconomyExperiments.cs" Link="Experiments/ExpandingEconomyExperiments.cs" />
     <Compile Include="../../samples/SaltAndLedger.Demo/ExperimentWarehousePolicies.cs" Link="Experiments/ExperimentWarehousePolicies.cs" />
     <Compile Include="../../samples/SaltAndLedger.Demo/GrandCommissionWitness.cs" Link="Experiments/GrandCommissionWitness.cs" />
@@ -21,6 +24,7 @@
     <Compile Include="../../samples/SaltAndLedger.Demo/AdaptiveCompanyWitness.cs" Link="Experiments/AdaptiveCompanyWitness.cs" />
     <Compile Include="../../samples/SaltAndLedger.Demo/EconomicCirculationExperiments.cs" Link="Experiments/EconomicCirculationExperiments.cs" />
     <None Include="../../data/world-generation-examples/*.json" Link="WorldGenerationExamples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../appendix-35.json" Link="appendix-35.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../data/content.json" Link="content.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -50,6 +50,9 @@ namespace SaltAndLedger.Simulation
                 Nonnegative(t.TotalLevy, t.TotalRelief, t.LastLevy, t.LastRelief,
                     t.PayrollReserve, t.DuePayroll, t.FoodReserve);
                 Defined(t.LastReason);
+                if (initial.Model == SettlementModel.C)
+                    Require(t.TotalLevy == 0 && t.DuePayroll == 0 && t.PayrollReserve == 0,
+                        "Civic accounts cannot fund or reserve industrial payroll.");
                 Require(t.LastReviewDay == lastReview && t.NextReviewDay == checked(lastReview + interval),
                     "Municipal review dates do not match the exact four-day schedule.");
                 Require(t.LastLevy <= t.TotalLevy && t.LastRelief <= t.TotalRelief &&
@@ -66,6 +69,8 @@ namespace SaltAndLedger.Simulation
                 var maximumPayroll = initial.Ports[t.PortId].Facilities.Select(f => f.Configuration)
                     .Concat(ProjectFacilities(initial, opportunities, t.PortId)).Aggregate(BigInteger.Zero,
                     (sum, f) => sum + f.WagePerBatch);
+                // Public employers can pay the local factor, up to 2.5 times base.
+                maximumPayroll = maximumPayroll * 5 / 2;
                 Require(t.PayrollReserve <= maximumPayroll, "Municipal payroll reserve exceeds installed public wages.");
                 if (reviewCount == 0)
                     Require(t.LastReason == MunicipalReviewReason.AwaitingReview && t.PayrollReserve == 0 &&

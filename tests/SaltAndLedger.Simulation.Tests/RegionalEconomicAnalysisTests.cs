@@ -10,7 +10,7 @@ namespace SaltAndLedger.Simulation.Tests;
 public sealed class RegionalEconomicAnalysisTests
 {
     private const int Unit = EconomicUnits.QuantityScale;
-    private static ContentCatalog Content() => OpportunityTestWorld.Content().ForExpandingEconomy();
+    private static ContentCatalog Content() => OpportunityTestWorld.Content().ForBatchFixtures();
 
     [Fact]
     public void AShortedPrivateFactoryStillRepresentsFundedDemandUntilItIsSuspended()
@@ -142,7 +142,7 @@ public sealed class RegionalEconomicAnalysisTests
         invalid["EconomicHistory"]!["Buckets"]!.First!["Rows"]![0] = "";
         invalid["StateFingerprint"] = "";
         invalid["StateFingerprint"] = WorldSaveCodec.Fingerprint(invalid);
-        Assert.Throws<WorldSaveException>(() => WorldSaveCodec.Load(Content(), invalid.ToString(Newtonsoft.Json.Formatting.None)));
+        Assert.Throws<WorldSaveException>(() => WorldSaveCodec.Load(OpportunityTestWorld.Content(), invalid.ToString(Newtonsoft.Json.Formatting.None)));
     }
 
     [Fact]
@@ -165,7 +165,7 @@ public sealed class RegionalEconomicAnalysisTests
             companies: new[] { new CompanyConfiguration("owner", 1000 * Unit) }, industryBlueprints: new[] { mill },
             initialFacilities: new[] { new PrivateFacilityConfiguration("mill", "owner", "town", mill.Id) },
             runIdentity: new RunIdentity(null, RunScenario.MerchantCharter, economicRulesVersion: 0,
-                generationConfiguration: DiagnosticGenerationSettings.AllowLocalSupplyChains),
+                generationConfiguration: DiagnosticGenerationSettings.AllowLocalSupplyChains, model: SettlementModel.A),
             economy: ExpandingEconomyConfiguration.CreateDefault("town", "other"));
         world.ConfigureWarehouse("owner", "town", new WarehousePolicy(0, new[]
         {
@@ -185,7 +185,7 @@ public sealed class RegionalEconomicAnalysisTests
     }
 
     private static RegionalEconomicAnalysis Economy(RegionalWorldState world) =>
-        RegionalEconomicAnalysis.Build(world.Snapshot(), Content());
+        RegionalEconomicAnalysis.Build(world.Snapshot(), world.Snapshot().Ports.Count > 2 ? OpportunityTestWorld.Content().ForExpandingEconomy() : Content());
 
     private static RegionalWorldState Fixture(int flour = 30 * Unit, bool privateSite = false, bool publicSite = false,
         long companyCash = 500 * Unit, long householdCash = 1000 * Unit, long marketCash = 1000 * Unit,
@@ -212,7 +212,7 @@ public sealed class RegionalEconomicAnalysisTests
             companies: new[] { new CompanyConfiguration("owner", companyCash) }, industryBlueprints: new[] { blueprint },
             initialFacilities: privateSite ? new[] { new PrivateFacilityConfiguration("bakery", "owner", "town", blueprint.Id) } : null,
             difficulty: difficulty, runIdentity: new RunIdentity(null, RunScenario.MerchantCharter, difficulty: difficulty,
-                economicRulesVersion: 0, generationConfiguration: DiagnosticGenerationSettings.AllowLocalSupplyChains),
+                economicRulesVersion: 0, generationConfiguration: DiagnosticGenerationSettings.AllowLocalSupplyChains, model: SettlementModel.A),
             economy: ExpandingEconomyConfiguration.CreateDefault("town", "other"));
     }
 }

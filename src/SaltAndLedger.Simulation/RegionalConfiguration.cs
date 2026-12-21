@@ -54,9 +54,7 @@ namespace SaltAndLedger.Simulation
             if (populationPerUnit <= 0) throw new ArgumentOutOfRangeException(nameof(populationPerUnit));
             if (proportional && kind != ConsumptionKind.Essential && kind != ConsumptionKind.Luxury)
                 throw new ArgumentException("Only household needs can be population proportional.", nameof(proportional));
-            if ((kind == ConsumptionKind.Essential && goodId != "bread") ||
-                (kind == ConsumptionKind.Luxury && goodId != "furniture") ||
-                (kind == ConsumptionKind.Municipal && goodId != "planks"))
+            if (kind == ConsumptionKind.Municipal && goodId != "planks")
                 throw new ArgumentException("Living needs must use Bread, Furniture or municipal Planks.", nameof(goodId));
             if (intervalDays <= 0) throw new ArgumentOutOfRangeException(nameof(intervalDays));
             if (firstDueDay.HasValue && firstDueDay.Value < 1) throw new ArgumentOutOfRangeException(nameof(firstDueDay));
@@ -127,7 +125,7 @@ namespace SaltAndLedger.Simulation
             Settlement = settlement;
             if (settlement == null && (configured.Any(f => f.WagePerBatch != 0) || demand.Any(c => c.Kind != ConsumptionKind.Legacy)))
                 throw new ArgumentException("Living wages and needs require a household sector.");
-            if (settlement != null && (demand.Count(c => c.Kind == ConsumptionKind.Essential) != 1 ||
+            if (settlement != null && (demand.Count(c => c.Kind == ConsumptionKind.Essential && c.GoodId == "bread") != 1 ||
                 demand.Any(c => c.Kind == ConsumptionKind.Legacy)))
                 throw new ArgumentException("A living town needs one essential Bread rule and explicitly classified needs.");
             if (demand.Any(c => (c.Kind == ConsumptionKind.Essential || c.Kind == ConsumptionKind.Luxury) &&
@@ -161,7 +159,8 @@ namespace SaltAndLedger.Simulation
             return checked((int)(((long)Distance + speed - 1) / speed));
         }
 
-        internal string Key => string.CompareOrdinal(OriginPortId, DestinationPortId) < 0
+        [Newtonsoft.Json.JsonIgnore]
+        public string Key => string.CompareOrdinal(OriginPortId, DestinationPortId) < 0
             ? OriginPortId + "/" + DestinationPortId : DestinationPortId + "/" + OriginPortId;
     }
 

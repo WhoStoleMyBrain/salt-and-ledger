@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 
 namespace SaltAndLedger.Simulation
 {
+    public enum SettlementModel { A, B, C }
     public enum RunWorldMode { ExpandingEconomy = 3 }
     public enum RunDifficulty { Normal = 0, SlowFoundations = 1 }
     public enum CompanyStorageRules { Legacy = 1, Pooled = 2 }
@@ -21,6 +22,24 @@ namespace SaltAndLedger.Simulation
         public GrandCommissionPlan? Commission { get; }
         public CompanyStorageRules CompanyStorageRules { get; }
         public int ItineraryVersion { get; }
+        public SettlementModel Model { get; }
+        public int ReplenishmentDays { get; }
+        // New games only. Legacy saves and explicit comparison controls supply their own rate.
+        public const int DefaultLocalIncomeRate = 0;
+        public int LocalIncomeRate { get; }
+        public int IncomeVersion => LocalIncomeRate == 0 ? 0 : 1;
+        public bool ShouldSerializeIncomeVersion() => IncomeVersion != 0;
+        public bool ShouldSerializeLocalIncomeRate() => IncomeVersion != 0;
+
+        public long DailyLocalIncome(int residents)
+        {
+            if (residents < 0) throw new ArgumentOutOfRangeException(nameof(residents));
+            return checked((long)residents * LocalIncomeRate);
+        }
+        public int SettlementVersion => Model == SettlementModel.A ? 0 : 1;
+        public bool ShouldSerializeModel() => Model != SettlementModel.A;
+        public bool ShouldSerializeSettlementVersion() => Model != SettlementModel.A;
+        public bool ShouldSerializeReplenishmentDays() => Model == SettlementModel.C;
         public int EconomicRulesVersion { get; }
         [JsonIgnore]
         public WorldGenerationConfiguration GenerationConfiguration { get; }
@@ -30,8 +49,8 @@ namespace SaltAndLedger.Simulation
         public bool ShouldSerializeCompanyStorageRules() => CompanyStorageRules != CompanyStorageRules.Legacy;
         public bool ShouldSerializeCommission() => Commission != null;
         public bool ShouldSerializeLivingPricingMode() => true;
-        public int ContentVersion => 3;
-        public int ValuationVersion => 1;
+        public int ContentVersion => 4;
+        public int ValuationVersion => 2;
         public bool ShouldSerializeContentVersion() => WorldMode == RunWorldMode.ExpandingEconomy;
         public bool ShouldSerializeValuationVersion() => WorldMode == RunWorldMode.ExpandingEconomy;
         public int Ascension => (int)Difficulty;
@@ -40,19 +59,22 @@ namespace SaltAndLedger.Simulation
             Ascension.ToString(CultureInfo.InvariantCulture) + "/" +
             "expanding-v" + GeneratorVersion.ToString(CultureInfo.InvariantCulture) + "-seed" +
             Seed!.Value.ToString(CultureInfo.InvariantCulture) + "-" + LivingPricingMode.ToString().ToLowerInvariant() +
-            "-content3-value1/config-" + GenerationConfigurationFingerprint +
+            "-content4-value2-daily1-" + (GenerationConfiguration.IsCore ? "core" : "full") + "/config-" + GenerationConfigurationFingerprint +
             (Commission == null ? "" : "/commission-v" + Commission.Version.ToString(CultureInfo.InvariantCulture) + "-" + Commission.Signature) +
             (CompanyStorageRules == CompanyStorageRules.Pooled ? "/storage-v2" : "") +
             (ItineraryVersion == 0 ? "" : "/itinerary-v" + ItineraryVersion.ToString(CultureInfo.InvariantCulture)) +
             (EconomicRulesVersion == 0 ? "" : "/economy-v" + EconomicRulesVersion.ToString(CultureInfo.InvariantCulture)) +
-            "/companies-v3";
+            "/companies-v3" + (Model == SettlementModel.A ? "" : "/model-" + Model + "-v1" +
+                (Model == SettlementModel.C ? "-days" + ReplenishmentDays.ToString(CultureInfo.InvariantCulture) : "")) +
+            (IncomeVersion == 0 ? "" : "/income-v1-" + LocalIncomeRate.ToString(CultureInfo.InvariantCulture));
 
         public RunIdentity(string? challengeId, string charterId, RunWorldMode worldMode = RunWorldMode.ExpandingEconomy,
             int? seed = 42, RunDifficulty difficulty = RunDifficulty.Normal, int? generatorVersion = null,
             LivingPricingMode livingPricingMode = LivingPricingMode.StockOnly,
             int? contentVersion = null, int? valuationVersion = null, GrandCommissionPlan? commission = null,
             CompanyStorageRules companyStorageRules = CompanyStorageRules.Pooled, int itineraryVersion = 1,
-            int economicRulesVersion = 1, WorldGenerationConfiguration? generationConfiguration = null)
+            int economicRulesVersion = 1, WorldGenerationConfiguration? generationConfiguration = null,
+            SettlementModel? model = null, int replenishmentDays = 10, int? localIncomeRate = null)
         {
             GenerationConfiguration = WorldGenerationConfiguration.Parse((generationConfiguration ?? commission?.GenerationConfiguration ?? WorldGenerationConfiguration.Default).ToJson());
             if (challengeId != null) RunScenario.GetChallenge(challengeId);
@@ -82,10 +104,20 @@ namespace SaltAndLedger.Simulation
             var supportedVersion = ExpandingEconomyGeneration.CurrentVersion;
             if (generatorVersion.HasValue && generatorVersion.Value != supportedVersion)
                 throw new ArgumentOutOfRangeException(nameof(generatorVersion), "Unsupported map generator version.");
-            if (contentVersion.HasValue && contentVersion.Value != (worldMode == RunWorldMode.ExpandingEconomy ? 3 : 1))
+            if (contentVersion.HasValue && contentVersion.Value != (worldMode == RunWorldMode.ExpandingEconomy ? 4 : 1))
                 throw new ArgumentOutOfRangeException(nameof(contentVersion), "Unsupported content version.");
-            if (valuationVersion.HasValue && valuationVersion.Value != (worldMode == RunWorldMode.ExpandingEconomy ? 1 : 0))
+            if (valuationVersion.HasValue && valuationVersion.Value != (worldMode == RunWorldMode.ExpandingEconomy ? 2 : 0))
                 throw new ArgumentOutOfRangeException(nameof(valuationVersion), "Unsupported valuation version.");
+            Model = model ?? (economicRulesVersion == 0 ? SettlementModel.A : SettlementModel.C);
+            if (!Enum.IsDefined(typeof(SettlementModel), Model) || (economicRulesVersion == 0 && Model != SettlementModel.A))
+                throw new ArgumentOutOfRangeException(nameof(model));
+            if (replenishmentDays < 1 || replenishmentDays > 30 || (Model != SettlementModel.C && replenishmentDays != 10))
+                throw new ArgumentOutOfRangeException(nameof(replenishmentDays));
+            ReplenishmentDays = replenishmentDays;
+            LocalIncomeRate = localIncomeRate ?? (Model == SettlementModel.C ? DefaultLocalIncomeRate : 0);
+            if (LocalIncomeRate != 0 && (Model != SettlementModel.C ||
+                (LocalIncomeRate != 800 && LocalIncomeRate != 1200 && LocalIncomeRate != 1600 && LocalIncomeRate != 2000)))
+                throw new ArgumentOutOfRangeException(nameof(localIncomeRate), "Expected zero or an approved Model C local income rate.");
             ChallengeId = challengeId;
             CharterId = charterId;
             WorldMode = worldMode;
@@ -104,7 +136,8 @@ namespace SaltAndLedger.Simulation
             Seed == other.Seed && GeneratorVersion == other.GeneratorVersion && Difficulty == other.Difficulty &&
             LivingPricingMode == other.LivingPricingMode && Commission?.Signature == other.Commission?.Signature &&
             CompanyStorageRules == other.CompanyStorageRules && ItineraryVersion == other.ItineraryVersion &&
-            EconomicRulesVersion == other.EconomicRulesVersion &&
+            EconomicRulesVersion == other.EconomicRulesVersion && Model == other.Model && ReplenishmentDays == other.ReplenishmentDays &&
+            LocalIncomeRate == other.LocalIncomeRate &&
             GenerationConfigurationFingerprint == other.GenerationConfigurationFingerprint;
 
         public override bool Equals(object? obj) => obj is RunIdentity other && Equals(other);

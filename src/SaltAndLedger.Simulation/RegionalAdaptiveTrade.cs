@@ -73,12 +73,18 @@ namespace SaltAndLedger.Simulation
                     if (!recurring) return Blocked("Temporary spread cannot support a hull order");
                 }
                 if (sourceStock < Math.Max(step, originReserve)) return Blocked("Insufficient source stock for one shipment");
-                if (destinationMarket.MarketCash == 0) return Blocked("Destination market cannot pay");
+                if (world.Model == SettlementModel.A && destinationMarket.MarketCash == 0) return Blocked("Destination market cannot pay");
                 if (company.Cash <= reserve || company.Cash - reserve <= invested)
                     return Blocked("Operating reserve protects remaining cash");
 
                 var budget = company.Cash - reserve - invested;
                 var maximum = Math.Min(capacity, Math.Min(sourceStock, int.MaxValue - destinationStock)) / step;
+
+                if (world.Model == SettlementModel.C)
+                {
+                    maximum = Math.Min(maximum, world.PurchaseDemandAt(destination, good).WholeLimit / step);
+                    if (maximum == 0) return Blocked("Demand already covered");
+                }
 
                 // Existing sales and inbound cargo are already in the market forecast. An additional
                 // route can replenish only the remaining funded shortage at its planned arrival cadence.
@@ -100,7 +106,7 @@ namespace SaltAndLedger.Simulation
                 var feeDenominator = world.Circulation?.Configuration.FeesEnabled == true
                     ? CirculationConfiguration.FeeDenominator : 0;
                 var lots = LargestAvailableShipment(buy, sell, sourceStock, destinationStock, step, maximum,
-                    budget, destinationMarket.MarketCash, feeDenominator);
+                    budget, destinationMarket.MarketCash, feeDenominator, world.Model);
                 if (lots == 0) return Blocked("No whole shipment clears both marginal prices and cash limits");
 
                 var quantity = checked(lots * step);
@@ -177,6 +183,23 @@ namespace SaltAndLedger.Simulation
                             var demand = analysis[destination, good];
                             var spread = Spread(supply.Ask, demand.Bid);
                             if (spread <= 0) continue;
+                            if (world.DailyContent != null)
+                            {
+                                // A nominally wealthy household cannot pay a ship. A penniless
+                                // market must not displace executable business from the shortlist.
+                                var unit = world.QuantityScale;
+                                if ((world.Model == SettlementModel.A && demand.MarketCash < unit) || demand.MarketStock > int.MaxValue - unit) continue;
+                                var sell = world.Ports[destination].Quotes[good];
+                                if (world.Model == SettlementModel.C && world.PurchaseDemandAt(destination, good).WholeLimit < unit) continue;
+                                if (world.Model == SettlementModel.A && demand.MarketCash < (decimal)demand.Bid!.Value * unit &&
+                                    !sell.FitsBudget(TradeDirection.Sell, demand.MarketStock, unit, demand.MarketCash)) continue;
+                                var buy = world.Ports[source].Quotes[good];
+                                var askEdge = buy.Pricing?.PriceAtEdge(TradeDirection.Buy, supply.MarketStock - unit + 1) ?? buy.Ask;
+                                var bidEdge = sell.Pricing?.PriceAtEdge(TradeDirection.Sell, demand.MarketStock + unit) ?? sell.Bid;
+                                spread = bidEdge - (world.Circulation?.Configuration.FeesEnabled == true
+                                    ? (decimal)bidEdge / CirculationConfiguration.FeeDenominator : 0) - askEdge;
+                                if (spread <= 0) continue;
+                            }
                             var distance = times.Days(source, destination);
                             if (distance == int.MaxValue) continue;
                             var priority = spread / distance * (demand.ForecastShortagePerDay > 0 ? 2m : 1m);
@@ -215,7 +238,7 @@ namespace SaltAndLedger.Simulation
 
         internal static int LargestAvailableShipment(MarketQuote buy, MarketQuote sell, int sourceStock,
             int destinationStock, int step, int maximum, long budget, long marketCash,
-            int feeDenominator)
+            int feeDenominator, SettlementModel model = SettlementModel.A)
         {
             // Successively larger lots have a dearer last purchase and a cheaper last sale.
             // The paid cost of an additional whole unit is bounded by those price edges.
@@ -229,7 +252,7 @@ namespace SaltAndLedger.Simulation
                 var bid = sell.Pricing?.PriceAtEdge(TradeDirection.Sell, checked(destinationStock + quantity)) ?? sell.Bid;
                 var netLastBid = feeDenominator == 0 ? bid : (decimal)bid * (feeDenominator - 1) / feeDenominator;
                 if (netLastBid > ask && buy.FitsBudget(TradeDirection.Buy, sourceStock, quantity, budget) &&
-                    sell.FitsBudget(TradeDirection.Sell, destinationStock, quantity, marketCash))
+                    (model != SettlementModel.A || sell.FitsBudget(TradeDirection.Sell, destinationStock, quantity, marketCash)))
                     lower = middle;
                 else
                     upper = middle - 1;

@@ -117,7 +117,8 @@ namespace SaltAndLedger.Simulation
                 var publicSales = economy!.Contracts.Where(c => c.Configuration.GoodId == good.Id)
                     .Aggregate(BigInteger.Zero, (sum, c) => sum + c.DeliveredQuantity);
                 if (good.Id == "planks") publicSales += economy.TreasuryPlanks;
-                Require(purchases == Get(financial.Purchased, good.Id) &&
+                Require(purchases == Get(financial.Purchased, good.Id) + data.Investments.Values.Where(b => b.Owner == financial.Id)
+                    .SelectMany(b => b.Lines).Where(l => l.Good == good.Id).Sum(l => (long)l.Bought) &&
                     sales + publicSales == Get(financial.Sold, good.Id),
                     "Commission market history does not reconcile with company purchases and sales.");
             }

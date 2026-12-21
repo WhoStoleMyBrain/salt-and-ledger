@@ -40,7 +40,7 @@ internal static class AdaptiveLogisticsWitness
     {
         var trace = new VoyageTrace(Create(content, "exact"));
         var scale = trace.State.QuantityScale;
-        var expanded = content.ForExpandingEconomy();
+        var expanded = content.ForBatchFixtures();
         var recipe = expanded.GetRecipe("mill_flour");
         var before = RegionalEconomicAnalysis.Build(trace.State, expanded);
         var installed = before.EstimateExistingSupply(Mill, 100);
@@ -250,7 +250,7 @@ internal static class AdaptiveLogisticsWitness
 
     private static RegionalWorldState Create(ContentCatalog content, string scenario)
     {
-        content = content.ForExpandingEconomy();
+        content = content.ForBatchFixtures();
         var json = JObject.Parse(WorldGenerationConfiguration.Default.ToJson());
         json["enforceProductionSeparation"] = false;
         var npc = json["npc"]!;
@@ -263,9 +263,9 @@ internal static class AdaptiveLogisticsWitness
         npc["selectionBandPercent"] = 0; npc["routeImprovementPercent"] = 8;
         npc["diagnosticLimit"] = 16; npc["minimumProfitPerDay"] = 1;
         if (scenario == "marginal") { npc["fleetSwitchingCost"] = 42; npc["switchingImprovementPercent"] = 58; }
-        var configuration = WorldGenerationConfiguration.Parse(json.ToString(), content);
+        var configuration = WorldGenerationConfiguration.Parse(json.ToString());
         var identity = new RunIdentity(null, RunScenario.MerchantCharter, seed: 42,
-            difficulty: RunDifficulty.SlowFoundations, generationConfiguration: configuration);
+            difficulty: RunDifficulty.SlowFoundations, generationConfiguration: configuration, model: SettlementModel.A);
         var mixed = scenario == "mixed";
         var isMulti = scenario == "multi" || mixed;
         var prices = scenario == "prices";

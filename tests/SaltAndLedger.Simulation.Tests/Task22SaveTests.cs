@@ -15,14 +15,15 @@ public sealed class Task22SaveTests
     private const string Ship = WorldIds.PlayerShipId;
     private static ContentCatalog Content() => ContentLoader.Load(ContentLoaderTests.CanonicalJson());
     private static RegionalWorldState World(bool commission = true, string charter = RunScenario.IndustrialCharter,
-        CompanyStorageRules storage = CompanyStorageRules.Pooled, WorldGenerationConfiguration? configuration = null)
+        CompanyStorageRules storage = CompanyStorageRules.Pooled, WorldGenerationConfiguration? configuration = null,
+        SettlementModel model = SettlementModel.C)
     {
         var draft = GrandCommissionDraft.Generate(42, configuration: configuration);
         return RunScenario.Create(Content(), new RunIdentity(commission ? GrandCommission.ChallengeId : null,
             charter, RunWorldMode.ExpandingEconomy, 42, RunDifficulty.SlowFoundations,
             livingPricingMode: LivingPricingMode.Coverage,
             commission: commission ? draft.Resolve(draft.Rounds.Select(r => r.Offers[0].TemplateId)) : null,
-            companyStorageRules: storage, generationConfiguration: configuration));
+            companyStorageRules: storage, generationConfiguration: configuration, model: model));
     }
 
 
@@ -58,14 +59,16 @@ public sealed class Task22SaveTests
         json["townCount"]!["min"] = 8;
         json["townCount"]!["max"] = 8;
         foreach (var industry in (JArray)json["industries"]!)
-            if ((string?)industry["industryId"] == "mill" || (string?)industry["industryId"] == "bakery")
+            if ((string?)industry["industryId"] is "mill" or "bakery" or "lumber_camp")
             { industry["privateTowns"]!["min"] = 8; industry["privateTowns"]!["max"] = 8; }
         json["startingInventories"]!["grain"]!["min"] = 10;
         json["startingInventories"]!["grain"]!["max"] = 10;
         json["startingInventories"]!["planks"]!["min"] = 20;
         json["startingInventories"]!["planks"]!["max"] = 20;
+        DailyFixture.Supply(json);
         var configuration = WorldGenerationConfiguration.Parse(json.ToString());
-        var world = World(configuration: configuration);
+        // Historical FIFO witness requires repurchasing Grain in a fully stocked town.
+        var world = World(configuration: configuration, model: SettlementModel.A);
         var port = world.Snapshot().Ships[Ship].DockedPortId!;
         var generation = ExpandingEconomyGeneration.Generate(42, configuration: configuration);
         world.ConstructFacility(Owner, port, ExpandingEconomyGeneration.MillBlueprint, "pooled_save_mill");
@@ -101,14 +104,14 @@ public sealed class Task22SaveTests
                 foreach (var current in new[] { world, restored })
                 {
                     Assert.Equal(ConstructionOutcome.Started, current.ConstructFacility(Owner, port,
-                        ExpandingEconomyGeneration.MillBlueprint, "pooled_save_second_mill").Construction.Single().Outcome);
+                        ExpandingEconomyGeneration.LumberBlueprint, "pooled_save_camp").Construction.Single().Outcome);
                     current.Depart(secondShip, current.Snapshot().Ports.Keys.First(id => id != current.Snapshot().Ships[secondShip].DockedPortId));
                 }
                 var combined = world.Snapshot();
                 Assert.Equal(2, combined.Ships.Values.Count(s => s.IsPlayer));
                 Assert.Null(combined.Ships[secondShip].DockedPortId);
                 Assert.Equal(FacilityConstructionStatus.UnderConstruction,
-                    combined.PrivateFacilities["pooled_save_second_mill"].ConstructionStatus);
+                    combined.PrivateFacilities["pooled_save_camp"].ConstructionStatus);
                 Assert.True(combined.CompanyStockpiles.Values.Single(s => s.OwnerId == Owner).StoredUnits > 0);
                 Assert.NotEmpty(combined.Accounting.Stores[pool.Id].Goods.Values.SelectMany(g => g.Lots));
                 Assert.Equal(WorldSaveCodec.Save(world), WorldSaveCodec.Save(restored));
@@ -149,7 +152,7 @@ public sealed class Task22SaveTests
         var world = GrandCommissionWitness.Victory(Content(), 42);
         Assert.Equal(ChallengeStatus.Succeeded, world.Snapshot().Challenge!.Status);
         Assert.Equal(4, GrandCommission.Progress(world.Snapshot()).CurrentlyMetCount);
-        Assert.Equal(800000, world.Snapshot().Economy!.MintedCurrency);
+        Assert.Equal(EconomicUnits.Coins(120), world.Snapshot().Economy!.MintedCurrency);
         var saved = WorldSaveCodec.Save(world);
         var restored = WorldSaveCodec.Load(Content(), saved);
         Assert.Equal(saved, WorldSaveCodec.Save(restored));

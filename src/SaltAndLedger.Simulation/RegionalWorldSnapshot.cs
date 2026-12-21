@@ -7,7 +7,7 @@ using Newtonsoft.Json;
 
 namespace SaltAndLedger.Simulation
 {
-    public enum ScheduledProductionOutcome { NotDue, Disabled, Produced, InputShortage, OutputLimit, WarehouseCapacity, UnderConstruction, PayrollShortage, RateLimited }
+    public enum ScheduledProductionOutcome { NotDue, Disabled, Produced, InputShortage, OutputLimit, WarehouseCapacity, UnderConstruction, PayrollShortage, RateLimited, FractionalWork, NoDemand }
 
     public sealed class ScheduledFacilitySnapshot
     {
@@ -87,6 +87,8 @@ namespace SaltAndLedger.Simulation
         public string Role => Configuration.Role;
         public IReadOnlyDictionary<string, int> Inventory => Market.Inventory;
         public long MarketCash => Market.MarketCash;
+        public SettlementFlows Flows { get; }
+        public bool ShouldSerializeFlows() => !Flows.Empty;
         public IReadOnlyDictionary<string, MarketQuote> Quotes => Market.Quotes;
         public IReadOnlyList<ScheduledFacilitySnapshot> Facilities { get; }
         public IReadOnlyList<ConsumptionSnapshot> Consumption { get; }
@@ -94,10 +96,11 @@ namespace SaltAndLedger.Simulation
         public bool ShouldSerializeCity() => City != null;
         internal RegionalPortSnapshot(RegionalPortConfiguration configuration, PortSnapshot market,
             IEnumerable<ScheduledFacilitySnapshot> facilities, IEnumerable<ConsumptionSnapshot> consumption,
-            CitySnapshot? city = null)
+            CitySnapshot? city = null, SettlementFlows? flows = null)
         {
             Configuration = configuration;
             Market = market;
+            Flows = flows ?? SettlementFlows.Zero;
             Facilities = Array.AsReadOnly(facilities.ToArray());
             Consumption = Array.AsReadOnly(consumption.ToArray());
             City = city;
@@ -171,6 +174,8 @@ namespace SaltAndLedger.Simulation
         public bool ShouldSerializeCommissionHistory() => CommissionHistory != null;
         [JsonIgnore]
         public RegionalEconomicHistory? EconomicHistory { get; }
+        public IReadOnlyDictionary<string, SiteDay> Sites { get; }
+        public IReadOnlyDictionary<string, TownDay> Towns { get; }
         [JsonIgnore]
         public int QuantityScale => Economy == null ? 1 : 10000;
         [JsonIgnore]
@@ -182,6 +187,8 @@ namespace SaltAndLedger.Simulation
             (sum, port) => sum + port.MarketCash + (port.City?.HouseholdCash ?? 0)) +
             Companies.Values.Aggregate(BigInteger.Zero, (sum, company) => sum + company.Cash) +
             (Economy?.TreasuryCash ?? 0) + (BigInteger)(Economy?.ExternalCash ?? 0) + (Opportunities?.ReservedCash ?? 0);
+        internal ContentCatalog? DailyContent { get; }
+
         internal RegionalWorldSnapshot(long day, long revision, IEnumerable<RegionalPortSnapshot> ports,
             IEnumerable<RegionalShipSnapshot> ships, IEnumerable<SeaRoute> routes,
             IEnumerable<CompanySnapshot> companies, IEnumerable<IndustryBlueprint> industryBlueprints,
@@ -190,8 +197,13 @@ namespace SaltAndLedger.Simulation
             RunIdentity? runIdentity = null, ExpandingEconomySnapshot? economy = null,
             CommissionHistory? commissionHistory = null, IEnumerable<CompanyStockpileSnapshot>? companyStockpiles = null,
             CirculationSnapshot? circulation = null, OpportunityBoardSnapshot? opportunities = null,
-            RegionalEconomicHistory? economicHistory = null)
+            RegionalEconomicHistory? economicHistory = null, IDictionary<string, SiteDay>? sites = null,
+            IDictionary<string, TownDay>? towns = null, IDictionary<string, BuildBill>? investments = null, ContentCatalog? catalog = null)
         {
+            DailyContent = (runIdentity != null || economy != null) && catalog?.Daily != null ? catalog : null;
+            Sites = AccountingCollections.Dictionary(sites ?? new Dictionary<string, SiteDay>());
+            Investments = AccountingCollections.Dictionary(investments ?? new Dictionary<string, BuildBill>());
+            Towns = AccountingCollections.Dictionary(towns ?? new Dictionary<string, TownDay>());
             Day = day;
             Revision = revision;
             Difficulty = difficulty;
@@ -254,7 +266,18 @@ namespace SaltAndLedger.Simulation
             var port = Ports[portId];
             var city = port.City ?? throw new InvalidOperationException("This historical town has no household account.");
             var need = port.Consumption.Single(c => c.Configuration.Id == ruleId);
-            var food = port.Consumption.Single(c => c.Configuration.Kind == ConsumptionKind.Essential);
+            if (DailyContent != null && need.Configuration.Kind != ConsumptionKind.Municipal)
+            {
+                var old = Towns.TryGetValue(portId, out var t) ? t : new TownDay();
+                var catalog = DailyContent;
+                var o = DailyRetail.Shop(catalog, city.Population, DailyRetail.Wealth(catalog.Daily!,
+                    city.Configuration.InitialProsperity * 50, old.Window, RunIdentity?.LocalIncomeRate ?? 0),
+                    city.HouseholdCash, port.Quotes,
+                    g => port.Inventory[g], old, new TownDay()).Single(x => x.Good.Id == need.Configuration.GoodId);
+                return new RegionalConsumption(portId, need.Configuration, o.Bought, o.Bought + o.Missing + o.Unfunded,
+                    o.Paid, o.Missing, o.Unfunded);
+            }
+            var food = port.Consumption.Single(c => c.Configuration.GoodId == "bread");
             return LivingRetail.Preview(port.Configuration, city, need.Configuration, port.Quotes, port.Inventory,
                 port.MarketCash, need.DemandRemainder, food.DemandRemainder);
         }
@@ -276,7 +299,8 @@ namespace SaltAndLedger.Simulation
             var port = Ports[portId];
             var ship = Ships[shipId];
             var gross = TradeCalculator.Preview(port.Quotes[command.GoodId], command, port.Inventory[command.GoodId],
-                ship.Cargo[command.GoodId], port.MarketCash, ship.Cash, ship.CargoCapacity - ship.CargoUnits);
+                ship.Cargo[command.GoodId], port.MarketCash, ship.Cash, ship.CargoCapacity - ship.CargoUnits,
+                Model, SaleLimit(portId, command.GoodId, command.Direction, true));
             return Circulation?.Preview(ship.OwnerId, portId, port.City!.HouseholdCash, gross, Opportunities?.HasCommercialPrivilege(ship.OwnerId, portId, Day) == true) ?? gross;
         }
 
@@ -294,7 +318,7 @@ namespace SaltAndLedger.Simulation
             var port = Ports[storage.PortId];
             var gross = TradeCalculator.Preview(port.Quotes[command.GoodId], command, port.Inventory[command.GoodId],
                 storage.Inventory[command.GoodId], port.MarketCash, Companies[ownerId].Cash,
-                storage.Capacity - storage.StoredUnits);
+                storage.Capacity - storage.StoredUnits, Model, SaleLimit(port.Id, command.GoodId, command.Direction, false));
             return Circulation?.Preview(ownerId, port.Id, port.City!.HouseholdCash, gross, Opportunities?.HasCommercialPrivilege(ownerId, port.Id, Day) == true) ?? gross;
         }
 
@@ -303,7 +327,8 @@ namespace SaltAndLedger.Simulation
             var port = Ports[portId];
             var ship = Ships[shipId];
             var quantity = TradeQuantityCalculator.Maximum(port.Quotes[goodId], direction, port.Inventory[goodId],
-                ship.Cargo[goodId], port.MarketCash, ship.Cash, ship.CargoCapacity - ship.CargoUnits);
+                ship.Cargo[goodId], port.MarketCash, ship.Cash, ship.CargoCapacity - ship.CargoUnits,
+                model: Model, saleLimit: SaleLimit(portId, goodId, direction, true));
             return quantity - quantity % QuantityScale;
         }
 
@@ -314,7 +339,7 @@ namespace SaltAndLedger.Simulation
             var port = Ports[storage.PortId];
             return TradeQuantityCalculator.Maximum(port.Quotes[goodId], direction, port.Inventory[goodId],
                 storage.Inventory[goodId], port.MarketCash, Companies[ownerId].Cash,
-                storage.Capacity - storage.StoredUnits);
+                storage.Capacity - storage.StoredUnits, model: Model, saleLimit: SaleLimit(port.Id, goodId, direction, false));
         }
 
         private PrivateFacilitySnapshot OwnedFacility(string ownerId, string facilityId)

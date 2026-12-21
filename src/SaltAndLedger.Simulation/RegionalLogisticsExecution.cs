@@ -162,9 +162,11 @@ namespace SaltAndLedger.Simulation
 
             private long RequiredForDueProduction(string owner, string port, string good) => PrivateFacilities.Values.Where(s =>
                 s.OwnerId == owner && s.PortId == port && s.Enabled && s.ConstructionStatus == FacilityConstructionStatus.Operational &&
-                s.NextProductionDay <= Day + 1 && s.OperatingRate + s.ProductionCredit >= 100)
-                .Sum(s => content.GetRecipe(s.Blueprint.RecipeId).Inputs.Where(i => i.GoodId == good)
-                    .Sum(i => i.Quantity * (long)before.QuantityScale));
+                s.NextProductionDay <= Day + 1 && (before.DailyContent != null ? s.OperatingRate > 0 :
+                    s.OperatingRate + s.ProductionCredit >= 100))
+                .Sum(s => ActiveRecipe(s).Inputs.Where(i => i.GoodId == good)
+                    .Sum(i => before.DailyContent == null ? (long)i.Units(before.QuantityScale) :
+                        ((long)i.Quantity * s.OperatingRate + 99) / 100));
 
             private bool CommitCommercialBusiness(WorkingCompany company, List<NpcBusinessState> businesses,
                 NpcCandidate candidate, NpcGenerationSettings settings, long reserve)
@@ -359,7 +361,8 @@ namespace SaltAndLedger.Simulation
 
             private int LiquidationQuantity(WorkingPort port, string good, int cargo, WorkingShip ship) =>
                 WholeCargo(TradeQuantityCalculator.Maximum(port.Quotes[good], TradeDirection.Sell, port.Inventory.GetQuantity(good), cargo,
-                    port.Cash, Companies[ship.Configuration.OwnerId].Cash, 0, cargo));
+                    port.Cash, Companies[ship.Configuration.OwnerId].Cash, 0, cargo, model: before.Model,
+                    saleLimit: before.Model == SettlementModel.C ? PurchaseDemandAt(port.Configuration.Id, good).WholeLimit : int.MaxValue));
 
             internal void RunDailyShip(string shipId)
             {

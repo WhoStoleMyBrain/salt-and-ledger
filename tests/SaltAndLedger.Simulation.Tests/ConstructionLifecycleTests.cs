@@ -249,8 +249,8 @@ public sealed class ConstructionLifecycleTests
     public void CharterEndowmentsAreUnaffectedButPurchasedPlayerFacilitiesUseRunDifficulty(string charterId)
     {
         var content = Content();
-        var ordinary = RunScenario.Create(content, new RunIdentity(null, charterId)).Snapshot();
-        var slow = RunScenario.Create(content, new RunIdentity(null, charterId, difficulty: RunDifficulty.SlowFoundations));
+        var ordinary = RunScenario.Create(content, new RunIdentity(null, charterId, generationConfiguration: DailyFixture.Stocked())).Snapshot();
+        var slow = RunScenario.Create(content, new RunIdentity(null, charterId, difficulty: RunDifficulty.SlowFoundations, generationConfiguration: DailyFixture.Stocked()));
         var initial = slow.Snapshot();
         Assert.Equal(JsonConvert.SerializeObject(ordinary.Accounting), JsonConvert.SerializeObject(initial.Accounting));
         Assert.Equal(ordinary.Companies[WorldIds.PlayerOwnerId].Cash, initial.Companies[WorldIds.PlayerOwnerId].Cash);
@@ -258,10 +258,9 @@ public sealed class ConstructionLifecycleTests
         if (charterId == RunScenario.IndustrialCharter)
         {
             var starter = initial.PrivateFacilities[RunScenario.StarterBakery];
-            Assert.Equal((true, true, 0L, 2L, 0), (starter.IsStarterGrant, starter.IsOperational,
+            Assert.Equal((true, true, 0L, 1L, 0), (starter.IsStarterGrant, starter.IsOperational,
                 starter.ConstructionCompletionDay, starter.FirstProductionDay, starter.ConstructionDaysRemaining));
-            slow.AdvanceDay();
-            Assert.Equal(ScheduledProductionOutcome.Produced, slow.AdvanceDay().PrivateProduction.Single().Outcome);
+            Assert.Equal(ScheduledProductionOutcome.Produced, slow.AdvanceDay().PrivateProduction.Single(p => p.FacilityId == RunScenario.StarterBakery).Outcome);
             Assert.Equal(0, slow.Snapshot().Accounting.Companies[WorldIds.PlayerOwnerId].ConstructionExpenditure);
         }
         var order = slow.ConstructFacility(WorldIds.PlayerOwnerId, initial.IndustryBlueprints[WorldIds.BakeryBlueprint].EligiblePortIds[0],

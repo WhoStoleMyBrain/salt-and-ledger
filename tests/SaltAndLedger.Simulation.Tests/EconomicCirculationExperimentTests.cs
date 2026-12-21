@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using SaltAndLedger.Simulation;
+using SaltAndLedger.Simulation.Tests;
 using Xunit;
 
 public sealed class EconomicCirculationExperimentTests
@@ -13,8 +14,11 @@ public sealed class EconomicCirculationExperimentTests
     public void MatchedArmsKeepInitialAccountsAndAuditRealProductionTradeAndContinuation()
     {
         var content = Content();
+        // The treatment requires a functioning private employer. Both
+        // controls and treatments pay for the same finite market kits.
+        var materials = DailyFixture.Materials();
         var arms = new[] { CirculationMode.None, CirculationMode.FeesOnly, CirculationMode.MunicipalOnly, CirculationMode.Combined }
-            .Select(mode => EconomicCirculationExperiments.RunCase(content, 42, LivingPricingMode.StockOnly, true, 1, mode, 60)).ToArray();
+            .Select(mode => EconomicCirculationExperiments.RunCase(content, 42, LivingPricingMode.StockOnly, true, 1, mode, 60, configuration: materials)).ToArray();
         Assert.Single(arms.Select(a => a.Initial.GlobalCash).Distinct());
         Assert.Single(arms.Select(a => a.Initial.PlayerCash).Distinct());
         Assert.Single(arms.Select(a => EconomicCirculationExperiments.Json(a.Initial.Towns)).Distinct());

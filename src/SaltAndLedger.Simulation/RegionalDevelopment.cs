@@ -39,7 +39,7 @@ namespace SaltAndLedger.Simulation
                 outcome == DevelopmentOutcome.InsufficientFunds ? "Company cash cannot fund the commission." :
                 "Payment funds the public treasury. The Mint is public property, excluded from Company Value.");
         }
-        public DevelopmentAttempt PreviewShipCommission(string ownerId, string portId)
+        public DevelopmentAttempt PreviewShipCommission(string ownerId, string portId, string hull = "kit_small_ship")
         {
             var economy = RequireEconomy(); var config = economy.Configuration;
             var company = Companies[ownerId];
@@ -47,22 +47,24 @@ namespace SaltAndLedger.Simulation
             if (portId != config.ShipwrightPortId) throw new InvalidOperationException("This port has no authorized shipwright.");
             var port = Ports[portId];
             var count = Ships.Values.Count(s => s.OwnerId == ownerId) + economy.ShipOrders.Count(s => s.OwnerId == ownerId);
+            var bill = DailyContent == null ? null : PreviewBill(ownerId, portId, hull);
+            var payment = bill?.Payment ?? config.ShipCost;
             var outcome = count >= limit ? DevelopmentOutcome.FleetLimit :
-                Companies[ownerId].Cash < config.ShipCost ? DevelopmentOutcome.InsufficientFunds :
-                port.Inventory[ExpandingEconomyConfiguration.ShipMaterialGoodId] < config.ShipPlanks ? DevelopmentOutcome.InsufficientStock : DevelopmentOutcome.Started;
+                Companies[ownerId].Cash < payment ? DevelopmentOutcome.InsufficientFunds :
+                (bill != null ? !bill.Available : port.Inventory[ExpandingEconomyConfiguration.ShipMaterialGoodId] < config.ShipPlanks) ? DevelopmentOutcome.InsufficientStock : DevelopmentOutcome.Started;
             var completion = checked(Day + config.ShipConstructionDays);
             if (outcome == DevelopmentOutcome.Started)
             {
-                _ = checked(port.MarketCash + config.ShipCost - config.ShipLaborPayment);
+                _ = checked(port.MarketCash + ((Model == SettlementModel.C ? bill?.Cash : null) ?? payment) - config.ShipLaborPayment);
                 _ = checked((port.City ?? throw new InvalidOperationException("Shipbuilding requires a local workforce.")).HouseholdCash + config.ShipLaborPayment);
             }
             return new DevelopmentAttempt(DevelopmentKind.ShipCommission, outcome, ownerId, portId,
                 company.Npc == null ? "player_ship_" + economy.NextShipNumber.ToString(System.Globalization.CultureInfo.InvariantCulture) :
                     ownerId + "_ship_" + (company.Npc.ShipsOrdered + 1).ToString(System.Globalization.CultureInfo.InvariantCulture),
-                ExpandingEconomyConfiguration.ShipMaterialGoodId, config.ShipPlanks, config.ShipCost, 0, config.ShipLaborPayment, completion,
+                ExpandingEconomyConfiguration.ShipMaterialGoodId, bill?.Lines.First().Owned + bill?.Lines.First().Bought ?? config.ShipPlanks, payment, 0, config.ShipLaborPayment, completion,
                 outcome == DevelopmentOutcome.FleetLimit ? "The configured " + limit.ToString(System.Globalization.CultureInfo.InvariantCulture) + "-ship limit includes ships under construction." :
                 outcome == DevelopmentOutcome.InsufficientFunds ? "Insufficient company cash for shipbuilding." :
-                outcome == DevelopmentOutcome.InsufficientStock ? "The shipwright needs actual local market Planks." :
+                outcome == DevelopmentOutcome.InsufficientStock ? "Missing hull materials at the yard." :
                 "Payment and hull materials are charged once; the empty ship arrives after four days.");
         }
         public DevelopmentAttempt PreviewMintExchange(string shipId, int quantity = 10000)
@@ -126,8 +128,8 @@ namespace SaltAndLedger.Simulation
     {
         public RegionalResult CommissionMint(string ownerId, RegionalWorldSnapshot? expectedSnapshot = null) =>
             Mutate(work => { EnsureCurrent(expectedSnapshot); work.CommissionMint(ownerId); });
-        public RegionalResult CommissionShip(string ownerId, string portId, RegionalWorldSnapshot? expectedSnapshot = null) =>
-            Mutate(work => { EnsureCurrent(expectedSnapshot); work.CommissionShip(ownerId, portId); });
+        public RegionalResult CommissionShip(string ownerId, string portId, RegionalWorldSnapshot? expectedSnapshot = null, string hull = "kit_small_ship") =>
+            Mutate(work => { EnsureCurrent(expectedSnapshot); work.CommissionShip(ownerId, portId, hull); });
         public RegionalResult MintSilver(string shipId, int quantity = 10000, RegionalWorldSnapshot? expectedSnapshot = null) =>
             Mutate(work => { EnsureCurrent(expectedSnapshot); EnsureManual(work.Ships[shipId]); work.MintSilver(shipId, quantity); });
         public RegionalResult FulfillExternalContract(string shipId, string contractId, int quantity, RegionalWorldSnapshot? expectedSnapshot = null) =>
@@ -192,17 +194,20 @@ namespace SaltAndLedger.Simulation
                 Accounting.PublicCommission(ownerId, attempt.PortId, attempt.Payment);
                 Changed = true;
             }
-            internal void CommissionShip(string ownerId, string portId)
+            internal void CommissionShip(string ownerId, string portId, string hull = "kit_small_ship")
             {
-                var attempt = View().PreviewShipCommission(ownerId, portId); Development.Add(attempt);
+                var view = View();
+                var attempt = view.PreviewShipCommission(ownerId, portId, hull); Development.Add(attempt);
                 if (attempt.Outcome != DevelopmentOutcome.Started) return;
                 var economy = Economy!; var port = Ports[portId];
                 if (Ships.ContainsKey(attempt.AssetId!) || economy.Orders.Any(o => o.ShipId == attempt.AssetId))
                     throw new InvalidOperationException("Commissioned ship ID already exists.");
                 Companies[ownerId].Cash = checked(Companies[ownerId].Cash - attempt.Payment);
-                port.Cash = checked(port.Cash + attempt.Payment - attempt.HouseholdAmount);
+                var bill = before.DailyContent == null ? null : view.PreviewBill(ownerId, portId, hull);
+                port.Cash = checked(port.Cash + CivicReceipt(port, bill, attempt.Payment) - attempt.HouseholdAmount);
                 port.City!.ReceiveWage(attempt.HouseholdAmount);
-                port.Inventory.Commit(new Dictionary<string, int> { [ExpandingEconomyConfiguration.ShipMaterialGoodId] = checked(port.Inventory.GetQuantity(ExpandingEconomyConfiguration.ShipMaterialGoodId) - attempt.Quantity) });
+                if (bill != null) ConsumeBill(attempt.AssetId!, bill);
+                else port.Inventory.Commit(new Dictionary<string, int> { [ExpandingEconomyConfiguration.ShipMaterialGoodId] = checked(port.Inventory.GetQuantity(ExpandingEconomyConfiguration.ShipMaterialGoodId) - attempt.Quantity) });
                 CashTransfers.Add(new CityCashTransfer(CityCashTransferKind.Wage, ownerId, "households:" + portId, portId,
                     attempt.HouseholdAmount, attempt.AssetId));
                 economy.Orders.Add(new ShipConstructionOrder(attempt.AssetId!, ownerId, portId, Day, attempt.CompletionDay!.Value, attempt.Payment));

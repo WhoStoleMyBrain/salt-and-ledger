@@ -23,9 +23,10 @@ internal static class OpportunityTestWorld
         return WorldGenerationConfiguration.Parse(json.ToString());
     }
 
-    internal static RegionalWorldState Create(int seed = 42, WorldGenerationConfiguration? configuration = null) =>
+    internal static RegionalWorldState Create(int seed = 42, WorldGenerationConfiguration? configuration = null,
+        SettlementModel model = SettlementModel.A) =>
         RunScenario.Create(Content(), new RunIdentity(null, RunScenario.MerchantCharter, seed: seed,
-            generationConfiguration: configuration ?? Configuration()));
+            generationConfiguration: configuration ?? Configuration(), model: model));
 
     internal static void Sail(RegionalWorldState world, string destination, Action? afterDay = null)
     {
@@ -49,7 +50,7 @@ internal static class OpportunityTestWorld
 
     internal static void Audit(RegionalWorldSnapshot snapshot, BigInteger initialCash)
     {
-        Assert.Equal(initialCash + snapshot.Economy!.MintedCurrency, snapshot.TotalCash);
+        Assert.Equal(initialCash + snapshot.Economy!.MintedCurrency + snapshot.NetIssuance, snapshot.TotalCash);
         foreach (var company in snapshot.Accounting.Companies.Values)
         {
             Assert.Equal(company.InventoryPurchases,

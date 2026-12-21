@@ -46,16 +46,17 @@ namespace SaltAndLedger.Simulation
             foreach (var item in assignment.OrderBy(x => x.Distribution.IndustryId, StringComparer.Ordinal))
             {
                 var recipes = content.Recipes.Where(x => x.BuildingId == item.Distribution.IndustryId).OrderBy(x => x.Id, StringComparer.Ordinal).ToArray();
-                var economics = GenerationEconomics.Industry(item.Distribution.IndustryId);
-                foreach (var recipe in recipes)
+                var building = content.GetBuilding(item.Distribution.IndustryId);
+                var economics = GenerationEconomics.Industry(building);
+                foreach (var recipe in recipes.Take(1))
                 {
                     var blueprintId = (recipe.BuildingId == "furniture_workshop" ? WorldIds.WorkshopBlueprint : "private_" + recipe.BuildingId) + (recipes.Length == 1 ? "" : "_" + recipe.Id);
                     if (item.PrivatePorts.Count != 0)
                         blueprints.Add(new IndustryBlueprint(blueprintId, recipe.BuildingId, recipe.Id, M(economics.Cost),
-                            economics.Interval, Q(economics.Capacity), item.PrivatePorts, Q(economics.OutputLimit), M(economics.Wages)));
+                            economics.Interval, Q(economics.Capacity), item.PrivatePorts, Q(economics.OutputLimit), building.Workers * 5000L));
                     foreach (var id in item.PublicPorts)
                         publicFacilities[id].Add(new ScheduledFacilityConfiguration(new BuildingInstance(id + "_" + recipe.Id,
-                            recipe.BuildingId, recipe.Id), economics.Interval, Q(economics.OutputLimit), wagePerBatch: M(economics.PublicWages)));
+                            recipe.BuildingId, recipe.Id), economics.Interval, Q(economics.OutputLimit), wagePerBatch: building.Workers * 5000L));
                 }
             }
             Blueprints = Array.AsReadOnly(blueprints.OrderBy(x => x.Id, StringComparer.Ordinal).ToArray());
@@ -99,20 +100,23 @@ namespace SaltAndLedger.Simulation
                 var capabilities = assignment.Where(x => x.AllPorts.Contains(id)).SelectMany(x => content.Recipes.Where(r => r.BuildingId == x.Distribution.IndustryId)).ToArray();
                 var quotes = configuration.EnabledGoods.Select(good =>
                 {
-                    var price = GenerationEconomics.Good(good);
+                    var price = GenerationEconomics.Good(content.GetGood(good));
                     var producer = capabilities.Any(r => r.Outputs.Any(o => o.GoodId == good));
                     var consumer = capabilities.Any(r => r.Inputs.Any(i => i.GoodId == good));
                     var reference = Math.Max(1, price.Reference * (producer ? 80 : consumer ? 120 : 100) / 100);
                     return new MarketQuote(good, new InventoryPricing(InventoryPricingModel.Linear, reference,
-                        Q(price.Target), price.Sensitivity, 1, price.Maximum, 1));
+                        Q(price.Target), price.Sensitivity, 1, Math.Max(reference, price.Maximum), 1));
                 }).ToArray();
-                var needs = new List<ConsumptionConfiguration>
-                {
-                    new ConsumptionConfiguration(id + "_food", "bread", Q(1), 4,
-                        kind: ConsumptionKind.Essential, populationPerUnit: 20, proportional: true)
-                };
-                if (configuration.EnabledGoods.Contains("furniture")) needs.Add(new ConsumptionConfiguration(id + "_durables", "furniture", Q(1), 24,
-                    kind: ConsumptionKind.Luxury, populationPerUnit: 80, proportional: true));
+                var needs = content.Goods.Where(g => g.Household != "None" && stock.ContainsKey(g.Id))
+                    .Select(g =>
+                    {
+                        var curve = content.Daily!.Curves.Single(c => c.Category == g.Household);
+                        var count = content.Goods.Count(x => x.Household == g.Household && stock.ContainsKey(x.Id));
+                        var perHead = (int)(curve.Target(1, prosperity / 20m) * 10000);
+                        return new ConsumptionConfiguration(id + "_retail_" + g.Id, g.Id, Math.Max(1, perHead), 1,
+                            kind: curve.Essential > 0 ? ConsumptionKind.Essential : ConsumptionKind.Luxury,
+                            populationPerUnit: checked(count * g.Price), proportional: true);
+                    }).ToList();
                 if (configuration.EnabledGoods.Contains("planks")) needs.Add(new ConsumptionConfiguration(id + "_municipal", "planks", Q(1), 12,
                     kind: ConsumptionKind.Municipal, populationPerUnit: 40));
                 var role = "Production: " + (capabilities.Length == 0 ? "importing harbor" : string.Join(", ", capabilities.Select(r => content.GetBuilding(r.BuildingId).Name).Distinct())) +
@@ -121,7 +125,7 @@ namespace SaltAndLedger.Simulation
                     publicFacilities[id].Select(f => f.Instance), stock), LivingCityGeneration.PortName(id), position.X, position.Y,
                     publicFacilities[id], needs, role, new SettlementConfiguration(population, M(householdCash), prosperity,
                         minimumPopulation: 10, maximumPopulation: Math.Max(80, checked(configuration.Population.Max * 2)),
-                        demographicIntervalDays: 12, pricingMode: pricingMode, quantityScale: EconomicUnits.QuantityScale)));
+                        demographicIntervalDays: 7, pricingMode: pricingMode, quantityScale: EconomicUnits.QuantityScale)));
             }
             Ports = Array.AsReadOnly(ports.ToArray());
             Quality = new WorldGenerationQuality(this, content, attempted, failures);
@@ -138,7 +142,7 @@ namespace SaltAndLedger.Simulation
             if (economicRulesVersion != 0 && economicRulesVersion != 1) throw new ArgumentOutOfRangeException(nameof(economicRulesVersion));
             configuration = configuration ?? WorldGenerationConfiguration.Default;
             content = content ?? GenerationContent.Catalog;
-            if (content.HasExpandingEconomy) content = content.ForExpandingEconomy();
+            if (content.HasExpandingEconomy) content = content.Scope(configuration);
             configuration.Validate(content);
             return new ExpandingEconomyGeneration(seed, pricingMode, economicRulesVersion, configuration, content);
         }
@@ -151,7 +155,7 @@ namespace SaltAndLedger.Simulation
             EligiblePorts(recipeId).FirstOrDefault() ?? facilities.Where(p => p.Value.Any(f => f.Instance.RecipeId == recipeId)).Select(p => p.Key).FirstOrDefault();
         private string CreateSignature(ContentCatalog content)
         {
-            var records = new List<string> { "expanding-v4", "content3", "value1", "quantity10000", "money10000", Configuration.Fingerprint,
+            var records = new List<string> { "expanding-v4", "content4", "value2", "daily1", content.Daily!.Profile, content.Daily.Fingerprint, "quantity10000", "money10000", Configuration.Fingerprint,
                 Seed.ToString(CultureInfo.InvariantCulture), PricingMode.ToString(), "economy" + EconomicRulesVersion.ToString(CultureInfo.InvariantCulture), Geography.Signature,
                 "institutions:" + StartPortId + "," + MintPortId + "," + SilverPortId + "," + ShipyardPortId };
             foreach (var recipe in content.Recipes.OrderBy(r => r.Id, StringComparer.Ordinal))

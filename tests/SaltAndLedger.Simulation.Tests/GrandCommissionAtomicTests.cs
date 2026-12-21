@@ -15,7 +15,7 @@ public sealed class GrandCommissionAtomicTests
         var plan = GrandCommissionDraft.Generate(42).Resolve(new[]
             { "all_harbors", "timber_chain", "royal_exporter", "royal_institution" });
         return RunScenario.Create(Content(), new RunIdentity(GrandCommission.ChallengeId,
-            RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42, commission: plan));
+            RunScenario.MerchantCharter, RunWorldMode.ExpandingEconomy, 42, commission: plan, model: SettlementModel.A));
     }
 
     private static RegionalWorldState OverflowFixture(long revision, bool oneDayRoutes = false)

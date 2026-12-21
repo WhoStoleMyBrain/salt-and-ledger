@@ -111,6 +111,9 @@ namespace SaltAndLedger.Simulation
         public long RealizedGrossMargin => checked(SalesRevenue - CostOfGoodsSold);
         public long ConstructionExpenditure { get; }
         public long HeldInventoryCost { get; }
+        // Included in HeldInventoryCost. No physical crate or additional asset is created.
+        public long PendingProductionCost { get; }
+        public bool ShouldSerializePendingProductionCost() => PendingProductionCost != 0;
         public long WagesPaid { get; }
         public long FeesPaid { get; }
         public long RewardReceipts { get; }
@@ -143,10 +146,13 @@ namespace SaltAndLedger.Simulation
             IDictionary<string, long> purchased, IDictionary<string, long> sold, IDictionary<string, long> produced,
             IDictionary<string, long> consumed, IDictionary<string, long> held, long wagesPaid = 0,
             long mintReceipts = 0, long mintMaterialCost = 0, long publicCommissionExpenditure = 0,
-            IDictionary<string, long>? surrendered = null, long feesPaid = 0, long rewardReceipts = 0, long projectExpenditure = 0, long projectMaterialCost = 0)
+            IDictionary<string, long>? surrendered = null, long feesPaid = 0, long rewardReceipts = 0, long projectExpenditure = 0, long projectMaterialCost = 0,
+            long pendingProductionCost = 0)
         {
             OwnerId = ownerId; InitialCash = initialCash; InventoryPurchases = purchases; SalesRevenue = revenue;
-            CostOfGoodsSold = costOfGoodsSold; ConstructionExpenditure = construction; HeldInventoryCost = heldCost;
+            PendingProductionCost = pendingProductionCost;
+            CostOfGoodsSold = costOfGoodsSold; ConstructionExpenditure = construction;
+            HeldInventoryCost = checked(heldCost + pendingProductionCost);
             WagesPaid = wagesPaid;
             FeesPaid = feesPaid; RewardReceipts = rewardReceipts; ProjectExpenditure = projectExpenditure; ProjectMaterialCost = projectMaterialCost;
             MintReceipts = mintReceipts; MintMaterialCost = mintMaterialCost;
@@ -158,7 +164,7 @@ namespace SaltAndLedger.Simulation
             ProducedQuantities = AccountingCollections.Dictionary(produced);
             ConsumedQuantities = AccountingCollections.Dictionary(consumed);
             HeldInventoryQuantities = AccountingCollections.Dictionary(held);
-            if ((BigInteger)purchases != (BigInteger)costOfGoodsSold + heldCost + mintMaterialCost + projectMaterialCost)
+            if (pendingProductionCost < 0 || (BigInteger)purchases != (BigInteger)costOfGoodsSold + HeldInventoryCost + mintMaterialCost + projectMaterialCost)
                 throw new InvalidOperationException("Inventory expenditure does not reconcile with released and held basis.");
         }
     }
@@ -375,8 +381,8 @@ namespace SaltAndLedger.Simulation
                 sourceStoreId, destinationStoreId, portId, goodId, quantity, 0, 0, moved.CostBasis,
                 null, null, "physical_transfer", new[] { moved }, new[] { moved }));
         }
-        internal void Produce(string storeId, string portId, RecipeDefinition recipe, int quantityScale = 1,
-            string? facilityId = null)
+        internal long Produce(string storeId, string portId, RecipeDefinition recipe, int quantityScale = 1,
+            string? facilityId = null, long pendingBasis = 0)
         {
             if (recipe == null) throw new ArgumentNullException(nameof(recipe));
             if (quantityScale < 1) throw new ArgumentOutOfRangeException(nameof(quantityScale));
@@ -384,15 +390,17 @@ namespace SaltAndLedger.Simulation
             var store = stores[storeId];
             var company = companies[store.OwnerId];
             var consumed = recipe.Inputs.OrderBy(i => i.GoodId, StringComparer.Ordinal)
-                .Select(i => new EconomicGoodsMovement(i.GoodId, store.Take(i.GoodId, checked(i.Quantity * quantityScale)))).ToArray();
-            var totalCost = consumed.Aggregate(0L, (sum, value) => checked(sum + value.CostBasis));
-            var totalOutput = recipe.Outputs.Aggregate(0L, (sum, output) => checked(sum + (long)output.Quantity * quantityScale));
-            var lotId = NextLotId();
+                .Select(i => new EconomicGoodsMovement(i.GoodId, store.Take(i.GoodId, checked(i.Units(quantityScale))))).ToArray();
+            var totalCost = consumed.Aggregate(pendingBasis, (sum, value) => checked(sum + value.CostBasis));
+            var totalOutput = recipe.Outputs.Aggregate(0L, (sum, output) => checked(sum + (long)output.Units(quantityScale)));
+            var deferred = totalOutput == 0 ? totalCost : 0;
+            company.Pending = checked(company.Pending - pendingBasis + deferred);
+            var lotId = totalOutput == 0 ? 0 : NextLotId();
             var produced = new List<EconomicGoodsMovement>();
             var offset = 0L;
             foreach (var output in recipe.Outputs.OrderBy(o => o.GoodId, StringComparer.Ordinal))
             {
-                var amount = checked(output.Quantity * quantityScale);
+                var amount = checked(output.Units(quantityScale));
                 var lot = new InventoryCostLot(lotId, InventoryCostOrigin.Manufactured, recipe.Id,
                     totalOutput, totalCost, offset, amount, facilityId);
                 store.Append(output.GoodId, new[] { lot });
@@ -400,11 +408,12 @@ namespace SaltAndLedger.Simulation
                 offset = checked(offset + amount);
                 Add(company.Produced, output.GoodId, amount);
             }
-            foreach (var input in recipe.Inputs) Add(company.Consumed, input.GoodId, checked(input.Quantity * quantityScale));
+            foreach (var input in recipe.Inputs) Add(company.Consumed, input.GoodId, checked(input.Units(quantityScale)));
             events.Add(Event(EconomicEventKind.Production, store.OwnerId, store.OwnerId, store.OwnerId,
                 storeId, storeId, portId, null, totalOutput, 0, 0, totalCost, recipe.Id,
                 facilityId ?? (storeId.StartsWith("facility:", StringComparison.Ordinal) ? storeId.Substring(9) : null),
                 recipe.Id, consumed, produced));
+            return deferred;
         }
         internal void Construct(string ownerId, string facilityId, string portId, long cost, string? storeId = null)
         {
@@ -576,7 +585,7 @@ namespace SaltAndLedger.Simulation
         {
             internal string Id { get; }
             internal long InitialCash { get; }
-            internal long Purchases, Revenue, CostOfGoodsSold, Construction, Wages, Fees, MintReceipts, MintMaterialCost, PublicCommission, Rewards, ProjectSpending, ProjectBasis;
+            internal long Purchases, Revenue, CostOfGoodsSold, Construction, Wages, Fees, MintReceipts, MintMaterialCost, PublicCommission, Rewards, ProjectSpending, ProjectBasis, Pending;
             internal readonly Dictionary<string, long> Surrendered = new Dictionary<string, long>(StringComparer.Ordinal);
             internal readonly Dictionary<string, long> Granted = new Dictionary<string, long>(StringComparer.Ordinal);
             internal readonly Dictionary<string, long> Purchased = new Dictionary<string, long>(StringComparer.Ordinal);
@@ -589,6 +598,7 @@ namespace SaltAndLedger.Simulation
                 Purchases = before.InventoryPurchases; Revenue = before.SalesRevenue;
                 CostOfGoodsSold = before.CostOfGoodsSold; Construction = before.ConstructionExpenditure;
                 Wages = before.WagesPaid;
+                Pending = before.PendingProductionCost;
                 Fees = before.FeesPaid; Rewards = before.RewardReceipts; ProjectSpending = before.ProjectExpenditure; ProjectBasis = before.ProjectMaterialCost;
                 MintReceipts = before.MintReceipts; MintMaterialCost = before.MintMaterialCost;
                 PublicCommission = before.PublicCommissionExpenditure;
@@ -610,7 +620,7 @@ namespace SaltAndLedger.Simulation
                 }
                 return new CompanyFinancialSnapshot(Id, InitialCash, Purchases, Revenue, CostOfGoodsSold,
                     Construction, basis, Granted, Purchased, Sold, Produced, Consumed, held, Wages,
-                    MintReceipts, MintMaterialCost, PublicCommission, Surrendered, Fees, Rewards, ProjectSpending, ProjectBasis);
+                    MintReceipts, MintMaterialCost, PublicCommission, Surrendered, Fees, Rewards, ProjectSpending, ProjectBasis, Pending);
             }
         }
     }

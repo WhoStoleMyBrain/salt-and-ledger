@@ -43,6 +43,7 @@ namespace SaltAndLedger.Simulation
             internal void ReviewMunicipalBudgets(long nextDay)
             {
                 if (Circulation == null) return;
+                reviewJobs.Clear();
                 var towns = Circulation.Towns.ToDictionary(p => p.Key, p => p.Value, StringComparer.Ordinal);
                 foreach (var port in Ports.Values)
                 {
@@ -50,10 +51,10 @@ namespace SaltAndLedger.Simulation
                     var prior = towns[portId];
                     if (nextDay < prior.NextReviewDay) continue;
                     var followingReview = checked(nextDay + CirculationConfiguration.ReviewIntervalDays);
-                    var duePayroll = ReadyPayroll(port, nextDay);
-                    var payrollReserve = Math.Max(duePayroll, ReadyPayroll(port, checked(followingReview - 1)));
+                    var duePayroll = before.Model == SettlementModel.C ? 0 : ReadyPayroll(port, nextDay);
+                    var payrollReserve = before.Model == SettlementModel.C ? 0 : Math.Max(duePayroll, ReadyPayroll(port, checked(followingReview - 1)));
                     var city = port.City!;
-                    var food = port.Consumption.Single(c => c.Configuration.Kind == ConsumptionKind.Essential);
+                    var food = port.Consumption.Single(c => c.Configuration.GoodId == "bread");
                     var foodReserve = LivingRetail.FoodBudget(port.Configuration, city.Population,
                         port.Quotes, port.Inventory.Snapshot(), food.DemandRemainder);
                     var desired = food.Configuration.PreviewDemand(city.Population, food.DemandRemainder).Quantity;
@@ -63,6 +64,16 @@ namespace SaltAndLedger.Simulation
                     var availableCost = available == 0 ? BigInteger.Zero : quote.Pricing != null
                         ? quote.Pricing.CalculateTotal(TradeDirection.Buy, stock, available)
                         : (BigInteger)quote.Ask * available;
+                    if (before.DailyContent != null)
+                    {
+                        var fiscal = new TownDay();
+                        var priorTown = Towns.TryGetValue(portId, out var town) ? town : new TownDay();
+                        DailyRetail.Shop(content, city.Population, priorTown.Wealth, long.MaxValue, port.Quotes,
+                            port.Inventory.GetQuantity, priorTown, fiscal, true);
+                        availableCost = fiscal.Baskets[0].BasicPaid;
+                        foodReserve = fiscal.Baskets.Sum(b => b.BasicPaid + b.StockGap);
+                        available = (int)fiscal.Baskets[0].Basic;
+                    }
                     long levy = 0, relief = 0;
                     var reason = MunicipalReviewReason.AccountsFunded;
                     if (!Circulation.Configuration.MunicipalEnabled)
@@ -111,8 +122,36 @@ namespace SaltAndLedger.Simulation
                 (long)BigInteger.Min(CirculationConfiguration.MaximumFiscalTransfer,
                     BigInteger.Min(shortfall, surplus / CirculationConfiguration.SurplusDenominator));
 
+            // Shared between the ports in this fiscal phase only. Jobs are immutable
+            // after allocation. Use a copy when simulating the ready work.
+            private readonly System.Collections.Generic.Dictionary<long, System.Collections.Generic.Dictionary<string, Job>>
+                reviewJobs = new System.Collections.Generic.Dictionary<long, System.Collections.Generic.Dictionary<string, Job>>();
+
             private long ReadyPayroll(WorkingPort port, long horizon)
             {
+                if (before.DailyContent != null)
+                {
+                    if (!reviewJobs.TryGetValue(horizon, out var jobs))
+                    {
+                        jobs = Jobs(horizon).ToDictionary(j => j.Id);
+                        Job.Allocate(jobs.Values, a => a.StartsWith("market:", StringComparison.Ordinal) ?
+                            long.MaxValue : Companies[a].Cash, k => Workforce(Ports[k]));
+                        reviewJobs[horizon] = jobs;
+                    }
+                    var shadow = port.Inventory.Snapshot().ToDictionary(p => p.Key, p => p.Value);
+                    long reserve = 0;
+                    foreach (var f in port.Facilities)
+                    {
+                        if (!jobs.TryGetValue(f.Configuration.Instance.Id, out var j) || j.Site.Hired == 0) continue;
+                        var r = DailyProduction.Plan(content.GetRecipe(j.Site.Mode), j.Site.Copy(), j.Site.Hired / j.Workers,
+                            g => shadow[g], int.MaxValue, f.Configuration.OutputStockLimit ?? int.MaxValue, (_, n) => 0, (_, n) => 0);
+                        if (r == null) continue;
+                        foreach (var i in r.Inputs) shadow[i.GoodId] -= i.Quantity;
+                        foreach (var o in r.Outputs) shadow[o.GoodId] = checked(shadow[o.GoodId] + o.Quantity);
+                        reserve += j.Site.Wage;
+                    }
+                    return reserve;
+                }
                 var stock = new Inventory(content, port.Inventory.Snapshot(), port.Inventory.QuantityScale);
                 long wages = 0;
                 foreach (var facility in port.Facilities)

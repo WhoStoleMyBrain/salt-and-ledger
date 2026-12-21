@@ -274,7 +274,7 @@ public sealed class RegionalEconomyTests
     public void SixtyDaysReconcileSourcesTransformationsSinksAndEveryOwnerTransfer()
     {
         var content = Content().ForExpandingEconomy();
-        var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter));
+        var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter, model: SettlementModel.A));
         var initial = world.Snapshot();
         var expected = content.Goods.ToDictionary(g => g.Id, g => TotalGoods(initial, g.Id));
         var initialCash = TotalCash(initial);
@@ -292,8 +292,15 @@ public sealed class RegionalEconomyTests
                     continue;
                 }
                 var recipeDelta = content.Goods.ToDictionary(g => g.Id, _ => 0);
-                foreach (var input in recipe.Inputs) recipeDelta[input.GoodId] -= EconomicUnits.FromWhole(input.Quantity);
-                foreach (var output in recipe.Outputs) recipeDelta[output.GoodId] += EconomicUnits.FromWhole(output.Quantity);
+                var end = result.After.Sites[production.FacilityId].Work[recipe.Id];
+                var start = result.Before.Sites.TryGetValue(production.FacilityId, out var site) &&
+                    site.Work.TryGetValue(recipe.Id, out var prior) ? prior : new RecipeWork(0, 0);
+                foreach (var input in recipe.Inputs)
+                    recipeDelta[input.GoodId] -= checked((int)(end.Amount(recipe, input, false) - start.Amount(recipe, input, false)));
+                foreach (var output in recipe.Outputs)
+                    recipeDelta[output.GoodId] += checked((int)(end.Amount(recipe, output, true) - start.Amount(recipe, output, true)));
+                if (recipe.Optional != null)
+                    recipeDelta[recipe.Optional.GoodId] -= checked((int)(end.OptionalUsed - start.OptionalUsed));
                 foreach (var good in content.Goods)
                 {
                     Assert.Equal(recipeDelta[good.Id],
@@ -304,8 +311,8 @@ public sealed class RegionalEconomyTests
                 else processed++;
             }
             foreach (var change in result.PrivateProduction.SelectMany(p => p.Changes)) expected[change.GoodId] += change.Delta;
-            foreach (var hull in result.Development.Where(d => d.Kind == DevelopmentKind.ShipCommission && d.Outcome == DevelopmentOutcome.Started))
-                expected[hull.GoodId!] -= hull.Quantity;
+            foreach (var entry in result.After.Investments.Where(p => !result.Before.Investments.ContainsKey(p.Key)))
+                foreach (var line in entry.Value.Lines) expected[line.Good] -= line.Owned + line.Bought;
             foreach (var consumption in result.Consumption)
             {
                 Assert.InRange(consumption.ConsumedQuantity, 0, consumption.RequestedQuantity);

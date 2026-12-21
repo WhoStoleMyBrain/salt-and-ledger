@@ -69,8 +69,8 @@ namespace SaltAndLedger.Simulation
     }
 
     /// <summary>
-    /// A conditional single batch, never a reservation or simulation of intervening operations.
-    /// Outputs describe the canonical complete batch, including when current blockers prevent it.
+    /// Conditional production with current stores before intervening transactions.
+    /// Outputs describe full-day capacity even when only partial work is feasible.
     /// </summary>
     public sealed class ProductionOpportunitySignal
     {
@@ -116,16 +116,18 @@ namespace SaltAndLedger.Simulation
             Enabled = enabled; UnderConstruction = underConstruction;
             ScheduledDueDay = dueDay; NextEligibleDay = Math.Max(checked(snapshot.Day + 1), dueDay);
             OperatingRate = operatingRate; Priority = priority; ProductionCredit = productionCredit;
-            NextRateAdmittedDay = FactoryProduction.NextAdmittedDay(NextEligibleDay, intervalDays,
-                enabled && !underConstruction, operatingRate, productionCredit);
+            NextRateAdmittedDay = snapshot.DailyContent != null
+                ? (enabled && !underConstruction && operatingRate > 0 ? NextEligibleDay : (long?)null)
+                : FactoryProduction.NextAdmittedDay(NextEligibleDay, intervalDays,
+                    enabled && !underConstruction, operatingRate, productionCredit);
             EmployerCash = employerCash; WagePerBatch = wage;
             StoredUnits = stock.Values.Sum(q => (long)q);
             StorageCapacity = capacity; OutputStockLimit = outputLimit;
             CurrentReadiness = readiness; NextDayOutcome = nextDay; LastOutcome = last;
             Inputs = Array.AsReadOnly(recipe.Inputs.Select(i => new ProductionGoodSignal(i.GoodId,
-                checked(i.Quantity * snapshot.QuantityScale), stock[i.GoodId])).ToArray());
+                checked(i.Units(snapshot.QuantityScale)), stock[i.GoodId])).ToArray());
             Outputs = Array.AsReadOnly(recipe.Outputs.Select(o => new ProductionGoodSignal(o.GoodId,
-                checked(o.Quantity * snapshot.QuantityScale), stock[o.GoodId])).ToArray());
+                checked(o.Units(snapshot.QuantityScale)), stock[o.GoodId])).ToArray());
             HasNumericHeadroom = Outputs.All(o => (long)o.CurrentStock -
                 Inputs.Where(i => i.GoodId == o.GoodId).Sum(i => (long)i.Quantity) + o.Quantity <= int.MaxValue);
         }
@@ -165,11 +167,13 @@ namespace SaltAndLedger.Simulation
             var config = facility.Configuration;
             var recipe = content.GetRecipe(config.Instance.RecipeId);
             var nextDay = checked(snapshot.Day + 1);
-            ScheduledProductionOutcome Preview(long day) => PublicProductionRules.Preview(recipe, facility,
-                id => port.Inventory[id], snapshot.QuantityScale, day, port.MarketCash);
+            ScheduledProductionOutcome Preview(long day) => snapshot.DailyContent != null
+                ? (facility.NextDueDay <= nextDay ? snapshot.ProjectedSite(facilityId) : ScheduledProductionOutcome.NotDue)
+                : PublicProductionRules.Preview(recipe, facility,
+                    id => port.Inventory[id], snapshot.QuantityScale, day, port.MarketCash);
             return new ProductionOpportunitySignal(snapshot, portId, facilityId, config.Instance.BuildingId,
-                recipe, null, "market:" + portId, port.Inventory, false, facility.Enabled, false,
-                facility.NextDueDay, port.MarketCash, config.WagePerBatch, null, config.OutputStockLimit,
+                recipe, null, (snapshot.Model == SettlementModel.C ? "public:" : "market:") + portId, port.Inventory, false, facility.Enabled, false,
+                facility.NextDueDay, snapshot.Model == SettlementModel.C ? 0 : port.MarketCash, config.WagePerBatch, null, config.OutputStockLimit,
                 Preview(Math.Max(nextDay, facility.NextDueDay)), Preview(nextDay), facility.LastOutcome);
         }
 
@@ -180,19 +184,21 @@ namespace SaltAndLedger.Simulation
             if (content == null) throw new ArgumentNullException(nameof(content));
             var facility = snapshot.PrivateFacilities[facilityId];
             var plan = facility.Blueprint;
-            var recipe = content.GetRecipe(plan.RecipeId);
+            var recipe = content.GetRecipe(snapshot.Sites.TryGetValue(facilityId, out var actual)
+                ? actual.NextMode ?? actual.Mode : plan.RecipeId);
             var storage = snapshot.GetFacilityStorage(facilityId);
             var cash = snapshot.Companies[facility.OwnerId].Cash;
             var nextDay = checked(snapshot.Day + 1);
             var outputLimit = snapshot.FacilityOutputStockLimit(facilityId);
-            var readiness = PrivateProductionRules.Preview(recipe, plan, id => storage.Inventory[id],
+            var next = snapshot.PreviewFacilityProduction(facilityId, content);
+            var readiness = snapshot.DailyContent != null ? next : PrivateProductionRules.Preview(recipe, plan, id => storage.Inventory[id],
                 snapshot.QuantityScale, storage.StoredUnits, cash, facility.Enabled, facility.ConstructionStatus,
                 facility.NextProductionDay, Math.Max(nextDay, facility.NextProductionDay),
                 storage.Capacity, snapshot.UsesPooledCompanyStorage, outputLimit, facility.OperatingRate, facility.ProductionCredit);
             return new ProductionOpportunitySignal(snapshot, facility.PortId, facilityId, plan.BuildingId,
                 recipe, facility.OwnerId, storage.Id, storage.Inventory, snapshot.UsesPooledCompanyStorage,
                 facility.Enabled, !facility.IsOperational, facility.NextProductionDay, cash, plan.WagePerBatch,
-                storage.Capacity, outputLimit, readiness, snapshot.PreviewFacilityProduction(facilityId, content), facility.LastOutcome,
+                storage.Capacity, outputLimit, readiness, next, facility.LastOutcome,
                 plan.IntervalDays, facility.OperatingRate, facility.Priority, facility.ProductionCredit);
         }
     }
@@ -205,12 +211,12 @@ namespace SaltAndLedger.Simulation
             if (attemptDay < facility.NextDueDay) return ScheduledProductionOutcome.NotDue;
             if (!facility.Enabled) return ScheduledProductionOutcome.Disabled;
             var config = facility.Configuration;
-            if (recipe.Inputs.Any(i => quantity(i.GoodId) < checked(i.Quantity * scale)))
+            if (recipe.Inputs.Any(i => quantity(i.GoodId) < checked(i.Units(scale))))
                 return ScheduledProductionOutcome.InputShortage;
             if (config.OutputStockLimit.HasValue && recipe.Outputs.Any(output =>
                 (long)quantity(output.GoodId) -
-                recipe.Inputs.Where(i => i.GoodId == output.GoodId).Sum(i => (long)checked(i.Quantity * scale)) +
-                checked(output.Quantity * scale) > config.OutputStockLimit.Value))
+                recipe.Inputs.Where(i => i.GoodId == output.GoodId).Sum(i => (long)checked(i.Units(scale))) +
+                checked(output.Units(scale)) > config.OutputStockLimit.Value))
                 return ScheduledProductionOutcome.OutputLimit;
             return employerCash < config.WagePerBatch ? ScheduledProductionOutcome.PayrollShortage : ScheduledProductionOutcome.Produced;
         }

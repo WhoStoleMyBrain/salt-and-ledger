@@ -43,7 +43,8 @@ namespace SaltAndLedger.Simulation
         InsufficientMarketFunds,
         MarketInventoryFull,
         PurchaseExpenditureLimit,
-        SourceStockThreshold
+        SourceStockThreshold,
+        Demand
     }
 
     /// <summary>A non-mutating policy evaluation tied to one exact immutable committed snapshot.</summary>

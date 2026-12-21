@@ -14,11 +14,12 @@ public sealed class GrandCommissionProgressTests
         string? navigation = null, string? industry = null, string? commerce = null, string? civic = null,
         RunDifficulty difficulty = RunDifficulty.Normal, WorldGenerationConfiguration? configuration = null)
     {
+        configuration ??= DailyFixture.Stocked("flour", "logs", "grain");
         var draft = GrandCommissionDraft.Generate(seed, configuration: configuration);
         var choices = new[] { navigation, industry, commerce, civic };
         var plan = draft.Resolve(draft.Rounds.Select((round, i) => choices[i] ?? round.Offers[0].TemplateId));
         return RunScenario.Create(Content(), new RunIdentity(GrandCommission.ChallengeId, charter,
-            RunWorldMode.ExpandingEconomy, seed, difficulty, commission: plan, generationConfiguration: configuration));
+            RunWorldMode.ExpandingEconomy, seed, difficulty, commission: plan, generationConfiguration: configuration, model: SettlementModel.A));
     }
     private static CommissionGoalProgress Goal(RegionalWorldState world, string id) => GrandCommission.Progress(world.Snapshot()).Goals.Single(g => g.Id == id);
     private static void Days(RegionalWorldState world, int count) { for (var i = 0; i < count; i++) world.AdvanceDay(); }
@@ -69,7 +70,7 @@ public sealed class GrandCommissionProgressTests
         Days(world, 2);
         Assert.False(Goal(world, "new_industry").IsMet);
         Assert.Equal(0, world.Snapshot().PrivateFacilities["mill"].BatchesProduced);
-        Assert.Equal(0, world.Snapshot().PrivateFacilities["bakery"].WagesPaid);
+        Assert.True(world.Snapshot().PrivateFacilities["bakery"].WagesPaid > 0);
     }
 
     [Fact]
@@ -111,7 +112,7 @@ public sealed class GrandCommissionProgressTests
         Assert.Equal(0, Goal(world, "flour_for_bakers").Conditions.Single().Current);
         Days(world, 12);
         Assert.Equal(0, Goal(world, "flour_for_bakers").Conditions.Single().Current);
-        Assert.Single(world.Snapshot().CommissionHistory!.Markets);
+        Assert.Single(world.Snapshot().CommissionHistory!.Markets, m => m.GoodId == "flour");
     }
 
     [Fact]
@@ -159,6 +160,7 @@ public sealed class GrandCommissionProgressTests
     {
         var world = World(commerce: "flour_for_bakers", civic: "city_back_in_trade", configuration: CommissionTestSettings.FiniteFood());
         var generation = ExpandingEconomyGeneration.Generate(-42);
+        Assert.False(Goal(world, "city_back_in_trade").IsMet);
         world.ExecuteTrade(Ship, generation.FoodSourcePortId, Buy("bread", 10));
         Sail(world, generation.RecoveryPortId);
         var first = world.Snapshot().MaximumTradeQuantity(Ship, generation.RecoveryPortId, TradeDirection.Sell, "bread") / 10000;
@@ -167,7 +169,6 @@ public sealed class GrandCommissionProgressTests
         Days(world, 4);
         var remaining = world.Snapshot().Ships[Ship].Cargo["bread"] / 10000;
         if (remaining > 0) world.ExecuteTrade(Ship, generation.RecoveryPortId, Sell("bread", remaining));
-        Assert.False(Goal(world, "city_back_in_trade").IsMet);
         while (!Goal(world, "city_back_in_trade").IsMet && world.Snapshot().Day < 60) world.AdvanceDay();
         Assert.True(Goal(world, "city_back_in_trade").IsMet, string.Join("; ", Goal(world, "city_back_in_trade").Conditions.Select(c => c.Label + " " + c.CurrentText)));
         Assert.False(Goal(world, "city_back_in_trade").IsPermanent);

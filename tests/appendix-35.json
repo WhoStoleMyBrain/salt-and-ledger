@@ -1,0 +1,1711 @@
+{
+  "A1": [
+    [
+      "1",
+      "Grain",
+      "Core",
+      "Food",
+      "12",
+      "Staple"
+    ],
+    [
+      "2",
+      "Flour",
+      "Core",
+      "None",
+      "23",
+      "Milled food"
+    ],
+    [
+      "3",
+      "Bread",
+      "Core",
+      "Food",
+      "39",
+      "Staple"
+    ],
+    [
+      "4",
+      "Fish",
+      "Core",
+      "Food",
+      "30",
+      "Staple"
+    ],
+    [
+      "5",
+      "Salt",
+      "Core",
+      "None",
+      "15",
+      "Mineral"
+    ],
+    [
+      "6",
+      "Meat",
+      "Core",
+      "Food",
+      "20",
+      "Joint output"
+    ],
+    [
+      "7",
+      "Hides",
+      "Core",
+      "None",
+      "24",
+      "Joint output"
+    ],
+    [
+      "8",
+      "Leather",
+      "Core",
+      "None",
+      "56",
+      "Material"
+    ],
+    [
+      "9",
+      "Shoes",
+      "Core",
+      "Everyday",
+      "93",
+      "Household good"
+    ],
+    [
+      "10",
+      "Beer",
+      "Core",
+      "Comfort",
+      "28",
+      "Drink"
+    ],
+    [
+      "11",
+      "Logs",
+      "Core",
+      "None",
+      "15",
+      "Timber and fuel"
+    ],
+    [
+      "12",
+      "Planks",
+      "Core",
+      "None",
+      "35",
+      "Building material"
+    ],
+    [
+      "13",
+      "Furniture",
+      "Core",
+      "Comfort",
+      "104",
+      "Household good"
+    ],
+    [
+      "14",
+      "Clay",
+      "Core",
+      "None",
+      "10",
+      "Mineral"
+    ],
+    [
+      "15",
+      "Bricks",
+      "Core",
+      "None",
+      "25",
+      "Building material"
+    ],
+    [
+      "16",
+      "Pottery",
+      "Core",
+      "Everyday",
+      "36",
+      "Household good"
+    ],
+    [
+      "17",
+      "Iron Ore",
+      "Core",
+      "None",
+      "20",
+      "Mineral"
+    ],
+    [
+      "18",
+      "Iron",
+      "Core",
+      "None",
+      "60",
+      "Metal"
+    ],
+    [
+      "19",
+      "Tools",
+      "Core",
+      "None",
+      "95",
+      "Equipment"
+    ],
+    [
+      "20",
+      "Hemp",
+      "Core",
+      "None",
+      "16",
+      "Fibre"
+    ],
+    [
+      "21",
+      "Wool",
+      "Core",
+      "None",
+      "24",
+      "Fibre"
+    ],
+    [
+      "22",
+      "Cloth",
+      "Core",
+      "None",
+      "42",
+      "Textile"
+    ],
+    [
+      "23",
+      "Rope",
+      "Core",
+      "None",
+      "35",
+      "Rigging"
+    ],
+    [
+      "24",
+      "Clothing",
+      "Core",
+      "Everyday",
+      "85",
+      "Household good"
+    ],
+    [
+      "25",
+      "Dyes",
+      "Core",
+      "None",
+      "65",
+      "Regional specialty"
+    ],
+    [
+      "26",
+      "Fine Garments",
+      "Core",
+      "Luxury",
+      "180",
+      "Fine textile"
+    ],
+    [
+      "27",
+      "Silver",
+      "Core",
+      "None",
+      "90",
+      "Precious metal"
+    ],
+    [
+      "28",
+      "Jewelry",
+      "Core",
+      "Luxury",
+      "240",
+      "Luxury craft"
+    ],
+    [
+      "29",
+      "Olives",
+      "Core",
+      "Food",
+      "18",
+      "Orchard crop"
+    ],
+    [
+      "30",
+      "Olive Oil",
+      "Core",
+      "Everyday",
+      "45",
+      "Household good"
+    ],
+    [
+      "31",
+      "Grapes",
+      "Later",
+      "Food",
+      "24",
+      "Orchard crop"
+    ],
+    [
+      "32",
+      "Wine",
+      "Later",
+      "Comfort",
+      "66",
+      "Drink"
+    ],
+    [
+      "33",
+      "Milk",
+      "Core",
+      "Food",
+      "14",
+      "Dairy staple"
+    ],
+    [
+      "34",
+      "Cheese",
+      "Core",
+      "Food",
+      "52",
+      "Processed food"
+    ],
+    [
+      "35",
+      "Soap",
+      "Later",
+      "Everyday",
+      "57",
+      "Household good"
+    ],
+    [
+      "36",
+      "Silk",
+      "Later",
+      "None",
+      "110",
+      "Regional specialty"
+    ],
+    [
+      "37",
+      "Spices",
+      "Later",
+      "Luxury",
+      "135",
+      "Regional specialty"
+    ],
+    [
+      "38",
+      "Resin",
+      "Later",
+      "None",
+      "24",
+      "Forest product"
+    ],
+    [
+      "39",
+      "Perfume",
+      "Later",
+      "Luxury",
+      "194",
+      "Luxury craft"
+    ]
+  ],
+  "A2": [
+    [
+      "Light",
+      "4",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "—",
+      "235"
+    ],
+    [
+      "Workshop",
+      "4",
+      "3",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "—",
+      "310"
+    ],
+    [
+      "Heavy shop",
+      "6",
+      "5",
+      "2",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "—",
+      "525"
+    ],
+    [
+      "Mine",
+      "6",
+      "4",
+      "2",
+      "0",
+      "0",
+      "2",
+      "0",
+      "0",
+      "—",
+      "570"
+    ],
+    [
+      "Foundry",
+      "8",
+      "8",
+      "3",
+      "2",
+      "0",
+      "0",
+      "0",
+      "0",
+      "—",
+      "885"
+    ],
+    [
+      "Fine shop",
+      "5",
+      "4",
+      "2",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "—",
+      "465"
+    ],
+    [
+      "Warehouse",
+      "6",
+      "4",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "150",
+      "555"
+    ],
+    [
+      "Small ship",
+      "8",
+      "0",
+      "0",
+      "0",
+      "3",
+      "3",
+      "0",
+      "0",
+      "200",
+      "711"
+    ],
+    [
+      "Large ship",
+      "16",
+      "0",
+      "0",
+      "4",
+      "6",
+      "6",
+      "0",
+      "0",
+      "450",
+      "1712"
+    ],
+    [
+      "Ocean ship",
+      "22",
+      "0",
+      "0",
+      "6",
+      "8",
+      "9",
+      "5",
+      "1",
+      "777",
+      "2693"
+    ]
+  ],
+  "A3": [
+    [
+      "Grain Farm",
+      "Core",
+      "8",
+      "275",
+      "Light",
+      "510",
+      "Fertile plains"
+    ],
+    [
+      "Mill",
+      "Core",
+      "5",
+      "280",
+      "Workshop",
+      "590",
+      "Wind or river"
+    ],
+    [
+      "Bakery",
+      "Core",
+      "6",
+      "425",
+      "Workshop",
+      "735",
+      "Market town"
+    ],
+    [
+      "Fishery",
+      "Core",
+      "7",
+      "285",
+      "Light",
+      "520",
+      "Fishing banks"
+    ],
+    [
+      "Saltworks",
+      "Core",
+      "4",
+      "110",
+      "Light",
+      "345",
+      "Salt flats"
+    ],
+    [
+      "Cattle Ranch",
+      "Core",
+      "8",
+      "180",
+      "Light",
+      "415",
+      "Pasture"
+    ],
+    [
+      "Tannery",
+      "Core",
+      "6",
+      "190",
+      "Heavy shop",
+      "715",
+      "River district"
+    ],
+    [
+      "Cobbler",
+      "Core",
+      "5",
+      "210",
+      "Workshop",
+      "520",
+      "Market town"
+    ],
+    [
+      "Brewery",
+      "Core",
+      "5",
+      "170",
+      "Workshop",
+      "480",
+      "Fresh water"
+    ],
+    [
+      "Lumber Camp",
+      "Core",
+      "9",
+      "110",
+      "Light",
+      "345",
+      "Forest"
+    ],
+    [
+      "Sawmill",
+      "Core",
+      "7",
+      "105",
+      "Heavy shop",
+      "630",
+      "River district"
+    ],
+    [
+      "Furniture Shop",
+      "Core",
+      "6",
+      "395",
+      "Heavy shop",
+      "920",
+      "Craft district"
+    ],
+    [
+      "Clay Pit",
+      "Core",
+      "7",
+      "125",
+      "Light",
+      "360",
+      "Clay beds"
+    ],
+    [
+      "Brickworks",
+      "Core",
+      "6",
+      "115",
+      "Heavy shop",
+      "640",
+      "Kiln district"
+    ],
+    [
+      "Pottery Shop",
+      "Core",
+      "6",
+      "185",
+      "Workshop",
+      "495",
+      "Kiln district"
+    ],
+    [
+      "Iron Mine",
+      "Core",
+      "10",
+      "200",
+      "Mine",
+      "770",
+      "Ore deposit"
+    ],
+    [
+      "Ironworks",
+      "Core",
+      "10",
+      "145",
+      "Foundry",
+      "1030",
+      "Foundry district"
+    ],
+    [
+      "Tool Workshop",
+      "Core",
+      "6",
+      "240",
+      "Heavy shop",
+      "765",
+      "Craft district"
+    ],
+    [
+      "Hemp Farm",
+      "Core",
+      "7",
+      "145",
+      "Light",
+      "380",
+      "Alluvial plain"
+    ],
+    [
+      "Sheep Farm",
+      "Core",
+      "8",
+      "165",
+      "Light",
+      "400",
+      "Dry uplands"
+    ],
+    [
+      "Weavery",
+      "Core",
+      "6",
+      "190",
+      "Workshop",
+      "500",
+      "Textile district"
+    ],
+    [
+      "Ropewalk",
+      "Core",
+      "5",
+      "150",
+      "Workshop",
+      "460",
+      "Waterfront"
+    ],
+    [
+      "Tailor",
+      "Core",
+      "5",
+      "425",
+      "Workshop",
+      "735",
+      "Textile district"
+    ],
+    [
+      "Dye Garden",
+      "Core",
+      "8",
+      "235",
+      "Light",
+      "470",
+      "Warm river valley"
+    ],
+    [
+      "Silver Mine",
+      "Core",
+      "8",
+      "240",
+      "Mine",
+      "810",
+      "Silver vein"
+    ],
+    [
+      "Jeweller",
+      "Core",
+      "4",
+      "350",
+      "Fine shop",
+      "815",
+      "Craft district"
+    ],
+    [
+      "Olive Grove",
+      "Core",
+      "7",
+      "150",
+      "Light",
+      "385",
+      "Sunny slopes"
+    ],
+    [
+      "Oil Press",
+      "Core",
+      "5",
+      "170",
+      "Workshop",
+      "480",
+      "Orchard district"
+    ],
+    [
+      "Vineyard",
+      "Later",
+      "7",
+      "155",
+      "Light",
+      "390",
+      "Sunny slopes"
+    ],
+    [
+      "Winery",
+      "Later",
+      "5",
+      "200",
+      "Workshop",
+      "510",
+      "Orchard district"
+    ],
+    [
+      "Dairy Farm",
+      "Core",
+      "7",
+      "150",
+      "Light",
+      "385",
+      "Wet pasture"
+    ],
+    [
+      "Cheesemaker",
+      "Core",
+      "5",
+      "170",
+      "Workshop",
+      "480",
+      "Market town"
+    ],
+    [
+      "Soap Works",
+      "Later",
+      "6",
+      "200",
+      "Workshop",
+      "510",
+      "Workshop district"
+    ],
+    [
+      "Silk Estate",
+      "Later",
+      "10",
+      "330",
+      "Light",
+      "565",
+      "Mulberry groves"
+    ],
+    [
+      "Spice Garden",
+      "Later",
+      "9",
+      "320",
+      "Light",
+      "555",
+      "Warm islands"
+    ],
+    [
+      "Resin Camp",
+      "Later",
+      "6",
+      "140",
+      "Light",
+      "375",
+      "Pine woodland"
+    ],
+    [
+      "Perfumer",
+      "Later",
+      "5",
+      "365",
+      "Fine shop",
+      "830",
+      "Craft district"
+    ]
+  ],
+  "A4": [
+    [
+      "Grow grain",
+      "Grain Farm",
+      "Core",
+      "—",
+      "1.2 Grain",
+      "10.4",
+      "10–12",
+      "Agriculture",
+      "5"
+    ],
+    [
+      "Mill flour",
+      "Mill",
+      "Core",
+      "1 Grain",
+      "1 Flour",
+      "8.5",
+      "8–10",
+      "Processing",
+      "4"
+    ],
+    [
+      "Bake bread",
+      "Bakery",
+      "Core",
+      "1 Flour + 0.15 Logs",
+      "1 Bread",
+      "10.75",
+      "10–13",
+      "Manufacturing",
+      "4"
+    ],
+    [
+      "Catch fish",
+      "Fishery",
+      "Core",
+      "—",
+      "0.55 Fish",
+      "13",
+      "12–14",
+      "Agriculture",
+      "4"
+    ],
+    [
+      "Harvest salt",
+      "Saltworks",
+      "Core",
+      "—",
+      "0.8 Salt",
+      "10",
+      "10–15",
+      "Extraction",
+      "1"
+    ],
+    [
+      "Raise cattle",
+      "Cattle Ranch",
+      "Core",
+      "—",
+      "0.6 Meat + 0.2 Hides",
+      "12.8",
+      "9–13",
+      "Agriculture",
+      "6"
+    ],
+    [
+      "Tan hides",
+      "Tannery",
+      "Core",
+      "0.45 Hides + 0.25 Salt",
+      "0.5 Leather",
+      "10.45",
+      "10–13",
+      "Processing",
+      "2"
+    ],
+    [
+      "Make shoes",
+      "Cobbler",
+      "Core",
+      "0.5 Leather",
+      "0.45 Shoes",
+      "11.35",
+      "11–17",
+      "Manufacturing",
+      "2"
+    ],
+    [
+      "Brew beer",
+      "Brewery",
+      "Core",
+      "1.4 Grain",
+      "1 Beer",
+      "8.7",
+      "8–14",
+      "Processing",
+      "1"
+    ],
+    [
+      "Fell timber",
+      "Lumber Camp",
+      "Core",
+      "—",
+      "1.23 Logs",
+      "13.95",
+      "12–14",
+      "Extraction",
+      "7"
+    ],
+    [
+      "Saw planks",
+      "Sawmill",
+      "Core",
+      "1.5 Logs",
+      "1 Planks",
+      "9",
+      "9–12",
+      "Processing",
+      "3"
+    ],
+    [
+      "Make furniture",
+      "Furniture Shop",
+      "Core",
+      "0.9 Planks",
+      "0.45 Furniture",
+      "12.3",
+      "12–15",
+      "Manufacturing",
+      "1"
+    ],
+    [
+      "Dig clay",
+      "Clay Pit",
+      "Core",
+      "—",
+      "1.5 Clay",
+      "11.5",
+      "10–15",
+      "Extraction",
+      "2"
+    ],
+    [
+      "Fire bricks",
+      "Brickworks",
+      "Core",
+      "1.45 Clay + 0.3 Logs",
+      "1.25 Bricks",
+      "9.25",
+      "8–14",
+      "Processing",
+      "1"
+    ],
+    [
+      "Throw pottery",
+      "Pottery Shop",
+      "Core",
+      "1.03 Clay + 0.3 Logs",
+      "0.8 Pottery",
+      "11",
+      "11–17",
+      "Manufacturing",
+      "2"
+    ],
+    [
+      "Mine iron ore",
+      "Iron Mine",
+      "Core",
+      "—",
+      "1 Iron Ore",
+      "15",
+      "10–15",
+      "Extraction",
+      "2"
+    ],
+    [
+      "Smelt iron",
+      "Ironworks",
+      "Core",
+      "1.05 Iron Ore + 0.55 Logs",
+      "0.8 Iron",
+      "13.75",
+      "13–17",
+      "Manufacturing",
+      "1"
+    ],
+    [
+      "Forge tools",
+      "Tool Workshop",
+      "Core",
+      "0.61 Iron",
+      "0.55 Tools",
+      "12.65",
+      "11–15",
+      "Manufacturing",
+      "1"
+    ],
+    [
+      "Grow hemp",
+      "Hemp Farm",
+      "Core",
+      "—",
+      "1 Hemp",
+      "12.5",
+      "9–13",
+      "Agriculture",
+      "3"
+    ],
+    [
+      "Shear sheep",
+      "Sheep Farm",
+      "Core",
+      "—",
+      "0.7 Wool",
+      "12.8",
+      "9–13",
+      "Agriculture",
+      "2"
+    ],
+    [
+      "Weave hemp",
+      "Weavery",
+      "Core",
+      "1.25 Hemp",
+      "0.8 Cloth",
+      "10.6",
+      "8–14",
+      "Processing",
+      "1"
+    ],
+    [
+      "Weave wool",
+      "Weavery",
+      "Core",
+      "1 Wool",
+      "0.9 Cloth",
+      "10.8",
+      "8–14",
+      "Processing",
+      "1"
+    ],
+    [
+      "Twist rope",
+      "Ropewalk",
+      "Core",
+      "1.05 Hemp",
+      "0.8 Rope",
+      "8.7",
+      "8–14",
+      "Processing",
+      "1"
+    ],
+    [
+      "Sew clothing",
+      "Tailor",
+      "Core",
+      "0.69 Cloth",
+      "0.5 Clothing",
+      "11.02",
+      "11–17",
+      "Manufacturing",
+      "2"
+    ],
+    [
+      "Grow dyes",
+      "Dye Garden",
+      "Core",
+      "—",
+      "0.26 Dyes",
+      "12.9",
+      "9–13",
+      "Agriculture",
+      "1"
+    ],
+    [
+      "Dye fine garments",
+      "Tailor",
+      "Core",
+      "0.67 Cloth + 0.17 Dyes",
+      "0.32 Fine Garments",
+      "15.91",
+      "14–22",
+      "Luxury",
+      "1"
+    ],
+    [
+      "Mine silver",
+      "Silver Mine",
+      "Core",
+      "—",
+      "0.21 Silver",
+      "14.9",
+      "10–15",
+      "Extraction",
+      "1"
+    ],
+    [
+      "Set jewelry",
+      "Jeweller",
+      "Core",
+      "0.23 Silver",
+      "0.16 Jewelry",
+      "15.7",
+      "15–19",
+      "Luxury",
+      "1"
+    ],
+    [
+      "Grow olives",
+      "Olive Grove",
+      "Core",
+      "—",
+      "0.9 Olives",
+      "12.7",
+      "9–13",
+      "Agriculture",
+      "2"
+    ],
+    [
+      "Press oil",
+      "Oil Press",
+      "Core",
+      "1.1 Olives + 0.14 Pottery",
+      "0.8 Olive Oil",
+      "8.66",
+      "8–14",
+      "Processing",
+      "1"
+    ],
+    [
+      "Grow grapes",
+      "Vineyard",
+      "Later",
+      "—",
+      "0.68 Grapes",
+      "12.82",
+      "9–13",
+      "Agriculture",
+      "2"
+    ],
+    [
+      "Make wine",
+      "Winery",
+      "Later",
+      "1.1 Grapes + 0.16 Pottery",
+      "0.65 Wine",
+      "8.24",
+      "8–14",
+      "Processing",
+      "1"
+    ],
+    [
+      "Collect milk",
+      "Dairy Farm",
+      "Core",
+      "—",
+      "1.1 Milk",
+      "11.9",
+      "9–13",
+      "Agriculture",
+      "2"
+    ],
+    [
+      "Make cheese",
+      "Cheesemaker",
+      "Core",
+      "1.3 Milk + 0.12 Salt",
+      "0.6 Cheese",
+      "8.7",
+      "8–14",
+      "Processing",
+      "1"
+    ],
+    [
+      "Make olive soap",
+      "Soap Works",
+      "Later",
+      "0.58 Olive Oil + 0.16 Salt",
+      "0.7 Soap",
+      "8.4",
+      "8–14",
+      "Processing",
+      "1"
+    ],
+    [
+      "Reel silk",
+      "Silk Estate",
+      "Later",
+      "—",
+      "0.16 Silk",
+      "12.6",
+      "9–13",
+      "Agriculture",
+      "1"
+    ],
+    [
+      "Sew silk garments",
+      "Tailor",
+      "Later",
+      "0.34 Silk",
+      "0.3 Fine Garments",
+      "14.1",
+      "14–22",
+      "Luxury",
+      "0"
+    ],
+    [
+      "Grow spices",
+      "Spice Garden",
+      "Later",
+      "—",
+      "0.125 Spices",
+      "12.375",
+      "9–13",
+      "Agriculture",
+      "1"
+    ],
+    [
+      "Tap resin",
+      "Resin Camp",
+      "Later",
+      "—",
+      "0.64 Resin",
+      "12.36",
+      "10–15",
+      "Extraction",
+      "1"
+    ],
+    [
+      "Make fish soap",
+      "Soap Works",
+      "Later",
+      "0.88 Fish + 0.16 Salt",
+      "0.7 Soap",
+      "8.1",
+      "8–14",
+      "Processing",
+      "0"
+    ],
+    [
+      "Blend perfume",
+      "Perfumer",
+      "Later",
+      "0.2 Olive Oil + 0.1 Spices + 0.23 Resin",
+      "0.24 Perfume",
+      "16.04",
+      "15–20",
+      "Luxury",
+      "1"
+    ]
+  ],
+  "A5": [
+    [
+      "Grow grain",
+      "Tools",
+      "0.03",
+      "Yield",
+      "1/4",
+      "Core",
+      "Auto",
+      "0.75"
+    ],
+    [
+      "Mill flour",
+      "Tools",
+      "0.022",
+      "Throughput",
+      "1/5",
+      "Core",
+      "Auto",
+      "0.11"
+    ],
+    [
+      "Catch fish",
+      "Rope",
+      "0.07",
+      "Yield",
+      "1/4",
+      "Core",
+      "Auto",
+      "1.675"
+    ],
+    [
+      "Raise cattle",
+      "Grain",
+      "0.4",
+      "Yield",
+      "2/3",
+      "Core",
+      "Auto",
+      "3.2"
+    ],
+    [
+      "Fell timber",
+      "Tools",
+      "0.045",
+      "Yield",
+      "3/10",
+      "Core",
+      "Auto",
+      "1.26"
+    ],
+    [
+      "Dig clay",
+      "Tools",
+      "0.03",
+      "Yield",
+      "1/4",
+      "Core",
+      "Auto",
+      "0.9"
+    ],
+    [
+      "Mine iron ore",
+      "Tools",
+      "0.04",
+      "Yield",
+      "1/4",
+      "Core",
+      "Auto",
+      "1.2"
+    ],
+    [
+      "Smelt iron",
+      "Leather",
+      "0.06",
+      "Throughput",
+      "1/5",
+      "Core",
+      "Auto",
+      "0.39"
+    ],
+    [
+      "Mine silver",
+      "Tools",
+      "0.04",
+      "Yield",
+      "1/5",
+      "Core",
+      "Auto",
+      "-0.02"
+    ],
+    [
+      "Tan hides",
+      "Fish",
+      "0.15",
+      "Yield",
+      "3/20",
+      "Core",
+      "Auto",
+      "-0.3"
+    ],
+    [
+      "Bake bread",
+      "Milk",
+      "0.4",
+      "Yield",
+      "3/20",
+      "Core",
+      "Auto",
+      "0.25"
+    ],
+    [
+      "Make furniture",
+      "Resin",
+      "0.13",
+      "Yield",
+      "1/15",
+      "Later",
+      "Auto",
+      "0"
+    ]
+  ],
+  "A6": [
+    [
+      "Agriculture",
+      "9",
+      "13",
+      "30",
+      "50"
+    ],
+    [
+      "Extraction",
+      "10",
+      "15",
+      "30",
+      "55"
+    ],
+    [
+      "Processing",
+      "8",
+      "14",
+      "40",
+      "70"
+    ],
+    [
+      "Manufacturing",
+      "11",
+      "17",
+      "45",
+      "75"
+    ],
+    [
+      "Luxury",
+      "14",
+      "22",
+      "45",
+      "85"
+    ]
+  ],
+  "A7": [
+    [
+      "Naval expedition",
+      "Core",
+      "14",
+      "875",
+      "651",
+      "749",
+      "4 Fish + 8 Bread + 2 Salt + 3 Rope + 2 Cloth"
+    ],
+    [
+      "Mining settlement",
+      "Core",
+      "35",
+      "1375",
+      "1015",
+      "1168",
+      "3 Tools + 2 Rope + 5 Bricks + 8 Planks + 3 Clothing"
+    ],
+    [
+      "Royal coronation",
+      "Later",
+      "60",
+      "2450",
+      "1800",
+      "2070",
+      "4 Fine Garments + 2 Jewelry + 3 Wine + 2 Furniture + 1 Perfume"
+    ],
+    [
+      "Famine relief",
+      "Core",
+      "10",
+      "900",
+      "660",
+      "759",
+      "10 Grain + 6 Bread + 5 Fish + 3 Cheese"
+    ],
+    [
+      "Royal banquet",
+      "Later",
+      "28",
+      "925",
+      "679",
+      "781",
+      "1 Spices + 3 Wine + 4 Meat + 2 Cheese + 3 Fish + 2 Pottery"
+    ],
+    [
+      "Merchant Guild",
+      "Core",
+      "40",
+      "975",
+      "719",
+      "827",
+      "3 Furniture + 5 Bricks + 6 Planks + 2 Pottery"
+    ],
+    [
+      "Equip the guard",
+      "Core",
+      "21",
+      "1475",
+      "1122",
+      "1291",
+      "5 Clothing + 5 Shoes + 2 Leather + 2 Iron"
+    ],
+    [
+      "Harbour expansion",
+      "Core",
+      "45",
+      "1450",
+      "1070",
+      "1231",
+      "8 Bricks + 12 Planks + 6 Rope + 4 Iron"
+    ],
+    [
+      "Hospital",
+      "Later",
+      "35",
+      "1350",
+      "1004",
+      "1155",
+      "4 Soap + 6 Cloth + 3 Pottery + 4 Furniture"
+    ],
+    [
+      "Agricultural recovery",
+      "Core",
+      "21",
+      "600",
+      "441",
+      "508",
+      "8 Grain + 3 Tools + 4 Logs"
+    ],
+    [
+      "Royal uniforms",
+      "Core",
+      "30",
+      "1225",
+      "919",
+      "1057",
+      "6 Clothing + 2 Dyes + 3 Shoes"
+    ],
+    [
+      "Overseas mission",
+      "Later",
+      "60",
+      "2125",
+      "1560",
+      "1794",
+      "2 Jewelry + 4 Spices + 3 Fine Garments"
+    ],
+    [
+      "Customs office",
+      "Core",
+      "36",
+      "1200",
+      "892",
+      "1026",
+      "4 Clothing + 1 Dyes + 3 Shoes + 2 Furniture"
+    ],
+    [
+      "Town administration",
+      "Core",
+      "42",
+      "900",
+      "656",
+      "755",
+      "4 Furniture + 4 Bricks + 4 Planks"
+    ],
+    [
+      "Royal Trading House",
+      "Core",
+      "55",
+      "1575",
+      "1164",
+      "1339",
+      "6 Furniture + 2 Tools + 10 Planks"
+    ],
+    [
+      "Governor’s residence",
+      "Core",
+      "60",
+      "1675",
+      "1226",
+      "1410",
+      "8 Furniture + 4 Pottery + 10 Bricks"
+    ]
+  ],
+  "A8": [
+    [
+      "Food",
+      "0.16",
+      "0.2",
+      "0",
+      "0.05",
+      "0.5",
+      "1"
+    ],
+    [
+      "Everyday",
+      "0.04",
+      "0.05",
+      "0",
+      "0.03",
+      "0.15",
+      "2"
+    ],
+    [
+      "Comfort",
+      "0",
+      "0",
+      "1",
+      "0.05",
+      "0.25",
+      "3"
+    ],
+    [
+      "Luxury",
+      "0",
+      "0",
+      "2",
+      "0.03",
+      "0.12",
+      "4"
+    ]
+  ],
+  "A9": [
+    [
+      "Base wage",
+      "0.5",
+      "coins per worker per day"
+    ],
+    [
+      "Workforce share",
+      "0.5",
+      "workers per resident"
+    ],
+    [
+      "Minimum wage factor",
+      "0.6",
+      "× base wage"
+    ],
+    [
+      "Maximum wage factor",
+      "2.5",
+      "× base wage"
+    ],
+    [
+      "Slack market slope",
+      "0.4",
+      "factor per gap"
+    ],
+    [
+      "Tight market slope",
+      "1.5",
+      "factor per gap"
+    ],
+    [
+      "Daily wage adjustment",
+      "0.05",
+      "factor per day"
+    ],
+    [
+      "Hiring premium",
+      "0.2",
+      "share of local wage"
+    ],
+    [
+      "Migration review",
+      "7",
+      "days"
+    ],
+    [
+      "Healthy outflow cap",
+      "0.001",
+      "per review"
+    ],
+    [
+      "Distressed outflow cap",
+      "0.02",
+      "per review"
+    ],
+    [
+      "Maximum growth",
+      "0.001",
+      "per day"
+    ],
+    [
+      "Food coverage floor",
+      "0.95",
+      "of minimum"
+    ],
+    [
+      "Everyday coverage floor",
+      "0.85",
+      "of minimum"
+    ],
+    [
+      "Test wage factor",
+      "1",
+      "× base wage"
+    ],
+    [
+      "Jobs coverage floor",
+      "0.9",
+      "of workforce"
+    ]
+  ],
+  "A10": [
+    [
+      "1   Struggling",
+      "8",
+      "800",
+      "1",
+      "0.9",
+      "400",
+      "400",
+      "180",
+      "128",
+      "32"
+    ],
+    [
+      "2   Developing",
+      "10",
+      "1500",
+      "2",
+      "1",
+      "750",
+      "531",
+      "265.5",
+      "240",
+      "60"
+    ],
+    [
+      "3   Established",
+      "12",
+      "2400",
+      "3",
+      "1.3",
+      "1200",
+      "531",
+      "345.15",
+      "384",
+      "96"
+    ],
+    [
+      "4   Prosperous",
+      "12",
+      "3600",
+      "5",
+      "1.6",
+      "1800",
+      "531",
+      "424.8",
+      "576",
+      "144"
+    ]
+  ]
+}

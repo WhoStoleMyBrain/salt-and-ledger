@@ -7,7 +7,8 @@ namespace SaltAndLedger.Simulation
     {
         internal static TradeAttempt Preview(MarketQuote quote, TradeCommand command,
             int marketQuantity, int traderQuantity, long marketCash, long traderCash,
-            int? availableCargoCapacity = null)
+            int? availableCargoCapacity = null, SettlementModel model = SettlementModel.A,
+            int saleLimit = int.MaxValue)
         {
             var buy = command.Direction == TradeDirection.Buy;
             // Preserve fixed-mode multiplication-first precedence. Dynamic requests need
@@ -18,11 +19,13 @@ namespace SaltAndLedger.Simulation
             else if (!buy && traderQuantity < command.Quantity) outcome = TradeOutcome.InsufficientTraderInventory;
             else if (buy && availableCargoCapacity.HasValue && command.Quantity > availableCargoCapacity.Value)
                 outcome = TradeOutcome.InsufficientCargoCapacity;
+            else if (!buy && command.Quantity > saleLimit)
+                outcome = TradeOutcome.InsufficientDemand;
             if (outcome == TradeOutcome.Traded)
             {
                 price = price ?? quote.Price(command, marketQuantity);
                 if (buy && traderCash < price.TotalAmount) outcome = TradeOutcome.InsufficientTraderFunds;
-                else if (!buy && marketCash < price.TotalAmount) outcome = TradeOutcome.InsufficientMarketFunds;
+                else if (!buy && model == SettlementModel.A && marketCash < price.TotalAmount) outcome = TradeOutcome.InsufficientMarketFunds;
             }
 
             var nextMarketQuantity = marketQuantity;
@@ -36,7 +39,8 @@ namespace SaltAndLedger.Simulation
                 {
                     nextMarketQuantity = buy ? marketQuantity - command.Quantity : marketQuantity + command.Quantity;
                     nextTraderQuantity = buy ? traderQuantity + command.Quantity : traderQuantity - command.Quantity;
-                    nextMarketCash = buy ? marketCash + total : marketCash - total;
+                    if (model != SettlementModel.C)
+                        nextMarketCash = buy ? marketCash + total : marketCash - System.Math.Min(total, marketCash);
                     nextTraderCash = buy ? traderCash - total : traderCash + total;
                 }
             }

@@ -92,7 +92,8 @@ namespace SaltAndLedger.Simulation
             var command = policy.Stops[stopIndex].Commands[actionIndex];
             var ship = snapshot.Ships[shipId];
             var port = snapshot.Ports[policy.Stops[stopIndex].PortId];
-            var loading = command.Kind == CargoItineraryCommandKind.LoadFromCompanyTownStock;
+            var topUp = command.Kind == CargoItineraryCommandKind.LoadWithMarketTopUp;
+            var loading = topUp || command.Kind == CargoItineraryCommandKind.LoadFromCompanyTownStock;
             var buying = command.Kind == CargoItineraryCommandKind.BuyFromMarket;
             var acquiring = buying || loading;
             var cargo = ship.Cargo[command.GoodId];
@@ -144,6 +145,21 @@ namespace SaltAndLedger.Simulation
                     return Block(CargoItineraryBlockReason.MissingCompanyStock, "Build owned industry or complete a Trading Depot here to create company town stock.");
                 var operatingReserve = !ship.IsPlayer && loading
                     ? store.Policy.Rules.FirstOrDefault(r => r.GoodId == command.GoodId && r.BuyEnabled)?.BuyTarget ?? 0 : 0;
+                if (topUp)
+                {
+                    if (ship.DockedPortId != port.Id)
+                        return Block(CargoItineraryBlockReason.WrongPort, "A combined load requires the actual dock.");
+                    var load = new LoadQuote(command, port.Quotes[command.GoodId],
+                        Math.Max(0, store.Inventory[command.GoodId] - Math.Max(0, operatingReserve - command.WarehouseReserve)),
+                        free, port.Inventory[command.GoodId], port.MarketCash, ship.Cash, snapshot.Model);
+                    if (load.Quantity == 0)
+                        return Block(load.Reason, "Cannot complete the minimum load (" + load.Reason + "). No purchase.");
+                    return new CargoItineraryDecision(snapshot, shipId, CargoItineraryDecisionKind.Execute, CargoItineraryBlockReason.None,
+                        "Load " + Quantity(load.Quantity) + " " + command.GoodId + " from " + Quantity(load.PrivateQuantity) +
+                        " owned and " + Quantity(load.MarketQuantity) + " bought for " + Money(load.Cost) + " coins." +
+                        (load.Unfilled == 0 ? "" : " Short " + Quantity(load.Unfilled) + " (" + load.Reason + ")."),
+                        stopIndex, actionIndex, command, load: load);
+                }
                 var source = loading ? Math.Max(0, store.Inventory[command.GoodId] - Math.Max(operatingReserve, command.WarehouseReserve)) : cargo;
                 var space = loading ? free : store.Capacity - store.StoredUnits;
                 var quantity = Whole(Math.Min(command.MaximumQuantity, Math.Min(source, space)));
@@ -168,8 +184,11 @@ namespace SaltAndLedger.Simulation
             if (!buying && int.MaxValue - stock < minimum)
                 return Block(CargoItineraryBlockReason.MarketCapacity, "The market has no room for this minimum cargo order.");
             var budget = buying ? Math.Min(Math.Max(0, ship.Cash - command.CashReserve), command.MaximumExpenditure) : 0;
+            var saleLimit = snapshot.SaleLimit(port.Id, command.GoodId, direction, true);
+            if (saleLimit < minimum)
+                return Block(CargoItineraryBlockReason.Demand, snapshot.PurchaseDemandAt(port.Id, command.GoodId).Reason);
             var selected = Whole(TradeQuantityCalculator.Maximum(quote, direction, stock, cargo, port.MarketCash, ship.Cash,
-                free, command.MaximumQuantity, command.MarginalPriceLimit, buying ? ship.Cash - budget : 0));
+                free, command.MaximumQuantity, command.MarginalPriceLimit, buying ? ship.Cash - budget : 0, snapshot.Model, saleLimit));
             if (selected < minimum)
             {
                 if (command.MarginalPriceLimit != 0 && !TradeQuantityCalculator.MeetsPrice(quote, direction, stock, minimum, command.MarginalPriceLimit))
@@ -180,7 +199,7 @@ namespace SaltAndLedger.Simulation
                     return Block(CargoItineraryBlockReason.CashReserve, "Preserving " + Money(command.CashReserve) + " company coins prevents this minimum purchase.");
                 if (buying && !quote.FitsBudget(direction, stock, minimum, command.MaximumExpenditure))
                     return Block(CargoItineraryBlockReason.ExpenditureLimit, "The per-order spending cap prevents this minimum purchase.");
-                if (!buying && !quote.FitsBudget(direction, stock, minimum, port.MarketCash))
+                if (snapshot.Model == SettlementModel.A && !buying && !quote.FitsBudget(direction, stock, minimum, port.MarketCash))
                     return Block(CargoItineraryBlockReason.MarketFunds, "Market has " + Money(port.MarketCash) + " coins; can afford " + Quantity(selected) + " " + command.GoodId + " under this order. Retain cargo or skip.");
                 return Block(CargoItineraryBlockReason.AccountCapacity, "The receiving cash account has insufficient numeric headroom.");
             }
@@ -191,15 +210,21 @@ namespace SaltAndLedger.Simulation
                 var feeDenominator = snapshot.Circulation?.Configuration.FeesEnabled == true ? CirculationConfiguration.FeeDenominator : 0;
                 var maximum = Math.Min(Math.Max(0, selected - cargo), Math.Max(0, int.MaxValue - destinationStock - cargo));
                 var payingCash = destination.MarketCash;
-                if (cargo > 0 && cargo <= int.MaxValue - destinationStock &&
+                if (snapshot.Model == SettlementModel.C)
+                {
+                    var room = snapshot.PurchaseDemandAt(destination.Id, command.GoodId).WholeLimit;
+                    maximum = Math.Min(maximum, Math.Max(0, room - cargo));
+                    if (maximum < minimum) return Block(CargoItineraryBlockReason.Demand, "This destination already has enough for the planned delivery.");
+                }
+                if (snapshot.Model == SettlementModel.A && cargo > 0 && cargo <= int.MaxValue - destinationStock &&
                     destination.Quotes[command.GoodId].FitsBudget(TradeDirection.Sell, destinationStock, cargo, payingCash))
                     payingCash -= destination.Quotes[command.GoodId].Price(new TradeCommand(TradeDirection.Sell, command.GoodId, cargo), destinationStock).TotalAmount;
                 else if (cargo > 0) payingCash = 0;
                 selected = RegionalWorldState.LargestAvailableShipment(quote, destination.Quotes[command.GoodId], stock,
                     destinationStock + Math.Min(cargo, int.MaxValue - destinationStock), snapshot.QuantityScale,
-                    maximum / snapshot.QuantityScale, budget, payingCash, feeDenominator) * snapshot.QuantityScale;
+                    maximum / snapshot.QuantityScale, budget, payingCash, feeDenominator, snapshot.Model) * snapshot.QuantityScale;
                 if (selected < minimum)
-                    return Block(CargoItineraryBlockReason.PriceLimit, "Current destination quotes and funding do not clear a profitable new purchase.");
+                    return Block(CargoItineraryBlockReason.PriceLimit, "Current destination quantities and prices do not clear a profitable new purchase.");
             }
             if (command.ProtectCostBasis)
             {

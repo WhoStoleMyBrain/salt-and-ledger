@@ -67,8 +67,29 @@ namespace SaltAndLedger.Simulation
         public bool IsProject => Kind == OpportunityKind.PublicIndustryCommission || Kind == OpportunityKind.TradingDepot;
         public bool IsTerminal => Status != OpportunityStatus.Available && Status != OpportunityStatus.Active;
         public long CurrentWindowDeadlineDay => DeadlineDay - (long)WindowDays * (WindowCount - WindowIndex - 1);
-        public int RemainingQuantity => RequiredQuantity - DeliveredQuantity;
-        public long FundingRequired => checked((long)RequiredQuantity * UnitPrice + CashReward);
+        public string? BillId { get; internal set; }
+        public MaterialBill? Bill => BillId == null ? null : GenerationContent.Catalog.Daily!.Bills[BillId];
+        public int Delivered(string good)
+        {
+            if (Bill == null) return good == GoodId ? DeliveredQuantity : 0;
+            var left = DeliveredQuantity;
+            foreach (var m in Bill.Materials)
+            {
+                if (good == m.GoodId) return Math.Min(m.Quantity, Math.Max(0, left));
+                left -= m.Quantity;
+            }
+            return 0;
+        }
+        internal RecipeQuantity CurrentLine => Bill!.Materials.FirstOrDefault(m => Delivered(m.GoodId) < m.Quantity) ?? Bill.Materials.Last();
+        public int RemainingQuantity => Bill == null ? RequiredQuantity - DeliveredQuantity : CurrentLine.Quantity - Delivered(GoodId);
+        internal void SelectLine()
+        {
+            if (Bill == null) return;
+            RequiredQuantity = Bill.Materials.Sum(m => m.Quantity);
+            GoodId = CurrentLine.GoodId;
+            if (!IsProject) UnitPrice = GenerationContent.Catalog.GetGood(GoodId).Price;
+        }
+        public long FundingRequired => Bill != null && !IsProject ? Bill.Cash : checked((long)RequiredQuantity * UnitPrice + CashReward);
         internal OpportunitySnapshot Copy() => (OpportunitySnapshot)MemberwiseClone();
     }
 

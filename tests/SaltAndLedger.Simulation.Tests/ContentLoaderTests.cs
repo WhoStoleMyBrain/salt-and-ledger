@@ -79,10 +79,11 @@ public sealed class ContentLoaderTests
         Assert.False(baseline.IsExpandingEconomy);
         Assert.True(expanded.IsExpandingEconomy);
         Assert.Equal(6, baseline.Goods.Count);
-        Assert.Equal(7, expanded.Goods.Count);
-        Assert.Equal(8, expanded.Buildings.Count);
-        Assert.Same(baseline.GetGood("bread"), expanded.GetGood("bread"));
-        Assert.Same(baseline.GetRecipe("bake_bread"), expanded.GetRecipe("bake_bread"));
+        Assert.Equal(39, expanded.Goods.Count);
+        Assert.Equal(38, expanded.Buildings.Count);
+        Assert.Same(baseline.GetGood("bread"), expanded.ForBatchFixtures().GetGood("bread"));
+        Assert.Same(baseline.GetRecipe("bake_bread"), expanded.ForBatchFixtures().GetRecipe("bake_bread"));
+        Assert.Equal(1500, expanded.GetRecipe("bake_bread").Inputs.Single(i => i.GoodId == "logs").Quantity);
         Assert.Same(expanded, expanded.ForExpandingEconomy());
         Assert.Throws<KeyNotFoundException>(() => baseline.GetGood("silver"));
         Assert.Equal(RecipeKind.Extraction, expanded.GetRecipe("mine_silver").Kind);
@@ -92,7 +93,13 @@ public sealed class ContentLoaderTests
     [Fact]
     public void LegacyDocumentCannotSilentlyOptIntoAbsentContent()
     {
-        var baseline = ContentLoader.Load(Change(root => root.Property("expandingEconomy")!.Remove()));
+        Assert.Throws<ContentValidationException>(() =>
+            ContentLoader.Load(Change(root => root.Property("expandingEconomy")!.Remove())));
+        var baseline = ContentLoader.Load(Change(root =>
+        {
+            root.Property("daily")!.Remove();
+            root.Property("expandingEconomy")!.Remove();
+        }));
         Assert.Equal(6, baseline.Goods.Count);
         Assert.Throws<InvalidOperationException>(() => baseline.ForExpandingEconomy());
     }

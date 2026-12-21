@@ -317,7 +317,7 @@ public sealed class ExpandingQuantityTests
 
     private static RegionalWorldState World(int population, int denominator = 20, bool production = false)
     {
-        var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForExpandingEconomy();
+        var content = ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForBatchFixtures();
         var instance = new BuildingInstance("public_sawmill", "sawmill", "saw_planks");
         RegionalPortConfiguration Town(string id)
         {

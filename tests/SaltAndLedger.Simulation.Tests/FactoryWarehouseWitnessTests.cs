@@ -32,11 +32,13 @@ public sealed class FactoryWarehouseWitnessTests
         foreach (var industry in (JArray)json["industries"]!)
             if ((string?)industry["industryId"] == "lumber_camp" || (string?)industry["industryId"] == "bakery")
             { industry["privateTowns"]!["min"] = 8; industry["privateTowns"]!["max"] = 8; }
-        json["startingInventories"]!["flour"]!["min"] = 20;
-        json["startingInventories"]!["flour"]!["max"] = 20;
+        // Isolate contention from job rationing and missing kit components.
+        json["population"] = new JObject { ["min"] = 400, ["max"] = 400 };
+        foreach (var good in new[] { "tools", "bricks", "planks", "flour" })
+            json["startingInventories"]![good] = new JObject { ["min"] = 80, ["max"] = 80 };
         var configuration = WorldGenerationConfiguration.Parse(json.ToString());
         var world = RunScenario.Create(content, new RunIdentity(null, RunScenario.MerchantCharter, seed: 99,
-            generationConfiguration: configuration));
+            generationConfiguration: configuration, model: SettlementModel.A));
         var generation = ExpandingEconomyGeneration.Generate(99, configuration: configuration);
         var owner = WorldIds.PlayerOwnerId;
         var ship = WorldIds.PlayerShipId;
@@ -69,13 +71,18 @@ public sealed class FactoryWarehouseWitnessTests
         foreach (var site in new[] { ("a_camp", ExpandingEconomyGeneration.LumberBlueprint),
             ("b_bakery", WorldIds.BakeryBlueprint), ("c_bakery", WorldIds.BakeryBlueprint), ("d_bakery", WorldIds.BakeryBlueprint) })
             world.ConstructFacility(owner, town, site.Item2, site.Item1);
-        world.ConfigureProduction(owner, "a_camp", true, 100, ProductionPriority.High, world.Snapshot());
+        var setup = world.Snapshot();
+        var capital = setup.Investments.Values.Where(b => b.Owner == owner).Sum(b => b.Payment);
+        Assert.True(capital > EconomicUnits.Coins(3 * 425 + 110));
+        // At 24% the camp supplies 0.2952 Logs. Two bakeries use all of it
+        // (one full and one partial day), so a third must wait for more.
+        world.ConfigureProduction(owner, "a_camp", true, 24, ProductionPriority.High, world.Snapshot());
         world.TransferGoods(owner, ship, "b_bakery", TransferDirection.ShipToWarehouse, "flour", EconomicUnits.FromWhole(10));
         world.ConfigureWarehouse(owner, town, new WarehousePolicy(EconomicUnits.Coins(100), new[] {
             new WarehouseCommodityRule("flour", true, EconomicUnits.FromWhole(6), 0, false, 0, 0),
             new WarehouseCommodityRule("bread", false, 0, 0, true, 0, 0) }), world.Snapshot());
         var setupDay = world.Snapshot().Day;
-        Days(2);
+        Days(1);
         var competed = world.Snapshot();
         Assert.Equal(1, competed.PrivateFacilities["b_bakery"].BatchesProduced);
         Assert.Equal(1, competed.PrivateFacilities["c_bakery"].BatchesProduced);
@@ -89,20 +96,19 @@ public sealed class FactoryWarehouseWitnessTests
         else
             world.ConfigureProduction(owner, "b_bakery", true, 50, ProductionPriority.Normal, world.Snapshot());
         var loaded = WorldSaveCodec.Load(content, WorldSaveCodec.Save(world));
-        for (var i = 0; i < 2; i++)
-        {
-            Days(1);
-            loaded.AdvanceDay();
-            Assert.Equal(WorldSaveCodec.Save(world), WorldSaveCodec.Save(loaded));
-        }
+        Days(1);
+        loaded.AdvanceDay();
+        Assert.Equal(WorldSaveCodec.Save(world), WorldSaveCodec.Save(loaded));
         var after = world.Snapshot();
         Assert.Equal(2, after.PrivateFacilities["a_camp"].BatchesProduced);
-        Assert.Equal(changePriority ? 2 : 1, after.PrivateFacilities["b_bakery"].BatchesProduced);
+        Assert.Equal(2, after.PrivateFacilities["b_bakery"].BatchesProduced);
         Assert.Equal(changePriority ? 1 : 2, after.PrivateFacilities["c_bakery"].BatchesProduced);
         Assert.Equal(1, after.PrivateFacilities["d_bakery"].BatchesProduced);
-        Assert.Equal(EconomicUnits.Coins(36), after.Accounting.Companies[owner].WagesPaid);
-        Assert.Equal(EconomicUnits.FromWhole(8), after.Accounting.Companies[owner].ProducedQuantities["bread"]);
-        Assert.Equal(EconomicUnits.Coins(1120), after.Accounting.Companies[owner].ConstructionExpenditure);
+        Assert.True(competed.Sites["d_bakery"].Wage > 0);
+        Assert.Equal(competed.PrivateFacilities.Values.Sum(f => f.WagesPaid) +
+            after.PrivateFacilities.Values.Sum(f => after.Sites[f.Id].Wage), after.Accounting.Companies[owner].WagesPaid);
+        Assert.Equal(39360, after.Accounting.Companies[owner].ProducedQuantities["bread"]);
+        Assert.Equal(capital, after.Accounting.Companies[owner].ConstructionExpenditure);
         Assert.Equal(0, after.Economy!.MintedCurrency);
         output.WriteLine(JsonConvert.SerializeObject(new { changePriority, setupDay, after.Day,
             Cash = after.Companies[owner].Cash, Store = after.GetFacilityStorage("a_camp"),

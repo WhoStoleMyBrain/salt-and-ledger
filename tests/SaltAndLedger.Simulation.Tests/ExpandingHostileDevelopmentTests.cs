@@ -11,7 +11,7 @@ public sealed class ExpandingHostileDevelopmentTests
 {
     private const string Owner = "player_company", Ship = "ledger";
     private static ContentCatalog Content() => ContentLoader.Load(ContentLoaderTests.CanonicalJson()).ForExpandingEconomy();
-    private static ExpandingEconomyGeneration Generation() => ExpandingEconomyGeneration.Generate(42);
+    private static ExpandingEconomyGeneration Generation() => ExpandingEconomyGeneration.Generate(42, configuration: DailyFixture.Stocked());
 
     private static RegionalWorldState World(long cash = 30000000, IReadOnlyDictionary<string, int>? cargo = null,
         bool startAtSilver = false, Func<RegionalPortConfiguration, RegionalPortConfiguration>? changePort = null,
@@ -37,11 +37,12 @@ public sealed class ExpandingHostileDevelopmentTests
 
     private static RegionalPortConfiguration CopyPort(RegionalPortConfiguration p,
         Dictionary<string, int>? stock = null, long? cash = null, long? householdCash = null,
-        ScheduledFacilityConfiguration[]? facilities = null)
+        ScheduledFacilityConfiguration[]? facilities = null, long? plankPrice = null)
     {
         var schedules = facilities ?? p.Facilities.ToArray();
         var c = p.Settlement!;
-        return new RegionalPortConfiguration(new PortConfiguration(p.Id, p.Market.Quotes.Values,
+        return new RegionalPortConfiguration(new PortConfiguration(p.Id, p.Market.Quotes.Values.Select(q => q.GoodId == "planks" && plankPrice.HasValue
+                ? new MarketQuote("planks", plankPrice.Value, plankPrice.Value) : q),
             cash ?? p.Market.InitialMarketCash, schedules.Select(f => f.Instance), stock ?? p.Market.InitialQuantities),
             p.Name, p.X, p.Y, schedules, p.Consumption, p.Role,
             new SettlementConfiguration(c.InitialPopulation, householdCash ?? c.InitialHouseholdCash,
@@ -74,8 +75,8 @@ public sealed class ExpandingHostileDevelopmentTests
         Assert.Equal(0, finance.CostOfGoodsSold);
         Assert.Equal(0, finance.SalesRevenue);
         Assert.Equal(0, finance.RealizedGrossMargin);
-        Assert.Equal(600000 - paid / 2, finance.MintNetReceipts);
-        Assert.Equal(before.TotalCash + 800000, issued.After.TotalCash);
+        Assert.Equal(950000 - paid / 2, finance.MintNetReceipts);
+        Assert.Equal(before.TotalCash + 1200000, issued.After.TotalCash);
         var movement = Assert.Single(Assert.Single(issued.EconomicEvents).Consumed);
         Assert.Equal(10000, movement.Quantity);
         Assert.Equal(paid / 2, movement.CostBasis);
@@ -83,20 +84,21 @@ public sealed class ExpandingHostileDevelopmentTests
         var twice = world.MintSilver(Ship).After.Accounting.Companies[Owner];
         Assert.Equal(paid, twice.MintMaterialCost);
         Assert.Equal(0, twice.HeldInventoryCost);
-        Assert.Equal(1200000, twice.MintReceipts);
+        Assert.Equal(1900000, twice.MintReceipts);
         Assert.Equal(0, twice.SalesRevenue);
     }
 
     [Fact]
-    public void LaterProductionOverflowRollsBackEarlierPayrollVoyagesAndDuePublicAndShipCompletion()
+    public void LaterPayrollOverflowRollsBackEarlierPayrollVoyagesAndDuePublicAndShipCompletion()
     {
         var lastPort = Generation().Ports.Last().Id;
         var world = World(changePort: p =>
         {
             if (p.Id != lastPort) return p;
             var stock = p.Market.InitialQuantities.ToDictionary(v => v.Key, v => v.Value);
-            stock["logs"] = int.MaxValue - 1;
-            return CopyPort(p, stock, facilities: new[]
+            // Output now clips to headroom. Overflow the actual payroll recipient on D4.
+            foreach (var id in stock.Keys.ToArray()) stock[id] = 0;
+            return CopyPort(p, stock, householdCash: long.MaxValue - 1, facilities: new[]
             {
                 new ScheduledFacilityConfiguration(new BuildingInstance("late_overflow", "lumber_camp", "harvest_logs"),
                     4, firstDueDay: 4, wagePerBatch: 10000)
@@ -119,24 +121,24 @@ public sealed class ExpandingHostileDevelopmentTests
     [Fact]
     public void MintIssuanceThatWouldOverflowReferenceValueRollsBackMetalMoneyCountersAndRevision()
     {
-        // Initial reference assets: 100-capacity-unit ship = 5,000 coins; 24 Silver = 960.
-        var assets = 50000000L + 240000L * 40;
+        // 16 new exchanges add at most 80 net reference coins after surrender.
+        // A paid dockside purchase leaves four coins of value headroom before the first exchange.
+        var assets = 50000000L + 10000L * 90;
         var world = World(cash: long.MaxValue - assets - 10,
-            cargo: new Dictionary<string, int> { ["silver"] = 240000 });
+            cargo: new Dictionary<string, int> { ["silver"] = 10000 },
+            changePort: p => CopyPort(p, facilities: Array.Empty<ScheduledFacilityConfiguration>(), plankPrice: 2));
         Assert.Equal(long.MaxValue - 10, world.Snapshot().CompanyValue(Owner).Total);
         world.CommissionMint(Owner);
         for (var day = 0; day < 4; day++) world.AdvanceDay();
-        for (var batch = 0; batch < 20; batch++)
-        {
-            world.MintSilver(Ship);
-            for (var day = 0; day < 4; day++) world.AdvanceDay();
-        }
+        var dock = world.Snapshot().Ships[Ship].DockedPortId!;
+        Assert.Equal(TradeOutcome.Traded, world.ExecuteTrade(Ship, dock,
+            new TradeCommand(TradeDirection.Buy, "planks", 120000)).Trades.Single().Trade.Outcome);
         var before = world.Snapshot();
-        Assert.Equal(long.MaxValue - 10, before.CompanyValue(Owner).Total);
+        Assert.Equal(long.MaxValue - 40010, before.CompanyValue(Owner).Total);
         Assert.Throws<OverflowException>(() => world.MintSilver(Ship));
         Assert.Same(before, world.Snapshot());
-        Assert.Equal(20, before.Economy!.MintBatches);
-        Assert.Equal(40000, before.Ships[Ship].Cargo["silver"]);
+        Assert.Equal(0, before.Economy!.MintBatches);
+        Assert.Equal(10000, before.Ships[Ship].Cargo["silver"]);
     }
 
     [Theory]
@@ -199,7 +201,7 @@ public sealed class ExpandingHostileDevelopmentTests
         {
             if (port.Id != generation.MintPortId) return port;
             var stock = port.Market.InitialQuantities.ToDictionary(pair => pair.Key, pair => pair.Value);
-            stock["planks"] = 100000;
+            stock["planks"] = 200000;
             return CopyPort(port, stock);
         });
         var config = world.Snapshot().Economy!.Configuration;
@@ -241,7 +243,8 @@ public sealed class ExpandingHostileDevelopmentTests
     public void WealthyHouseholdsCannotPayPublicPayrollUntilARealMarketPurchaseFundsEmployer()
     {
         var portId = Generation().MintPortId;
-        var world = World(changePort: p => p.Id != portId ? p : CopyPort(p, cash: 0,
+        var world = World(changePort: p => p.Id != portId ? p : CopyPort(p,
+            stock: p.Market.InitialQuantities.ToDictionary(k => k.Key, k => k.Key == "planks" ? k.Value : 0), cash: 0,
             householdCash: 10000000, facilities: new[]
             {
                 new ScheduledFacilityConfiguration(new BuildingInstance("paid_logger", "lumber_camp", "harvest_logs"),
@@ -258,9 +261,10 @@ public sealed class ExpandingHostileDevelopmentTests
         world.AdvanceDay();
         var produced = world.Snapshot().Ports[portId];
         Assert.Equal(ScheduledProductionOutcome.Produced, produced.Facilities.Single().LastOutcome);
-        Assert.Equal(funded.MarketCash - 10000, produced.MarketCash);
-        Assert.Equal(funded.City!.HouseholdCash + 10000, produced.City!.HouseholdCash);
-        Assert.Equal(funded.Inventory["logs"] + 20000, produced.Inventory["logs"]);
+        Assert.Equal(42750, world.Snapshot().Sites["paid_logger"].Wage);
+        Assert.Equal(funded.MarketCash - 42750, produced.MarketCash);
+        Assert.Equal(funded.City!.HouseholdCash + 42750, produced.City!.HouseholdCash);
+        Assert.Equal(funded.Inventory["logs"] + 12300, produced.Inventory["logs"]);
         Assert.Equal(0, world.Snapshot().Economy!.MintedCurrency);
     }
 
@@ -273,21 +277,22 @@ public sealed class ExpandingHostileDevelopmentTests
             if (p.Id != portId) return p;
             var stock = p.Market.InitialQuantities.ToDictionary(v => v.Key, v => v.Value);
             stock["bread"] = 100000;
+            stock["grain"] = 0;
             return CopyPort(p, stock, cash: 10000000, householdCash: 0, facilities: Array.Empty<ScheduledFacilityConfiguration>());
         });
         for (var day = 0; day < 4; day++) world.AdvanceDay();
         var blocked = world.Snapshot().Ports[portId];
-        var need = blocked.Consumption.Single(c => c.Configuration.Kind == ConsumptionKind.Essential);
-        Assert.True(need.LastDesiredQuantity > 0);
-        Assert.Equal(0, need.LastConsumedQuantity);
-        Assert.Equal(need.LastDesiredQuantity, need.LastUnmetAffordability);
-        Assert.Equal(0, need.LastUnmetStock);
+        var basket = world.Snapshot().Towns[portId].Baskets[0];
+        Assert.True(basket.Floor > 0);
+        Assert.Equal(0, basket.Basic);
+        Assert.Equal(basket.Floor, basket.CashGap);
+        Assert.Equal(0, basket.StockGap);
         Assert.Equal(100000, blocked.Inventory["bread"]);
         var total = world.Snapshot().TotalCash;
         world.CommissionShip(Owner, portId);
         Assert.Equal(400000, world.Snapshot().Ports[portId].City!.HouseholdCash);
         for (var day = 0; day < 4; day++) world.AdvanceDay();
-        need = world.Snapshot().Ports[portId].Consumption.Single(c => c.Configuration.Kind == ConsumptionKind.Essential);
+        var need = world.Snapshot().Ports[portId].Consumption.Single(c => c.Configuration.GoodId == "bread");
         Assert.True(need.LastConsumedQuantity > 0);
         Assert.True(need.LastPayment > 0);
         Assert.Equal(total, world.Snapshot().TotalCash);
@@ -310,15 +315,15 @@ public sealed class ExpandingHostileDevelopmentTests
         world.MintSilver(Ship);
         for (var day = 0; day < 4; day++) world.AdvanceDay();
         var after = world.Snapshot();
-        Assert.Equal(before + 800000, after.TotalCash);
-        Assert.Equal(800000, after.Economy!.MintedCurrency);
+        Assert.Equal(before + 1200000, after.TotalCash);
+        Assert.Equal(1200000, after.Economy!.MintedCurrency);
         foreach (var port in after.Ports.Values)
         {
-            var need = port.Consumption.Single(c => c.Configuration.Kind == ConsumptionKind.Essential);
-            Assert.Equal(0, need.TotalConsumedQuantity);
-            Assert.Equal(0, need.TotalPayment);
-            Assert.True(need.TotalUnmetStock > 0);
-            Assert.Equal(0, need.TotalUnmetAffordability);
+            var food = after.Towns[port.Id].Baskets[0];
+            Assert.Equal(0, food.Met);
+            Assert.Equal(0, food.Paid);
+            Assert.Equal(food.Floor, food.StockGap);
+            Assert.Equal(0, food.CashGap);
             Assert.Equal(0, port.Inventory["bread"]);
         }
     }

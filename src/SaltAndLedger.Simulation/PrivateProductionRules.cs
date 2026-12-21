@@ -15,13 +15,13 @@ namespace SaltAndLedger.Simulation
             if (!enabled) return ScheduledProductionOutcome.Disabled;
             if (operatingRate == 0 || FactoryProduction.Admit(operatingRate, productionCredit) < 100)
                 return ScheduledProductionOutcome.RateLimited;
-            if (recipe.Inputs.Any(i => quantity(i.GoodId) < checked(i.Quantity * quantityScale))) return ScheduledProductionOutcome.InputShortage;
+            if (recipe.Inputs.Any(i => quantity(i.GoodId) < checked(i.Units(quantityScale)))) return ScheduledProductionOutcome.InputShortage;
             var outputLimit = pooled ? pooledOutputLimit : blueprint.OutputStockLimit;
             if (outputLimit.HasValue && recipe.Outputs.Any(output => (long)quantity(output.GoodId) -
-                recipe.Inputs.Where(i => i.GoodId == output.GoodId).Sum(i => (long)checked(i.Quantity * quantityScale)) +
-                checked(output.Quantity * quantityScale) > outputLimit.Value)) return ScheduledProductionOutcome.OutputLimit;
-            if ((long)storedUnits - recipe.Inputs.Sum(i => (long)checked(i.Quantity * quantityScale)) +
-                recipe.Outputs.Sum(o => (long)checked(o.Quantity * quantityScale)) > (capacity ?? blueprint.WarehouseCapacity))
+                recipe.Inputs.Where(i => i.GoodId == output.GoodId).Sum(i => (long)checked(i.Units(quantityScale))) +
+                checked(output.Units(quantityScale)) > outputLimit.Value)) return ScheduledProductionOutcome.OutputLimit;
+            if ((long)storedUnits - recipe.Inputs.Sum(i => (long)checked(i.Units(quantityScale))) +
+                recipe.Outputs.Sum(o => (long)checked(o.Units(quantityScale))) > (capacity ?? blueprint.WarehouseCapacity))
                 return ScheduledProductionOutcome.WarehouseCapacity;
             return employerCash < blueprint.WagePerBatch ? ScheduledProductionOutcome.PayrollShortage : ScheduledProductionOutcome.Produced;
         }
@@ -33,6 +33,12 @@ namespace SaltAndLedger.Simulation
         {
             if (content == null) throw new ArgumentNullException(nameof(content));
             var facility = PrivateFacilities[facilityId];
+            if (DailyContent != null)
+            {
+                if (!facility.IsOperational) return ScheduledProductionOutcome.UnderConstruction;
+                if (facility.NextProductionDay > checked(Day + 1)) return ScheduledProductionOutcome.NotDue;
+                return ProjectedSite(facilityId);
+            }
             var storage = GetFacilityStorage(facilityId);
             return PrivateProductionRules.Preview(content.GetRecipe(facility.Blueprint.RecipeId), facility.Blueprint,
                 id => storage.Inventory[id], QuantityScale, storage.StoredUnits, Companies[facility.OwnerId].Cash,

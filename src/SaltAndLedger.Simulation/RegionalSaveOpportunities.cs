@@ -44,6 +44,7 @@ namespace SaltAndLedger.Simulation
         public int ContributionCredit { get; set; }
         public long ReservedCash { get; set; }
         public long PaidCash { get; set; }
+        public string? BillId { get; set; }
         public string? CompetitionGroupId { get; set; }
         public string? ExclusiveGroupId { get; set; }
         public string? BlueprintId { get; set; }
@@ -90,6 +91,7 @@ namespace SaltAndLedger.Simulation
                 ContributionCredit = e.ContributionCredit,
                 ReservedCash = e.ReservedCash,
                 PaidCash = e.PaidCash,
+                BillId = e.BillId,
                 CompetitionGroupId = e.CompetitionGroupId,
                 ExclusiveGroupId = e.ExclusiveGroupId,
                 BlueprintId = e.BlueprintId,

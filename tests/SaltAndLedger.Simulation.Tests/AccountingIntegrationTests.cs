@@ -229,7 +229,7 @@ public sealed class AccountingIntegrationTests
     [Fact]
     public void NinetyDaysOfEnterpriseAutomationReconcileAllCompaniesAndEveryHeldGood()
     {
-        var world = RunScenario.Create(Content(), new RunIdentity(null, RunScenario.MerchantCharter, seed: 99));
+        var world = RunScenario.Create(Content(), new RunIdentity(null, RunScenario.MerchantCharter, seed: 99, generationConfiguration: DailyFixture.Stocked(), model: SettlementModel.A));
         var bakeryPort = world.Snapshot().IndustryBlueprints[WorldIds.BakeryBlueprint].EligiblePortIds.First();
         world.ConstructFacility(WorldIds.PlayerOwnerId, bakeryPort,
             WorldIds.BakeryBlueprint, Factory);

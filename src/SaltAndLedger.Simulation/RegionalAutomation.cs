@@ -97,7 +97,8 @@ namespace SaltAndLedger.Simulation
             return new MaritimeWorldSnapshot(snapshot.Day,
                 new[] { snapshot.Ports[policy.OriginPortId].Market, snapshot.Ports[policy.DestinationPortId].Market },
                 ship.OwnerId, ship.Cash, ship.Ship,
-                snapshot.GetPath(policy.OriginPortId, policy.DestinationPortId, ship.Configuration.Speed).DurationDays);
+                snapshot.GetPath(policy.OriginPortId, policy.DestinationPortId, ship.Configuration.Speed).DurationDays,
+                snapshot.Model == SettlementModel.A ? null : snapshot);
         }
 
         public static string Explain(AutomationReason reason)
@@ -105,7 +106,8 @@ namespace SaltAndLedger.Simulation
             switch (reason)
             {
                 case AutomationReason.PurchaseReady: return "Buy the largest qualifying shipment within stock, cargo, marginal price, cash reserve and expenditure limits; then depart.";
-                case AutomationReason.SaleReady: return "Sell eligible carried goods at the destination's current bids and finite cash.";
+                case AutomationReason.Demand: return "Current demand is covered. Retain the cargo until stock leaves.";
+                case AutomationReason.SaleReady: return "Sell eligible cargo at the current bids for the accepted quantity.";
                 case AutomationReason.ShipmentReady: return "Carried cargo already meets the departure minimum.";
                 case AutomationReason.Sailing: return "Sailing; arrival requires the remaining economic days.";
                 case AutomationReason.EmptyReturnAllowed: return "The configured route permits an empty return.";

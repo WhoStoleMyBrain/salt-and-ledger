@@ -72,7 +72,7 @@ namespace SaltAndLedger.Simulation
                 Require(initial.Companies.ContainsKey(o.OwnerId) &&
                     o.PortId == config.ShipwrightPortId && o.OrderedDay >= 0 && o.OrderedDay <= data.Day &&
                     o.CompletionDay == checked(o.OrderedDay + config.ShipConstructionDays) && o.CompletionDay > data.Day &&
-                    o.PaidCapital == config.ShipCost, "Invalid ship commission.");
+                    o.PaidCapital == (initial.DailyContent == null ? config.ShipCost : data.Investments[o.ShipId].Payment), "Invalid ship commission.");
                 return new ShipConstructionOrder(o.ShipId, o.OwnerId, o.PortId, o.OrderedDay, o.CompletionDay, o.PaidCapital);
             }).ToArray();
             return new ExpandingEconomySnapshot(config, e.TreasuryCash, e.ExternalCash, e.MintedCurrency,
@@ -118,10 +118,6 @@ namespace SaltAndLedger.Simulation
                         "NPC paid hull must be pending or delivered exactly once by its owner.");
                     if (delivered) configs.Add(id, RegionalWorldState.CreateCommissionedShipConfiguration(economy.Configuration, company.Id, id, false));
                 }
-                var capital = data.Facilities.Where(f => f.OwnerId == company.Id && !f.StarterGrant)
-                    .Aggregate(BigInteger.Zero, (sum, f) => sum + initial.IndustryBlueprints[f.BlueprintId].ConstructionCost);
-                Require((BigInteger)company.Construction == capital + (BigInteger)plan.ShipsOrdered * economy.Configuration.ShipCost,
-                    "NPC sites and ships do not reconcile with paid capital.");
                 Require(configs.Values.Count(c => c.OwnerId == company.Id) + economy.ShipOrders.Count(o => o.OwnerId == company.Id) <=
                     initial.RunIdentity!.GenerationConfiguration.Npc.MaximumShips, "NPC fleet limit exceeded.");
             }
@@ -134,10 +130,47 @@ namespace SaltAndLedger.Simulation
             Require(configs.Values.Count(s => s.IsPlayer) + economy.ShipOrders.Count(o => o.OwnerId == owner) <= economy.Configuration.MaximumPlayerShips,
                 "Saved fleet exceeds the player ship cap.");
             var finance = data.Companies.Single(c => c.Id == owner);
-            var facilityCapital = data.Facilities.Where(f => f.OwnerId == owner && !f.StarterGrant)
-                .Aggregate(BigInteger.Zero, (sum, f) => sum + initial.IndustryBlueprints[f.BlueprintId].ConstructionCost);
-            Require((BigInteger)finance.Construction == facilityCapital +
-                (BigInteger)(economy.NextShipNumber - 2) * economy.Configuration.ShipCost, "Paid private capital does not reconcile with sites and ships.");
+            if (initial.DailyContent == null)
+            {
+                Require(data.Investments.Count == 0, "Batch fixtures cannot contain daily receipts.");
+                foreach (var c in data.Companies)
+                {
+                    var sites = data.Facilities.Where(f => !f.StarterGrant && f.OwnerId == c.Id)
+                        .Aggregate(BigInteger.Zero, (sum, f) => sum + initial.IndustryBlueprints[f.BlueprintId].ConstructionCost);
+                    var hulls = configs.Values.Count(h => h.OwnerId == c.Id && !initial.Ships.ContainsKey(h.Ship.Id)) +
+                        economy.ShipOrders.Count(o => o.OwnerId == c.Id);
+                    Require(c.Construction == sites + (BigInteger)hulls * economy.Configuration.ShipCost, "Fixture capital mismatch.");
+                }
+            }
+            else
+            {
+                var paid = data.Facilities.Where(f => !f.StarterGrant).Select(f => f.Id)
+                    .Concat(configs.Keys.Where(id => !initial.Ships.ContainsKey(id))).Concat(economy.ShipOrders.Select(o => o.ShipId));
+                SameIds(data.Investments.Keys, paid, "paid assets");
+                var catalog = initial.DailyContent;
+                foreach (var row in data.Investments)
+                {
+                    var b = row.Value;
+                    var f = data.Facilities.FirstOrDefault(x => x.Id == row.Key);
+                    var kit = catalog.Daily!.Bills[b.Kit];
+                    if (f != null)
+                    {
+                        var blueprint = initial.IndustryBlueprints[f.BlueprintId];
+                        Require(b.Owner == f.OwnerId && b.Port == f.PortId && b.Cash == blueprint.ConstructionCost &&
+                            catalog.GetBuilding(blueprint.BuildingId).Kit!.Id == b.Kit, "Invalid paid site.");
+                    }
+                    else Require(b.Kit.EndsWith("_ship", StringComparison.Ordinal) && b.Port == economy.Configuration.ShipwrightPortId &&
+                        b.Cash == kit.Cash && b.Owner == (configs.TryGetValue(row.Key, out var ship) ? ship.OwnerId :
+                        economy.ShipOrders.Single(o => o.ShipId == row.Key).OwnerId), "Invalid hull payment.");
+                    Require(b.Available && b.Lines.Count == kit.Materials.Count && b.Lines.Zip(kit.Materials, (l, m) =>
+                        l.Good == m.GoodId && l.Owned >= 0 && l.Bought >= 0 && (long)l.Owned + l.Bought == m.Quantity &&
+                        l.Cost >= l.Bought && l.Cost <= l.Bought * (decimal)initial.Ports[b.Port].Quotes[l.Good].Pricing!.MaxPrice).All(x => x),
+                        "Invalid physical construction bill.");
+                }
+                foreach (var c in data.Companies)
+                    Require(c.Construction == data.Investments.Values.Where(b => b.Owner == c.Id).Sum(b => b.Payment),
+                        "Paid capital does not reconcile with assets.");
+            }
             Require(finance.PublicCommissionExpenditure == (economy.MintStatus == MintStatus.Uncommissioned ? 0 : economy.Configuration.MintCommissionCost) &&
                 finance.MintReceipts == economy.SupplierIssuance, "Company monetary accounting does not reconcile with public institutions.");
             return configs;
