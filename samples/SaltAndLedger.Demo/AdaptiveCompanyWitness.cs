@@ -37,7 +37,8 @@ internal static class AdaptiveCompanyWitness
         output ??= "docs/experiments/task-3.5a/adaptive-companies-results.json";
         if (check)
         {
-            Require(File.Exists(output) && File.ReadAllText(output) == text, "Adaptive company report is stale: " + output);
+            Require(File.Exists(output) && File.ReadAllText(output).ReplaceLineEndings("\n") == text.ReplaceLineEndings("\n"),
+                "Adaptive company report is stale: " + output);
             Console.WriteLine("Adaptive company witness report verified.");
         }
         else

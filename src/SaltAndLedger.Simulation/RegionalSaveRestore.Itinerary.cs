@@ -37,7 +37,7 @@ namespace SaltAndLedger.Simulation
                     command.WarehouseReserve, command.ContractId, command.ProtectCostBasis, command.ResalePortId)))), policy.Version);
         }
 
-        private static CargoItineraryProgress? RestoreItineraryProgress(RegionalWorldSnapshot initial,
+        private static CargoItineraryProgress? RestoreItineraryProgress(OpportunityBoardSnapshot? opportunities,
             RegionalSaveShip ship, CargoItineraryPolicy? policy, long day)
         {
             if (policy == null) return null;
@@ -71,7 +71,12 @@ namespace SaltAndLedger.Simulation
             {
                 Require(progress.OperationsUsed > 0 && progress.ActionIndex > 0 && IsItineraryCommandBlock(progress.LastReason),
                     "Saved skipped itinerary instruction lacks its completed cursor, budget or shortage reason.");
-                Require(stop.Commands[progress.ActionIndex - 1].ShortagePolicy == CargoItineraryShortagePolicy.Skip,
+                var command = stop.Commands[progress.ActionIndex - 1];
+                var finished = progress.LastReason == CargoItineraryBlockReason.ContractUnavailable &&
+                    command.Kind == CargoItineraryCommandKind.DeliverContract &&
+                    CargoItineraryEvaluator.IsFinishedDelivery(command,
+                        opportunities?.Entries.SingleOrDefault(entry => entry.Id == command.ContractId));
+                Require(command.ShortagePolicy == CargoItineraryShortagePolicy.Skip || finished,
                     "Saved itinerary skipped an instruction configured to wait.");
             }
             if (progress.LastDecision == CargoItineraryDecisionKind.Depart)
