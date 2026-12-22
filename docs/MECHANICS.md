@@ -10,6 +10,8 @@ For each current C offer, allocate affordable household uses across substitutes,
 
 Before allocating workers, cap each public request at useful work with mandatory material, joint headroom and reachable local or export demand. Public industrial pay enters household cash directly. Public and private jobs compete in one labour market. Private sites still bid from a finite employer budget across towns. Actual assignments earn the whole scheduled wage even on a later blockage. Next-day wage pressure uses these funded requests.
 
+Model C separates prospective orders from work the town can do today. A missing input still attracts deliveries. Before hiring, the town checks which public producers can actually supply their share of each household basket, including projected imports. If a site is physically blocked or can work only part of its requested shift, its unfilled household share becomes available once to local substitutes in the receiving town. Each affected town replans in settlement order against one shared inventory. Substitutes draw from the same remaining reference value within their category. Existing stock, binding deliveries, industrial inputs and other specific orders keep their original treatment. No extra payroll or shipment occurs during planning.
+
 ### Household income and orders
 
 Standard new games use C0, zero local income. The isolated C3 development build uses 0.16 coins per resident-day. Both use Model C. The [milestone assessment](TASK-3.5c-VERIFICATION.md) records why the positive rate remains experimental.

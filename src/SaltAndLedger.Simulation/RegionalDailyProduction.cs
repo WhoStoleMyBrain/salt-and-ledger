@@ -118,9 +118,16 @@ namespace SaltAndLedger.Simulation
             internal void RunProduction(long day, string? projectedPort = null)
             {
                 if (before.DailyContent == null) { Produce(day); ProducePrivate(day); return; }
-                var jobs = Jobs(day, projectedPort).ToDictionary(j => j.Id);
                 bool publicIssuance = before.Model == SettlementModel.C;
-                if (publicIssuance) PlanPublicWork(jobs);
+                // A single-town projection also needs to check the suppliers behind incoming claims.
+                var jobs = Jobs(day, publicIssuance ? null : projectedPort).ToDictionary(j => j.Id);
+                if (publicIssuance)
+                {
+                    PlanPublicWork(jobs);
+                    if (projectedPort != null)
+                        jobs = jobs.Where(p => p.Value.Port == projectedPort || PrivateFacilities.ContainsKey(p.Key))
+                            .ToDictionary(p => p.Key, p => p.Value);
+                }
                 Job.Allocate(jobs.Values, key => key.StartsWith("market:", StringComparison.Ordinal)
                     ? Ports[key.Substring(7)].Cash : Companies[key].Cash, key => Workforce(Ports[key]), publicIssuance);
                 foreach (var job in jobs.Values)
@@ -152,27 +159,84 @@ namespace SaltAndLedger.Simulation
                 }
             }
 
+            // Transient only. A site's output can serve several towns. Keep the
+            // interval of planned output that each household basket depends on.
+            private sealed class PublicSchedule
+            {
+                internal readonly Dictionary<string, int> Work = new Dictionary<string, int>(StringComparer.Ordinal);
+                internal readonly Dictionary<string, RecipeDefinition?> Limited = new Dictionary<string, RecipeDefinition?>();
+                private readonly List<(string Site, UseLine Market, long End, long Units)> claims =
+                    new List<(string, UseLine, long, long)>();
+
+                internal void Record(string site, UseLine market, long end, long units)
+                {
+                    if (units > 0) claims.Add((site, market, end, units));
+                }
+
+                internal void ReleaseUnfilled()
+                {
+                    foreach (var claim in claims)
+                    {
+                        if (!Limited.TryGetValue(claim.Site, out var plan)) continue;
+                        var good = claim.Market.Good;
+                        var made = plan?.Outputs.FirstOrDefault(o => o.GoodId == good.Id)?.Quantity ?? 0;
+                        var missed = Math.Min(claim.Units, claim.End - made);
+                        if (missed > 0) claim.Market.Households!.Release(missed * good.Price);
+                    }
+                }
+            }
+
             private void PlanPublicWork(Dictionary<string, Job> jobs)
             {
-                var book = PlanDemand();
+                // Keep the prospective input orders. Only the hiring plan can
+                // redirect household demand, once, to a local alternative.
+                var schedule = new PublicSchedule();
+                var book = PlanDemand(schedule);
+                foreach (var port in Ports.Values) PlanTown(port, false);
+                if (schedule.Limited.Count == 0) return;
+                schedule.ReleaseUnfilled();
                 foreach (var pair in Ports)
+                    if (book.Towns[pair.Key].Values.Any(line => line.Households?.Released > 0))
+                        PlanTown(pair.Value, true);
+
+                // Rebuild affected towns in actual settlement order, even when
+                // the substitute precedes the blocked site or its distant supplier.
+                void PlanTown(WorkingPort port, bool reassign)
                 {
-                    // Same production order, shared inputs, output headroom,
-                    // optional doses and paid prefixes as real settlement.
-                    var shadow = pair.Value.Inventory.Snapshot().ToDictionary(p => p.Key, p => p.Value);
-                    foreach (var facility in pair.Value.Facilities)
+                    var shadow = port.Inventory.Snapshot().ToDictionary(p => p.Key, p => p.Value);
+                    foreach (var facility in port.Facilities)
                     {
                         if (!jobs.TryGetValue(facility.Configuration.Instance.Id, out var job)) continue;
-                        if (job.Site.Requested == 0) { job.PlannedLimit = "Disabled"; continue; }
-                        book.Work.TryGetValue(job.Id, out job.UsefulTicks);
+                        if (!facility.Enabled) { job.PlannedLimit = "Disabled"; continue; }
+                        schedule.Work.TryGetValue(job.Id, out job.UsefulTicks);
                         var recipe = content.GetRecipe(job.Site.Mode);
                         var ceiling = facility.Configuration.OutputStockLimit ?? int.MaxValue;
                         var site = job.Site.Copy();
-                        var requested = job.Site.Requested / job.Workers;
-                        var ticks = Math.Min(job.UsefulTicks, requested);
+                        var original = Math.Min(job.UsefulTicks, RecipeWork.Day);
+                        var ticks = original;
+                        if (reassign && schedule.Limited.ContainsKey(job.Id))
+                        {
+                            // Do not reclaim an obligation we just gave to another producer.
+                            ticks = job.Site.Requested / job.Workers;
+                            if (ticks == 0) continue;
+                        }
+                        else if (reassign && ticks < RecipeWork.Day)
+                        {
+                            foreach (var output in recipe.Outputs)
+                            {
+                                var line = book[job.Port, output.GoodId];
+                                var units = (line.Households?.Released ?? 0) / line.Good.Price;
+                                var extra = Math.Min(RecipeWork.Day - original, units * RecipeWork.Day / output.Quantity);
+                                ticks = Math.Max(ticks, original + (int)extra);
+                            }
+                            job.UsefulTicks = ticks;
+                            job.PlannedLimit = null;
+                        }
+
                         // Preserve the physical cause even if the same full store
                         // removed all demand from the longer horizon.
-                        var plan = PlanSite(job, null, site, ceiling, id => shadow[id], ticks == 0 ? requested : ticks);
+                        var plan = PlanSite(job, null, site, ceiling, id => shadow[id], ticks == 0 ? RecipeWork.Day : ticks);
+                        if (!reassign && site.BaseTicks < ticks) schedule.Limited.Add(job.Id, plan);
                         if (ticks == 0 || plan == null)
                         {
                             job.Site.Requested = 0;
@@ -181,7 +245,16 @@ namespace SaltAndLedger.Simulation
                         }
                         job.Site.Requested = checked(site.BaseTicks * job.Workers);
                         if (site.BaseTicks < ticks) job.PlannedLimit = site.Limit;
-                        else if (ticks < requested) job.PlannedLimit = "Demand covered";
+                        else if (ticks < RecipeWork.Day && job.PlannedLimit == null) job.PlannedLimit = "Demand covered";
+                        if (ticks > original && site.BaseTicks > original)
+                            foreach (var output in recipe.Outputs)
+                            {
+                                var line = book[job.Port, output.GoodId];
+                                if (line.Households == null) continue;
+                                var extra = (long)(site.BaseTicks - original) * output.Quantity;
+                                var used = (extra + RecipeWork.Day - 1) / RecipeWork.Day;
+                                line.Households.Released = Math.Max(0, line.Households.Released - used * line.Good.Price);
+                            }
                         foreach (var i in plan.Inputs) shadow[i.GoodId] -= i.Quantity;
                         foreach (var o in plan.Outputs) shadow[o.GoodId] = checked(shadow[o.GoodId] + o.Quantity);
                     }
