@@ -65,7 +65,16 @@ namespace SaltAndLedger.Simulation
             // and exports require the independent budget calculation below.
             private sealed class HouseholdUse
             {
-                internal long Need, Affordable, Assigned;
+                internal long Need, Affordable, Assigned, Released;
+
+                internal void Release(long value)
+                {
+                    // A final whole cargo crate may cover more than the household gap.
+                    // Only the part that was actually needed can support another job.
+                    var covered = Math.Min(Need, Assigned);
+                    Assigned -= value;
+                    Released += covered - Math.Min(Need, Assigned);
+                }
             }
 
             private sealed class UseLine
@@ -89,12 +98,14 @@ namespace SaltAndLedger.Simulation
                     var remaining = (local ? pool.Need : pool.Affordable) - pool.Assigned;
                     return Unassigned + Math.Max(0, Math.Min(local ? long.MaxValue : HouseholdGap, remaining / Good.Price));
                 }
-                internal void Claim(long quantity)
+                internal long Claim(long quantity)
                 {
                     var take = Math.Min(Unassigned, quantity);
                     Assigned += take;
-                    if (quantity > take && Households != null)
-                        Households.Assigned += (quantity - take) * Good.Price;
+                    // A rounded-up shipment of an industrial good has no household claim.
+                    if (quantity == take || Households == null) return 0;
+                    Households.Assigned += (quantity - take) * Good.Price;
+                    return quantity - take;
                 }
 
                 internal PurchaseDemand Quote()
@@ -117,7 +128,8 @@ namespace SaltAndLedger.Simulation
             {
                 internal readonly Dictionary<string, Dictionary<string, UseLine>> Towns =
                     new Dictionary<string, Dictionary<string, UseLine>>(StringComparer.Ordinal);
-                internal readonly Dictionary<string, int> Work = new Dictionary<string, int>(StringComparer.Ordinal);
+                internal readonly PublicSchedule? Schedule;
+                internal DemandBook(PublicSchedule? schedule) => Schedule = schedule;
                 internal UseLine this[string port, string good] => Towns[port][good];
             }
 
@@ -134,9 +146,9 @@ namespace SaltAndLedger.Simulation
                 return result;
             }
 
-            private DemandBook PlanDemand()
+            private DemandBook PlanDemand(PublicSchedule? schedule = null)
             {
-                var book = new DemandBook();
+                var book = new DemandBook(schedule);
                 var days = before.RunIdentity!.ReplenishmentDays;
                 foreach (var p in Ports)
                 {
@@ -401,7 +413,8 @@ namespace SaltAndLedger.Simulation
                                 travel[i, j] = Math.Min(travel[i, j], travel[i, k] + travel[k, j]);
                 }
 
-                internal long Assign(DemandBook book, string source, string good, long production)
+                internal long Assign(DemandBook book, string source, string good, long production,
+                    string? site = null, long local = 0)
                 {
                     const int crate = EconomicUnits.QuantityScale;
                     var row = book[source, good];
@@ -422,7 +435,14 @@ namespace SaltAndLedger.Simulation
                         assigned += send - existing;
                         slots -= travelDays * send;
                         market.Deliveries -= Math.Min(send, direct);
-                        if (send > direct) market.Claim(send - direct);
+                        if (send > direct)
+                        {
+                            var household = market.Claim(send - direct);
+                            // Existing stock and specific orders come first. Only the
+                            // household tail supplied by new production can fall through.
+                            if (site != null)
+                                book.Schedule?.Record(site, market, local + assigned, Math.Min(household, send - existing));
+                        }
                         if (row.Surplus + production - assigned < crate) break;
                     }
                     return assigned;
@@ -580,15 +600,16 @@ namespace SaltAndLedger.Simulation
                             var local = book[site.Port, id];
                             var possible = (long)ticks * output.Quantity / scale;
                             var claim = Math.Min(possible, local.Shortage(factory == null));
-                            local.Claim(claim);
+                            var household = local.Claim(claim);
+                            if (factory == null) book.Schedule?.Record(site.Id, local, claim, household);
                             if (factory == null && possible > claim)
-                                claim += shipping.Assign(book, site.Port, id, possible - claim);
+                                claim += shipping.Assign(book, site.Port, id, possible - claim, site.Id, claim);
                             required = Math.Max(required, (claim * scale + output.Quantity - 1) / output.Quantity);
                         }
                         ticks = (int)Math.Min(required, ticks);
                         if (ticks == 0) continue;
                         labour[site.Port] -= (long)ticks * site.Workers;
-                        if (factory == null) book.Work[site.Id] = ticks;
+                        if (factory == null && book.Schedule != null) book.Schedule.Work[site.Id] = ticks;
                         foreach (var line in recipe.Inputs)
                         {
                             var id = line.GoodId;
